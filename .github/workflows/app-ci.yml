@@ -36,14 +36,14 @@ jobs:
       - name: Test with coverage
         run: flutter test --coverage
       - name: Upload coverage
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-coverage
           path: app/coverage/lcov.info
       - name: Build debug APK
         run: flutter build apk --debug --dart-define-from-file=env/example.json
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-debug-apk
           path: app/build/app/outputs/flutter-apk/app-debug.apk
