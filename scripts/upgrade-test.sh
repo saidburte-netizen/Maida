@@ -121,9 +121,9 @@ SQL
 
 echo "==> comparing upgraded and fresh schema dumps"
 pg_dump -d "$DB_HEAD" --schema-only --no-owner --no-privileges \
-    | grep -v '^--' | sed '/^$/d' > "$WORK/head.sql"
+    | grep -v -e '^--' -e '^\\restrict' -e '^\\unrestrict' | sed '/^$/d' > "$WORK/head.sql"
 pg_dump -d "$DB_FRESH" --schema-only --no-owner --no-privileges \
-    | grep -v '^--' | sed '/^$/d' > "$WORK/fresh.sql"
+    | grep -v -e '^--' -e '^\\restrict' -e '^\\unrestrict' | sed '/^$/d' > "$WORK/fresh.sql"
 
 if ! diff -u "$WORK/fresh.sql" "$WORK/head.sql" > "$WORK/schema.diff"; then
     echo "upgraded schema differs from a fresh install:" >&2
