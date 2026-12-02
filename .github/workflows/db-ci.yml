@@ -1,0 +1,100 @@
+name: db-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: db-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: SQL lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install sqlfluff
+        run: pip install sqlfluff==4.5.0
+      - name: Lint migrations
+        run: sqlfluff lint supabase/migrations
+
+  functions:
+    name: Edge Functions (Deno)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Unit tests
+        run: deno test --allow-env supabase/functions/_shared
+      - name: Type check
+        run: |
+          deno check \
+            supabase/functions/api-v1/index.ts \
+            supabase/functions/outbox-dispatcher/index.ts
+
+  database:
+    name: Database tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The upgrade test reads the v0.1.0 baseline tag with git archive.
+          fetch-depth: 0
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/regression/package-lock.json
+
+      - name: Start local Supabase
+        run: supabase start
+
+      - name: pgTAP contract, RLS and append-only suites
+        run: supabase test db
+
+      - name: Regression dependencies
+        working-directory: scripts/regression
+        run: npm ci
+
+      - name: Concurrency, randomized and independent ledger checks
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: "54322"
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: postgres
+          # The CI database is ephemeral; the runner guard is for real hosts.
+          ALLOW_NON_TEST_DB: "1"
+        run: node scripts/regression/index.mjs
+
+      - name: Upgrade path from v0.1.0
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: "54322"
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: ./scripts/upgrade-test.sh
+
+      - name: Dump logs on failure
+        if: failure()
+        run: supabase status || true
+
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup || true
