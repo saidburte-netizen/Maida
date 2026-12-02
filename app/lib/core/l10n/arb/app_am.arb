@@ -1,0 +1,61 @@
+{
+  "@@locale": "am",
+  "appTitle": "ማይዳ ሳኮ",
+  "slogan": "አብረን እናድን። አብረን እናድግ።",
+  "currentShareValue": "የአሁኑ የድርሻ ዋጋ",
+  "soldShares": "የተሸጡ ድርሻዎች",
+  "remainingShares": "የቀሩ ድርሻዎች",
+  "pooledCash": "የተሰበሰበ ገንዘብ",
+  "offerPrice": "የሽያጭ ዋጋ",
+  "asOf": "As of {time}",
+  "@asOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedJustNow": "Updated just now",
+  "offlineStale": "Offline: showing saved value from {time}",
+  "@offlineStale": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "አድስ",
+  "register": "ይመዝገቡ",
+  "login": "ግባ",
+  "phoneNumber": "ስልክ ቁጥር",
+  "enterOtp": "ባለ 6 አሃዝ ኮድ ያስገቡ",
+  "resendIn": "Resend in {seconds}s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verify": "አረጋግጥ",
+  "profile": "መገለጫ",
+  "fullName": "ሙሉ ስም",
+  "emailOptional": "Email (optional)",
+  "town": "Kebele/Town",
+  "occupation": "Occupation",
+  "referrerMemberNo": "Referrer member number (optional)",
+  "uploadId": "Upload ID photo",
+  "consent": "I confirm the information is accurate and I agree to the SACCO terms.",
+  "submit": "አስገባ",
+  "underReview": "በግምገማ ላይ",
+  "myShares": "የእኔ ድርሻዎች",
+  "requestToBuyShares": "Request to buy shares",
+  "settings": "ቅንብሮች",
+  "language": "ቋንቋ",
+  "logout": "ውጣ",
+  "requestDataDeletion": "Request data deletion",
+  "staffDashboard": "የሰራተኞች ዳሽቦርድ",
+  "retry": "እንደገና ይሞክሩ",
+  "offlineBanner": "ከመስመር ውጭ ነዎት። የመጻፍ እርምጃዎች ተሰናክለዋል።",
+  "genericError": "ችግኝ ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።"
+}

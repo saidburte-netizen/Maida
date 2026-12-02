@@ -1,0 +1,41 @@
+openapi: 3.0.3
+info:
+  title: Maida SACCO Integration API v1
+  version: 0.1.0
+  description: Additive integration API for future Maida main system.
+servers:
+  - url: https://<project-ref>.supabase.co/functions/v1/api-v1
+paths:
+  /v1/share-state:
+    get:
+      summary: Get current share state
+      responses:
+        '200':
+          description: Share state
+  /v1/members:
+    get:
+      summary: List members updated since timestamp
+      parameters:
+        - in: query
+          name: updated_since
+          schema: { type: string, format: date-time }
+      responses:
+        '200': { description: Members }
+  /v1/ledger/shares:
+    get:
+      summary: List share ledger after id
+      parameters:
+        - in: query
+          name: after_id
+          schema: { type: string }
+      responses:
+        '200': { description: Share ledger }
+  /v1/ledger/cash:
+    get:
+      summary: List cash ledger after id
+      parameters:
+        - in: query
+          name: after_id
+          schema: { type: string }
+      responses:
+        '200': { description: Cash ledger }
