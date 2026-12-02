@@ -1,0 +1,29 @@
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+signing_keys.json
+
+# Supabase local state
+supabase/.branches
+supabase/.temp
+supabase/.env
+supabase/.env.*
+
+# Node / Deno
+node_modules/
+npm-debug.log*
+deno.lock
+
+# Test / coverage output
+coverage/
+test-results/
+*.tap
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
