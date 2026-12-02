@@ -1,0 +1,47 @@
+# Secrets / env
+.env
+.env.*
+!.env.example
+env/*.json
+!env/example.json
+app/env/*.json
+!app/env/example.json
+
+# Flutter / Dart
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/coverage/
+**/*.g.dart
+**/*.freezed.dart
+**/*.mocks.dart
+**/pubspec.lock
+!app/pubspec.lock
+
+# Android signing
+*.jks
+*.keystore
+key.properties
+android/key.properties
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Supabase
+supabase/.branches
+supabase/.temp
+.supabase
+
+# Node/Deno
+node_modules/
+
+# Misc
+*.log
+/tmp/

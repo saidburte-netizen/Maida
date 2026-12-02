@@ -1,0 +1,61 @@
+{
+  "@@locale": "en",
+  "appTitle": "Maida SACCO",
+  "slogan": "Save together. Grow together.",
+  "currentShareValue": "Current share value",
+  "soldShares": "Sold shares",
+  "remainingShares": "Remaining shares",
+  "pooledCash": "Pooled cash",
+  "offerPrice": "Offer price",
+  "asOf": "As of {time}",
+  "@asOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedJustNow": "Updated just now",
+  "offlineStale": "Offline: showing saved value from {time}",
+  "@offlineStale": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "Refresh",
+  "register": "Register",
+  "login": "Log in",
+  "phoneNumber": "Phone number",
+  "enterOtp": "Enter the 6-digit code",
+  "resendIn": "Resend in {seconds}s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verify": "Verify",
+  "profile": "Profile",
+  "fullName": "Full name",
+  "emailOptional": "Email (optional)",
+  "town": "Kebele/Town",
+  "occupation": "Occupation",
+  "referrerMemberNo": "Referrer member number (optional)",
+  "uploadId": "Upload ID photo",
+  "consent": "I confirm the information is accurate and I agree to the SACCO terms.",
+  "submit": "Submit",
+  "underReview": "Under review",
+  "myShares": "My shares",
+  "requestToBuyShares": "Request to buy shares",
+  "settings": "Settings",
+  "language": "Language",
+  "logout": "Log out",
+  "requestDataDeletion": "Request data deletion",
+  "staffDashboard": "Staff dashboard",
+  "retry": "Try again",
+  "offlineBanner": "You are offline. Write actions are disabled.",
+  "genericError": "Something went wrong. Please try again."
+}

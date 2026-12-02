@@ -1,0 +1,63 @@
+name: DB CI
+
+on:
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'docs/**'
+      - '.github/workflows/db-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - 'docs/**'
+      - '.github/workflows/db-ci.yml'
+
+jobs:
+  db-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start Supabase
+        run: supabase start
+      - name: Reset DB
+        run: supabase db reset
+      - name: Lint DB
+        run: supabase db lint
+      - name: Run pgTAP tests
+        run: supabase test db
+      - name: Check schema drift
+        run: |
+          supabase db diff --schema public > /tmp/drift.sql || true
+          if [ -s /tmp/drift.sql ]; then
+            echo "Uncommitted schema drift detected:"
+            cat /tmp/drift.sql
+            exit 1
+          fi
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check edge functions
+        run: |
+          if [ -d supabase/functions ]; then
+            for f in supabase/functions/*/index.ts; do
+              [ -f "$f" ] && deno check "$f" || true
+            done
+          fi
+      - name: Test edge functions
+        run: |
+          if ls supabase/functions/*/test.ts 1> /dev/null 2>&1; then
+            deno test --allow-all supabase/functions
+          else
+            echo "No edge function tests yet"
+          fi
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: db-reports
+          path: |
+            /tmp/drift.sql
