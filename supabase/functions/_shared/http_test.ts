@@ -1,6 +1,8 @@
 import { deepEqual, equal } from 'node:assert/strict';
 import {
+    cachedJsonResponse,
     errorResponse,
+    etagFor,
     isSuccessStatus,
     minuteWindow,
     parseIntegerParam,
@@ -39,6 +41,35 @@ Deno.test('rateLimitHeaders never report a negative remainder', () => {
         'x-ratelimit-limit': '60',
         'x-ratelimit-remaining': '0',
     });
+});
+
+Deno.test('etagFor is stable and quoted', async () => {
+    const etag = await etagFor('{"a":1}');
+    equal(etag.startsWith('"') && etag.endsWith('"'), true);
+    equal(etag, await etagFor('{"a":1}'));
+    equal(etag === await etagFor('{"a":2}'), false);
+});
+
+Deno.test('cachedJsonResponse returns 304 for a matching If-None-Match', async () => {
+    const first = await cachedJsonResponse(
+        { data: { version: 7 } },
+        new Request('https://example.test/v1/share-state'),
+        'private, max-age=15',
+    );
+    equal(first.status, 200);
+    const etag = first.headers.get('etag') ?? '';
+    equal(etag.length > 2, true);
+    equal(first.headers.get('cache-control'), 'private, max-age=15');
+
+    const second = await cachedJsonResponse(
+        { data: { version: 7 } },
+        new Request('https://example.test/v1/share-state', {
+            headers: { 'if-none-match': etag },
+        }),
+        'private, max-age=15',
+    );
+    equal(second.status, 304);
+    equal(await second.text(), '');
 });
 
 Deno.test('errorResponse carries the contract error envelope', async () => {

@@ -1,21 +1,27 @@
 // Pure helpers shared by Edge Functions. No Supabase imports here, so these
 // modules can be unit-tested by `deno test` without network access.
 
-export function extractBearer(header: string | null): string | null {
+/** Integration API keys are sent as `X-API-Key`, never as a bearer JWT. */
+export function extractApiKey(header: string | null): string | null {
     if (!header) return null;
-    const match = header.match(/^Bearer\s+(.+)$/i);
-    return match ? match[1].trim() : null;
+    const value = header.trim();
+    return value.length > 0 ? value : null;
 }
 
-/** SHA-256 hex digest of the API key. Only the digest is stored. */
-export async function hashApiKey(apiKey: string): Promise<string> {
+/** SHA-256 hex digest used for API keys, ETags and signatures. */
+export async function sha256Hex(value: string): Promise<string> {
     const digest = await crypto.subtle.digest(
         'SHA-256',
-        new TextEncoder().encode(apiKey),
+        new TextEncoder().encode(value),
     );
     return [...new Uint8Array(digest)]
         .map((byte) => byte.toString(16).padStart(2, '0'))
         .join('');
+}
+
+/** SHA-256 hex digest of the API key. Only the digest is stored. */
+export async function hashApiKey(apiKey: string): Promise<string> {
+    return await sha256Hex(apiKey);
 }
 
 export function normalizeScopes(value: unknown): string[] {

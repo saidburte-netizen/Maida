@@ -301,14 +301,28 @@ uses signed URLs.
 
 ## 10. Integration API (Edge Function `api-v1`)
 
-Read-only, server-to-server, authenticated by API key. See
+Read-only, server-to-server, authenticated with `X-API-Key: <key>`. See
 [`openapi.yaml`](./openapi.yaml). The database stores only a SHA-256 digest in
 `api_clients.hashed_key`; clients are created with
 `scripts/sql/create-api-client.sql` (or an equivalent admin procedure).
+Successful authentication updates `api_clients.last_used_at`.
 
-Endpoints: `GET /health`, `GET /v1/share-state`, `GET /v1/share-history`,
-`GET /v1/members/{member_id}/holdings`. Rate limit is per UTC minute. The API
-returns the same money/timestamp conventions as the RPCs.
+Endpoints and required scopes:
+
+| Endpoint | Scope | Cursor |
+| --- | --- | --- |
+| `GET /health` | none | — |
+| `GET /v1/share-state` | `read:share_state` | — |
+| `GET /v1/members?updated_since=` | `read:members` | `after_id` (member UUID) |
+| `GET /v1/ledger/shares?after_id=` | `read:ledger` | numeric ledger id |
+| `GET /v1/ledger/cash?after_id=` | `read:ledger` | numeric ledger id |
+
+Rate limit is per API key per UTC minute. Every JSON response carries a strong
+`ETag` and `Cache-Control: private, max-age=15` for share state or
+`private, max-age=30` for sync endpoints; clients should send `If-None-Match`
+and accept `304 Not Modified`. Sync endpoints return `{ items, next_after_id }`;
+passing `next_after_id` back as `after_id` continues the scan. The API returns
+the same money/timestamp conventions as the RPCs.
 
 ## 11. Outbox
 

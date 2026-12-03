@@ -1,5 +1,7 @@
 // HTTP helpers shared by the integration API. Pure functions only.
 
+import { sha256Hex } from './auth.ts';
+
 export const JSON_HEADERS = {
     'content-type': 'application/json; charset=utf-8',
     'cache-control': 'no-store',
@@ -22,6 +24,39 @@ export function jsonResponse(
         status,
         headers: { ...JSON_HEADERS, ...headers },
     });
+}
+
+/** A strong ETag derived from the exact response body. */
+export async function etagFor(body: string): Promise<string> {
+    return `"${await sha256Hex(body)}"`;
+}
+
+/**
+ * JSON response with a strong ETag and explicit cache policy. Reuses the
+ * request's `If-None-Match` to return 304 without re-sending the payload.
+ */
+export async function cachedJsonResponse(
+    body: unknown,
+    request: Request,
+    cacheControl: string,
+    headers: Record<string, string> = {},
+): Promise<Response> {
+    const raw = JSON.stringify(body);
+    const etag = await etagFor(raw);
+    const responseHeaders: Record<string, string> = {
+        ...JSON_HEADERS,
+        'cache-control': cacheControl,
+        etag,
+        ...headers,
+    };
+    const ifNoneMatch = request.headers.get('if-none-match');
+    if (
+        ifNoneMatch
+        && ifNoneMatch.split(',').map((part) => part.trim()).includes(etag)
+    ) {
+        return new Response(null, { status: 304, headers: responseHeaders });
+    }
+    return new Response(raw, { status: 200, headers: responseHeaders });
 }
 
 export function errorResponse(

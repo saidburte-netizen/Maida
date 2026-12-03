@@ -50,3 +50,52 @@ export async function webhookSignature(
 ): Promise<string> {
     return `sha256=${await hmacSha256Hex(secret, `${timestamp}.${rawBody}`)}`;
 }
+
+export interface OutboxWebhookEvent {
+    id: string;
+    event_type: string;
+    payload: Record<string, unknown>;
+    created_at: string;
+    attempts: number;
+}
+
+/**
+ * POST one outbox event with the signed webhook envelope. The fetch
+ * implementation is injectable so delivery can be tested without a network.
+ */
+export async function postOutboxWebhook(
+    fetchImpl: typeof fetch,
+    url: string,
+    event: OutboxWebhookEvent,
+    secret: string,
+    timestamp = Math.floor(Date.now() / 1000),
+): Promise<Response> {
+    const body = JSON.stringify({
+        id: event.id,
+        event_type: event.event_type,
+        payload: event.payload,
+        created_at: event.created_at,
+        attempts: event.attempts,
+    });
+    const headers: Record<string, string> = {
+        'content-type': 'application/json',
+        'user-agent': 'maida-outbox-dispatcher/1.0',
+        'x-maida-event-id': event.id,
+        'x-maida-event-type': event.event_type,
+        'x-maida-timestamp': String(timestamp),
+    };
+    if (secret) {
+        headers['x-maida-signature'] = await webhookSignature(
+            secret,
+            timestamp,
+            body,
+        );
+    }
+
+    return fetchImpl(url, {
+        method: 'POST',
+        headers,
+        body,
+        signal: AbortSignal.timeout(10_000),
+    });
+}

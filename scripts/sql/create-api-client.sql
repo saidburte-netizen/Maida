@@ -4,7 +4,7 @@
 --   psql "$DATABASE_URL" \
 --     -v client_name=partner_portal \
 --     -v api_key='paste-a-32-byte-random-secret' \
---     -v scopes='{read:share_state,read:history}' \
+--     -v scopes='{read:share_state,read:members,read:ledger}' \
 --     -v rate_limit=60 \
 --     -f scripts/sql/create-api-client.sql
 --

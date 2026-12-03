@@ -14,8 +14,8 @@ import { constantTimeEqual } from '../_shared/auth.ts';
 import { isSuccessStatus, jsonResponse } from '../_shared/http.ts';
 import {
     nextAttemptAt,
+    postOutboxWebhook,
     truncateError,
-    webhookSignature,
 } from '../_shared/outbox.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
@@ -54,35 +54,12 @@ interface DeliverySummary {
 }
 
 async function deliver(event: OutboxEvent): Promise<Response> {
-    const body = JSON.stringify({
-        id: event.id,
-        event_type: event.event_type,
-        payload: event.payload,
-        created_at: event.created_at,
-        attempts: event.attempts,
-    });
-    const timestamp = Math.floor(Date.now() / 1000);
-    const headers: Record<string, string> = {
-        'content-type': 'application/json',
-        'user-agent': 'maida-outbox-dispatcher/1.0',
-        'x-maida-event-id': event.id,
-        'x-maida-event-type': event.event_type,
-        'x-maida-timestamp': String(timestamp),
-    };
-    if (WEBHOOK_SECRET) {
-        headers['x-maida-signature'] = await webhookSignature(
-            WEBHOOK_SECRET,
-            timestamp,
-            body,
-        );
-    }
-
-    return fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers,
-        body,
-        signal: AbortSignal.timeout(10_000),
-    });
+    return await postOutboxWebhook(
+        fetch,
+        WEBHOOK_URL,
+        event,
+        WEBHOOK_SECRET,
+    );
 }
 
 async function run(): Promise<DeliverySummary> {
