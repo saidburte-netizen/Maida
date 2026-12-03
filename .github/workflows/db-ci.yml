@@ -4,18 +4,24 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
-  group: db-ci-${{ github.ref }}
+  group: db-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   lint:
     name: SQL lint
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,24 +29,49 @@ jobs:
           python-version: "3.12"
       - name: Install sqlfluff
         run: pip install sqlfluff==4.5.0
+      - name: Create report directory
+        run: mkdir -p /tmp/maida-ci
       - name: Lint migrations
-        run: sqlfluff lint supabase/migrations
+        run: |
+          set -o pipefail
+          sqlfluff lint supabase/migrations 2>&1 | tee /tmp/maida-ci/sqlfluff.log
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqlfluff-report
+          path: /tmp/maida-ci/sqlfluff.log
+          if-no-files-found: warn
 
   functions:
     name: Edge Functions (Deno)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Create report directory
+        run: mkdir -p /tmp/maida-ci
       - name: Unit tests
-        run: deno test --allow-env supabase/functions/_shared
+        run: |
+          set -o pipefail
+          deno test --allow-env supabase/functions/_shared 2>&1 | tee /tmp/maida-ci/deno-test.log
       - name: Type check
         run: |
+          set -o pipefail
           deno check \
             supabase/functions/api-v1/index.ts \
-            supabase/functions/outbox-dispatcher/index.ts
+            supabase/functions/outbox-dispatcher/index.ts \
+            2>&1 | tee /tmp/maida-ci/deno-check.log
+      - name: Upload function reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deno-report
+          path: /tmp/maida-ci/deno-*.log
+          if-no-files-found: warn
 
   database:
     name: Database tests
@@ -62,11 +93,26 @@ jobs:
           cache: npm
           cache-dependency-path: scripts/regression/package-lock.json
 
+      - name: Create report directory
+        run: mkdir -p /tmp/maida-ci
+
       - name: Start local Supabase
         run: supabase start
 
+      - name: Reset database from migrations and seed
+        run: |
+          set -o pipefail
+          supabase db reset 2>&1 | tee /tmp/maida-ci/db-reset.log
+
+      - name: Lint schema at warning level
+        run: |
+          set -o pipefail
+          supabase db lint --level warning 2>&1 | tee /tmp/maida-ci/db-lint.log
+
       - name: pgTAP contract, RLS and append-only suites
-        run: supabase test db
+        run: |
+          set -o pipefail
+          supabase test db 2>&1 | tee /tmp/maida-ci/pgtap.log
 
       - name: Regression dependencies
         working-directory: scripts/regression
@@ -81,7 +127,9 @@ jobs:
           PGDATABASE: postgres
           # The CI database is ephemeral; the runner guard is for real hosts.
           ALLOW_NON_TEST_DB: "1"
-        run: node scripts/regression/index.mjs
+        run: |
+          set -o pipefail
+          node scripts/regression/index.mjs 2>&1 | tee /tmp/maida-ci/regression.log
 
       - name: Install pg_prove for the upgrade test
         run: |
@@ -94,12 +142,22 @@ jobs:
           PGPORT: "54322"
           PGUSER: postgres
           PGPASSWORD: postgres
-        run: ./scripts/upgrade-test.sh
+        run: |
+          set -o pipefail
+          ./scripts/upgrade-test.sh 2>&1 | tee /tmp/maida-ci/upgrade.log
 
-      - name: Dump logs on failure
-        if: failure()
-        run: supabase status || true
+      - name: Capture Supabase status
+        if: always()
+        run: supabase status 2>&1 | tee /tmp/maida-ci/supabase-status.log
+
+      - name: Upload database reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-report
+          path: /tmp/maida-ci/*.log
+          if-no-files-found: warn
 
       - name: Stop local Supabase
         if: always()
-        run: supabase stop --no-backup || true
+        run: supabase stop --no-backup
