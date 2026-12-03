@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 30
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.confirm == 'DEPLOY' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: supabase/setup-cli@v1
         with:
