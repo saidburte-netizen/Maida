@@ -207,7 +207,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                 ? null
                 : () {
                     if (_phoneFormKey.currentState?.validate() ?? false) {
-                      controller.sendOtp(_phone.text.trim());
+                      ref.read(registrationControllerProvider.notifier).sendOtp(_phone.text.trim());
                     }
                   },
             child: state.busy
@@ -268,7 +268,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         ElevatedButton(
           onPressed: state.busy
               ? null
-              : () => controller.verifyOtp(_otp.text.trim()),
+              : () => ref.read(registrationControllerProvider.notifier).verifyOtp(_otp.text.trim()),
           child: state.busy
               ? const SizedBox(
                   width: 22,
@@ -280,7 +280,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         const SizedBox(height: 8),
         TextButton(
           onPressed: state.resendSeconds == 0 && !state.busy
-              ? controller.resendOtp
+              ? ref.read(registrationControllerProvider.notifier).resendOtp
               : null,
           child: Text(
             state.resendSeconds > 0
