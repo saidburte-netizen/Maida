@@ -55,7 +55,7 @@ must never be deleted.
 ### `20261202090400_helper_functions.sql`
 
 Adds money/time formatting, settings, role guards, idempotency, audit, outbox
-and `commit_state_change`. Replacing these functions is safe only with the exact
+and `apply_state_change`. Replacing these functions is safe only with the exact
 previous definitions and after a full regression run; dropping them breaks
 every RPC.
 

@@ -375,10 +375,11 @@ begin
 end;
 $$;
 
--- Called exactly once after a successful state mutation. It increments the
--- state version, recomputes NAV, snapshots the row, audits it and enqueues the
--- outbox event in the caller's transaction.
-create or replace function public.commit_state_change(
+-- Called exactly once after a successful state mutation. It locks the state
+-- singleton, increments the version, recomputes NAV, snapshots the row, audits
+-- it and enqueues the outbox event. Ledger and holding writes happen in the
+-- same caller transaction before this finalizer, so all-or-nothing is preserved.
+create or replace function public.apply_state_change(
     p_actor uuid,
     p_action text,
     p_entity text,
@@ -397,6 +398,15 @@ as $$
 declare
     v_state public.share_state;
 begin
+    select * into v_state
+    from public.share_state
+    where id = 1
+    for update;
+
+    if not found then
+        raise exception 'validation_failed: share state is not initialized';
+    end if;
+
     update public.share_state
     set
         version = version + 1,
@@ -464,7 +474,7 @@ revoke all on function public.idempotency_lookup(uuid, text) from public;
 revoke all on function public.idempotency_store(uuid, text, jsonb) from public;
 revoke all on function public.write_audit(uuid, text, text, text, jsonb, jsonb, uuid) from public;
 revoke all on function public.write_outbox(text, jsonb) from public;
-revoke all on function public.commit_state_change(
+revoke all on function public.apply_state_change(
     uuid, text, text, text, jsonb, jsonb, uuid, text, jsonb
 ) from public;
 
