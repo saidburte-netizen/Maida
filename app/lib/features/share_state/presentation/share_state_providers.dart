@@ -15,14 +15,18 @@ final cacheScopeProvider = FutureProvider<void>((ref) async {
   if (user != null) await cache.openForUser(user.id);
 });
 
-final shareStateRepositoryProvider = Provider<CachedShareStateRepository>((ref) {
+final shareStateRepositoryProvider = Provider<CachedShareStateRepository>((
+  ref,
+) {
   return CachedShareStateRepository(
     SupabaseShareStateRepository(ref.watch(supabaseClientProvider)),
     ref.watch(cacheManagerProvider),
   );
 });
 
-final shareHistoryProvider = FutureProvider.autoDispose<List<ShareState>>((ref) async {
+final shareHistoryProvider = FutureProvider.autoDispose<List<ShareState>>((
+  ref,
+) async {
   final repository = ref.watch(shareStateRepositoryProvider);
   return repository.getShareHistory(limit: 40);
 });

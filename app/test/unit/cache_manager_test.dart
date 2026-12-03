@@ -31,20 +31,32 @@ void main() {
     expect(cache.readMap('state'), {'value': '2.00'});
 
     await cache.wipeAllForLogout();
-    expect(Hive.boxes.where((box) => box.name.startsWith('maida_cache_')), isEmpty);
+    expect(
+      Hive.boxes.where((box) => box.name.startsWith('maida_cache_')),
+      isEmpty,
+    );
   });
 
-  test('wipe clears and deletes all user cache boxes, leaving settings boxes', () async {
-    final cache = CacheManager();
-    await cache.openForUser('a');
-    await cache.putMap('share', {'version': 1});
-    await Hive.openBox<dynamic>('global_settings');
+  test(
+    'wipe clears and deletes all user cache boxes, leaving settings boxes',
+    () async {
+      final cache = CacheManager();
+      await cache.openForUser('a');
+      await cache.putMap('share', {'version': 1});
+      await Hive.openBox<dynamic>('global_settings');
 
-    await cache.wipeAllForLogout();
+      await cache.wipeAllForLogout();
 
-    expect(Hive.boxes.where((box) => box.name.startsWith('maida_cache_')), isEmpty);
-    expect(Hive.boxes.where((box) => box.name == 'global_settings'), hasLength(1));
-  });
+      expect(
+        Hive.boxes.where((box) => box.name.startsWith('maida_cache_')),
+        isEmpty,
+      );
+      expect(
+        Hive.boxes.where((box) => box.name == 'global_settings'),
+        hasLength(1),
+      );
+    },
+  );
 
   test('does not create json values for missing keys', () {
     final cache = CacheManager();

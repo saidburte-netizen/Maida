@@ -5,12 +5,13 @@ import '../domain/share_state_repository.dart';
 
 class FakeShareStateRepository implements ShareStateRepository {
   FakeShareStateRepository({required this.state, List<ShareState>? history})
-      : history = history ?? <ShareState>[];
+    : history = history ?? <ShareState>[];
 
   ShareState state;
   List<ShareState> history;
   Object? error;
-  final StreamController<ShareState> _controller = StreamController<ShareState>.broadcast();
+  final StreamController<ShareState> _controller =
+      StreamController<ShareState>.broadcast();
 
   @override
   Future<ShareState> getShareState() async {
@@ -19,7 +20,10 @@ class FakeShareStateRepository implements ShareStateRepository {
   }
 
   @override
-  Future<List<ShareState>> getShareHistory({required int limit, int? beforeVersion}) async {
+  Future<List<ShareState>> getShareHistory({
+    required int limit,
+    int? beforeVersion,
+  }) async {
     if (error != null) throw error!;
     return history.take(limit).toList();
   }

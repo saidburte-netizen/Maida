@@ -12,7 +12,9 @@ import '../../share_state/presentation/share_state_providers.dart';
 import 'settings_controller.dart';
 
 Future<void> showLanguageDialog(BuildContext context, WidgetRef ref) async {
-  final current = ref.read(settingsControllerProvider).valueOrNull?.locale.languageCode ?? 'en';
+  final current =
+      ref.read(settingsControllerProvider).valueOrNull?.locale.languageCode ??
+      'en';
   final selected = await showDialog<String>(
     context: context,
     builder: (context) => SimpleDialog(
@@ -29,7 +31,9 @@ Future<void> showLanguageDialog(BuildContext context, WidgetRef ref) async {
     ),
   );
   if (selected != null) {
-    await ref.read(settingsControllerProvider.notifier).setLanguage(Locale(selected));
+    await ref
+        .read(settingsControllerProvider.notifier)
+        .setLanguage(Locale(selected));
   }
 }
 
@@ -67,7 +71,9 @@ class SettingsScreen extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.translate),
                     title: Text(context.l10n.language),
-                    subtitle: Text(localeName(settings?.locale ?? const Locale('en'))),
+                    subtitle: Text(
+                      localeName(settings?.locale ?? const Locale('en')),
+                    ),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => showLanguageDialog(context, ref),
                   ),
@@ -79,7 +85,10 @@ class SettingsScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.delete_outline, color: AppColors.alert),
+                    leading: const Icon(
+                      Icons.delete_outline,
+                      color: AppColors.alert,
+                    ),
                     title: Text(context.l10n.requestDataDeletion),
                     onTap: () => _showDataDeletion(context),
                   ),
@@ -96,7 +105,9 @@ class SettingsScreen extends ConsumerWidget {
             Center(
               child: Text(
                 context.l10n.slogan,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.darkGold),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppColors.darkGold),
               ),
             ),
           ],
@@ -105,7 +116,10 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  static Future<void> _confirmLogout(BuildContext context, WidgetRef ref) async {
+  static Future<void> _confirmLogout(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -130,7 +144,10 @@ class SettingsScreen extends ConsumerWidget {
     if (context.mounted) context.go('/login');
   }
 
-  static Future<void> _showProfile(BuildContext context, MemberProfile profile) async {
+  static Future<void> _showProfile(
+    BuildContext context,
+    MemberProfile profile,
+  ) async {
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -156,7 +173,9 @@ class SettingsScreen extends ConsumerWidget {
             ],
             if (profile.createdAt != null) ...[
               const SizedBox(height: 6),
-              Text(context.l10n.memberSince(AddisTime.format(profile.createdAt!))),
+              Text(
+                context.l10n.memberSince(AddisTime.format(profile.createdAt!)),
+              ),
             ],
           ],
         ),
@@ -175,7 +194,9 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(context.l10n.requestDataDeletion),
-        content: Text('${context.l10n.dataDeletionBody}\n\n${context.l10n.dataDeletionUnavailable}'),
+        content: Text(
+          '${context.l10n.dataDeletionBody}\n\n${context.l10n.dataDeletionUnavailable}',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),

@@ -13,15 +13,23 @@ class SupabaseRegistrationRepository implements RegistrationRepository {
   final SupabaseClient _client;
 
   @override
-  Future<String> uploadIdPhoto({required String userId, required Uint8List bytes}) async {
+  Future<String> uploadIdPhoto({
+    required String userId,
+    required Uint8List bytes,
+  }) async {
     if (bytes.length > 800 * 1024) {
       throw const ValidationFailure();
     }
     final path = '$userId/id.jpg';
-    await _client.storage.from('member-ids').uploadBinary(
+    await _client.storage
+        .from('member-ids')
+        .uploadBinary(
           path,
           bytes,
-          fileOptions: const FileOptions(contentType: 'image/jpeg', upsert: true),
+          fileOptions: const FileOptions(
+            contentType: 'image/jpeg',
+            upsert: true,
+          ),
         );
     return path;
   }
@@ -31,16 +39,21 @@ class SupabaseRegistrationRepository implements RegistrationRepository {
     required RegistrationInput input,
     required String idPhotoPath,
   }) async {
-    final response = await _client.rpc('complete_registration', params: {
-      'p_full_name': input.fullName,
-      'p_email': input.email,
-      'p_town': input.town,
-      'p_occupation': input.occupation,
-      'p_referrer_member_no': input.referrerMemberNo,
-      'p_id_photo_path': idPhotoPath,
-    });
-    if (response is Map<String, dynamic>) return MemberProfile.fromJson(response);
-    if (response is Map) return MemberProfile.fromJson(response.cast<String, dynamic>());
+    final response = await _client.rpc(
+      'complete_registration',
+      params: {
+        'p_full_name': input.fullName,
+        'p_email': input.email,
+        'p_town': input.town,
+        'p_occupation': input.occupation,
+        'p_referrer_member_no': input.referrerMemberNo,
+        'p_id_photo_path': idPhotoPath,
+      },
+    );
+    if (response is Map<String, dynamic>)
+      return MemberProfile.fromJson(response);
+    if (response is Map)
+      return MemberProfile.fromJson(response.cast<String, dynamic>());
     throw const ServerFailure();
   }
 }

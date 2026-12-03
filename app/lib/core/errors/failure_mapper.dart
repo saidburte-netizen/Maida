@@ -14,7 +14,8 @@ class FailureMapper {
     if (error is TimeoutException) return const TimeoutFailure();
     if (error is FormatException) return const ValidationFailure();
     final message = error.toString().toLowerCase();
-    if (message.contains('socketexception') || message.contains('failed host lookup')) {
+    if (message.contains('socketexception') ||
+        message.contains('failed host lookup')) {
       return const NetworkFailure();
     }
     if (message.contains('timeout')) return const TimeoutFailure();
@@ -29,14 +30,17 @@ class FailureMapper {
     if (message.contains('rate') || message.contains('too many')) {
       return const RateLimitedFailure();
     }
-    if (message.contains('otp') || message.contains('expired') || message.contains('invalid')) {
+    if (message.contains('otp') ||
+        message.contains('expired') ||
+        message.contains('invalid')) {
       return const ValidationFailure();
     }
     return const UnauthorizedFailure();
   }
 
   static AppFailure _fromPostgrest(PostgrestException error) {
-    final raw = '${error.message} ${error.details ?? ''} ${error.hint ?? ''}'.toLowerCase();
+    final raw = '${error.message} ${error.details ?? ''} ${error.hint ?? ''}'
+        .toLowerCase();
     const codes = <String>[
       'insufficient_remaining_shares',
       'insufficient_cash',

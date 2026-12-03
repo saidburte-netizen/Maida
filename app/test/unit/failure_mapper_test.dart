@@ -28,7 +28,9 @@ void main() {
       'not_verified': NotVerifiedFailure,
     };
     for (final entry in cases.entries) {
-      final failure = FailureMapper.from(PostgrestException(message: '${entry.key}: detail'));
+      final failure = FailureMapper.from(
+        PostgrestException(message: '${entry.key}: detail'),
+      );
       expect(failure.runtimeType, entry.value, reason: entry.key);
     }
   });

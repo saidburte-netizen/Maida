@@ -55,7 +55,11 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                     padding: const EdgeInsets.all(20),
                     child: Row(
                       children: [
-                        const Icon(Icons.savings, size: 40, color: AppColors.gold),
+                        const Icon(
+                          Icons.savings,
+                          size: 40,
+                          color: AppColors.gold,
+                        ),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(
@@ -67,9 +71,10 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                               ),
                               Text(
                                 '${value.shares}',
-                                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                                      color: AppColors.navy,
-                                    ),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineMedium
+                                    ?.copyWith(color: AppColors.navy),
                               ),
                             ],
                           ),
@@ -78,10 +83,12 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                     ),
                   ),
                 ),
-                loading: () => const Center(child: Padding(
-                  padding: EdgeInsets.all(24),
-                  child: CircularProgressIndicator(),
-                )),
+                loading: () => const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24),
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
                 error: (error, _) => AppErrorView(error: error),
               ),
               const SizedBox(height: 12),
@@ -91,7 +98,10 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                 label: Text(context.l10n.requestBuyShares),
               ),
               const SizedBox(height: 24),
-              Text(context.l10n.myRequests, style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                context.l10n.myRequests,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: 8),
               requests.when(
                 data: (items) => items.isEmpty
@@ -106,11 +116,17 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                           for (final request in items)
                             Card(
                               child: ListTile(
-                                leading: const Icon(Icons.receipt_long_outlined),
-                                title: Text(context.l10n.shareCount(request.shares)),
+                                leading: const Icon(
+                                  Icons.receipt_long_outlined,
+                                ),
+                                title: Text(
+                                  context.l10n.shareCount(request.shares),
+                                ),
                                 subtitle: request.createdAt == null
                                     ? null
-                                    : Text(AddisTime.format(request.createdAt!)),
+                                    : Text(
+                                        AddisTime.format(request.createdAt!),
+                                      ),
                                 trailing: _StatusChip(status: request.status),
                               ),
                             ),
@@ -120,7 +136,10 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                 error: (error, _) => AppErrorView(error: error),
               ),
               const SizedBox(height: 24),
-              Text(context.l10n.transactions, style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                context.l10n.transactions,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: 8),
               transactions.when(
                 data: (items) => Column(
@@ -129,7 +148,9 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                       Card(
                         child: Padding(
                           padding: const EdgeInsets.all(20),
-                          child: Center(child: Text(context.l10n.noTransactions)),
+                          child: Center(
+                            child: Text(context.l10n.noTransactions),
+                          ),
                         ),
                       ),
                     for (final item in items)
@@ -139,8 +160,10 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                           title: Text(_transactionLabel(context, item.kind)),
                           subtitle: Text(
                             [
-                              if (item.createdAt != null) AddisTime.format(item.createdAt!),
-                              if (item.memo != null && item.memo!.isNotEmpty) item.memo!,
+                              if (item.createdAt != null)
+                                AddisTime.format(item.createdAt!),
+                              if (item.memo != null && item.memo!.isNotEmpty)
+                                item.memo!,
                             ].join(' · '),
                           ),
                           trailing: Column(
@@ -157,7 +180,8 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                       ),
                     if (items.length >= _transactionLimit)
                       TextButton(
-                        onPressed: () => setState(() => _transactionLimit += 20),
+                        onPressed: () =>
+                            setState(() => _transactionLimit += 20),
                         child: Text(context.l10n.loadMore),
                       ),
                   ],
@@ -194,12 +218,30 @@ class _StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, color) = switch (status) {
-      PurchaseRequestStatus.pending => (context.l10n.requestStatusPending, AppColors.darkGold),
-      PurchaseRequestStatus.confirmed => (context.l10n.requestStatusConfirmed, AppColors.success),
-      PurchaseRequestStatus.rejected => (context.l10n.requestStatusRejected, AppColors.alert),
-      PurchaseRequestStatus.cancelled => (context.l10n.requestStatusCancelled, AppColors.slate),
-      PurchaseRequestStatus.expired => (context.l10n.requestStatusExpired, AppColors.slate),
-      PurchaseRequestStatus.unknown => (context.l10n.statusUnknown, AppColors.slate),
+      PurchaseRequestStatus.pending => (
+        context.l10n.requestStatusPending,
+        AppColors.darkGold,
+      ),
+      PurchaseRequestStatus.confirmed => (
+        context.l10n.requestStatusConfirmed,
+        AppColors.success,
+      ),
+      PurchaseRequestStatus.rejected => (
+        context.l10n.requestStatusRejected,
+        AppColors.alert,
+      ),
+      PurchaseRequestStatus.cancelled => (
+        context.l10n.requestStatusCancelled,
+        AppColors.slate,
+      ),
+      PurchaseRequestStatus.expired => (
+        context.l10n.requestStatusExpired,
+        AppColors.slate,
+      ),
+      PurchaseRequestStatus.unknown => (
+        context.l10n.statusUnknown,
+        AppColors.slate,
+      ),
     };
     return Chip(
       label: Text(label),

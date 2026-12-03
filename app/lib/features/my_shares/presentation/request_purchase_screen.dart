@@ -15,7 +15,8 @@ class RequestPurchaseScreen extends ConsumerStatefulWidget {
   const RequestPurchaseScreen({super.key});
 
   @override
-  ConsumerState<RequestPurchaseScreen> createState() => _RequestPurchaseScreenState();
+  ConsumerState<RequestPurchaseScreen> createState() =>
+      _RequestPurchaseScreenState();
 }
 
 class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
@@ -43,12 +44,14 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
       );
       return;
     }
-    final ok = await ref.read(purchaseRequestControllerProvider.notifier).submit(_count);
+    final ok = await ref
+        .read(purchaseRequestControllerProvider.notifier)
+        .submit(_count);
     if (!mounted) return;
     if (ok) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.requestSubmitted)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.requestSubmitted)));
       context.go('/my-shares');
     }
   }
@@ -85,14 +88,18 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                                 Expanded(child: Text(context.l10n.offerPrice)),
                                 Text(
                                   Money.formatEtb(data.state.offerPrice),
-                                  style: Theme.of(context).textTheme.titleMedium,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
                                 ),
                               ],
                             ),
                             const SizedBox(height: 8),
                             Row(
                               children: [
-                                Expanded(child: Text(context.l10n.remainingShares)),
+                                Expanded(
+                                  child: Text(context.l10n.remainingShares),
+                                ),
                                 Text('$remaining'),
                               ],
                             ),
@@ -101,12 +108,17 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Text(context.l10n.sharesToBuy, style: Theme.of(context).textTheme.titleMedium),
+                    Text(
+                      context.l10n.sharesToBuy,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     const SizedBox(height: 8),
                     Row(
                       children: [
                         IconButton.filledTonal(
-                          onPressed: busy || _count <= 0 ? null : () => _setCount(_count - 1),
+                          onPressed: busy || _count <= 0
+                              ? null
+                              : () => _setCount(_count - 1),
                           icon: const Icon(Icons.remove),
                           tooltip: context.l10n.back,
                         ),
@@ -119,7 +131,9 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                             textAlign: TextAlign.center,
                             decoration: InputDecoration(
                               labelText: context.l10n.sharesToBuy,
-                              helperText: context.l10n.remainingAvailable(remaining),
+                              helperText: context.l10n.remainingAvailable(
+                                remaining,
+                              ),
                             ),
                             onChanged: (value) {
                               final parsed = int.tryParse(value) ?? 0;
@@ -127,15 +141,19 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                             },
                             validator: (value) {
                               final parsed = int.tryParse(value ?? '') ?? 0;
-                              if (parsed <= 0) return context.l10n.positiveNumber;
-                              if (parsed > remaining) return context.l10n.insufficientSharesError;
+                              if (parsed <= 0)
+                                return context.l10n.positiveNumber;
+                              if (parsed > remaining)
+                                return context.l10n.insufficientSharesError;
                               return null;
                             },
                           ),
                         ),
                         const SizedBox(width: 8),
                         IconButton.filled(
-                          onPressed: busy || _count >= remaining ? null : () => _setCount(_count + 1),
+                          onPressed: busy || _count >= remaining
+                              ? null
+                              : () => _setCount(_count + 1),
                           icon: const Icon(Icons.add),
                           tooltip: context.l10n.next,
                         ),
@@ -156,9 +174,8 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                             ),
                             Text(
                               total,
-                              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                    color: AppColors.navy,
-                                  ),
+                              style: Theme.of(context).textTheme.headlineSmall
+                                  ?.copyWith(color: AppColors.navy),
                             ),
                           ],
                         ),
@@ -174,13 +191,18 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                     if (request.hasError) ...[
                       const SizedBox(height: 12),
                       Text(
-                        failureMessage(context, FailureMapper.from(request.error as Object)),
+                        failureMessage(
+                          context,
+                          FailureMapper.from(request.error as Object),
+                        ),
                         style: const TextStyle(color: AppColors.alert),
                       ),
                     ],
                     const SizedBox(height: 24),
                     ElevatedButton(
-                      onPressed: busy || offline ? null : () => _submit(remaining),
+                      onPressed: busy || offline
+                          ? null
+                          : () => _submit(remaining),
                       child: busy
                           ? const SizedBox(
                               width: 22,

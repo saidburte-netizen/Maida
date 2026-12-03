@@ -8,8 +8,8 @@ import 'share_state_providers.dart';
 
 final shareStateControllerProvider =
     AsyncNotifierProvider<ShareStateController, ShareStateViewData>(
-  ShareStateController.new,
-);
+      ShareStateController.new,
+    );
 
 class ShareStateViewData {
   const ShareStateViewData({

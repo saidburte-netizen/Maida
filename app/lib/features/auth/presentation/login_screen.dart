@@ -77,7 +77,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _error = null;
     });
     try {
-      await ref.read(authRepositoryProvider).verifyOtp(_phone.text.trim(), token);
+      await ref
+          .read(authRepositoryProvider)
+          .verifyOtp(_phone.text.trim(), token);
     } catch (error) {
       if (mounted) {
         setState(() {
@@ -124,7 +126,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ? context.l10n.otpSentTo(_phone.text.trim())
                       : context.l10n.slogan,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
                 ),
                 const SizedBox(height: 28),
                 TextFormField(
@@ -138,7 +142,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     hintText: context.l10n.phoneExample,
                     prefixIcon: const Icon(Icons.phone_outlined),
                   ),
-                  validator: (value) => validationMessage(context, Validators.phone(value)),
+                  validator: (value) =>
+                      validationMessage(context, Validators.phone(value)),
                 ),
                 if (_otpSent) ...[
                   const SizedBox(height: 16),

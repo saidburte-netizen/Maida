@@ -16,11 +16,14 @@ class SupabaseShareStateRepository implements ShareStateRepository {
   }
 
   @override
-  Future<List<ShareState>> getShareHistory({required int limit, int? beforeVersion}) async {
-    final res = await _client.rpc('get_share_history', params: {
-      'p_limit': limit,
-      'p_before_version': beforeVersion,
-    });
+  Future<List<ShareState>> getShareHistory({
+    required int limit,
+    int? beforeVersion,
+  }) async {
+    final res = await _client.rpc(
+      'get_share_history',
+      params: {'p_limit': limit, 'p_before_version': beforeVersion},
+    );
     final list = (res as List).cast<dynamic>();
     return list
         .map((e) => ShareState.fromJson((e as Map).cast<String, dynamic>()))

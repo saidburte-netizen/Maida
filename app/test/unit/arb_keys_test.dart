@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   Set<String> keysFor(String file) {
-    final json = jsonDecode(File('lib/core/l10n/arb/$file').readAsStringSync()) as Map<String, dynamic>;
+    final json =
+        jsonDecode(File('lib/core/l10n/arb/$file').readAsStringSync())
+            as Map<String, dynamic>;
     return json.keys.where((key) => !key.startsWith('@')).toSet();
   }
 

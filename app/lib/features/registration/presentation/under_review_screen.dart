@@ -21,7 +21,11 @@ class UnderReviewScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(24),
             children: [
               const SizedBox(height: 32),
-              const Icon(Icons.hourglass_top_rounded, size: 72, color: AppColors.darkGold),
+              const Icon(
+                Icons.hourglass_top_rounded,
+                size: 72,
+                color: AppColors.darkGold,
+              ),
               const SizedBox(height: 20),
               Text(
                 context.l10n.underReviewTitle,
@@ -32,7 +36,9 @@ class UnderReviewScreen extends ConsumerWidget {
               Text(
                 context.l10n.underReviewBody,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: AppColors.slate),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(color: AppColors.slate),
               ),
               const SizedBox(height: 24),
               profile.when(
@@ -41,7 +47,9 @@ class UnderReviewScreen extends ConsumerWidget {
                     children: [
                       if (value != null) ...[
                         ListTile(
-                          leading: const Icon(Icons.confirmation_number_outlined),
+                          leading: const Icon(
+                            Icons.confirmation_number_outlined,
+                          ),
                           title: Text(context.l10n.memberNoLabel),
                           trailing: Text(value.memberNo),
                         ),

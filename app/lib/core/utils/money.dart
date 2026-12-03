@@ -8,9 +8,11 @@ class Money {
     return 'ETB ${amount.toStringAsFixed(2)}';
   }
 
-  static String formatDecimalEtb(Decimal value) => 'ETB ${value.toStringAsFixed(2)}';
+  static String formatDecimalEtb(Decimal value) =>
+      'ETB ${value.toStringAsFixed(2)}';
 
   static String toContractString(Decimal value) => value.toStringAsFixed(2);
 
-  static Decimal multiply(Decimal left, int right) => left * Decimal.fromInt(right);
+  static Decimal multiply(Decimal left, int right) =>
+      left * Decimal.fromInt(right);
 }

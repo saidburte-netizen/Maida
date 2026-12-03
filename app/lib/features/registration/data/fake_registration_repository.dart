@@ -15,7 +15,10 @@ class FakeRegistrationRepository implements RegistrationRepository {
   MemberProfile? result;
 
   @override
-  Future<String> uploadIdPhoto({required String userId, required Uint8List bytes}) async {
+  Future<String> uploadIdPhoto({
+    required String userId,
+    required Uint8List bytes,
+  }) async {
     uploadCalls++;
     if (uploadError != null) throw uploadError!;
     lastPhotoBytes = bytes;

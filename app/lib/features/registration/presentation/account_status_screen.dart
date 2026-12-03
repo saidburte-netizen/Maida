@@ -27,7 +27,11 @@ class AccountStatusScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(24),
           children: [
             const SizedBox(height: 32),
-            const Icon(Icons.gpp_bad_outlined, size: 72, color: AppColors.alert),
+            const Icon(
+              Icons.gpp_bad_outlined,
+              size: 72,
+              color: AppColors.alert,
+            ),
             const SizedBox(height: 20),
             Text(
               message,

@@ -28,7 +28,10 @@ class CachedShareStateRepository implements ShareStateRepository {
   DateTime? readFetchedAt() => _cache.readTime(fetchedAtKey);
 
   @override
-  Future<List<ShareState>> getShareHistory({required int limit, int? beforeVersion}) {
+  Future<List<ShareState>> getShareHistory({
+    required int limit,
+    int? beforeVersion,
+  }) {
     return _remote.getShareHistory(limit: limit, beforeVersion: beforeVersion);
   }
 

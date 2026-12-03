@@ -23,7 +23,10 @@ class OfflineBanner extends ConsumerWidget {
           Expanded(
             child: Text(
               context.l10n.offlineBanner,
-              style: const TextStyle(color: AppColors.darkGold, fontWeight: FontWeight.w600),
+              style: const TextStyle(
+                color: AppColors.darkGold,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],

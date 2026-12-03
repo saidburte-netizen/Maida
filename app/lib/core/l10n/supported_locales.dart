@@ -1,10 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-const supportedAppLocales = <Locale>[
-  Locale('en'),
-  Locale('am'),
-  Locale('om'),
-];
+const supportedAppLocales = <Locale>[Locale('en'), Locale('am'), Locale('om')];
 
 String localeName(Locale locale) {
   return switch (locale.languageCode) {

@@ -77,7 +77,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                             color: AppColors.tint,
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(slide.icon, size: 72, color: AppColors.navy),
+                          child: Icon(
+                            slide.icon,
+                            size: 72,
+                            color: AppColors.navy,
+                          ),
                         ),
                         const SizedBox(height: 36),
                         Text(
@@ -89,16 +93,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         Text(
                           slide.body,
                           textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: AppColors.slate,
-                              ),
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(color: AppColors.slate),
                         ),
                         if (index == 0) ...[
                           const SizedBox(height: 28),
                           Text(
                             context.l10n.slogan,
                             textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(
                                   color: AppColors.darkGold,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -124,7 +128,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         width: index == _page ? 24 : 8,
                         height: 8,
                         decoration: BoxDecoration(
-                          color: index == _page ? AppColors.navy : AppColors.slate.withValues(alpha: 0.3),
+                          color: index == _page
+                              ? AppColors.navy
+                              : AppColors.slate.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
@@ -142,14 +148,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         );
                       }
                     },
-                    child: Text(_page == slides.length - 1 ? context.l10n.getStarted : context.l10n.next),
+                    child: Text(
+                      _page == slides.length - 1
+                          ? context.l10n.getStarted
+                          : context.l10n.next,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(context.l10n.alreadyMember),
-                      TextButton(onPressed: _finish, child: Text(context.l10n.login)),
+                      TextButton(
+                        onPressed: _finish,
+                        child: Text(context.l10n.login),
+                      ),
                     ],
                   ),
                 ],

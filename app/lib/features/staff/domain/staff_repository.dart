@@ -8,7 +8,10 @@ abstract class StaffRepository {
     required String paymentRef,
     required String idempotencyKey,
   });
-  Future<void> rejectPurchase({required String requestId, required String reason});
+  Future<void> rejectPurchase({
+    required String requestId,
+    required String reason,
+  });
   Future<void> postCashEntry({
     required String category,
     required String direction,
@@ -23,9 +26,18 @@ abstract class StaffRepository {
   });
   Future<List<StaffApproval>> listApprovals();
   Future<void> approvePending(String approvalId);
-  Future<void> rejectPending({required String approvalId, required String reason});
-  Future<void> setOfferPrice({required String newPrice, required String reason});
-  Future<void> increaseAuthorizedShares({required int additional, required String reason});
+  Future<void> rejectPending({
+    required String approvalId,
+    required String reason,
+  });
+  Future<void> setOfferPrice({
+    required String newPrice,
+    required String reason,
+  });
+  Future<void> increaseAuthorizedShares({
+    required int additional,
+    required String reason,
+  });
   Future<void> reviewMember({
     required String memberId,
     required String decision,

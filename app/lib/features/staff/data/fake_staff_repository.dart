@@ -18,7 +18,10 @@ class FakeStaffRepository implements StaffRepository {
   Future<List<StaffApproval>> listApprovals() async => approvals;
 
   @override
-  Future<List<AuditEntry>> listAuditLog({required int limit, String? beforeId}) async => audit;
+  Future<List<AuditEntry>> listAuditLog({
+    required int limit,
+    String? beforeId,
+  }) async => audit;
 
   @override
   Future<List<BalanceCheckFailure>> checkBalances() async => balances;
@@ -36,10 +39,14 @@ class FakeStaffRepository implements StaffRepository {
   }
 
   @override
-  Future<String?> createIdPhotoSignedUrl(String path) async => 'https://example.test/$path';
+  Future<String?> createIdPhotoSignedUrl(String path) async =>
+      'https://example.test/$path';
 
   @override
-  Future<void> increaseAuthorizedShares({required int additional, required String reason}) async {}
+  Future<void> increaseAuthorizedShares({
+    required int additional,
+    required String reason,
+  }) async {}
 
   @override
   Future<List<MemberQueueItem>> listMemberQueue() async => queue;
@@ -64,10 +71,16 @@ class FakeStaffRepository implements StaffRepository {
   }) async {}
 
   @override
-  Future<void> rejectPending({required String approvalId, required String reason}) async {}
+  Future<void> rejectPending({
+    required String approvalId,
+    required String reason,
+  }) async {}
 
   @override
-  Future<void> rejectPurchase({required String requestId, required String reason}) async {}
+  Future<void> rejectPurchase({
+    required String requestId,
+    required String reason,
+  }) async {}
 
   @override
   Future<void> reviewMember({
@@ -77,5 +90,8 @@ class FakeStaffRepository implements StaffRepository {
   }) async {}
 
   @override
-  Future<void> setOfferPrice({required String newPrice, required String reason}) async {}
+  Future<void> setOfferPrice({
+    required String newPrice,
+    required String reason,
+  }) async {}
 }

@@ -26,16 +26,21 @@ class ShareValueHeroCard extends StatelessWidget {
     final badgeText = isOffline
         ? context.l10n.offlineStale(asOf)
         : isStale
-            ? context.l10n.staleBadge(asOf)
-            : context.l10n.updatedJustNow;
-    final badgeColor = isOffline || isStale ? AppColors.darkGold : AppColors.success;
+        ? context.l10n.staleBadge(asOf)
+        : context.l10n.updatedJustNow;
+    final badgeColor = isOffline || isStale
+        ? AppColors.darkGold
+        : AppColors.success;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(context.l10n.currentShareValue, style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              context.l10n.currentShareValue,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             const SizedBox(height: 8),
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -43,13 +48,16 @@ class ShareValueHeroCard extends StatelessWidget {
               child: Text(
                 Money.formatEtb(state.currentShareValue),
                 style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      color: AppColors.navy,
-                      fontSize: 36,
-                    ),
+                  color: AppColors.navy,
+                  fontSize: 36,
+                ),
               ),
             ),
             const SizedBox(height: 8),
-            Text(context.l10n.asOf(asOf), style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              context.l10n.asOf(asOf),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -59,7 +67,10 @@ class ShareValueHeroCard extends StatelessWidget {
               ),
               child: Text(
                 badgeText,
-                style: TextStyle(color: badgeColor, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  color: badgeColor,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             const SizedBox(height: 16),

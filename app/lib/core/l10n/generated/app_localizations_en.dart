@@ -1,0 +1,756 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Maida SACCO';
+
+  @override
+  String get slogan => 'Save together. Grow together.';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get languageTitle => 'Choose your language';
+
+  @override
+  String get languageSubtitle => 'You can change this later in Settings.';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get amharic => 'አማርኛ';
+
+  @override
+  String get oromo => 'Afaan Oromoo';
+
+  @override
+  String get onboardingTitle1 => 'A SACCO is your cooperative';
+
+  @override
+  String get onboardingBody1 =>
+      'Members pool savings and finance each other interest-free, with transparent books and shared ownership.';
+
+  @override
+  String get onboardingTitle2 => 'Shares build shared value';
+
+  @override
+  String get onboardingBody2 =>
+      'Each share represents your stake. The current share value is calculated from pooled cash and other net assets.';
+
+  @override
+  String get onboardingTitle3 => 'Interest-free by design';
+
+  @override
+  String get onboardingBody3 =>
+      'Maida SACCO finances members without interest. Save together, grow together.';
+
+  @override
+  String get register => 'Register';
+
+  @override
+  String get login => 'Log in';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get createAccount => 'Create an account';
+
+  @override
+  String get alreadyMember => 'Already a member?';
+
+  @override
+  String get noAccount => 'New to Maida SACCO?';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get phoneHint => '+251 9XXXXXXXX or +251 7XXXXXXXX';
+
+  @override
+  String get sendOtp => 'Send code';
+
+  @override
+  String get phoneRequired => 'Enter your phone number.';
+
+  @override
+  String get otpTitle => 'Enter verification code';
+
+  @override
+  String get enterOtp => 'Enter the 6-digit code';
+
+  @override
+  String otpSentTo(String phone) {
+    return 'We sent a 6-digit code to $phone.';
+  }
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get resend => 'Resend code';
+
+  @override
+  String attemptsRemaining(int count) {
+    return 'Attempts remaining: $count';
+  }
+
+  @override
+  String get attemptsExceeded => 'Too many attempts. Request a new code.';
+
+  @override
+  String get invalidOtp =>
+      'The code is incorrect or has expired. Please try again.';
+
+  @override
+  String get otpExpired => 'This code has expired. Request a new code.';
+
+  @override
+  String get profileTitle => 'Complete your profile';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get emailOptional => 'Email (optional)';
+
+  @override
+  String get town => 'Kebele / Town';
+
+  @override
+  String get occupation => 'Occupation';
+
+  @override
+  String get referrerMemberNo => 'Referrer member number (optional)';
+
+  @override
+  String get memberNoLabel => 'Member number';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get townLabel => 'Town';
+
+  @override
+  String get occupationLabel => 'Occupation';
+
+  @override
+  String get requiredField => 'This field is required.';
+
+  @override
+  String get invalidPhone => 'Use +251 9XXXXXXXX or +251 7XXXXXXXX.';
+
+  @override
+  String get invalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get invalidMemberNo => 'Use format MD-000001.';
+
+  @override
+  String get positiveNumber => 'Enter a positive whole number.';
+
+  @override
+  String get invalidAmount => 'Enter a valid amount.';
+
+  @override
+  String get idPhotoTitle => 'Identity document';
+
+  @override
+  String get chooseCamera => 'Take photo';
+
+  @override
+  String get chooseGallery => 'Choose from gallery';
+
+  @override
+  String get uploadId => 'Upload ID photo';
+
+  @override
+  String get idPhotoRequired => 'Upload an identity document photo.';
+
+  @override
+  String get photoTooLarge =>
+      'The selected photo is still too large. Choose a smaller image.';
+
+  @override
+  String get photoCompressionFailed =>
+      'Could not prepare the photo. Try another image.';
+
+  @override
+  String get consent =>
+      'I confirm the information is accurate and I agree to the SACCO terms.';
+
+  @override
+  String get consentRequired => 'You must confirm the consent statement.';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get underReviewTitle => 'Under review';
+
+  @override
+  String get underReviewBody =>
+      'Your registration is complete. Our team is reviewing your identity document. You will be able to use member features after verification.';
+
+  @override
+  String get refreshStatus => 'Refresh status';
+
+  @override
+  String get accountRejected =>
+      'Your registration was rejected. Please contact the SACCO office.';
+
+  @override
+  String get accountSuspended =>
+      'Your account is suspended. Please contact the SACCO office.';
+
+  @override
+  String get statusUnknown => 'Account status unavailable.';
+
+  @override
+  String get currentShareValue => 'Current share value';
+
+  @override
+  String get soldShares => 'Sold shares';
+
+  @override
+  String get remainingShares => 'Remaining shares';
+
+  @override
+  String get pooledCash => 'Pooled cash';
+
+  @override
+  String get offerPrice => 'Offer price';
+
+  @override
+  String asOf(String time) {
+    return 'As of $time (Addis time)';
+  }
+
+  @override
+  String get updatedJustNow => 'Updated just now';
+
+  @override
+  String staleBadge(Object time) {
+    return 'Saved value from $time';
+  }
+
+  @override
+  String offlineStale(Object time) {
+    return 'Offline: showing saved value from $time';
+  }
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get shareHistory => 'Share value history';
+
+  @override
+  String get shareValueHelp =>
+      'Current value is pooled cash plus net other assets, divided by sold shares. It equals the offer price when no shares are sold.';
+
+  @override
+  String get myShares => 'My shares';
+
+  @override
+  String get mySharesCard => 'Your shares';
+
+  @override
+  String get sharesHeld => 'Shares held';
+
+  @override
+  String get currentValue => 'Current value';
+
+  @override
+  String get noHoldings => 'No shares recorded yet.';
+
+  @override
+  String get requestBuyShares => 'Request to buy shares';
+
+  @override
+  String get sharesToBuy => 'Shares to buy';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String remainingAvailable(int count) {
+    return '$count shares available';
+  }
+
+  @override
+  String get submitRequest => 'Submit request';
+
+  @override
+  String get myRequests => 'My requests';
+
+  @override
+  String get noRequests => 'No requests yet.';
+
+  @override
+  String get transactions => 'Transactions';
+
+  @override
+  String get noTransactions => 'No transactions yet.';
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get requestSubmitted => 'Purchase request submitted.';
+
+  @override
+  String get purchaseConfirmed => 'Purchase confirmed.';
+
+  @override
+  String get requestStatusPending => 'Pending';
+
+  @override
+  String get requestStatusConfirmed => 'Confirmed';
+
+  @override
+  String get requestStatusRejected => 'Rejected';
+
+  @override
+  String get requestStatusCancelled => 'Cancelled';
+
+  @override
+  String get requestStatusExpired => 'Expired';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get logout => 'Log out';
+
+  @override
+  String get logoutConfirm => 'Log out?';
+
+  @override
+  String get confirmLogoutBody =>
+      'Your cached data will be cleared from this device.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get requestDataDeletion => 'Request data deletion';
+
+  @override
+  String get dataDeletionUnavailable =>
+      'Data deletion requests are not yet available in the backend contract. Please contact the SACCO office.';
+
+  @override
+  String get dataDeletionBody =>
+      'A data deletion request asks the SACCO to remove your personal data where legally permitted.';
+
+  @override
+  String get contactSupport => 'Contact support';
+
+  @override
+  String get loggedOut => 'Logged out.';
+
+  @override
+  String get deleteCacheDone => 'Cached data cleared.';
+
+  @override
+  String get staffDashboard => 'Staff dashboard';
+
+  @override
+  String get dashboard => 'Dashboard';
+
+  @override
+  String get balanceCheck => 'Balance check';
+
+  @override
+  String get allChecksPass => 'All balance checks passed.';
+
+  @override
+  String get failedChecks => 'Failed checks';
+
+  @override
+  String get pendingRequests => 'Pending purchase requests';
+
+  @override
+  String get confirmPurchase => 'Confirm purchase';
+
+  @override
+  String get cashReceived => 'Cash received';
+
+  @override
+  String get paymentReference => 'Payment reference';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get postCashEntry => 'Post cash entry';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get memo => 'Memo';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get direction => 'Direction';
+
+  @override
+  String get redeemShares => 'Redeem shares';
+
+  @override
+  String get memberId => 'Member ID';
+
+  @override
+  String get approvals => 'Approvals';
+
+  @override
+  String get setOfferPrice => 'Set offer price';
+
+  @override
+  String get newPrice => 'New offer price';
+
+  @override
+  String get increaseAuthorizedShares => 'Increase authorized shares';
+
+  @override
+  String get additionalShares => 'Additional shares';
+
+  @override
+  String get memberQueue => 'Member review queue';
+
+  @override
+  String get verifyMember => 'Verify member';
+
+  @override
+  String get rejectMember => 'Reject member';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get auditLog => 'Audit log';
+
+  @override
+  String get noAuditEntries => 'No audit entries yet.';
+
+  @override
+  String get readOnlyNotice =>
+      'Read-only: control committee members cannot make changes.';
+
+  @override
+  String get viewPhoto => 'View ID photo';
+
+  @override
+  String get photoUnavailable => 'ID photo unavailable.';
+
+  @override
+  String get signedUrlFailed => 'Could not open the ID photo.';
+
+  @override
+  String get purchaseRejected => 'Purchase request rejected.';
+
+  @override
+  String get memberVerified => 'Member verified.';
+
+  @override
+  String get memberRejected => 'Member rejected.';
+
+  @override
+  String get priceUpdated => 'Offer price updated.';
+
+  @override
+  String get authorizedSharesUpdated => 'Authorized shares updated.';
+
+  @override
+  String get cashPosted => 'Cash entry posted.';
+
+  @override
+  String get sharesRedeemed => 'Shares redeemed.';
+
+  @override
+  String get approvalRecorded => 'Approval recorded.';
+
+  @override
+  String get requestId => 'Request ID';
+
+  @override
+  String get paymentRef => 'Payment reference';
+
+  @override
+  String get cashReceivedHint => 'Amount received in ETB';
+
+  @override
+  String get offerPriceHint => 'New price per share in ETB';
+
+  @override
+  String get sharesHint => 'Number of shares';
+
+  @override
+  String get memberIdHint => 'Member UUID';
+
+  @override
+  String get reasonHint => 'Explain the reason';
+
+  @override
+  String get noteHint => 'Optional note';
+
+  @override
+  String get staffOnly => 'Staff only';
+
+  @override
+  String get accessDenied => 'You do not have access to this area.';
+
+  @override
+  String get roleMember => 'Member';
+
+  @override
+  String get roleSecretary => 'Secretary';
+
+  @override
+  String get roleTreasurer => 'Treasurer';
+
+  @override
+  String get roleBoardChair => 'Board chair';
+
+  @override
+  String get roleControlCommittee => 'Control committee';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get shareValueHelpTitle => 'How is it calculated?';
+
+  @override
+  String get remainingFormula =>
+      'Remaining shares = authorized shares - sold shares';
+
+  @override
+  String get currentValueFormula =>
+      'Current share value = (pooled cash + net other assets) / sold shares';
+
+  @override
+  String get confirmTitle => 'Confirm this action';
+
+  @override
+  String get exactNumbers =>
+      'Please check the exact numbers before submitting.';
+
+  @override
+  String get cannotWriteOffline =>
+      'You are offline. Write actions are disabled.';
+
+  @override
+  String get offlineBanner => 'You are offline. Write actions are disabled.';
+
+  @override
+  String get genericError => 'Something went wrong. Please try again.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get loading => 'Loading...';
+
+  @override
+  String get noData => 'Nothing to show yet.';
+
+  @override
+  String get loadFailed => 'Could not load this page.';
+
+  @override
+  String get networkError =>
+      'No internet connection. Check your network and try again.';
+
+  @override
+  String get timeoutError => 'The request took too long. Please try again.';
+
+  @override
+  String get unauthorizedError =>
+      'Your session has expired. Please log in again.';
+
+  @override
+  String get forbiddenError =>
+      'You do not have permission to perform this action.';
+
+  @override
+  String get validationError => 'Please check the information you entered.';
+
+  @override
+  String get rateLimitedError =>
+      'Too many attempts. Please wait and try again.';
+
+  @override
+  String get conflictError =>
+      'This action conflicts with a recent update. Refresh and try again.';
+
+  @override
+  String get insufficientSharesError =>
+      'Not enough shares are available for this request.';
+
+  @override
+  String get insufficientCashError => 'Insufficient cash for this operation.';
+
+  @override
+  String get approvalRequiredError =>
+      'This action requires approval before it can be applied.';
+
+  @override
+  String get notVerifiedError =>
+      'Your account must be verified before performing this action.';
+
+  @override
+  String get serverError => 'A server error occurred. Please try again later.';
+
+  @override
+  String get unknownError => 'Something went wrong. Please try again.';
+
+  @override
+  String get otpRateLimited =>
+      'Too many code requests. Please wait before trying again.';
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String memberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get shareValueUpdated => 'Share value updated.';
+
+  @override
+  String get requestFailed => 'The request could not be completed.';
+
+  @override
+  String get photoSelected => 'ID photo selected.';
+
+  @override
+  String purchaseRequestedBy(int shares, String amount) {
+    return 'Requested $shares shares for ETB $amount';
+  }
+
+  @override
+  String get approvalPending => 'Pending approval';
+
+  @override
+  String get approvedStatus => 'Approved';
+
+  @override
+  String get rejectedStatus => 'Rejected';
+
+  @override
+  String get statusLabel => 'Status';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get sharesLabel => 'Shares';
+
+  @override
+  String get amountLabel => 'Amount';
+
+  @override
+  String get cashDirectionIn => 'Cash in';
+
+  @override
+  String get cashDirectionOut => 'Cash out';
+
+  @override
+  String get categorySharePurchase => 'Share purchase';
+
+  @override
+  String get categoryShareRedemption => 'Share redemption';
+
+  @override
+  String get categoryDeposit => 'Deposit';
+
+  @override
+  String get categoryWithdrawal => 'Withdrawal';
+
+  @override
+  String get categoryExpense => 'Expense';
+
+  @override
+  String get categoryIncome => 'Income';
+
+  @override
+  String get categoryAdjustment => 'Adjustment';
+
+  @override
+  String get memberNumberOptional => 'e.g. MD-000001';
+
+  @override
+  String get phoneExample => '+251 912 345 678';
+
+  @override
+  String shareCount(int count) {
+    return '$count shares';
+  }
+
+  @override
+  String etbAmount(String amount) {
+    return 'ETB $amount';
+  }
+
+  @override
+  String percentValue(String value) {
+    return '$value%';
+  }
+}

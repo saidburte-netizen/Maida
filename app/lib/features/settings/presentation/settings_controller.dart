@@ -27,7 +27,9 @@ class AppSettings {
 }
 
 final settingsControllerProvider =
-    AsyncNotifierProvider<SettingsController, AppSettings>(SettingsController.new);
+    AsyncNotifierProvider<SettingsController, AppSettings>(
+      SettingsController.new,
+    );
 
 class SettingsController extends AsyncNotifier<AppSettings> {
   static const _languageKey = 'settings.language';
@@ -48,11 +50,13 @@ class SettingsController extends AsyncNotifier<AppSettings> {
   }
 
   Future<void> setLanguage(Locale locale) async {
-    final current = state.valueOrNull ?? const AppSettings(
-      locale: Locale('en'),
-      languageChosen: false,
-      onboardingSeen: false,
-    );
+    final current =
+        state.valueOrNull ??
+        const AppSettings(
+          locale: Locale('en'),
+          languageChosen: false,
+          onboardingSeen: false,
+        );
     final next = current.copyWith(locale: locale, languageChosen: true);
     state = AsyncData(next);
     await _prefs?.setString(_languageKey, locale.languageCode);

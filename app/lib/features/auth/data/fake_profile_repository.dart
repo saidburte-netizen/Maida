@@ -10,5 +10,6 @@ class FakeProfileRepository implements ProfileRepository {
   Future<MemberProfile?> getMyProfile() async => profile;
 
   @override
-  Future<String?> createIdPhotoSignedUrl(String path) async => 'https://example.test/$path';
+  Future<String?> createIdPhotoSignedUrl(String path) async =>
+      'https://example.test/$path';
 }

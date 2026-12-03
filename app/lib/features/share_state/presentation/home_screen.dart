@@ -47,7 +47,9 @@ class HomeScreen extends ConsumerWidget {
               child: share.when(
                 data: (data) => RefreshIndicator(
                   onRefresh: () async {
-                    await ref.read(shareStateControllerProvider.notifier).refresh();
+                    await ref
+                        .read(shareStateControllerProvider.notifier)
+                        .refresh();
                     ref.invalidate(shareHistoryProvider);
                     ref.invalidate(holdingsProvider);
                   },
@@ -58,7 +60,9 @@ class HomeScreen extends ConsumerWidget {
                         state: data.state,
                         isStale: data.isStale,
                         isOffline: offline,
-                        onRefresh: () => ref.read(shareStateControllerProvider.notifier).refresh(),
+                        onRefresh: () => ref
+                            .read(shareStateControllerProvider.notifier)
+                            .refresh(),
                       ),
                       const SizedBox(height: 16),
                       Row(
@@ -97,7 +101,10 @@ class HomeScreen extends ConsumerWidget {
                         _MySharesCard(holdings: holdings, share: data),
                       ],
                       const SizedBox(height: 16),
-                      Text(context.l10n.shareHistory, style: Theme.of(context).textTheme.titleLarge),
+                      Text(
+                        context.l10n.shareHistory,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
                       const SizedBox(height: 8),
                       Card(
                         child: Padding(
@@ -108,8 +115,11 @@ class HomeScreen extends ConsumerWidget {
                               data: (points) => points.isEmpty
                                   ? Center(child: Text(context.l10n.noData))
                                   : _HistoryChart(points: points),
-                              loading: () => const Center(child: CircularProgressIndicator()),
-                              error: (error, _) => Center(child: Text(context.l10n.loadFailed)),
+                              loading: () => const Center(
+                                child: CircularProgressIndicator(),
+                              ),
+                              error: (error, _) =>
+                                  Center(child: Text(context.l10n.loadFailed)),
                             ),
                           ),
                         ),
@@ -178,7 +188,10 @@ class _MySharesCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(context.l10n.mySharesCard, style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    context.l10n.mySharesCard,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     '${context.l10n.sharesHeld}: $shares',
@@ -190,13 +203,16 @@ class _MySharesCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(context.l10n.currentValue, style: Theme.of(context).textTheme.bodySmall),
+                Text(
+                  context.l10n.currentValue,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
                 Text(
                   value,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.navy,
-                        fontWeight: FontWeight.bold,
-                      ),
+                    color: AppColors.navy,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ],
             ),
@@ -208,7 +224,11 @@ class _MySharesCard extends StatelessWidget {
 }
 
 class _MetricCard extends StatelessWidget {
-  const _MetricCard({required this.label, required this.value, required this.icon});
+  const _MetricCard({
+    required this.label,
+    required this.value,
+    required this.icon,
+  });
 
   final String label;
   final String value;
@@ -233,7 +253,9 @@ class _MetricCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               value,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -256,8 +278,12 @@ class _HistoryChart extends StatelessWidget {
       for (var i = 0; i < ordered.length; i++)
         FlSpot(i.toDouble(), double.parse(ordered[i].currentShareValue)),
     ];
-    final maxY = spots.isEmpty ? 1.0 : spots.map((spot) => spot.y).reduce((a, b) => a > b ? a : b);
-    final minY = spots.isEmpty ? 0.0 : spots.map((spot) => spot.y).reduce((a, b) => a < b ? a : b);
+    final maxY = spots.isEmpty
+        ? 1.0
+        : spots.map((spot) => spot.y).reduce((a, b) => a > b ? a : b);
+    final minY = spots.isEmpty
+        ? 0.0
+        : spots.map((spot) => spot.y).reduce((a, b) => a < b ? a : b);
     return LineChart(
       LineChartData(
         minY: (minY * 0.95).floorToDouble(),
@@ -265,23 +291,33 @@ class _HistoryChart extends StatelessWidget {
         gridData: const FlGridData(show: true, drawVerticalLine: false),
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
-          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
           leftTitles: const AxisTitles(
             sideTitles: SideTitles(showTitles: true, reservedSize: 44),
           ),
           bottomTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
-              interval: ordered.length <= 1 ? 1 : (ordered.length / 3).ceilToDouble(),
+              interval: ordered.length <= 1
+                  ? 1
+                  : (ordered.length / 3).ceilToDouble(),
               getTitlesWidget: (value, meta) {
                 final index = value.toInt();
-                if (index < 0 || index >= ordered.length) return const SizedBox.shrink();
+                if (index < 0 || index >= ordered.length)
+                  return const SizedBox.shrink();
                 return Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
                     AddisTime.formatShort(ordered[index].asOf),
-                    style: const TextStyle(fontSize: 10, color: AppColors.slate),
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: AppColors.slate,
+                    ),
                   ),
                 );
               },

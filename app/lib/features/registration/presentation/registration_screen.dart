@@ -68,9 +68,12 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         return;
       }
       setState(() => _photoPath = picked.path);
-      ref.read(registrationControllerProvider.notifier).setPhotoPath(picked.path);
+      ref
+          .read(registrationControllerProvider.notifier)
+          .setPhotoPath(picked.path);
     } catch (_) {
-      if (mounted) setState(() => _photoError = context.l10n.photoCompressionFailed);
+      if (mounted)
+        setState(() => _photoError = context.l10n.photoCompressionFailed);
     } finally {
       if (mounted) setState(() => _picking = false);
     }
@@ -111,7 +114,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
       setState(() => _photoError = context.l10n.idPhotoRequired);
       return;
     }
-    final ok = await ref.read(registrationControllerProvider.notifier).completeRegistration(
+    final ok = await ref
+        .read(registrationControllerProvider.notifier)
+        .completeRegistration(
           fullName: _fullName.text,
           email: _email.text,
           town: _town.text,
@@ -134,14 +139,12 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     });
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          switch (state.step) {
-            RegistrationStep.phone => context.l10n.register,
-            RegistrationStep.otp => context.l10n.otpTitle,
-            RegistrationStep.profile => context.l10n.profileTitle,
-            RegistrationStep.underReview => context.l10n.underReviewTitle,
-          },
-        ),
+        title: Text(switch (state.step) {
+          RegistrationStep.phone => context.l10n.register,
+          RegistrationStep.otp => context.l10n.otpTitle,
+          RegistrationStep.profile => context.l10n.profileTitle,
+          RegistrationStep.underReview => context.l10n.underReviewTitle,
+        }),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -151,11 +154,11 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             RegistrationStep.otp => _otpStep(context, state),
             RegistrationStep.profile => _profileStep(context, state),
             RegistrationStep.underReview => const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(24),
-                  child: CircularProgressIndicator(),
-                ),
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: CircularProgressIndicator(),
               ),
+            ),
           },
         ),
       ),
@@ -177,7 +180,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           const SizedBox(height: 8),
           Text(
             context.l10n.slogan,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
           ),
           const SizedBox(height: 24),
           TextFormField(
@@ -188,7 +193,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               hintText: context.l10n.phoneExample,
               prefixIcon: const Icon(Icons.phone_outlined),
             ),
-            validator: (value) => validationMessage(context, Validators.phone(value)),
+            validator: (value) =>
+                validationMessage(context, Validators.phone(value)),
           ),
           if (state.error != null) ...[
             const SizedBox(height: 12),
@@ -249,15 +255,23 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         Text(context.l10n.attemptsRemaining(state.attemptsLeft)),
         if (state.otpExpired) ...[
           const SizedBox(height: 8),
-          Text(context.l10n.otpExpired, style: const TextStyle(color: AppColors.alert)),
+          Text(
+            context.l10n.otpExpired,
+            style: const TextStyle(color: AppColors.alert),
+          ),
         ],
         if (state.error != null) ...[
           const SizedBox(height: 8),
-          Text(failureMessage(context, state.error!), style: const TextStyle(color: AppColors.alert)),
+          Text(
+            failureMessage(context, state.error!),
+            style: const TextStyle(color: AppColors.alert),
+          ),
         ],
         const SizedBox(height: 20),
         ElevatedButton(
-          onPressed: state.busy ? null : () => controller.verifyOtp(_otp.text.trim()),
+          onPressed: state.busy
+              ? null
+              : () => controller.verifyOtp(_otp.text.trim()),
           child: state.busy
               ? const SizedBox(
                   width: 22,
@@ -268,7 +282,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         ),
         const SizedBox(height: 8),
         TextButton(
-          onPressed: state.resendSeconds == 0 && !state.busy ? controller.resendOtp : null,
+          onPressed: state.resendSeconds == 0 && !state.busy
+              ? controller.resendOtp
+              : null,
           child: Text(
             state.resendSeconds > 0
                 ? context.l10n.resendIn(state.resendSeconds)
@@ -297,7 +313,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               labelText: context.l10n.fullName,
               prefixIcon: const Icon(Icons.person_outline),
             ),
-            validator: (value) => validationMessage(context, Validators.requiredName(value)),
+            validator: (value) =>
+                validationMessage(context, Validators.requiredName(value)),
           ),
           const SizedBox(height: 12),
           TextFormField(
@@ -307,7 +324,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               labelText: context.l10n.emailOptional,
               prefixIcon: const Icon(Icons.mail_outline),
             ),
-            validator: (value) => validationMessage(context, Validators.email(value)),
+            validator: (value) =>
+                validationMessage(context, Validators.email(value)),
           ),
           const SizedBox(height: 12),
           TextFormField(
@@ -317,7 +335,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               labelText: context.l10n.town,
               prefixIcon: const Icon(Icons.location_on_outlined),
             ),
-            validator: (value) => validationMessage(context, Validators.required(value)),
+            validator: (value) =>
+                validationMessage(context, Validators.required(value)),
           ),
           const SizedBox(height: 12),
           TextFormField(
@@ -327,7 +346,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               labelText: context.l10n.occupation,
               prefixIcon: const Icon(Icons.work_outline),
             ),
-            validator: (value) => validationMessage(context, Validators.required(value)),
+            validator: (value) =>
+                validationMessage(context, Validators.required(value)),
           ),
           const SizedBox(height: 12),
           TextFormField(
@@ -338,7 +358,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               hintText: context.l10n.memberNumberOptional,
               prefixIcon: const Icon(Icons.group_add_outlined),
             ),
-            validator: (value) => validationMessage(context, Validators.optionalMemberNo(value)),
+            validator: (value) =>
+                validationMessage(context, Validators.optionalMemberNo(value)),
           ),
           const SizedBox(height: 20),
           Card(
@@ -362,7 +383,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                   const SizedBox(height: 8),
                   Text(
                     context.l10n.idPhotoRequired,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.slate),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: AppColors.slate),
                   ),
                   const SizedBox(height: 12),
                   if (_photoPath != null)
@@ -376,7 +399,10 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     ),
                   if (_photoError != null) ...[
                     const SizedBox(height: 8),
-                    Text(_photoError!, style: const TextStyle(color: AppColors.alert)),
+                    Text(
+                      _photoError!,
+                      style: const TextStyle(color: AppColors.alert),
+                    ),
                   ],
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
@@ -386,8 +412,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                       _picking
                           ? context.l10n.loading
                           : _photoPath == null
-                              ? context.l10n.uploadId
-                              : context.l10n.chooseGallery,
+                          ? context.l10n.uploadId
+                          : context.l10n.chooseGallery,
                     ),
                   ),
                 ],

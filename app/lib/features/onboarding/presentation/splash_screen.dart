@@ -93,9 +93,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 Text(
                   context.l10n.slogan,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        color: AppColors.navy,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(color: AppColors.navy),
                 ),
                 const SizedBox(height: 32),
                 const CircularProgressIndicator(),

@@ -12,8 +12,10 @@ class SupabaseProfileRepository implements ProfileRepository {
   Future<MemberProfile?> getMyProfile() async {
     final response = await _client.rpc('get_my_profile');
     if (response == null) return null;
-    if (response is Map<String, dynamic>) return MemberProfile.fromJson(response);
-    if (response is Map) return MemberProfile.fromJson(response.cast<String, dynamic>());
+    if (response is Map<String, dynamic>)
+      return MemberProfile.fromJson(response);
+    if (response is Map)
+      return MemberProfile.fromJson(response.cast<String, dynamic>());
     return null;
   }
 

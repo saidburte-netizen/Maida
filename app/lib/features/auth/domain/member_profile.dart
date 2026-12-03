@@ -1,6 +1,20 @@
-enum MemberStatus { draft, pendingReview, verified, rejected, suspended, unknown }
+enum MemberStatus {
+  draft,
+  pendingReview,
+  verified,
+  rejected,
+  suspended,
+  unknown,
+}
 
-enum StaffRole { member, secretary, treasurer, boardChair, controlCommittee, admin }
+enum StaffRole {
+  member,
+  secretary,
+  treasurer,
+  boardChair,
+  controlCommittee,
+  admin,
+}
 
 class MemberProfile {
   const MemberProfile({
@@ -19,7 +33,8 @@ class MemberProfile {
 
   factory MemberProfile.fromJson(Map<String, dynamic> json) {
     final rawStatus = json['status'] as String? ?? 'draft';
-    final rawRoles = (json['roles'] as List?)?.whereType<String>() ?? const <String>[];
+    final rawRoles =
+        (json['roles'] as List?)?.whereType<String>() ?? const <String>[];
     final roles = <StaffRole>{
       StaffRole.member,
       ...rawRoles.map(_roleFromString),
@@ -54,10 +69,14 @@ class MemberProfile {
   bool get isVerified => status == MemberStatus.verified;
   bool get isStaff => roles.any((role) => role != StaffRole.member);
   bool hasRole(StaffRole role) => roles.contains(role);
-  bool get canTreasurer => hasRole(StaffRole.treasurer) || hasRole(StaffRole.admin);
-  bool get canBoardChair => hasRole(StaffRole.boardChair) || hasRole(StaffRole.admin);
-  bool get canSecretary => hasRole(StaffRole.secretary) || hasRole(StaffRole.admin);
-  bool get canControlCommittee => hasRole(StaffRole.controlCommittee) || hasRole(StaffRole.admin);
+  bool get canTreasurer =>
+      hasRole(StaffRole.treasurer) || hasRole(StaffRole.admin);
+  bool get canBoardChair =>
+      hasRole(StaffRole.boardChair) || hasRole(StaffRole.admin);
+  bool get canSecretary =>
+      hasRole(StaffRole.secretary) || hasRole(StaffRole.admin);
+  bool get canControlCommittee =>
+      hasRole(StaffRole.controlCommittee) || hasRole(StaffRole.admin);
 
   static MemberStatus _statusFromString(String value) {
     return switch (value) {

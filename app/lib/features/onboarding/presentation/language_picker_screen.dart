@@ -11,7 +11,8 @@ class LanguagePickerScreen extends ConsumerStatefulWidget {
   const LanguagePickerScreen({super.key});
 
   @override
-  ConsumerState<LanguagePickerScreen> createState() => _LanguagePickerScreenState();
+  ConsumerState<LanguagePickerScreen> createState() =>
+      _LanguagePickerScreenState();
 }
 
 class _LanguagePickerScreenState extends ConsumerState<LanguagePickerScreen> {
@@ -21,12 +22,16 @@ class _LanguagePickerScreenState extends ConsumerState<LanguagePickerScreen> {
   @override
   void initState() {
     super.initState();
-    _selected = ref.read(settingsControllerProvider).valueOrNull?.locale.languageCode ?? 'en';
+    _selected =
+        ref.read(settingsControllerProvider).valueOrNull?.locale.languageCode ??
+        'en';
   }
 
   Future<void> _continue() async {
     setState(() => _busy = true);
-    await ref.read(settingsControllerProvider.notifier).setLanguage(Locale(_selected));
+    await ref
+        .read(settingsControllerProvider.notifier)
+        .setLanguage(Locale(_selected));
     if (!mounted) return;
     final settings = ref.read(settingsControllerProvider).valueOrNull;
     context.go(settings?.onboardingSeen == true ? '/login' : '/onboarding');
@@ -57,7 +62,9 @@ class _LanguagePickerScreenState extends ConsumerState<LanguagePickerScreen> {
               const SizedBox(height: 8),
               Text(
                 context.l10n.languageSubtitle,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
@@ -66,10 +73,14 @@ class _LanguagePickerScreenState extends ConsumerState<LanguagePickerScreen> {
                   child: RadioListTile<String>(
                     value: option.code,
                     groupValue: _selected,
-                    onChanged: (value) => setState(() => _selected = value ?? 'en'),
+                    onChanged: (value) =>
+                        setState(() => _selected = value ?? 'en'),
                     title: Text(option.label),
                     secondary: option.code == _selected
-                        ? const Icon(Icons.check_circle, color: AppColors.success)
+                        ? const Icon(
+                            Icons.check_circle,
+                            color: AppColors.success,
+                          )
                         : null,
                   ),
                 ),

@@ -30,7 +30,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
 
   void _showMessage(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _run(
@@ -50,7 +52,8 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       ref.invalidate(auditLogProvider);
       _showMessage(success);
     } catch (error) {
-      if (mounted) _showMessage(failureMessage(context, FailureMapper.from(error)));
+      if (mounted)
+        _showMessage(failureMessage(context, FailureMapper.from(error)));
     } finally {
       if (mounted) setState(() => _busy.remove(key));
     }
@@ -82,7 +85,8 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       rows: [
         (label: context.l10n.requestId, value: request.id),
         (label: context.l10n.sharesLabel, value: '${request.shares}'),
-        if (request.memberNo != null) (label: context.l10n.memberNoLabel, value: request.memberNo!),
+        if (request.memberNo != null)
+          (label: context.l10n.memberNoLabel, value: request.memberNo!),
         (label: context.l10n.cashReceived, value: _amount(cash)),
         (label: context.l10n.paymentReference, value: paymentRef),
       ],
@@ -91,7 +95,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     final key = Idempotency.next();
     await _run(
       'purchase-${request.id}',
-      () => ref.read(staffRepositoryProvider).confirmPurchase(
+      () => ref
+          .read(staffRepositoryProvider)
+          .confirmPurchase(
             requestId: request.id,
             cashReceived: cash,
             paymentRef: paymentRef,
@@ -127,10 +133,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (!confirmed || !mounted) return;
     await _run(
       'reject-${request.id}',
-      () => ref.read(staffRepositoryProvider).rejectPurchase(
-            requestId: request.id,
-            reason: values['reason']!,
-          ),
+      () => ref
+          .read(staffRepositoryProvider)
+          .rejectPurchase(requestId: request.id, reason: values['reason']!),
       success: context.l10n.purchaseRejected,
       refresh: () => ref.invalidate(pendingRequestsProvider),
     );
@@ -179,7 +184,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     final key = Idempotency.next();
     await _run(
       'cash',
-      () => ref.read(staffRepositoryProvider).postCashEntry(
+      () => ref
+          .read(staffRepositoryProvider)
+          .postCashEntry(
             category: values['category']!,
             direction: values['direction']!,
             amount: values['amount']!,
@@ -221,7 +228,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     final key = Idempotency.next();
     await _run(
       'redeem',
-      () => ref.read(staffRepositoryProvider).redeemShares(
+      () => ref
+          .read(staffRepositoryProvider)
+          .redeemShares(
             memberId: values['member']!,
             shares: shares,
             idempotencyKey: key,
@@ -260,10 +269,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (!confirmed || !mounted) return;
     await _run(
       'price',
-      () => ref.read(staffRepositoryProvider).setOfferPrice(
-            newPrice: values['price']!,
-            reason: values['reason']!,
-          ),
+      () => ref
+          .read(staffRepositoryProvider)
+          .setOfferPrice(newPrice: values['price']!, reason: values['reason']!),
       success: context.l10n.priceUpdated,
     );
   }
@@ -299,7 +307,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (!confirmed || !mounted) return;
     await _run(
       'authorized',
-      () => ref.read(staffRepositoryProvider).increaseAuthorizedShares(
+      () => ref
+          .read(staffRepositoryProvider)
+          .increaseAuthorizedShares(
             additional: shares,
             reason: values['reason']!,
           ),
@@ -352,10 +362,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (!confirmed || !mounted) return;
     await _run(
       'reject-approval-${approval.id}',
-      () => ref.read(staffRepositoryProvider).rejectPending(
-            approvalId: approval.id,
-            reason: values['reason']!,
-          ),
+      () => ref
+          .read(staffRepositoryProvider)
+          .rejectPending(approvalId: approval.id, reason: values['reason']!),
       success: context.l10n.purchaseRejected,
       refresh: () => ref.invalidate(approvalsProvider),
     );
@@ -363,7 +372,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
 
   Future<void> _reviewMember(MemberQueueItem member, String decision) async {
     final values = await _showFields(
-      title: decision == 'verified' ? context.l10n.verifyMember : context.l10n.rejectMember,
+      title: decision == 'verified'
+          ? context.l10n.verifyMember
+          : context.l10n.rejectMember,
       fields: [
         _FieldSpec(
           key: 'note',
@@ -376,7 +387,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (values == null || !mounted) return;
     final confirmed = await showConfirmationSheet(
       context,
-      title: decision == 'verified' ? context.l10n.verifyMember : context.l10n.rejectMember,
+      title: decision == 'verified'
+          ? context.l10n.verifyMember
+          : context.l10n.rejectMember,
       rows: [
         (label: context.l10n.memberNoLabel, value: member.memberNo),
         (label: context.l10n.fullName, value: member.fullName),
@@ -387,7 +400,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (!confirmed || !mounted) return;
     await _run(
       'review-${member.id}',
-      () => ref.read(staffRepositoryProvider).reviewMember(
+      () => ref
+          .read(staffRepositoryProvider)
+          .reviewMember(
             memberId: member.id,
             decision: decision,
             note: values['note']!,
@@ -406,7 +421,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       return;
     }
     try {
-      final url = await ref.read(staffRepositoryProvider).createIdPhotoSignedUrl(path);
+      final url = await ref
+          .read(staffRepositoryProvider)
+          .createIdPhotoSignedUrl(path);
       if (!mounted) return;
       if (url == null) {
         _showMessage(context.l10n.photoUnavailable);
@@ -438,7 +455,8 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
         ),
       );
     } catch (error) {
-      if (mounted) _showMessage(failureMessage(context, FailureMapper.from(error)));
+      if (mounted)
+        _showMessage(failureMessage(context, FailureMapper.from(error)));
     }
   }
 
@@ -465,9 +483,12 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     }
     final tabs = <({String label, Widget view})>[
       (label: context.l10n.dashboard, view: _dashboardTab()),
-      if (profile.canTreasurer) (label: context.l10n.treasurerTools, view: _treasurerTab()),
-      if (profile.canBoardChair) (label: context.l10n.boardChairTools, view: _boardTab()),
-      if (profile.canSecretary) (label: context.l10n.secretaryTools, view: _secretaryTab()),
+      if (profile.canTreasurer)
+        (label: context.l10n.treasurerTools, view: _treasurerTab()),
+      if (profile.canBoardChair)
+        (label: context.l10n.boardChairTools, view: _boardTab()),
+      if (profile.canSecretary)
+        (label: context.l10n.secretaryTools, view: _secretaryTab()),
       if (profile.canControlCommittee)
         (label: context.l10n.controlCommitteeTools, view: _controlTab()),
     ];
@@ -515,18 +536,27 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
               ),
             ),
             loading: () => const Card(
-              child: Padding(padding: EdgeInsets.all(16), child: LinearProgressIndicator()),
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: LinearProgressIndicator(),
+              ),
             ),
             error: (error, _) => AppErrorView(error: error),
           ),
           const SizedBox(height: 16),
-          Text(context.l10n.balanceCheck, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.l10n.balanceCheck,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           balance.when(
             data: (checks) => checks.isEmpty
                 ? Card(
                     child: ListTile(
-                      leading: const Icon(Icons.check_circle, color: AppColors.success),
+                      leading: const Icon(
+                        Icons.check_circle,
+                        color: AppColors.success,
+                      ),
                       title: Text(context.l10n.allChecksPass),
                     ),
                   )
@@ -534,7 +564,10 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                     child: Column(
                       children: [
                         ListTile(
-                          leading: const Icon(Icons.error_outline, color: AppColors.alert),
+                          leading: const Icon(
+                            Icons.error_outline,
+                            color: AppColors.alert,
+                          ),
                           title: Text(context.l10n.failedChecks),
                         ),
                         for (final check in checks)
@@ -588,7 +621,10 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          Text(context.l10n.pendingRequests, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.l10n.pendingRequests,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           pending.when(
             data: (items) => items.isEmpty
@@ -609,17 +645,25 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                               children: [
                                 Text(
                                   [
-                                    if (request.memberNo != null) request.memberNo!,
-                                    if (request.fullName != null) request.fullName!,
-                                  ].where((value) => value.isNotEmpty).join(' · '),
-                                  style: Theme.of(context).textTheme.titleMedium,
+                                        if (request.memberNo != null)
+                                          request.memberNo!,
+                                        if (request.fullName != null)
+                                          request.fullName!,
+                                      ]
+                                      .where((value) => value.isNotEmpty)
+                                      .join(' · '),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
                                 ),
                                 const SizedBox(height: 4),
                                 Text(context.l10n.shareCount(request.shares)),
                                 if (request.createdAt != null)
                                   Text(
                                     AddisTime.format(request.createdAt!),
-                                    style: Theme.of(context).textTheme.bodySmall,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall,
                                   ),
                                 const SizedBox(height: 8),
                                 Wrap(
@@ -627,19 +671,28 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                                   runSpacing: 8,
                                   children: [
                                     ElevatedButton(
-                                      onPressed: _busy.contains('purchase-${request.id}')
+                                      onPressed:
+                                          _busy.contains(
+                                            'purchase-${request.id}',
+                                          )
                                           ? null
                                           : () => _confirmPurchase(request),
-                                      child: _busy.contains('purchase-${request.id}')
+                                      child:
+                                          _busy.contains(
+                                            'purchase-${request.id}',
+                                          )
                                           ? const SizedBox(
                                               width: 18,
                                               height: 18,
-                                              child: CircularProgressIndicator(strokeWidth: 2),
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 2,
+                                              ),
                                             )
                                           : Text(context.l10n.confirmPurchase),
                                     ),
                                     OutlinedButton(
-                                      onPressed: _busy.contains('reject-${request.id}')
+                                      onPressed:
+                                          _busy.contains('reject-${request.id}')
                                           ? null
                                           : () => _rejectPurchase(request),
                                       child: Text(context.l10n.reject),
@@ -680,14 +733,19 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                 label: Text(context.l10n.setOfferPrice),
               ),
               OutlinedButton.icon(
-                onPressed: _busy.contains('authorized') ? null : _increaseAuthorizedShares,
+                onPressed: _busy.contains('authorized')
+                    ? null
+                    : _increaseAuthorizedShares,
                 icon: const Icon(Icons.add_chart),
                 label: Text(context.l10n.increaseAuthorizedShares),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          Text(context.l10n.approvals, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.l10n.approvals,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           approvals.when(
             data: (items) => items.isEmpty
@@ -706,12 +764,21 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(approval.action, style: Theme.of(context).textTheme.titleMedium),
-                                Text('${context.l10n.statusLabel}: ${approval.status}'),
+                                Text(
+                                  approval.action,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
+                                ),
+                                Text(
+                                  '${context.l10n.statusLabel}: ${approval.status}',
+                                ),
                                 if (approval.createdAt != null)
                                   Text(
                                     AddisTime.format(approval.createdAt!),
-                                    style: Theme.of(context).textTheme.bodySmall,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall,
                                   ),
                                 const SizedBox(height: 8),
                                 Wrap(
@@ -719,13 +786,19 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                                   runSpacing: 8,
                                   children: [
                                     ElevatedButton(
-                                      onPressed: _busy.contains('approve-${approval.id}')
+                                      onPressed:
+                                          _busy.contains(
+                                            'approve-${approval.id}',
+                                          )
                                           ? null
                                           : () => _approve(approval),
                                       child: Text(context.l10n.confirm),
                                     ),
                                     OutlinedButton(
-                                      onPressed: _busy.contains('reject-approval-${approval.id}')
+                                      onPressed:
+                                          _busy.contains(
+                                            'reject-approval-${approval.id}',
+                                          )
                                           ? null
                                           : () => _rejectApproval(approval),
                                       child: Text(context.l10n.reject),
@@ -756,7 +829,10 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(context.l10n.memberQueue, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.l10n.memberQueue,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           queue.when(
             data: (items) => items.isEmpty
@@ -775,8 +851,15 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(member.fullName, style: Theme.of(context).textTheme.titleMedium),
-                                Text('${context.l10n.memberNoLabel}: ${member.memberNo}'),
+                                Text(
+                                  member.fullName,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
+                                ),
+                                Text(
+                                  '${context.l10n.memberNoLabel}: ${member.memberNo}',
+                                ),
                                 if (member.phone != null) Text(member.phone!),
                                 if (member.town != null) Text(member.town!),
                                 const SizedBox(height: 8),
@@ -790,15 +873,23 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                                       label: Text(context.l10n.viewPhoto),
                                     ),
                                     ElevatedButton(
-                                      onPressed: _busy.contains('review-${member.id}')
+                                      onPressed:
+                                          _busy.contains('review-${member.id}')
                                           ? null
-                                          : () => _reviewMember(member, 'verified'),
+                                          : () => _reviewMember(
+                                              member,
+                                              'verified',
+                                            ),
                                       child: Text(context.l10n.verifyMember),
                                     ),
                                     OutlinedButton(
-                                      onPressed: _busy.contains('review-${member.id}')
+                                      onPressed:
+                                          _busy.contains('review-${member.id}')
                                           ? null
-                                          : () => _reviewMember(member, 'rejected'),
+                                          : () => _reviewMember(
+                                              member,
+                                              'rejected',
+                                            ),
                                       child: Text(context.l10n.rejectMember),
                                     ),
                                   ],
@@ -830,18 +921,29 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
           Card(
             color: AppColors.tint,
             child: ListTile(
-              leading: const Icon(Icons.visibility_outlined, color: AppColors.navy),
+              leading: const Icon(
+                Icons.visibility_outlined,
+                color: AppColors.navy,
+              ),
               title: Text(context.l10n.readOnlyNotice),
             ),
           ),
           const SizedBox(height: 16),
-          Text(context.l10n.balanceCheck, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.l10n.balanceCheck,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
-          ref.watch(balanceCheckProvider).when(
+          ref
+              .watch(balanceCheckProvider)
+              .when(
                 data: (checks) => checks.isEmpty
                     ? Card(
                         child: ListTile(
-                          leading: const Icon(Icons.check_circle, color: AppColors.success),
+                          leading: const Icon(
+                            Icons.check_circle,
+                            color: AppColors.success,
+                          ),
                           title: Text(context.l10n.allChecksPass),
                         ),
                       )
@@ -862,7 +964,10 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                 error: (error, _) => AppErrorView(error: error),
               ),
           const SizedBox(height: 16),
-          Text(context.l10n.auditLog, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            context.l10n.auditLog,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 8),
           audit.when(
             data: (items) => items.isEmpty
@@ -881,7 +986,8 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                             subtitle: Text(
                               [
                                 if (entry.actor != null) entry.actor!,
-                                if (entry.createdAt != null) AddisTime.format(entry.createdAt!),
+                                if (entry.createdAt != null)
+                                  AddisTime.format(entry.createdAt!),
                               ].join(' · '),
                             ),
                           ),
@@ -975,9 +1081,13 @@ class _FieldsDialogState extends State<_FieldsDialog> {
                     controller: _controllers[field.key],
                     keyboardType: field.keyboardType,
                     maxLines: field.maxLines,
-                    decoration: InputDecoration(labelText: field.label, hintText: field.hint),
-                    validator: (value) =>
-                        (value ?? '').trim().isEmpty ? context.l10n.requiredField : null,
+                    decoration: InputDecoration(
+                      labelText: field.label,
+                      hintText: field.hint,
+                    ),
+                    validator: (value) => (value ?? '').trim().isEmpty
+                        ? context.l10n.requiredField
+                        : null,
                   ),
                 ),
             ],
@@ -993,7 +1103,8 @@ class _FieldsDialogState extends State<_FieldsDialog> {
           onPressed: () {
             if (!(_formKey.currentState?.validate() ?? false)) return;
             Navigator.of(context).pop({
-              for (final entry in _controllers.entries) entry.key: entry.value.text.trim(),
+              for (final entry in _controllers.entries)
+                entry.key: entry.value.text.trim(),
             });
           },
           child: Text(context.l10n.continueLabel),

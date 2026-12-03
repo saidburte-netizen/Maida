@@ -6,7 +6,8 @@ import '../domain/auth_repository.dart';
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository({AppUser? user}) : _user = user;
 
-  final StreamController<AppUser?> _controller = StreamController<AppUser?>.broadcast();
+  final StreamController<AppUser?> _controller =
+      StreamController<AppUser?>.broadcast();
   AppUser? _user;
   Object? sendOtpError;
   Object? verifyOtpError;

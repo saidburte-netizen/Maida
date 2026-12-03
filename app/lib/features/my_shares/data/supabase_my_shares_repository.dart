@@ -20,10 +20,10 @@ class SupabaseMySharesRepository implements MySharesRepository {
     required int shares,
     required String idempotencyKey,
   }) async {
-    final response = await _client.rpc('request_share_purchase', params: {
-      'p_shares': shares,
-      'p_idempotency_key': idempotencyKey,
-    });
+    final response = await _client.rpc(
+      'request_share_purchase',
+      params: {'p_shares': shares, 'p_idempotency_key': idempotencyKey},
+    );
     return SharePurchaseRequest.fromJson(_asMap(response));
   }
 
@@ -38,10 +38,10 @@ class SupabaseMySharesRepository implements MySharesRepository {
     required int limit,
     String? beforeId,
   }) async {
-    final response = await _client.rpc('list_my_transactions', params: {
-      'p_limit': limit,
-      'p_before_id': beforeId,
-    });
+    final response = await _client.rpc(
+      'list_my_transactions',
+      params: {'p_limit': limit, 'p_before_id': beforeId},
+    );
     return _asList(response).map(MemberTransaction.fromJson).toList();
   }
 
@@ -53,7 +53,10 @@ class SupabaseMySharesRepository implements MySharesRepository {
 
   static List<Map<String, dynamic>> _asList(Object? value) {
     if (value is List) {
-      return value.whereType<Map>().map((e) => e.cast<String, dynamic>()).toList();
+      return value
+          .whereType<Map>()
+          .map((e) => e.cast<String, dynamic>())
+          .toList();
     }
     return const [];
   }

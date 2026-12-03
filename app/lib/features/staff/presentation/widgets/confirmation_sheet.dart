@@ -20,11 +20,7 @@ Future<bool> showConfirmationSheet(
 }
 
 class ConfirmationSheet extends StatelessWidget {
-  const ConfirmationSheet({
-    required this.title,
-    required this.rows,
-    super.key,
-  });
+  const ConfirmationSheet({required this.title, required this.rows, super.key});
 
   final String title;
   final List<ConfirmationRow> rows;
@@ -42,7 +38,9 @@ class ConfirmationSheet extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               context.l10n.exactNumbers,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
             ),
             const SizedBox(height: 16),
             Card(
@@ -59,9 +57,8 @@ class ConfirmationSheet extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 row.label,
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                      color: AppColors.slate,
-                                    ),
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(color: AppColors.slate),
                               ),
                             ),
                             const SizedBox(width: 12),
@@ -69,9 +66,8 @@ class ConfirmationSheet extends StatelessWidget {
                               child: Text(
                                 row.value,
                                 textAlign: TextAlign.end,
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                      fontWeight: FontWeight.w700,
-                                    ),
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(fontWeight: FontWeight.w700),
                               ),
                             ),
                           ],

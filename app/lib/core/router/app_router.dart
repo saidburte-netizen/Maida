@@ -46,17 +46,30 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/splash', builder: (_, __) => const SplashScreen()),
-      GoRoute(path: '/language', builder: (_, __) => const LanguagePickerScreen()),
-      GoRoute(path: '/onboarding', builder: (_, __) => const OnboardingScreen()),
+      GoRoute(
+        path: '/language',
+        builder: (_, __) => const LanguagePickerScreen(),
+      ),
+      GoRoute(
+        path: '/onboarding',
+        builder: (_, __) => const OnboardingScreen(),
+      ),
       GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
-      GoRoute(path: '/register', builder: (_, __) => const RegistrationScreen()),
-      GoRoute(path: '/under-review', builder: (_, __) => const UnderReviewScreen()),
-      GoRoute(path: '/account-status', builder: (_, __) => const AccountStatusScreen()),
+      GoRoute(
+        path: '/register',
+        builder: (_, __) => const RegistrationScreen(),
+      ),
+      GoRoute(
+        path: '/under-review',
+        builder: (_, __) => const UnderReviewScreen(),
+      ),
+      GoRoute(
+        path: '/account-status',
+        builder: (_, __) => const AccountStatusScreen(),
+      ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => MemberShell(
-          navigationShell: navigationShell,
-          showStaff: isStaff,
-        ),
+        builder: (context, state, navigationShell) =>
+            MemberShell(navigationShell: navigationShell, showStaff: isStaff),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -65,7 +78,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/my-shares', builder: (_, __) => const MySharesScreen()),
+              GoRoute(
+                path: '/my-shares',
+                builder: (_, __) => const MySharesScreen(),
+              ),
               GoRoute(
                 path: 'request',
                 builder: (_, __) => const RequestPurchaseScreen(),
@@ -74,7 +90,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
+              GoRoute(
+                path: '/settings',
+                builder: (_, __) => const SettingsScreen(),
+              ),
             ],
           ),
           StatefulShellBranch(
@@ -116,7 +135,8 @@ String? resolveRedirect({
     return login;
   }
 
-  if (!languageChosen && location != language && location != splash) return language;
+  if (!languageChosen && location != language && location != splash)
+    return language;
   if (profileLoading && profile == null) return null;
   final current = profile;
   if (current == null) return null;

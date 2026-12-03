@@ -31,26 +31,27 @@ Future<void> main() async {
   ErrorWidget.builder = (details) => _FatalErrorApp(details: details);
 
   await Hive.initFlutter();
-  await Supabase.initialize(url: config.supabaseUrl, anonKey: config.supabaseAnonKey);
+  await Supabase.initialize(
+    url: config.supabaseUrl,
+    anonKey: config.supabaseAnonKey,
+  );
 
   final app = const ProviderScope(child: MaidaApp());
   Future<void> runAppInZone() async {
     runZonedGuarded(
       () => runApp(app),
-      (error, stack) => unawaited(reporter.report(error, stack, context: 'zone')),
+      (error, stack) =>
+          unawaited(reporter.report(error, stack, context: 'zone')),
     );
   }
 
   if (config.sentryEnabled) {
-    await SentryFlutter.init(
-      (options) {
-        options
-          ..dsn = config.sentryDsn
-          ..environment = config.appEnv
-          ..tracesSampleRate = 0.1;
-      },
-      appRunner: runAppInZone,
-    );
+    await SentryFlutter.init((options) {
+      options
+        ..dsn = config.sentryDsn
+        ..environment = config.appEnv
+        ..tracesSampleRate = 0.1;
+    }, appRunner: runAppInZone);
   } else {
     await runAppInZone();
   }
@@ -73,9 +74,7 @@ class _FatalErrorApp extends StatelessWidget {
       ],
       supportedLocales: supportedAppLocales,
       home: const Scaffold(
-        body: SafeArea(
-          child: AppErrorView(error: UnknownFailure()),
-        ),
+        body: SafeArea(child: AppErrorView(error: UnknownFailure())),
       ),
     );
   }

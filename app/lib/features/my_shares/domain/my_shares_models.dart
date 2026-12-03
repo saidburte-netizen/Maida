@@ -1,4 +1,11 @@
-enum PurchaseRequestStatus { pending, confirmed, rejected, cancelled, expired, unknown }
+enum PurchaseRequestStatus {
+  pending,
+  confirmed,
+  rejected,
+  cancelled,
+  expired,
+  unknown,
+}
 
 class MemberHolding {
   const MemberHolding({required this.shares});

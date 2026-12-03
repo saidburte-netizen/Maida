@@ -7,7 +7,7 @@ import 'failure_mapper.dart';
 
 class ErrorReporter {
   ErrorReporter({required this.sentryEnabled, Logger? logger})
-      : _logger = logger ?? Logger();
+    : _logger = logger ?? Logger();
 
   final bool sentryEnabled;
   final Logger _logger;
@@ -24,7 +24,11 @@ class ErrorReporter {
   }
 
   Future<void> reportFlutterError(FlutterErrorDetails details) {
-    return report(details.exception, details.stack ?? StackTrace.current, context: 'flutter');
+    return report(
+      details.exception,
+      details.stack ?? StackTrace.current,
+      context: 'flutter',
+    );
   }
 
   void reportFailure(AppFailure failure, StackTrace stack) {

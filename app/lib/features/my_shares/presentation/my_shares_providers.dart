@@ -14,19 +14,22 @@ final holdingsProvider = FutureProvider.autoDispose<MemberHolding>((ref) {
   return ref.watch(mySharesRepositoryProvider).getHoldings();
 });
 
-final myRequestsProvider = FutureProvider.autoDispose<List<SharePurchaseRequest>>((ref) {
-  return ref.watch(mySharesRepositoryProvider).listRequests();
-});
+final myRequestsProvider =
+    FutureProvider.autoDispose<List<SharePurchaseRequest>>((ref) {
+      return ref.watch(mySharesRepositoryProvider).listRequests();
+    });
 
-final myTransactionsProvider =
-    FutureProvider.autoDispose.family<List<MemberTransaction>, int>((ref, limit) {
-  return ref.watch(mySharesRepositoryProvider).listTransactions(limit: limit);
-});
+final myTransactionsProvider = FutureProvider.autoDispose
+    .family<List<MemberTransaction>, int>((ref, limit) {
+      return ref
+          .watch(mySharesRepositoryProvider)
+          .listTransactions(limit: limit);
+    });
 
 final purchaseRequestControllerProvider =
     AutoDisposeAsyncNotifierProvider<PurchaseRequestController, void>(
-  PurchaseRequestController.new,
-);
+      PurchaseRequestController.new,
+    );
 
 class PurchaseRequestController extends AutoDisposeAsyncNotifier<void> {
   String _idempotencyKey = Idempotency.next();
@@ -37,10 +40,9 @@ class PurchaseRequestController extends AutoDisposeAsyncNotifier<void> {
   Future<bool> submit(int shares) async {
     state = const AsyncLoading();
     try {
-      await ref.read(mySharesRepositoryProvider).requestPurchase(
-            shares: shares,
-            idempotencyKey: _idempotencyKey,
-          );
+      await ref
+          .read(mySharesRepositoryProvider)
+          .requestPurchase(shares: shares, idempotencyKey: _idempotencyKey);
       ref.invalidate(myRequestsProvider);
       ref.invalidate(holdingsProvider);
       state = const AsyncData(null);
