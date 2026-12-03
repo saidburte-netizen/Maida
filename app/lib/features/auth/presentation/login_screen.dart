@@ -5,13 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/errors/app_failure.dart';
-import '../../../core/errors/failure_l10n.dart';
-import '../../../core/errors/failure_mapper.dart';
-import '../../../core/l10n/l10n.dart';
-import '../../../core/l10n/validation_l10n.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/validators.dart';
+import 'package:maida_sacco/core/errors/app_failure.dart';
+import 'package:maida_sacco/core/errors/failure_l10n.dart';
+import 'package:maida_sacco/core/errors/failure_mapper.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/l10n/validation_l10n.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/core/utils/validators.dart';
 import 'auth_providers.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {

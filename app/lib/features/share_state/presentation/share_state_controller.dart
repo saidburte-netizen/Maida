@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/cache/cache_policy.dart';
-import '../domain/share_state.dart';
+import 'package:maida_sacco/core/cache/cache_policy.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'share_state_providers.dart';
 
 final shareStateControllerProvider =

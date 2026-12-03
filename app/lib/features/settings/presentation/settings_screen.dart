@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/l10n/l10n.dart';
-import '../../../core/l10n/supported_locales.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/addis_time.dart';
-import '../../auth/domain/member_profile.dart';
-import '../../auth/presentation/auth_providers.dart';
-import '../../share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/l10n/supported_locales.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/core/utils/addis_time.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
+import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
 import 'settings_controller.dart';
 
 Future<void> showLanguageDialog(BuildContext context, WidgetRef ref) async {
@@ -20,13 +20,20 @@ Future<void> showLanguageDialog(BuildContext context, WidgetRef ref) async {
     builder: (context) => SimpleDialog(
       title: Text(context.l10n.languageTitle),
       children: [
-        for (final locale in supportedAppLocales)
-          RadioListTile<String>(
-            value: locale.languageCode,
-            groupValue: current,
-            title: Text(localeName(locale)),
-            onChanged: (value) => Navigator.of(context).pop(value),
+        RadioGroup<String>(
+          groupValue: current,
+          onChanged: (value) => Navigator.of(context).pop(value),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final locale in supportedAppLocales)
+                RadioListTile<String>(
+                  value: locale.languageCode,
+                  title: Text(localeName(locale)),
+                ),
+            ],
           ),
+        ),
       ],
     ),
   );

@@ -1,7 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/app_user.dart';
-import '../domain/auth_repository.dart';
+import 'package:maida_sacco/features/auth/domain/app_user.dart';
+import 'package:maida_sacco/features/auth/domain/auth_repository.dart';
 
 class SupabaseAuthRepository implements AuthRepository {
   SupabaseAuthRepository(this._client);

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/l10n/l10n.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../settings/presentation/settings_controller.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});

@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/supabase_provider.dart';
-import '../../../core/utils/idempotency.dart';
-import '../data/supabase_my_shares_repository.dart';
-import '../domain/my_shares_models.dart';
-import '../domain/my_shares_repository.dart';
+import 'package:maida_sacco/core/network/supabase_provider.dart';
+import 'package:maida_sacco/core/utils/idempotency.dart';
+import 'package:maida_sacco/features/my_shares/data/supabase_my_shares_repository.dart';
+import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
+import 'package:maida_sacco/features/my_shares/domain/my_shares_repository.dart';
 
 final mySharesRepositoryProvider = Provider<MySharesRepository>((ref) {
   return SupabaseMySharesRepository(ref.watch(supabaseClientProvider));

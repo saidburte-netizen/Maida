@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -24,7 +25,7 @@ Future<void> main() async {
     reporter.reportFlutterError(details);
     FlutterError.presentError(details);
   };
-  PlatformDispatcher.instance.onError = (error, stack) {
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
     unawaited(reporter.report(error, stack, context: 'platform'));
     return true;
   };
@@ -36,7 +37,7 @@ Future<void> main() async {
     anonKey: config.supabaseAnonKey,
   );
 
-  final app = const ProviderScope(child: MaidaApp());
+  const app = ProviderScope(child: MaidaApp());
   Future<void> runAppInZone() async {
     runZonedGuarded(
       () => runApp(app),

@@ -2,22 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/domain/member_profile.dart';
-import '../../features/auth/presentation/auth_providers.dart';
-import '../../features/auth/presentation/login_screen.dart';
-import '../../features/my_shares/presentation/my_shares_screen.dart';
-import '../../features/my_shares/presentation/request_purchase_screen.dart';
-import '../../features/onboarding/presentation/language_picker_screen.dart';
-import '../../features/onboarding/presentation/onboarding_screen.dart';
-import '../../features/onboarding/presentation/splash_screen.dart';
-import '../../features/registration/presentation/account_status_screen.dart';
-import '../../features/registration/presentation/registration_screen.dart';
-import '../../features/registration/presentation/under_review_screen.dart';
-import '../../features/settings/presentation/settings_controller.dart';
-import '../../features/settings/presentation/settings_screen.dart';
-import '../../features/share_state/presentation/home_screen.dart';
-import '../../features/staff/presentation/staff_screen.dart';
-import '../l10n/l10n.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
+import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/auth/presentation/login_screen.dart';
+import 'package:maida_sacco/features/my_shares/presentation/my_shares_screen.dart';
+import 'package:maida_sacco/features/my_shares/presentation/request_purchase_screen.dart';
+import 'package:maida_sacco/features/onboarding/presentation/language_picker_screen.dart';
+import 'package:maida_sacco/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart';
+import 'package:maida_sacco/features/registration/presentation/account_status_screen.dart';
+import 'package:maida_sacco/features/registration/presentation/registration_screen.dart';
+import 'package:maida_sacco/features/registration/presentation/under_review_screen.dart';
+import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
+import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
+import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final settings = ref.watch(settingsControllerProvider).valueOrNull;

@@ -7,6 +7,8 @@ import 'package:hive_ce/hive.dart';
 class CacheManager {
   CacheManager({String prefix = 'maida_cache_'}) : _prefix = prefix;
 
+  static const _registryBoxName = 'maida_cache_registry';
+
   final String _prefix;
   Box<dynamic>? _box;
   String? _userId;
@@ -18,7 +20,13 @@ class CacheManager {
     if (_userId == userId && _box != null && _box!.isOpen) return;
     await _closeCurrent();
     _userId = userId;
-    _box = await Hive.openBox<dynamic>('$_prefix$userId');
+    final boxName = '$_prefix$userId';
+    _box = await Hive.openBox<dynamic>(boxName);
+    final registry = await Hive.openBox<String>(_registryBoxName);
+    final names = registry.get('names', defaultValue: <String>[])!.cast<String>();
+    if (!names.contains(boxName)) {
+      await registry.put('names', [...names, boxName]);
+    }
   }
 
   Future<void> _closeCurrent() async {
@@ -63,11 +71,20 @@ class CacheManager {
   /// Clears and deletes every user cache box on this device. Call on logout.
   Future<void> wipeAllForLogout() async {
     await _closeCurrent();
-    final boxes = Hive.boxes.toList(growable: false);
-    for (final box in boxes) {
-      if (!box.name.startsWith(_prefix)) continue;
-      await box.clear();
-      await box.deleteFromDisk();
+    final registry = await Hive.openBox<String>(_registryBoxName);
+    final names = registry.get('names', defaultValue: <String>[])!.cast<String>();
+    for (final name in names) {
+      if (Hive.isBoxOpen(name)) {
+        final box = Hive.box<dynamic>(name);
+        await box.clear();
+        await box.deleteFromDisk();
+      } else {
+        final box = await Hive.openBox<dynamic>(name);
+        await box.clear();
+        await box.deleteFromDisk();
+      }
     }
+    await registry.clear();
+    await registry.deleteFromDisk();
   }
 }

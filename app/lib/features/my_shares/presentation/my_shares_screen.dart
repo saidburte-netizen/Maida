@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/l10n/l10n.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/addis_time.dart';
-import '../../../core/utils/money.dart';
-import '../../../core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/core/utils/addis_time.dart';
+import 'package:maida_sacco/core/utils/money.dart';
+import 'package:maida_sacco/core/widgets/app_error_view.dart';
 import 'my_shares_providers.dart';
 
 class MySharesScreen extends ConsumerStatefulWidget {

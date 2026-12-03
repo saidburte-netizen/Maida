@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import '../../auth/domain/member_profile.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'registration_input.dart';
 
 abstract class RegistrationRepository {

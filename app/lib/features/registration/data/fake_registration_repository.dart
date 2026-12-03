@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import '../../auth/domain/member_profile.dart';
-import '../domain/registration_input.dart';
-import '../domain/registration_repository.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
+import 'package:maida_sacco/features/registration/domain/registration_input.dart';
+import 'package:maida_sacco/features/registration/domain/registration_repository.dart';
 
 class FakeRegistrationRepository implements RegistrationRepository {
   RegistrationInput? lastInput;

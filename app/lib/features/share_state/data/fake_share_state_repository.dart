@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import '../domain/share_state.dart';
-import '../domain/share_state_repository.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 
 class FakeShareStateRepository implements ShareStateRepository {
   FakeShareStateRepository({required this.state, List<ShareState>? history})
@@ -15,7 +15,11 @@ class FakeShareStateRepository implements ShareStateRepository {
 
   @override
   Future<ShareState> getShareState() async {
-    if (error != null) throw error!;
+    if (error != null) {
+      final e = error!;
+      if (e is Exception || e is Error) throw e;
+      throw Exception(e);
+    }
     return state;
   }
 
@@ -24,7 +28,11 @@ class FakeShareStateRepository implements ShareStateRepository {
     required int limit,
     int? beforeVersion,
   }) async {
-    if (error != null) throw error!;
+    if (error != null) {
+      final e = error!;
+      if (e is Exception || e is Error) throw e;
+      throw Exception(e);
+    }
     return history.take(limit).toList();
   }
 

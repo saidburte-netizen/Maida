@@ -2,10 +2,10 @@ import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/errors/app_failure.dart';
-import '../../auth/domain/member_profile.dart';
-import '../domain/registration_input.dart';
-import '../domain/registration_repository.dart';
+import 'package:maida_sacco/core/errors/app_failure.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
+import 'package:maida_sacco/features/registration/domain/registration_input.dart';
+import 'package:maida_sacco/features/registration/domain/registration_repository.dart';
 
 class SupabaseRegistrationRepository implements RegistrationRepository {
   SupabaseRegistrationRepository(this._client);
@@ -39,7 +39,7 @@ class SupabaseRegistrationRepository implements RegistrationRepository {
     required RegistrationInput input,
     required String idPhotoPath,
   }) async {
-    final response = await _client.rpc(
+    final response = await _client.rpc<dynamic>(
       'complete_registration',
       params: {
         'p_full_name': input.fullName,

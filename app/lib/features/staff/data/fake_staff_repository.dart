@@ -1,5 +1,5 @@
-import '../domain/staff_models.dart';
-import '../domain/staff_repository.dart';
+import 'package:maida_sacco/features/staff/domain/staff_models.dart';
+import 'package:maida_sacco/features/staff/domain/staff_repository.dart';
 
 class FakeStaffRepository implements StaffRepository {
   List<PendingPurchaseRequest> pending = <PendingPurchaseRequest>[];
@@ -35,7 +35,11 @@ class FakeStaffRepository implements StaffRepository {
   }) async {
     confirmCalls++;
     idempotencyKeys.add(idempotencyKey);
-    if (error != null) throw error!;
+    if (error != null) {
+      final e = error!;
+      if (e is Exception || e is Error) throw e;
+      throw Exception(e);
+    }
   }
 
   @override

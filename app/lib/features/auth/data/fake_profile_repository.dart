@@ -1,5 +1,5 @@
-import '../domain/member_profile.dart';
-import '../domain/profile_repository.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
+import 'package:maida_sacco/features/auth/domain/profile_repository.dart';
 
 class FakeProfileRepository implements ProfileRepository {
   FakeProfileRepository({this.profile});

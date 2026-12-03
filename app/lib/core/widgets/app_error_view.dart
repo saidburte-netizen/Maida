@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../errors/app_failure.dart';
-import '../errors/failure_l10n.dart';
-import '../l10n/l10n.dart';
+import 'package:maida_sacco/core/errors/app_failure.dart';
+import 'package:maida_sacco/core/errors/failure_l10n.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
 
 class AppErrorView extends StatelessWidget {
   const AppErrorView({required this.error, this.onRetry, super.key});

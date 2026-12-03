@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/l10n.dart';
-import '../../../../core/theme/app_colors.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
 
 typedef ConfirmationRow = ({String label, String value});
 

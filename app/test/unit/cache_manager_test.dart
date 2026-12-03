@@ -13,9 +13,7 @@ void main() {
   });
 
   tearDown(() async {
-    for (final box in Hive.boxes.toList(growable: false)) {
-      await box.deleteFromDisk();
-    }
+    await Hive.close();
     await directory.delete(recursive: true);
   });
 

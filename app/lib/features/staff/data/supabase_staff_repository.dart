@@ -1,8 +1,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/errors/app_failure.dart';
-import '../domain/staff_models.dart';
-import '../domain/staff_repository.dart';
+import 'package:maida_sacco/core/errors/app_failure.dart';
+import 'package:maida_sacco/features/staff/domain/staff_models.dart';
+import 'package:maida_sacco/features/staff/domain/staff_repository.dart';
 
 class SupabaseStaffRepository implements StaffRepository {
   SupabaseStaffRepository(this._client);
@@ -12,7 +12,7 @@ class SupabaseStaffRepository implements StaffRepository {
   @override
   Future<List<PendingPurchaseRequest>> listPendingRequests() async {
     return _list(
-      await _client.rpc('list_pending_requests'),
+      await _client.rpc<dynamic>('list_pending_requests'),
       PendingPurchaseRequest.fromJson,
     );
   }
@@ -24,7 +24,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required String paymentRef,
     required String idempotencyKey,
   }) async {
-    await _client.rpc(
+    await _client.rpc<dynamic>(
       'confirm_share_purchase',
       params: {
         'p_request_id': requestId,
@@ -40,7 +40,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required String requestId,
     required String reason,
   }) async {
-    await _client.rpc(
+    await _client.rpc<dynamic>(
       'reject_share_request',
       params: {'p_request_id': requestId, 'p_reason': reason},
     );
@@ -54,7 +54,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required String memo,
     required String idempotencyKey,
   }) async {
-    await _client.rpc(
+    await _client.rpc<dynamic>(
       'post_cash_entry',
       params: {
         'p_category': category,
@@ -72,7 +72,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required int shares,
     required String idempotencyKey,
   }) async {
-    await _client.rpc(
+    await _client.rpc<dynamic>(
       'redeem_shares',
       params: {
         'p_member_id': memberId,
@@ -84,12 +84,12 @@ class SupabaseStaffRepository implements StaffRepository {
 
   @override
   Future<List<StaffApproval>> listApprovals() async {
-    return _list(await _client.rpc('list_approvals'), StaffApproval.fromJson);
+    return _list(await _client.rpc<dynamic>('list_approvals'), StaffApproval.fromJson);
   }
 
   @override
   Future<void> approvePending(String approvalId) async {
-    await _client.rpc('approve_pending', params: {'p_approval_id': approvalId});
+    await _client.rpc<dynamic>('approve_pending', params: {'p_approval_id': approvalId});
   }
 
   @override
@@ -97,7 +97,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required String approvalId,
     required String reason,
   }) async {
-    await _client.rpc(
+    await _client.rpc<dynamic>(
       'reject_pending',
       params: {'p_approval_id': approvalId, 'p_reason': reason},
     );
@@ -108,7 +108,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required String newPrice,
     required String reason,
   }) async {
-    await _client.rpc(
+    await _client.rpc<dynamic>(
       'set_offer_price',
       params: {'p_new_price': newPrice, 'p_reason': reason},
     );
@@ -119,7 +119,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required int additional,
     required String reason,
   }) async {
-    await _client.rpc(
+    await _client.rpc<dynamic>(
       'increase_authorized_shares',
       params: {'p_additional': additional, 'p_reason': reason},
     );
@@ -131,7 +131,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required String decision,
     required String note,
   }) async {
-    await _client.rpc(
+    await _client.rpc<dynamic>(
       'review_member',
       params: {'p_member_id': memberId, 'p_decision': decision, 'p_note': note},
     );
@@ -140,7 +140,7 @@ class SupabaseStaffRepository implements StaffRepository {
   @override
   Future<List<MemberQueueItem>> listMemberQueue() async {
     return _list(
-      await _client.rpc('list_member_queue'),
+      await _client.rpc<dynamic>('list_member_queue'),
       MemberQueueItem.fromJson,
     );
   }
@@ -148,7 +148,7 @@ class SupabaseStaffRepository implements StaffRepository {
   @override
   Future<List<BalanceCheckFailure>> checkBalances() async {
     return _list(
-      await _client.rpc('check_balances'),
+      await _client.rpc<dynamic>('check_balances'),
       BalanceCheckFailure.fromJson,
     );
   }
@@ -158,7 +158,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required int limit,
     String? beforeId,
   }) async {
-    final response = await _client.rpc(
+    final response = await _client.rpc<dynamic>(
       'list_audit_log',
       params: {'p_limit': limit, 'p_before_id': beforeId},
     );
@@ -181,7 +181,7 @@ class SupabaseStaffRepository implements StaffRepository {
           .map((item) => parse(item.cast<String, dynamic>()))
           .toList();
     }
-    if (value is Map) {
+    if (value is Map<dynamic, dynamic>) {
       return [parse(value.cast<String, dynamic>())];
     }
     throw const ServerFailure();

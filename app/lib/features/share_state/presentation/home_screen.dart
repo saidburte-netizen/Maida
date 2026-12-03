@@ -2,17 +2,17 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/l10n/l10n.dart';
-import '../../../core/network/connectivity_provider.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/addis_time.dart';
-import '../../../core/utils/money.dart';
-import '../../../core/widgets/app_error_view.dart';
-import '../../../core/widgets/offline_banner.dart';
-import '../../auth/domain/member_profile.dart';
-import '../../auth/presentation/auth_providers.dart';
-import '../../my_shares/domain/my_shares_models.dart';
-import '../../my_shares/presentation/my_shares_providers.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/network/connectivity_provider.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/core/utils/addis_time.dart';
+import 'package:maida_sacco/core/utils/money.dart';
+import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/widgets/offline_banner.dart';
+import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state.dart';
+import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'share_state_controller.dart';
 import 'share_state_providers.dart';
 import 'widgets/share_value_hero_card.dart';
@@ -50,8 +50,9 @@ class HomeScreen extends ConsumerWidget {
                     await ref
                         .read(shareStateControllerProvider.notifier)
                         .refresh();
-                    ref.invalidate(shareHistoryProvider);
-                    ref.invalidate(holdingsProvider);
+                    ref
+                      ..invalidate(shareHistoryProvider)
+                      ..invalidate(holdingsProvider);
                   },
                   child: ListView(
                     padding: const EdgeInsets.all(16),
@@ -288,7 +289,7 @@ class _HistoryChart extends StatelessWidget {
       LineChartData(
         minY: (minY * 0.95).floorToDouble(),
         maxY: (maxY * 1.05).ceilToDouble(),
-        gridData: const FlGridData(show: true, drawVerticalLine: false),
+        gridData: const FlGridData(drawVerticalLine: false),
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
           topTitles: const AxisTitles(

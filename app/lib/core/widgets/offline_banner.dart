@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../l10n/l10n.dart';
-import '../network/connectivity_provider.dart';
-import '../theme/app_colors.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/network/connectivity_provider.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
 
 class OfflineBanner extends ConsumerWidget {
   const OfflineBanner({super.key});

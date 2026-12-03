@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/l10n.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/utils/addis_time.dart';
-import '../../../../core/utils/money.dart';
-import '../../domain/share_state.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/core/utils/addis_time.dart';
+import 'package:maida_sacco/core/utils/money.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 
 class ShareValueHeroCard extends StatelessWidget {
   const ShareValueHeroCard({

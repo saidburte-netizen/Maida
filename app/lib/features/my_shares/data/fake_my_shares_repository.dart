@@ -1,5 +1,5 @@
-import '../domain/my_shares_models.dart';
-import '../domain/my_shares_repository.dart';
+import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
+import 'package:maida_sacco/features/my_shares/domain/my_shares_repository.dart';
 
 class FakeMySharesRepository implements MySharesRepository {
   int holdings = 10;

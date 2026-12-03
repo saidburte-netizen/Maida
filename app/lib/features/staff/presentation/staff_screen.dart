@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/errors/failure_l10n.dart';
-import '../../../core/errors/failure_mapper.dart';
-import '../../../core/l10n/l10n.dart';
-import '../../../core/theme/app_colors.dart';
-import '../../../core/utils/addis_time.dart';
-import '../../../core/utils/idempotency.dart';
-import '../../../core/utils/money.dart';
-import '../../../core/widgets/app_error_view.dart';
-import '../../auth/domain/member_profile.dart';
-import '../../auth/presentation/auth_providers.dart';
-import '../../my_shares/presentation/my_shares_providers.dart';
-import '../../share_state/presentation/share_state_controller.dart';
-import '../../share_state/presentation/share_state_providers.dart';
-import '../domain/staff_models.dart';
+import 'package:maida_sacco/core/errors/failure_l10n.dart';
+import 'package:maida_sacco/core/errors/failure_mapper.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/core/utils/addis_time.dart';
+import 'package:maida_sacco/core/utils/idempotency.dart';
+import 'package:maida_sacco/core/utils/money.dart';
+import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/staff/domain/staff_models.dart';
 import 'staff_providers.dart';
 import 'widgets/confirmation_sheet.dart';
 
@@ -45,11 +44,12 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     try {
       await action();
       refresh?.call();
-      ref.invalidate(shareStateControllerProvider);
-      ref.invalidate(shareHistoryProvider);
-      ref.invalidate(holdingsProvider);
-      ref.invalidate(balanceCheckProvider);
-      ref.invalidate(auditLogProvider);
+      ref
+        ..invalidate(shareStateControllerProvider)
+        ..invalidate(shareHistoryProvider)
+        ..invalidate(holdingsProvider)
+        ..invalidate(balanceCheckProvider)
+        ..invalidate(auditLogProvider);
       _showMessage(success);
     } catch (error) {
       if (mounted)

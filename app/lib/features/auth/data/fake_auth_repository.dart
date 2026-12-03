@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import '../domain/app_user.dart';
-import '../domain/auth_repository.dart';
+import 'package:maida_sacco/features/auth/domain/app_user.dart';
+import 'package:maida_sacco/features/auth/domain/auth_repository.dart';
 
 class FakeAuthRepository implements AuthRepository {
   FakeAuthRepository({AppUser? user}) : _user = user;

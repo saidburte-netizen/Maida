@@ -1,8 +1,8 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/errors/app_failure.dart';
-import '../domain/my_shares_models.dart';
-import '../domain/my_shares_repository.dart';
+import 'package:maida_sacco/core/errors/app_failure.dart';
+import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
+import 'package:maida_sacco/features/my_shares/domain/my_shares_repository.dart';
 
 class SupabaseMySharesRepository implements MySharesRepository {
   SupabaseMySharesRepository(this._client);
@@ -11,7 +11,7 @@ class SupabaseMySharesRepository implements MySharesRepository {
 
   @override
   Future<MemberHolding> getHoldings() async {
-    final response = await _client.rpc('get_my_holdings');
+    final response = await _client.rpc<dynamic>('get_my_holdings');
     return MemberHolding.fromJson(_asMap(response));
   }
 
@@ -20,7 +20,7 @@ class SupabaseMySharesRepository implements MySharesRepository {
     required int shares,
     required String idempotencyKey,
   }) async {
-    final response = await _client.rpc(
+    final response = await _client.rpc<dynamic>(
       'request_share_purchase',
       params: {'p_shares': shares, 'p_idempotency_key': idempotencyKey},
     );
@@ -29,7 +29,7 @@ class SupabaseMySharesRepository implements MySharesRepository {
 
   @override
   Future<List<SharePurchaseRequest>> listRequests() async {
-    final response = await _client.rpc('list_my_requests');
+    final response = await _client.rpc<dynamic>('list_my_requests');
     return _asList(response).map(SharePurchaseRequest.fromJson).toList();
   }
 
@@ -38,7 +38,7 @@ class SupabaseMySharesRepository implements MySharesRepository {
     required int limit,
     String? beforeId,
   }) async {
-    final response = await _client.rpc(
+    final response = await _client.rpc<dynamic>(
       'list_my_transactions',
       params: {'p_limit': limit, 'p_before_id': beforeId},
     );

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/supabase_provider.dart';
-import '../data/supabase_staff_repository.dart';
-import '../domain/staff_models.dart';
-import '../domain/staff_repository.dart';
+import 'package:maida_sacco/core/network/supabase_provider.dart';
+import 'package:maida_sacco/features/staff/data/supabase_staff_repository.dart';
+import 'package:maida_sacco/features/staff/domain/staff_models.dart';
+import 'package:maida_sacco/features/staff/domain/staff_repository.dart';
 
 final staffRepositoryProvider = Provider<StaffRepository>((ref) {
   return SupabaseStaffRepository(ref.watch(supabaseClientProvider));

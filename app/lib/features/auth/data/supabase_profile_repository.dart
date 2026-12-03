@@ -1,7 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/member_profile.dart';
-import '../domain/profile_repository.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
+import 'package:maida_sacco/features/auth/domain/profile_repository.dart';
 
 class SupabaseProfileRepository implements ProfileRepository {
   SupabaseProfileRepository(this._client);
@@ -10,7 +10,7 @@ class SupabaseProfileRepository implements ProfileRepository {
 
   @override
   Future<MemberProfile?> getMyProfile() async {
-    final response = await _client.rpc('get_my_profile');
+    final response = await _client.rpc<dynamic>('get_my_profile');
     if (response == null) return null;
     if (response is Map<String, dynamic>)
       return MemberProfile.fromJson(response);

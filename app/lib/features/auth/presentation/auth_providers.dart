@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/network/supabase_provider.dart';
-import '../data/supabase_auth_repository.dart';
-import '../data/supabase_profile_repository.dart';
-import '../domain/app_user.dart';
-import '../domain/auth_repository.dart';
-import '../domain/member_profile.dart';
-import '../domain/profile_repository.dart';
+import 'package:maida_sacco/core/network/supabase_provider.dart';
+import 'package:maida_sacco/features/auth/data/supabase_auth_repository.dart';
+import 'package:maida_sacco/features/auth/data/supabase_profile_repository.dart';
+import 'package:maida_sacco/features/auth/domain/app_user.dart';
+import 'package:maida_sacco/features/auth/domain/auth_repository.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
+import 'package:maida_sacco/features/auth/domain/profile_repository.dart';
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return SupabaseAuthRepository(ref.watch(supabaseClientProvider));

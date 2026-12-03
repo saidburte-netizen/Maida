@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-import '../l10n/l10n.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'app_failure.dart';
 
 String failureMessage(BuildContext context, AppFailure failure) {

@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/cache/cache_manager.dart';
-import '../../../core/network/supabase_provider.dart';
-import '../../auth/presentation/auth_providers.dart';
-import '../data/cached_share_state_repository.dart';
-import '../data/supabase_share_state_repository.dart';
-import '../domain/share_state.dart';
+import 'package:maida_sacco/core/cache/cache_manager.dart';
+import 'package:maida_sacco/core/network/supabase_provider.dart';
+import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/share_state/data/cached_share_state_repository.dart';
+import 'package:maida_sacco/features/share_state/data/supabase_share_state_repository.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 
 final cacheManagerProvider = Provider<CacheManager>((ref) => CacheManager());
 

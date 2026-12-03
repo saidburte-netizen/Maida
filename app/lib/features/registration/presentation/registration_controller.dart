@@ -4,12 +4,12 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/errors/app_failure.dart';
-import '../../../core/errors/failure_mapper.dart';
-import '../../../core/utils/image_compressor.dart';
-import '../../../core/utils/idempotency.dart';
-import '../../auth/presentation/auth_providers.dart';
-import '../domain/registration_input.dart';
+import 'package:maida_sacco/core/errors/app_failure.dart';
+import 'package:maida_sacco/core/errors/failure_mapper.dart';
+import 'package:maida_sacco/core/utils/image_compressor.dart';
+import 'package:maida_sacco/core/utils/idempotency.dart';
+import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/registration/domain/registration_input.dart';
 import 'registration_providers.dart';
 
 enum RegistrationStep { phone, otp, profile, underReview }

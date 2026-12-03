@@ -1,6 +1,6 @@
-import '../../../core/cache/cache_manager.dart';
-import '../domain/share_state.dart';
-import '../domain/share_state_repository.dart';
+import 'package:maida_sacco/core/cache/cache_manager.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 
 class CachedShareStateRepository implements ShareStateRepository {
   CachedShareStateRepository(this._remote, this._cache);
