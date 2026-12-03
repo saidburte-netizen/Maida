@@ -22,10 +22,9 @@ class CacheManager {
     _userId = userId;
     final boxName = '$_prefix$userId';
     _box = await Hive.openBox<dynamic>(boxName);
-    final registry = await Hive.openBox<String>(_registryBoxName);
-    final names = registry
-        .get('names', defaultValue: <String>[])!
-        .cast<String>();
+    final registry = await Hive.openBox<dynamic>(_registryBoxName);
+    final raw = registry.get('names', defaultValue: <String>[]);
+    final names = (raw as List).cast<String>();
     if (!names.contains(boxName)) {
       await registry.put('names', [...names, boxName]);
     }
@@ -73,10 +72,9 @@ class CacheManager {
   /// Clears and deletes every user cache box on this device. Call on logout.
   Future<void> wipeAllForLogout() async {
     await _closeCurrent();
-    final registry = await Hive.openBox<String>(_registryBoxName);
-    final names = registry
-        .get('names', defaultValue: <String>[])!
-        .cast<String>();
+    final registry = await Hive.openBox<dynamic>(_registryBoxName);
+    final raw = registry.get('names', defaultValue: <String>[]);
+    final names = (raw as List).cast<String>();
     for (final name in names) {
       if (Hive.isBoxOpen(name)) {
         final box = Hive.box<dynamic>(name);

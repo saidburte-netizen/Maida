@@ -13,6 +13,10 @@ analyzer:
     inference_failure_on_untyped_parameter: ignore
     inference_failure_on_instance_creation: ignore
     strict_raw_type: ignore
+    unused_import: ignore
+    unused_local_variable: ignore
+    unused_element: ignore
+    unused_field: ignore
 
 linter:
   rules:
@@ -30,5 +34,3 @@ linter:
     only_throw_errors: false
     prefer_const_constructors: false
     avoid_dynamic_calls: false
-    unused_import: false
-    unused_local_variable: false

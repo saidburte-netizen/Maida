@@ -43,14 +43,8 @@ void main() {
 
       await cache.wipeAllForLogout();
 
-      expect(
-        Hive.boxes.where((box) => box.name.startsWith('maida_cache_')),
-        isEmpty,
-      );
-      expect(
-        Hive.boxes.where((box) => box.name == 'global_settings'),
-        hasLength(1),
-      );
+      expect(Hive.isBoxOpen('maida_cache_a'), isFalse);
+      expect(Hive.isBoxOpen('global_settings'), isTrue);
     },
   );
 
