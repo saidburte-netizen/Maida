@@ -112,8 +112,8 @@ begin
     if v_admins < 1 then
         raise exception 'upgrade lost the seeded admin role';
     end if;
-    if (select count(*) from public.check_balances()) <> 0 then
-        raise exception 'check_balances() is not clean after upgrade';
+    if (select count(*) from public.check_balances_internal()) <> 0 then
+        raise exception 'check_balances_internal() is not clean after upgrade';
     end if;
 end
 $$;

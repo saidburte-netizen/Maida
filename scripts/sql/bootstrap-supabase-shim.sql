@@ -21,7 +21,25 @@ begin
 end
 $$;
 
-alter role service_role bypassrls;
+-- Supabase-managed clusters already own this role and only superusers may
+-- alter it. Plain PostgreSQL installations still need the attribute set.
+do $$
+begin
+    if not exists (
+        select 1
+        from pg_roles
+        where rolname = 'service_role'
+          and rolbypassrls
+    ) then
+        begin
+            execute 'alter role service_role bypassrls';
+        exception
+            when insufficient_privilege then
+                raise notice 'service_role already managed by the platform';
+        end;
+    end if;
+end
+$$;
 
 create schema if not exists auth;
 
