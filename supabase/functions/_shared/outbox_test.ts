@@ -3,6 +3,7 @@ import {
     backoffSeconds,
     hmacSha256Hex,
     nextAttemptAt,
+    postOutboxWebhook,
     truncateError,
     webhookSignature,
 } from './outbox.ts';
@@ -49,4 +50,43 @@ Deno.test('webhookSignature binds timestamp and body', async () => {
     );
     const other = await webhookSignature('whsec', 1700000001, '{"a":1}');
     equal(signature === other, false);
+});
+
+Deno.test('postOutboxWebhook signs the exact body with an injected fetch', async () => {
+    let capturedUrl = '';
+    let capturedInit: RequestInit | undefined;
+    const fetchImpl = ((input: RequestInfo | URL, init?: RequestInit) => {
+        capturedUrl = String(input);
+        capturedInit = init;
+        return Promise.resolve(new Response('accepted', { status: 202 }));
+    }) as typeof fetch;
+
+    const event = {
+        id: 'e0000000-0000-4000-8000-000000000001',
+        event_type: 'state.updated',
+        payload: { version: 12 },
+        created_at: '2026-12-03T00:00:00.000Z',
+        attempts: 2,
+    };
+    const response = await postOutboxWebhook(
+        fetchImpl,
+        'https://partner.test/hook',
+        event,
+        'whsec',
+        1700000000,
+    );
+
+    equal(response.status, 202);
+    equal(capturedUrl, 'https://partner.test/hook');
+    equal(capturedInit?.method, 'POST');
+    const headers = new Headers(capturedInit?.headers);
+    equal(headers.get('x-maida-event-id'), event.id);
+    equal(headers.get('x-maida-event-type'), event.event_type);
+    equal(headers.get('x-maida-timestamp'), '1700000000');
+    const body = String(capturedInit?.body);
+    equal(
+        headers.get('x-maida-signature'),
+        `sha256=${await hmacSha256Hex('whsec', `1700000000.${body}`)}`,
+    );
+    equal(JSON.parse(body).payload.version, 12);
 });

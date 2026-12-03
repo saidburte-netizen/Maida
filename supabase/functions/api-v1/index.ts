@@ -4,19 +4,19 @@
 // intentionally read-only: money movement stays inside the authenticated app
 // and the maker-checker RPCs, where the actor is a real member or staff user.
 //
-// Authentication: `Authorization: Bearer <api key>`. Only the SHA-256 digest is
-// stored in `public.api_clients`. Requests are rate-limited per UTC minute.
-//
-// Scopes: read:share_state, read:history, read:members, or *.
+// Authentication: `X-API-Key: <key>`. Only the SHA-256 digest is stored in
+// `public.api_clients`. Requests are rate-limited per UTC minute and each
+// successful response carries a strong ETag plus an explicit Cache-Control.
 
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 import {
-    extractBearer,
+    extractApiKey,
     hasScope,
     hashApiKey,
     normalizeScopes,
 } from '../_shared/auth.ts';
 import {
+    cachedJsonResponse,
     clientIp,
     errorResponse,
     jsonResponse,
@@ -30,9 +30,11 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const CORS = {
     'access-control-allow-origin': '*',
-    'access-control-allow-headers': 'authorization, content-type, x-request-id',
+    'access-control-allow-headers': 'content-type, x-api-key, x-request-id',
     'access-control-allow-methods': 'GET, OPTIONS',
 };
+const SHARE_STATE_CACHE = 'private, max-age=15, must-revalidate';
+const SYNC_CACHE = 'private, max-age=30, must-revalidate';
 
 let supabase: SupabaseClient | null = null;
 if (SUPABASE_URL && SERVICE_ROLE_KEY) {
@@ -65,6 +67,20 @@ function withHeaders(response: Response, headers: Record<string, string>): Respo
         response.headers.set(key, value);
     }
     return response;
+}
+
+function parseUpdatedSince(raw: string | null): string | null | undefined {
+    if (raw === null || raw === '') return null;
+    const parsed = new Date(raw);
+    if (Number.isNaN(parsed.getTime())) return undefined;
+    return parsed.toISOString();
+}
+
+function parseAfterId(raw: string | null): number | null | undefined {
+    if (raw === null || raw === '') return null;
+    if (!/^\d+$/.test(raw)) return undefined;
+    const value = Number(raw);
+    return Number.isSafeInteger(value) && value >= 0 ? value : undefined;
 }
 
 async function logCall(
@@ -125,12 +141,12 @@ async function handle(
         );
     }
 
-    const token = extractBearer(request.headers.get('authorization'));
-    if (!token) {
+    const apiKey = extractApiKey(request.headers.get('x-api-key'));
+    if (!apiKey) {
         return errorResponse(
             401,
             'missing_api_key',
-            'Provide an API key as a Bearer token.',
+            'Provide an API key in the X-API-Key header.',
             requestId,
             CORS,
         );
@@ -139,7 +155,7 @@ async function handle(
     const { data: client, error: clientError } = await supabase
         .from('api_clients')
         .select('id, scopes, rate_limit_per_minute')
-        .eq('hashed_key', await hashApiKey(token))
+        .eq('hashed_key', await hashApiKey(apiKey))
         .eq('active', true)
         .maybeSingle<ApiClientRow>();
 
@@ -174,60 +190,77 @@ async function handle(
         );
     }
 
-    void supabase.rpc('touch_api_client', { p_client_id: client.id });
+    await supabase.rpc('touch_api_client', { p_client_id: client.id });
     const scopes = normalizeScopes(client.scopes);
+    const responseHeaders = { ...CORS, ...limitHeaders, 'x-request-id': requestId };
 
     if (path === '/v1/share-state') {
         if (!hasScope(scopes, 'read:share_state')) {
-            return errorResponse(403, 'insufficient_scope', 'Missing scope read:share_state.', requestId, { ...CORS, ...limitHeaders });
+            return errorResponse(403, 'insufficient_scope', 'Missing scope read:share_state.', requestId, responseHeaders);
         }
         const { data, error } = await supabase.rpc('get_share_state');
         if (error) {
             console.error('get_share_state failed', error);
-            return errorResponse(500, 'internal_error', 'Could not read share state.', requestId, { ...CORS, ...limitHeaders });
+            return errorResponse(500, 'internal_error', 'Could not read share state.', requestId, responseHeaders);
         }
-        return jsonResponse({ data }, 200, { ...CORS, ...limitHeaders, 'x-request-id': requestId });
+        return await cachedJsonResponse(
+            { data },
+            request,
+            SHARE_STATE_CACHE,
+            responseHeaders,
+        );
     }
 
-    if (path === '/v1/share-history') {
-        if (!hasScope(scopes, 'read:history')) {
-            return errorResponse(403, 'insufficient_scope', 'Missing scope read:history.', requestId, { ...CORS, ...limitHeaders });
-        }
-        const limitParam = parseIntegerParam(url.searchParams.get('limit'), 50, 1, 200);
-        const beforeRaw = url.searchParams.get('before_version');
-        const beforeVersion = beforeRaw === null
-            ? null
-            : parseIntegerParam(beforeRaw, 0, 0, Number.MAX_SAFE_INTEGER);
-        const { data, error } = await supabase.rpc('get_share_history', {
-            p_limit: limitParam,
-            p_before_version: beforeVersion && beforeVersion > 0 ? beforeVersion : null,
-        });
-        if (error) {
-            console.error('get_share_history failed', error);
-            return errorResponse(500, 'internal_error', 'Could not read share history.', requestId, { ...CORS, ...limitHeaders });
-        }
-        return jsonResponse({ data }, 200, { ...CORS, ...limitHeaders, 'x-request-id': requestId });
-    }
-
-    const holdingsMatch = path.match(/^\/v1\/members\/([0-9a-f-]{36})\/holdings$/i);
-    if (holdingsMatch) {
+    if (path === '/v1/members') {
         if (!hasScope(scopes, 'read:members')) {
-            return errorResponse(403, 'insufficient_scope', 'Missing scope read:members.', requestId, { ...CORS, ...limitHeaders });
+            return errorResponse(403, 'insufficient_scope', 'Missing scope read:members.', requestId, responseHeaders);
         }
-        const { data, error } = await supabase.rpc('get_member_holdings_for_api', {
-            p_member_id: holdingsMatch[1],
+        const updatedSince = parseUpdatedSince(url.searchParams.get('updated_since'));
+        if (updatedSince === undefined) {
+            return errorResponse(400, 'validation_failed', 'updated_since must be an ISO-8601 timestamp.', requestId, responseHeaders);
+        }
+        const afterRaw = url.searchParams.get('after_id');
+        const afterId = afterRaw !== null && /^[0-9a-f-]{36}$/i.test(afterRaw)
+            ? afterRaw
+            : null;
+        if (afterRaw !== null && afterId === null) {
+            return errorResponse(400, 'validation_failed', 'after_id must be a member UUID.', requestId, responseHeaders);
+        }
+        const { data, error } = await supabase.rpc('get_members_for_api', {
+            p_updated_since: updatedSince,
+            p_after_id: afterId,
+            p_limit: parseIntegerParam(url.searchParams.get('limit'), 100, 1, 500),
         });
         if (error) {
-            console.error('get_member_holdings_for_api failed', error);
-            return errorResponse(500, 'internal_error', 'Could not read member holdings.', requestId, { ...CORS, ...limitHeaders });
+            console.error('get_members_for_api failed', error);
+            return errorResponse(500, 'internal_error', 'Could not read members.', requestId, responseHeaders);
         }
-        if (!data) {
-            return errorResponse(404, 'not_found', 'Member not found.', requestId, { ...CORS, ...limitHeaders });
-        }
-        return jsonResponse({ data }, 200, { ...CORS, ...limitHeaders, 'x-request-id': requestId });
+        return await cachedJsonResponse({ data }, request, SYNC_CACHE, responseHeaders);
     }
 
-    return errorResponse(404, 'not_found', 'Unknown endpoint.', requestId, { ...CORS, ...limitHeaders });
+    if (path === '/v1/ledger/shares' || path === '/v1/ledger/cash') {
+        if (!hasScope(scopes, 'read:ledger')) {
+            return errorResponse(403, 'insufficient_scope', 'Missing scope read:ledger.', requestId, responseHeaders);
+        }
+        const afterId = parseAfterId(url.searchParams.get('after_id'));
+        if (afterId === undefined) {
+            return errorResponse(400, 'validation_failed', 'after_id must be a non-negative integer.', requestId, responseHeaders);
+        }
+        const rpc = path.endsWith('/shares')
+            ? 'get_share_ledger_for_api'
+            : 'get_cash_ledger_for_api';
+        const { data, error } = await supabase.rpc(rpc, {
+            p_after_id: afterId,
+            p_limit: parseIntegerParam(url.searchParams.get('limit'), 100, 1, 500),
+        });
+        if (error) {
+            console.error(`${rpc} failed`, error);
+            return errorResponse(500, 'internal_error', 'Could not read the ledger.', requestId, responseHeaders);
+        }
+        return await cachedJsonResponse({ data }, request, SYNC_CACHE, responseHeaders);
+    }
+
+    return errorResponse(404, 'not_found', 'Unknown endpoint.', requestId, responseHeaders);
 }
 
 Deno.serve(async (request) => {

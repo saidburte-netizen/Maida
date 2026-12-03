@@ -1,17 +1,17 @@
 import { deepEqual, equal } from 'node:assert/strict';
 import {
     constantTimeEqual,
-    extractBearer,
+    extractApiKey,
     hasScope,
     hashApiKey,
     normalizeScopes,
 } from './auth.ts';
 
-Deno.test('extractBearer accepts the standard scheme and nothing else', () => {
-    equal(extractBearer('Bearer abc.def'), 'abc.def');
-    equal(extractBearer('bearer   spaced-key  '), 'spaced-key');
-    equal(extractBearer('Basic abc'), null);
-    equal(extractBearer(null), null);
+Deno.test('extractApiKey accepts a raw key header and rejects blanks', () => {
+    equal(extractApiKey('maida_live_abc.def'), 'maida_live_abc.def');
+    equal(extractApiKey('  spaced-key  '), 'spaced-key');
+    equal(extractApiKey('   '), null);
+    equal(extractApiKey(null), null);
 });
 
 Deno.test('hashApiKey is a stable SHA-256 hex digest', async () => {

@@ -119,6 +119,15 @@ These are not part of the member contract. Safe to drop only when the Edge
 Functions are undeployed and no dispatcher is running; otherwise they fail
 closed with `internal_error`.
 
+### `20261202091400_integration_api_v1.sql`
+
+Reverting the integration API read models requires dropping
+`get_members_for_api`, `get_share_ledger_for_api` and
+`get_cash_ledger_for_api` and revoking their service-role grants. The
+`api-v1` Edge Function must be rolled back to the previous image in the
+same deploy; leaving the new function with the old database yields 500s.
+No persisted data is changed.
+
 ## Recovering from a bad migration
 
 1. Stop the deploy workflow and revoke the deploy token.
