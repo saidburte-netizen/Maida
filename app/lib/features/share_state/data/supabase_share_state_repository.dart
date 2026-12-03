@@ -1,7 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../domain/share_state.dart';
-import '../domain/share_state_repository.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 
 class SupabaseShareStateRepository implements ShareStateRepository {
   SupabaseShareStateRepository(this._client);
@@ -10,17 +10,20 @@ class SupabaseShareStateRepository implements ShareStateRepository {
 
   @override
   Future<ShareState> getShareState() async {
-    final res = await _client.rpc('get_share_state');
+    final res = await _client.rpc<dynamic>('get_share_state');
     final map = (res as Map).cast<String, dynamic>();
     return ShareState.fromJson(map);
   }
 
   @override
-  Future<List<ShareState>> getShareHistory({required int limit, int? beforeVersion}) async {
-    final res = await _client.rpc('get_share_history', params: {
-      'p_limit': limit,
-      'p_before_version': beforeVersion,
-    });
+  Future<List<ShareState>> getShareHistory({
+    required int limit,
+    int? beforeVersion,
+  }) async {
+    final res = await _client.rpc<dynamic>(
+      'get_share_history',
+      params: {'p_limit': limit, 'p_before_version': beforeVersion},
+    );
     final list = (res as List).cast<dynamic>();
     return list
         .map((e) => ShareState.fromJson((e as Map).cast<String, dynamic>()))
