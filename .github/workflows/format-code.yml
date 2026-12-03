@@ -25,6 +25,7 @@ jobs:
       - name: Apply Dart format
         run: dart format lib test integration_test
       - name: Commit formatting
+        working-directory: ${{ github.workspace }}
         run: |
           git config user.name "Maida Builder"
           git config user.email "builder@maida.local"
