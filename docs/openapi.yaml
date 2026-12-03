@@ -1,41 +1,355 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
-  title: Maida SACCO Integration API v1
-  version: 0.1.0
-  description: Additive integration API for future Maida main system.
+  title: Maida SACCO Integration API
+  version: "1.0.0"
+  description: |
+    Read-only server-to-server API exposed by the `api-v1` Supabase Edge
+    Function. Money is a decimal string with exactly two places; volumes are
+    integers; timestamps are ISO-8601 UTC with milliseconds.
+
+    Authenticate with `X-API-Key: <key>`. Only the SHA-256 digest of the key is
+    stored. Each response carries a strong ETag and an explicit Cache-Control;
+    send `If-None-Match` to receive `304 Not Modified`.
 servers:
-  - url: https://<project-ref>.supabase.co/functions/v1/api-v1
+  - url: https://{project_ref}.supabase.co/functions/v1/api-v1
+    variables:
+      project_ref:
+        default: your-project-ref
+security:
+  - ApiKey: []
+tags:
+  - name: System
+  - name: Shares
+  - name: Members
+  - name: Ledger
 paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Liveness probe
+      security: []
+      responses:
+        "200":
+          description: Service is up.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service, time]
+                properties:
+                  status: { type: string, const: ok }
+                  service: { type: string, const: maida-api-v1 }
+                  time: { type: string, format: date-time }
   /v1/share-state:
     get:
-      summary: Get current share state
+      tags: [Shares]
+      summary: Current share state
+      description: Requires scope `read:share_state`. Cache-Control is `private, max-age=15`.
+      parameters:
+        - $ref: "#/components/parameters/IfNoneMatch"
       responses:
-        '200':
-          description: Share state
+        "200":
+          description: Current aggregate state.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/ShareState" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /v1/members:
     get:
-      summary: List members updated since timestamp
+      tags: [Members]
+      summary: Members changed since a timestamp
+      description: Requires scope `read:members`. Results are ordered by `(updated_at, member_id)`.
       parameters:
-        - in: query
-          name: updated_since
+        - name: updated_since
+          in: query
+          required: false
           schema: { type: string, format: date-time }
+          description: Only members whose `updated_at` is strictly greater than this value.
+        - name: after_id
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+          description: Cursor from the previous response's `next_after_id`.
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 500, default: 100 }
+        - $ref: "#/components/parameters/IfNoneMatch"
       responses:
-        '200': { description: Members }
+        "200":
+          description: A page of member sync records.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/MemberPage" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        "400": { $ref: "#/components/responses/ValidationFailed" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /v1/ledger/shares:
     get:
-      summary: List share ledger after id
+      tags: [Ledger]
+      summary: Append-only share ledger after an id
+      description: Requires scope `read:ledger`. Rows are ordered by ascending `id`.
       parameters:
-        - in: query
-          name: after_id
-          schema: { type: string }
+        - $ref: "#/components/parameters/AfterId"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/IfNoneMatch"
       responses:
-        '200': { description: Share ledger }
+        "200":
+          description: A page of share ledger rows.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/ShareLedgerPage" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        "400": { $ref: "#/components/responses/ValidationFailed" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /v1/ledger/cash:
     get:
-      summary: List cash ledger after id
+      tags: [Ledger]
+      summary: Append-only cash ledger after an id
+      description: Requires scope `read:ledger`. Rows are ordered by ascending `id`.
       parameters:
-        - in: query
-          name: after_id
-          schema: { type: string }
+        - $ref: "#/components/parameters/AfterId"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/IfNoneMatch"
       responses:
-        '200': { description: Cash ledger }
+        "200":
+          description: A page of cash ledger rows.
+          headers:
+            ETag: { $ref: "#/components/headers/ETag" }
+            Cache-Control: { $ref: "#/components/headers/CacheControl" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/CashLedgerPage" }
+        "304": { $ref: "#/components/responses/NotModified" }
+        "400": { $ref: "#/components/responses/ValidationFailed" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+components:
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: A per-client key. Only its SHA-256 digest is stored.
+  parameters:
+    AfterId:
+      name: after_id
+      in: query
+      required: false
+      schema: { type: integer, minimum: 0 }
+      description: Return only rows with an id greater than this cursor.
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 500, default: 100 }
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      required: false
+      schema: { type: string }
+      description: ETag from a previous response.
+  headers:
+    ETag:
+      description: Strong ETag of the response body.
+      schema: { type: string }
+    Cache-Control:
+      description: Explicit client cache policy.
+      schema: { type: string, example: "private, max-age=30, must-revalidate" }
+  responses:
+    NotModified:
+      description: The body has not changed since the supplied ETag.
+    ValidationFailed:
+      description: A query parameter was malformed.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unauthorized:
+      description: Missing or invalid API key.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Forbidden:
+      description: The API key lacks the required scope.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    RateLimited:
+      description: Per-key UTC minute limit exceeded.
+      headers:
+        Retry-After: { schema: { type: string, example: "60" } }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Money:
+      type: string
+      pattern: '^[0-9]+\.[0-9]{2}$'
+    Timestamp:
+      type: string
+      format: date-time
+      description: ISO-8601 UTC with milliseconds.
+    ShareState:
+      type: object
+      required:
+        - version
+        - authorized_shares
+        - sold_shares
+        - remaining_shares
+        - pooled_cash
+        - net_other_assets
+        - current_share_value
+        - offer_price
+        - policy
+        - as_of
+      properties:
+        version: { type: integer }
+        authorized_shares: { type: integer }
+        sold_shares: { type: integer }
+        remaining_shares: { type: integer }
+        pooled_cash: { $ref: "#/components/schemas/Money" }
+        net_other_assets: { $ref: "#/components/schemas/Money" }
+        current_share_value: { $ref: "#/components/schemas/Money" }
+        offer_price: { $ref: "#/components/schemas/Money" }
+        policy:
+          type: object
+          required: [code, version]
+          properties:
+            code: { type: string, const: nav_v1 }
+            version: { type: integer }
+        as_of: { $ref: "#/components/schemas/Timestamp" }
+    MemberPage:
+      type: object
+      required: [items, next_after_id]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required:
+              - member_id
+              - member_no
+              - status
+              - shares
+              - current_share_value
+              - value
+              - updated_at
+            properties:
+              member_id: { type: string, format: uuid }
+              member_no: { type: string, pattern: '^MD-[0-9]+$' }
+              status:
+                type: string
+                enum: [draft, pending_review, verified, rejected, suspended]
+              shares: { type: integer }
+              current_share_value: { $ref: "#/components/schemas/Money" }
+              value: { $ref: "#/components/schemas/Money" }
+              updated_at: { $ref: "#/components/schemas/Timestamp" }
+        next_after_id:
+          type: [string, "null"]
+          format: uuid
+    ShareLedgerPage:
+      type: object
+      required: [items, next_after_id]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - member_id
+              - member_no
+              - kind
+              - shares
+              - price_per_share
+              - amount
+              - created_at
+            properties:
+              id: { type: integer }
+              member_id: { type: string, format: uuid }
+              member_no: { type: string, pattern: '^MD-[0-9]+$' }
+              kind: { type: string }
+              shares: { type: integer }
+              price_per_share: { $ref: "#/components/schemas/Money" }
+              amount: { $ref: "#/components/schemas/Money" }
+              ref_request_id: { type: [string, "null"], format: uuid }
+              reverses_ledger_id: { type: [integer, "null"] }
+              created_at: { $ref: "#/components/schemas/Timestamp" }
+              created_by: { type: string, format: uuid }
+        next_after_id: { type: [integer, "null"] }
+    CashLedgerPage:
+      type: object
+      required: [items, next_after_id]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, direction, category, amount, created_at]
+            properties:
+              id: { type: integer }
+              direction: { type: string, enum: [in, out] }
+              category: { type: string }
+              amount: { $ref: "#/components/schemas/Money" }
+              payment_ref: { type: [string, "null"] }
+              memo: { type: [string, "null"] }
+              ref_share_ledger_id: { type: [integer, "null"] }
+              reverses_ledger_id: { type: [integer, "null"] }
+              created_at: { $ref: "#/components/schemas/Timestamp" }
+              created_by: { type: string, format: uuid }
+        next_after_id: { type: [integer, "null"] }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - missing_api_key
+                - invalid_api_key
+                - insufficient_scope
+                - validation_failed
+                - rate_limited
+                - not_found
+                - method_not_allowed
+                - internal_error
+                - configuration_error
+            message: { type: string }
+            request_id: { type: string }

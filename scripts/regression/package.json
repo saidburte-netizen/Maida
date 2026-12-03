@@ -1,0 +1,16 @@
+{
+  "name": "maida-regression",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Concurrency, randomized property and independent ledger recomputation tests for the Maida SACCO database.",
+  "scripts": {
+    "test": "node index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

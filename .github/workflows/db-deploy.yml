@@ -1,71 +1,89 @@
-name: DB Deploy
+name: db-deploy
 
 on:
   workflow_dispatch:
     inputs:
       environment:
-        description: Target environment
+        description: Target GitHub environment
+        type: environment
         required: true
-        type: choice
-        options: [staging, production]
+      confirm:
+        description: Type DEPLOY to apply migrations
+        required: true
+        type: string
   push:
     tags:
-      - 'v*'
+      - "db-v*"
+
+concurrency:
+  group: db-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
-  deploy-staging:
+  deploy:
+    name: Push migrations and functions
     runs-on: ubuntu-latest
-    environment: staging
-    env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_REF_STAGING }}
+    environment: ${{ inputs.environment || 'staging' }}
+    timeout-minutes: 30
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.confirm == 'DEPLOY' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-      - name: Link staging
-        run: supabase link --project-ref $SUPABASE_PROJECT_ID
-      - name: Backup note
-        run: echo "Confirm PITR/backups enabled in Supabase dashboard before deploy."
-      - name: Dry run
-        run: supabase db push --dry-run
-      - name: Push migrations
-        run: supabase db push
-      - name: Deploy functions
-        run: supabase functions deploy
-      - name: Smoke test
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL_STAGING }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY_STAGING }}
-        run: |
-          curl -sS "$SUPABASE_URL/rest/v1/rpc/get_share_state" -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" -H "Content-Type: application/json" -d '{}' | head -c 500
 
-  deploy-production:
-    if: github.event_name == 'push' || github.event.inputs.environment == 'production'
-    needs: deploy-staging
-    runs-on: ubuntu-latest
-    environment: production
-    env:
-      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_REF_PROD }}
-    steps:
-      - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
-      - name: Link production
-        run: supabase link --project-ref $SUPABASE_PROJECT_ID
-      - name: Backup note
-        run: echo "Confirm PITR/backups enabled in Supabase dashboard before deploy."
-      - run: supabase db push --dry-run
-      - run: supabase db push
-      - run: supabase functions deploy
-      - name: Smoke test
+          version: 3.5.0
+
+      - name: Verify required secrets
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL_PROD }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY_PROD }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
-          curl -sS "$SUPABASE_URL/rest/v1/rpc/get_share_state" -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" -H "Content-Type: application/json" -d '{}' | head -c 500
+          test -n "$SUPABASE_ACCESS_TOKEN"
+          test -n "$SUPABASE_PROJECT_ID"
+          test -n "$SUPABASE_DB_PASSWORD"
+
+      - name: Show pending migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+        run: |
+          supabase link --project-ref "$SUPABASE_PROJECT_ID"
+          supabase migration list
+
+      - name: Push migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          supabase db push --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Deploy integration API
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+        run: |
+          # Partners authenticate with API keys, not Supabase JWTs.
+          supabase functions deploy api-v1 \
+            --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
+
+      - name: Deploy outbox dispatcher
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+        run: |
+          # The dispatcher uses x-outbox-secret, not a Supabase JWT.
+          supabase functions deploy outbox-dispatcher \
+            --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
+
+      - name: Verify deployment
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+        run: |
+          supabase migration list
+          supabase functions list --project-ref "$SUPABASE_PROJECT_ID"

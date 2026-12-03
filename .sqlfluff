@@ -1,0 +1,23 @@
+[sqlfluff]
+dialect = postgres
+templater = raw
+max_line_length = 120
+large_file_skip_byte_limit = 0
+# LT02/RF04: the raw templater cannot parse PL/pgSQL bodies reliably, and the
+# schema intentionally uses names such as `value`, `version`, `role` and `key`.
+exclude_rules = LT05, LT12, AM04, ST05, LT02, RF04
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.types]
+extended_capitalisation_policy = lower

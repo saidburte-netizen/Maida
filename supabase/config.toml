@@ -1,3 +1,7 @@
+# Maida SACCO local Supabase configuration.
+# This file intentionally contains no secrets. Use env(...) substitution for
+# anything that must stay out of git. See docs/DEV_SETUP.md and docs/SMS_PROVIDER.md.
+
 project_id = "maida-sacco"
 
 [api]
@@ -9,22 +13,94 @@ max_rows = 1000
 
 [db]
 port = 54322
+shadow_port = 54320
 major_version = 15
 
-[auth]
+[db.seed]
 enabled = true
-site_url = "http://localhost:3000"
-
-[auth.sms]
-enable_signup = true
-enable_confirmations = true
-template = "Your Maida SACCO code is {{ .Code }}"
-max_frequency = "60s"
-otp_length = 6
-otp_expiry = 300
-
-[storage]
-enabled = true
+sql_paths = ["./seed.sql"]
 
 [realtime]
 enabled = true
+
+[studio]
+enabled = true
+port = 54323
+api_url = "http://127.0.0.1"
+
+[local_smtp]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"
+allowed_mime_types = ["image/jpeg", "image/png", "application/pdf"]
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["http://127.0.0.1:3000", "maida://auth/callback"]
+jwt_expiry = 3600
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.rate_limit]
+email_sent = 10
+sms_sent = 30
+anonymous_users = 10
+token_refresh = 60
+sign_in_sign_ups = 20
+token_verifications = 20
+web3 = 0
+
+[auth.email]
+enabled = true
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 300
+max_frequency = "60s"
+
+[auth.sms]
+enabled = true
+enable_signup = true
+enable_confirmations = true
+template = "Your Maida SACCO verification code is {{ .Code }}. It expires in 5 minutes."
+otp_length = 6
+otp_expiry = 300
+max_frequency = "60s"
+
+# The integration API authenticates partners with hashed API keys and the
+# dispatcher uses a shared secret, so neither relies on Supabase JWTs. Keep the
+# gateway from rejecting their requests; the functions still authenticate
+# every call themselves.
+[functions.api-v1]
+verify_jwt = false
+
+[functions.outbox-dispatcher]
+verify_jwt = false
+
+# Local/staging test numbers only. Production sends through the configured
+# provider; no test OTP map is loaded there. Never add real member numbers here.
+[auth.sms.test_otp]
+"251900000001" = "123456"
+"251900000002" = "123456"
+"251900000003" = "123456"
+"251900000004" = "123456"
+"251900000005" = "123456"
+
+[auth.sms.twilio]
+enabled = false
+account_sid = ""
+message_service_sid = ""
+auth_token = "env(SUPABASE_AUTH_SMS_TWILIO_AUTH_TOKEN)"
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
+deno_version = 2
+
+[analytics]
+enabled = false

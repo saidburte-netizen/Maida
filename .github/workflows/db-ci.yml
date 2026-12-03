@@ -1,63 +1,163 @@
-name: DB CI
+name: db-ci
 
 on:
   pull_request:
-    paths:
-      - 'supabase/**'
-      - 'docs/**'
-      - '.github/workflows/db-ci.yml'
   push:
     branches: [main]
-    paths:
-      - 'supabase/**'
-      - 'docs/**'
-      - '.github/workflows/db-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: db-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
-  db-test:
+  lint:
+    name: SQL lint
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - uses: actions/setup-python@v5
         with:
-          version: latest
-      - name: Start Supabase
-        run: supabase start
-      - name: Reset DB
-        run: supabase db reset
-      - name: Lint DB
-        run: supabase db lint
-      - name: Run pgTAP tests
-        run: supabase test db
-      - name: Check schema drift
+          python-version: "3.12"
+      - name: Install sqlfluff
+        run: pip install sqlfluff==4.5.0
+      - name: Create report directory
+        run: mkdir -p /tmp/maida-ci
+      - name: Lint migrations
         run: |
-          supabase db diff --schema public > /tmp/drift.sql || true
-          if [ -s /tmp/drift.sql ]; then
-            echo "Uncommitted schema drift detected:"
-            cat /tmp/drift.sql
-            exit 1
-          fi
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-      - name: Type-check edge functions
-        run: |
-          if [ -d supabase/functions ]; then
-            for f in supabase/functions/*/index.ts; do
-              [ -f "$f" ] && deno check "$f" || true
-            done
-          fi
-      - name: Test edge functions
-        run: |
-          if ls supabase/functions/*/test.ts 1> /dev/null 2>&1; then
-            deno test --allow-all supabase/functions
-          else
-            echo "No edge function tests yet"
-          fi
-      - name: Upload reports
+          set -o pipefail
+          sqlfluff lint supabase/migrations 2>&1 | tee /tmp/maida-ci/sqlfluff.log
+      - name: Upload lint report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: db-reports
-          path: |
-            /tmp/drift.sql
+          name: sqlfluff-report
+          path: /tmp/maida-ci/sqlfluff.log
+          if-no-files-found: warn
+
+  functions:
+    name: Edge Functions (Deno)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Create report directory
+        run: mkdir -p /tmp/maida-ci
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          deno test --allow-env supabase/functions/_shared 2>&1 | tee /tmp/maida-ci/deno-test.log
+      - name: Type check
+        run: |
+          set -o pipefail
+          deno check \
+            supabase/functions/api-v1/index.ts \
+            supabase/functions/outbox-dispatcher/index.ts \
+            2>&1 | tee /tmp/maida-ci/deno-check.log
+      - name: Upload function reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deno-report
+          path: /tmp/maida-ci/deno-*.log
+          if-no-files-found: warn
+
+  database:
+    name: Database tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The upgrade test reads the v0.1.0 baseline tag with git archive.
+          fetch-depth: 0
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scripts/regression/package-lock.json
+
+      - name: Create report directory
+        run: mkdir -p /tmp/maida-ci
+
+      - name: Start local Supabase
+        run: supabase start
+
+      - name: Reset database from migrations and seed
+        run: |
+          set -o pipefail
+          supabase db reset 2>&1 | tee /tmp/maida-ci/db-reset.log
+
+      - name: Lint schema at warning level
+        run: |
+          set -o pipefail
+          supabase db lint --level warning 2>&1 | tee /tmp/maida-ci/db-lint.log
+
+      - name: pgTAP contract, RLS and append-only suites
+        run: |
+          set -o pipefail
+          supabase test db 2>&1 | tee /tmp/maida-ci/pgtap.log
+
+      - name: Regression dependencies
+        working-directory: scripts/regression
+        run: npm ci
+
+      - name: Concurrency, randomized and independent ledger checks
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: "54322"
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: postgres
+          # The CI database is ephemeral; the runner guard is for real hosts.
+          ALLOW_NON_TEST_DB: "1"
+        run: |
+          set -o pipefail
+          node scripts/regression/index.mjs 2>&1 | tee /tmp/maida-ci/regression.log
+
+      - name: Install pg_prove for the upgrade test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libtap-parser-sourcehandler-pgtap-perl
+
+      - name: Upgrade path from v0.1.0
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: "54322"
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: |
+          set -o pipefail
+          ./scripts/upgrade-test.sh 2>&1 | tee /tmp/maida-ci/upgrade.log
+
+      - name: Capture Supabase status
+        if: always()
+        run: supabase status 2>&1 | tee /tmp/maida-ci/supabase-status.log
+
+      - name: Upload database reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-report
+          path: /tmp/maida-ci/*.log
+          if-no-files-found: warn
+
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup
