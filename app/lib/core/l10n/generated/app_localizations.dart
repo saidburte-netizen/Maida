@@ -1479,6 +1479,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value}%'**
   String percentValue(String value);
+
+  /// No description provided for @treasurerTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasurer tools'**
+  String get treasurerTools;
+
+  /// No description provided for @boardChairTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Board chair tools'**
+  String get boardChairTools;
+
+  /// No description provided for @secretaryTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Secretary tools'**
+  String get secretaryTools;
+
+  /// No description provided for @controlCommitteeTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Control committee tools'**
+  String get controlCommitteeTools;
+
+  /// No description provided for @expected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get expected;
+
+  /// No description provided for @actual.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual'**
+  String get actual;
 }
 
 class _AppLocalizationsDelegate

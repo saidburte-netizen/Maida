@@ -754,4 +754,22 @@ class AppLocalizationsOm extends AppLocalizations {
   String percentValue(String value) {
     return '$value%';
   }
+
+  @override
+  String get treasurerTools => 'Treasurer tools';
+
+  @override
+  String get boardChairTools => 'Board chair tools';
+
+  @override
+  String get secretaryTools => 'Secretary tools';
+
+  @override
+  String get controlCommitteeTools => 'Control committee tools';
+
+  @override
+  String get expected => 'Expected';
+
+  @override
+  String get actual => 'Actual';
 }
