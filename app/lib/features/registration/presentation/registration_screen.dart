@@ -11,7 +11,7 @@ import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/l10n/validation_l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/validators.dart';
-import 'registration_ref.read(registrationControllerProvider.notifier).dart';
+import 'registration_controller.dart';
 
 class RegistrationScreen extends ConsumerStatefulWidget {
   const RegistrationScreen({super.key});
@@ -207,9 +207,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                 ? null
                 : () {
                     if (_phoneFormKey.currentState?.validate() ?? false) {
-                      ref
-                          .read(registrationControllerProvider.notifier)
-                          .sendOtp(_phone.text.trim());
+                      controller.sendOtp(_phone.text.trim());
                     }
                   },
             child: state.busy
@@ -270,9 +268,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         ElevatedButton(
           onPressed: state.busy
               ? null
-              : () => ref
-                    .read(registrationControllerProvider.notifier)
-                    .verifyOtp(_otp.text.trim()),
+              : () => controller.verifyOtp(_otp.text.trim()),
           child: state.busy
               ? const SizedBox(
                   width: 22,
@@ -284,7 +280,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         const SizedBox(height: 8),
         TextButton(
           onPressed: state.resendSeconds == 0 && !state.busy
-              ? ref.read(registrationControllerProvider.notifier).resendOtp
+              ? controller.resendOtp
               : null,
           child: Text(
             state.resendSeconds > 0

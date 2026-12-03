@@ -318,5 +318,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "treasurerTools": "Treasurer tools",
+  "boardChairTools": "Board chair tools",
+  "secretaryTools": "Secretary tools",
+  "controlCommitteeTools": "Control committee tools",
+  "expected": "Expected",
+  "actual": "Actual"
 }

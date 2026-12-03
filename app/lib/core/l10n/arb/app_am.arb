@@ -229,5 +229,11 @@
   "phoneExample": "+251 912 345 678",
   "shareCount": "{count} ድርሻዎች",
   "etbAmount": "ETB {amount}",
-  "percentValue": "{value}%"
+  "percentValue": "{value}%",
+  "treasurerTools": "Treasurer tools",
+  "boardChairTools": "Board chair tools",
+  "secretaryTools": "Secretary tools",
+  "controlCommitteeTools": "Control committee tools",
+  "expected": "Expected",
+  "actual": "Actual"
 }
