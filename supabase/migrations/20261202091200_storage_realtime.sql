@@ -96,6 +96,8 @@ begin
 end;
 $$;
 
+revoke all on function public.list_rejected_id_documents()
+    from public, anon, authenticated;
 grant execute on function public.list_rejected_id_documents() to authenticated, service_role;
 
 do $$
