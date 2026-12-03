@@ -837,7 +837,7 @@ begin
         'applied', v_applied
     );
 
-    v_state := public.commit_state_change(
+    v_state := public.apply_state_change(
         v_uid,
         'approval.approved',
         'approvals',

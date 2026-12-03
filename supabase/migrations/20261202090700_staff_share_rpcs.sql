@@ -219,7 +219,7 @@ begin
         )
     );
 
-    perform public.commit_state_change(
+    perform public.apply_state_change(
         v_uid,
         'share.purchase_confirmed',
         'share_requests',
@@ -610,7 +610,7 @@ begin
     end
     where id = 1;
 
-    perform public.commit_state_change(
+    perform public.apply_state_change(
         v_uid,
         'cash.posted',
         'cash_ledger',
