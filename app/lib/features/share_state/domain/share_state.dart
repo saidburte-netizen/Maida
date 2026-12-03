@@ -16,7 +16,8 @@ class ShareState {
   });
 
   factory ShareState.fromJson(Map<String, dynamic> json) {
-    final policy = (json['policy'] as Map?)?.cast<String, dynamic>() ?? const {};
+    final policy =
+        (json['policy'] as Map?)?.cast<String, dynamic>() ?? const {};
     return ShareState(
       version: (json['version'] as num).toInt(),
       asOf: DateTime.parse(json['as_of'] as String),
@@ -49,17 +50,17 @@ class ShareState {
   final int policyVersion;
 
   Map<String, dynamic> toJson() => {
-        'version': version,
-        'as_of': asOf.toUtc().toIso8601String(),
-        'currency': currency,
-        'authorized_shares': authorizedShares,
-        'sold_shares': soldShares,
-        'remaining_shares': remainingShares,
-        'offer_price': offerPrice,
-        'sold_value': soldValue,
-        'remaining_value': remainingValue,
-        'pooled_cash': pooledCash,
-        'current_share_value': currentShareValue,
-        'policy': {'code': policyCode, 'version': policyVersion},
-      };
+    'version': version,
+    'as_of': asOf.toUtc().toIso8601String(),
+    'currency': currency,
+    'authorized_shares': authorizedShares,
+    'sold_shares': soldShares,
+    'remaining_shares': remainingShares,
+    'offer_price': offerPrice,
+    'sold_value': soldValue,
+    'remaining_value': remainingValue,
+    'pooled_cash': pooledCash,
+    'current_share_value': currentShareValue,
+    'policy': {'code': policyCode, 'version': policyVersion},
+  };
 }

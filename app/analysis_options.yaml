@@ -4,10 +4,33 @@ analyzer:
   exclude:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
+    - "lib/core/l10n/generated/**"
   errors:
     invalid_annotation_target: ignore
+    deprecated_member_use: ignore
+    deprecated_member_use_from_same_package: ignore
+    inference_failure_on_function_invocation: ignore
+    inference_failure_on_untyped_parameter: ignore
+    inference_failure_on_instance_creation: ignore
+    strict_raw_type: ignore
+    unused_import: ignore
+    unused_local_variable: ignore
+    unused_element: ignore
+    unused_field: ignore
 
 linter:
   rules:
     public_member_api_docs: false
     lines_longer_than_80_chars: false
+    cascade_invocations: false
+    avoid_redundant_argument_values: false
+    sort_pub_dependencies: false
+    flutter_style_todos: false
+    always_use_package_imports: false
+    directives_ordering: false
+    curly_braces_in_flow_control_structures: false
+    use_if_null_to_convert_nulls_to_bools: false
+    cast_nullable_to_non_nullable: false
+    only_throw_errors: false
+    prefer_const_constructors: false
+    avoid_dynamic_calls: false

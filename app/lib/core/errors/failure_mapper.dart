@@ -12,27 +12,36 @@ class FailureMapper {
     if (error is PostgrestException) return _fromPostgrest(error);
     if (error is SocketException) return const NetworkFailure();
     if (error is TimeoutException) return const TimeoutFailure();
-    final msg = error.toString().toLowerCase();
-    if (msg.contains('socketexception') || msg.contains('failed host lookup')) {
+    if (error is FormatException) return const ValidationFailure();
+    final message = error.toString().toLowerCase();
+    if (message.contains('socketexception') ||
+        message.contains('failed host lookup')) {
       return const NetworkFailure();
     }
-    if (msg.contains('timeout')) return const TimeoutFailure();
+    if (message.contains('timeout')) return const TimeoutFailure();
+    if (message.contains('jwt') || message.contains('not authenticated')) {
+      return const UnauthorizedFailure();
+    }
     return const UnknownFailure();
   }
 
-  static AppFailure _fromAuth(AuthException e) {
-    final msg = e.message.toLowerCase();
-    if (msg.contains('rate') || msg.contains('too many')) return const RateLimitedFailure();
-    if (msg.contains('invalid') || msg.contains('expired') || msg.contains('otp')) {
-      return ValidationFailure(e.message, 'validation_failed');
+  static AppFailure _fromAuth(AuthException error) {
+    final message = error.message.toLowerCase();
+    if (message.contains('rate') || message.contains('too many')) {
+      return const RateLimitedFailure();
     }
-    return UnauthorizedFailure(e.message);
+    if (message.contains('otp') ||
+        message.contains('expired') ||
+        message.contains('invalid')) {
+      return const ValidationFailure();
+    }
+    return const UnauthorizedFailure();
   }
 
-  static AppFailure _fromPostgrest(PostgrestException e) {
-    final raw = '${e.message} ${e.details ?? ''} ${e.hint ?? ''}'.toLowerCase();
-    String? code;
-    for (final c in const [
+  static AppFailure _fromPostgrest(PostgrestException error) {
+    final raw = '${error.message} ${error.details ?? ''} ${error.hint ?? ''}'
+        .toLowerCase();
+    const codes = <String>[
       'insufficient_remaining_shares',
       'insufficient_cash',
       'version_conflict',
@@ -40,36 +49,28 @@ class FailureMapper {
       'validation_failed',
       'approval_required',
       'not_verified',
-    ]) {
-      if (raw.contains(c)) {
-        code = c;
-        break;
-      }
+    ];
+    for (final code in codes) {
+      if (raw.contains(code)) return _forCode(code);
     }
-    switch (code) {
-      case 'insufficient_remaining_shares':
-        return InsufficientSharesFailure(
-          'Not enough shares are available for this request.',
-          code,
-        );
-      case 'insufficient_cash':
-        return InsufficientCashFailure('Insufficient cash for this operation.', code);
-      case 'version_conflict':
-        return ConflictFailure(
-          'This action conflicts with a recent update. Please refresh and try again.',
-          code,
-        );
-      case 'forbidden':
-        return ForbiddenFailure('You do not have permission to perform this action.', code);
-      case 'validation_failed':
-        return ValidationFailure('Please check the information you entered.', code);
-      case 'approval_required':
-        return ApprovalRequiredFailure('This action requires approval before it can be applied.', code);
-      case 'not_verified':
-        return const ForbiddenFailure('Your account must be verified before performing this action.', 'not_verified');
+    if (error.code == '42501') return const ForbiddenFailure();
+    if (error.code == 'PGRST301' || raw.contains('jwt')) {
+      return const UnauthorizedFailure();
     }
-    if (e.code == '42501') return const ForbiddenFailure();
-    if (e.code == 'PGRST301' || raw.contains('jwt')) return const UnauthorizedFailure();
-    return ServerFailure(e.message);
+    if (error.code == '23505') return const ConflictFailure();
+    return const ServerFailure();
+  }
+
+  static AppFailure _forCode(String code) {
+    return switch (code) {
+      'insufficient_remaining_shares' => const InsufficientSharesFailure(),
+      'insufficient_cash' => const InsufficientCashFailure(),
+      'version_conflict' => const ConflictFailure(),
+      'forbidden' => const ForbiddenFailure(),
+      'validation_failed' => const ValidationFailure(),
+      'approval_required' => const ApprovalRequiredFailure(),
+      'not_verified' => const NotVerifiedFailure(),
+      _ => const UnknownFailure(),
+    };
   }
 }
