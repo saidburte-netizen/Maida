@@ -83,6 +83,11 @@ jobs:
           ALLOW_NON_TEST_DB: "1"
         run: node scripts/regression/index.mjs
 
+      - name: Install pg_prove for the upgrade test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libtap-parser-sourcehandler-pgtap-perl
+
       - name: Upgrade path from v0.1.0
         env:
           PGHOST: 127.0.0.1
