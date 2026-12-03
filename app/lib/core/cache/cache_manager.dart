@@ -23,7 +23,9 @@ class CacheManager {
     final boxName = '$_prefix$userId';
     _box = await Hive.openBox<dynamic>(boxName);
     final registry = await Hive.openBox<String>(_registryBoxName);
-    final names = registry.get('names', defaultValue: <String>[])!.cast<String>();
+    final names = registry
+        .get('names', defaultValue: <String>[])!
+        .cast<String>();
     if (!names.contains(boxName)) {
       await registry.put('names', [...names, boxName]);
     }
@@ -72,7 +74,9 @@ class CacheManager {
   Future<void> wipeAllForLogout() async {
     await _closeCurrent();
     final registry = await Hive.openBox<String>(_registryBoxName);
-    final names = registry.get('names', defaultValue: <String>[])!.cast<String>();
+    final names = registry
+        .get('names', defaultValue: <String>[])!
+        .cast<String>();
     for (final name in names) {
       if (Hive.isBoxOpen(name)) {
         final box = Hive.box<dynamic>(name);

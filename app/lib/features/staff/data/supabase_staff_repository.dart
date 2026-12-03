@@ -84,12 +84,18 @@ class SupabaseStaffRepository implements StaffRepository {
 
   @override
   Future<List<StaffApproval>> listApprovals() async {
-    return _list(await _client.rpc<dynamic>('list_approvals'), StaffApproval.fromJson);
+    return _list(
+      await _client.rpc<dynamic>('list_approvals'),
+      StaffApproval.fromJson,
+    );
   }
 
   @override
   Future<void> approvePending(String approvalId) async {
-    await _client.rpc<dynamic>('approve_pending', params: {'p_approval_id': approvalId});
+    await _client.rpc<dynamic>(
+      'approve_pending',
+      params: {'p_approval_id': approvalId},
+    );
   }
 
   @override
