@@ -174,13 +174,18 @@ revoke execute on all functions in schema public from public;
 revoke execute on all functions in schema public from anon;
 revoke execute on all functions in schema public from authenticated;
 
+-- Future functions must be granted explicitly; the PostgreSQL default would
+-- otherwise make them executable by PUBLIC.
+alter default privileges in schema public
+    revoke execute on functions from public, anon, authenticated;
+
 grant execute on function public.has_role(public.app_role) to authenticated, service_role;
 grant execute on function public.has_any_role(public.app_role[]) to authenticated, service_role;
 grant execute on function public.is_staff() to authenticated, service_role;
 grant execute on function public.member_owns_share_ledger(bigint) to authenticated, service_role;
 
-grant execute on function public.get_share_state() to anon, authenticated, service_role;
-grant execute on function public.get_share_history(integer, bigint) to anon, authenticated, service_role;
+grant execute on function public.get_share_state() to authenticated, service_role;
+grant execute on function public.get_share_history(integer, bigint) to authenticated, service_role;
 grant execute on function public.get_my_profile() to authenticated, service_role;
 grant execute on function public.get_my_holdings() to authenticated, service_role;
 grant execute on function public.list_my_requests() to authenticated, service_role;

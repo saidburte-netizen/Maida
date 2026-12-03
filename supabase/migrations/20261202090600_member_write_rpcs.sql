@@ -31,16 +31,18 @@ begin
         raise exception 'forbidden: member profile not found';
     end if;
 
-    if v_member.status in ('pending_review', 'verified') then
-        return public.get_my_profile();
-    end if;
-
-    if v_member.status in ('rejected', 'suspended') then
-        raise exception 'forbidden: member cannot complete registration in status %', v_member.status;
+    -- Registration may only be (re)submitted from draft or rejected. Any other
+    -- state is already in review or final and must not be overwritten by the
+    -- member; staff use review_member for those transitions.
+    if v_member.status not in ('draft', 'rejected') then
+        raise exception 'validation_failed: registration cannot be submitted in status %', v_member.status;
     end if;
 
     if nullif(btrim(p_full_name), '') is null or length(btrim(p_full_name)) < 3 then
         raise exception 'validation_failed: full name is required';
+    end if;
+    if v_member.phone is null or v_member.phone !~ '^\+?[0-9]{9,15}$' then
+        raise exception 'validation_failed: a valid phone number is required';
     end if;
     if nullif(btrim(p_email), '') is null or p_email !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$' then
         raise exception 'validation_failed: a valid email is required';
@@ -128,7 +130,11 @@ declare
     v_request public.share_requests;
     v_response jsonb;
 begin
-    v_existing := public.idempotency_lookup(p_idempotency_key, 'request_share_purchase');
+    v_existing := public.idempotency_lookup_for(
+        p_idempotency_key,
+        'request_share_purchase',
+        v_uid
+    );
     if v_existing is not null then
         return v_existing;
     end if;

@@ -330,7 +330,10 @@ function check(condition, message, details) {
 const ALLOWED_ERROR = /^(validation_failed|forbidden|not_verified|insufficient_cash|insufficient_remaining_shares):/;
 
 async function checkBalances(label) {
-    const { rows } = await query('select * from public.check_balances()');
+    const rows = await asRole('authenticated', STAFF.control.id, async (client) => {
+        const result = await client.query('select * from public.check_balances()');
+        return result.rows;
+    });
     check(rows.length === 0, `${label}: check_balances() reported imbalances`, rows);
 }
 

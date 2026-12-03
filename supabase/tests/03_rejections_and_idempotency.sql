@@ -193,11 +193,14 @@ select throws_like(
 
 reset role;
 
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '66666666-6666-6666-6666-666666666666', true);
 select is(
     (select count(*)::integer from public.check_balances()),
     0,
     'rejections leave the ledger consistent'
 );
+reset role;
 
 select * from finish();
 rollback;

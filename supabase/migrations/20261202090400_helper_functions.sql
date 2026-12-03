@@ -183,6 +183,63 @@ begin
 end;
 $$;
 
+-- Share aggregates are visible to verified members and all staff roles. The
+-- anonymous role has no access: clients must complete phone OTP and ID review
+-- before they can read share data.
+create or replace function public.require_state_reader()
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+    v_uid uuid := public.require_auth();
+    v_status public.member_status;
+begin
+    if public.has_any_role(
+        array[
+            'secretary', 'treasurer', 'board_chair', 'control_committee', 'admin'
+        ]::public.app_role[]
+    ) then
+        return v_uid;
+    end if;
+
+    select m.status into v_status
+    from public.members as m
+    where m.id = v_uid;
+
+    if v_status = 'verified' then
+        return v_uid;
+    end if;
+
+    raise exception 'forbidden: verified member or staff role required';
+end;
+$$;
+
+-- Balance checks are restricted to the roles that own financial oversight.
+create or replace function public.require_balance_reader()
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+    v_uid uuid := public.require_auth();
+begin
+    if not public.has_any_role(
+        array[
+            'control_committee', 'treasurer', 'board_chair', 'admin'
+        ]::public.app_role[]
+    ) then
+        raise exception 'forbidden: balance check requires control_committee, treasurer, board_chair or admin';
+    end if;
+
+    return v_uid;
+end;
+$$;
+
 -- Idempotency is global per key, not per RPC. A key is bound to its first
 -- operation and actor; replaying it from another operation/actor is rejected.
 create or replace function public.idempotency_lookup(p_key uuid, p_operation text)
@@ -212,6 +269,45 @@ begin
         end if;
         if v_row.actor is distinct from v_uid then
             raise exception 'forbidden: idempotency key belongs to another actor';
+        end if;
+        return v_row.response;
+    end if;
+
+    return null;
+end;
+$$;
+
+-- Same as idempotency_lookup, but binds the key to an explicit member id. Used
+-- by member self-service RPCs so the lookup is scoped to the caller's member.
+create or replace function public.idempotency_lookup_for(
+    p_key uuid,
+    p_operation text,
+    p_actor uuid
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+    v_row public.idempotency_keys;
+begin
+    if p_key is null then
+        raise exception 'validation_failed: idempotency key is required';
+    end if;
+
+    perform pg_advisory_xact_lock(hashtextextended(p_key::text, 0));
+
+    select * into v_row
+    from public.idempotency_keys as k
+    where k.key = p_key;
+
+    if found then
+        if v_row.operation <> p_operation then
+            raise exception 'validation_failed: idempotency key already used for %', v_row.operation;
+        end if;
+        if v_row.actor is distinct from p_actor then
+            raise exception 'forbidden: idempotency key belongs to another member';
         end if;
         return v_row.response;
     end if;

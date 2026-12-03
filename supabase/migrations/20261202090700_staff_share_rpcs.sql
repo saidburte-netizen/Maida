@@ -123,8 +123,12 @@ begin
 
     v_amount := round(v_request.shares * v_state.offer_price, 2);
 
-    if p_cash_received <> v_amount then
-        raise exception 'validation_failed: cash received % does not equal amount due %',
+    if p_cash_received < v_amount then
+        raise exception 'insufficient_cash: cash received % is less than amount due %',
+            p_cash_received, v_amount;
+    end if;
+    if p_cash_received > v_amount then
+        raise exception 'validation_failed: cash received % exceeds amount due %',
             p_cash_received, v_amount;
     end if;
 

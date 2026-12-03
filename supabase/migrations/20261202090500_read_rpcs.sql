@@ -30,7 +30,8 @@ as $$
         )
     )
     from public.share_state as s
-    where s.id = 1;
+    where s.id = 1
+      and public.require_state_reader() is not null;
 $$;
 
 create or replace function public.get_share_history(
@@ -43,7 +44,10 @@ stable
 security definer
 set search_path = public, pg_temp
 as $$
-    with history as (
+    with guard as (
+        select public.require_state_reader() as reader_id
+    ),
+    history as (
         select
             h.version,
             h.as_of,
@@ -59,7 +63,9 @@ as $$
             h.policy_code,
             h.policy_version
         from public.share_snapshots as h
-        where p_before_version is null or h.version < p_before_version
+        cross join guard as g
+        where g.reader_id is not null
+          and (p_before_version is null or h.version < p_before_version)
         order by h.version desc
         limit least(greatest(coalesce(p_limit, 50), 1), 200)
     )
@@ -276,11 +282,30 @@ begin
             where sl.member_id = v_uid
         )
     ),
+    cursor_row as (
+        select
+            c.created_at,
+            c.sort_id,
+            c.transaction_type
+        from transactions as c
+        where p_before_id is not null
+          and (
+              c.share_ledger_id = p_before_id
+              or c.cash_ledger_id = p_before_id
+          )
+        limit 1
+    ),
     page as (
-        select *
+        select t.*
         from transactions as t
-        where p_before_id is null or t.sort_id < p_before_id
-        order by t.created_at desc, t.sort_id desc
+        left join cursor_row as c on true
+        where p_before_id is null
+          or (
+              c.sort_id is not null
+              and (t.created_at, t.sort_id, t.transaction_type)
+                  < (c.created_at, c.sort_id, c.transaction_type)
+          )
+        order by t.created_at desc, t.sort_id desc, t.transaction_type desc
         limit least(greatest(coalesce(p_limit, 50), 1), 200)
     )
     select jsonb_build_object(

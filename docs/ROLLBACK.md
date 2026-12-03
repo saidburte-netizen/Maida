@@ -85,8 +85,11 @@ approval listing. If rolling back, first reject or approve every pending
 ### `20261202090900_admin_review_and_invariants.sql`
 
 Adds member review, queue/audit listings, staff-role management and
-`check_balances()`. `check_balances()` is read-only; keep it deployed even if
-other internal RPCs are removed.
+`check_balances()`. The reconciliation query lives in
+`check_balances_internal()`; the public `check_balances()` wrapper enforces the
+oversight-role check and `smoke_check()` is the service-role health probe.
+`check_balances()` is read-only; keep it deployed even if other internal RPCs
+are removed.
 
 ### `20261202091000_append_only_guards.sql`
 
@@ -103,10 +106,11 @@ writes is a security incident. Restore the previous grants from source control.
 
 ### `20261202091200_storage_realtime.sql`
 
-Creates the private `member-ids` bucket, folder policies and the `share_state`
-realtime publication. Deleting the bucket deletes ID documents. Export and
-retain documents per policy before any rollback; then restore the bucket and
-policies from this migration.
+Creates the private `member-ids` bucket, per-member folder policies, a
+secretary/admin read policy for ID review, and the `share_state` realtime
+publication. Deleting the bucket deletes ID documents. Export and retain
+documents per policy before any rollback; then restore the bucket and policies
+from this migration.
 
 ### `20261202091300_integration_api.sql`
 

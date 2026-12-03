@@ -31,8 +31,9 @@ PostgREST this means a JWT whose `sub` is the member's `auth.users.id`.
 
 | Role | How it is obtained | Capabilities |
 | --- | --- | --- |
-| `anon` | no JWT | `get_share_state`, `get_share_history` only |
+| `anon` | no JWT | no RPCs and no table access |
 | authenticated member | phone OTP | own profile, holdings, requests, transactions; purchase requests |
+| verified member | ID review complete | `get_share_state`, `get_share_history` in addition to member capabilities |
 | `secretary` | `staff_roles` | member review, purchase confirm/reject, pending list |
 | `treasurer` | `staff_roles` | purchase confirm/reject, cash entries, redemption requests |
 | `board_chair` | `staff_roles` | approvals, price/authorized-share/valuation requests, reversals |
@@ -40,7 +41,10 @@ PostgREST this means a JWT whose `sub` is the member's `auth.users.id`.
 | `admin` | `staff_roles` | staff-role management and all approval/staff operations |
 
 `control_committee` is intentionally read-only. `require_verified()` rejects it
-even for member actions such as purchasing shares.
+even for member actions such as purchasing shares. Aggregate reads
+(`get_share_state`, `get_share_history`) require a verified member or any staff
+role; anonymous clients are rejected. `check_balances()` is limited to
+`control_committee`, `treasurer`, `board_chair` and `admin`.
 
 ## 3. Error contract
 
@@ -278,7 +282,9 @@ eligible for retention cleanup. Returns the member summary and decision.
 Staff/admin operational RPCs. `grant_staff_role`/`revoke_staff_role` are
 admin-only and are **internal/admin RPCs, not part of the app’s minimum
 surface**. `check_balances()` returns a table of `(check_code, expected,
-actual)` rows and must be empty in a healthy database; expose it only to staff.
+actual)` rows and must be empty in a healthy database; it is limited to
+`control_committee`, `treasurer`, `board_chair` and `admin`. `smoke_check()` is
+a service-role-only probe returning `{healthy, failures}`.
 
 ## 9. Tables and RLS
 

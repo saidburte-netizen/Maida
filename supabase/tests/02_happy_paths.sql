@@ -67,11 +67,14 @@ select is(
     1000.00::numeric,
     'pooled cash increased by the cash received'
 );
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '66666666-6666-6666-6666-666666666666', true);
 select is(
     (select count(*)::integer from public.check_balances()),
     0,
     'invariants hold after purchase'
 );
+reset role;
 
 -- ---------------------------------------------------------------------------
 -- Redemption with maker-checker approval
@@ -270,11 +273,14 @@ select ok(
 
 reset role;
 
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '66666666-6666-6666-6666-666666666666', true);
 select is(
     (select count(*)::integer from public.check_balances()),
     0,
     'all invariants hold after the full happy path'
 );
+reset role;
 select is(
     (select net_other_assets from public.share_state where id = 1),
     1000.00::numeric,

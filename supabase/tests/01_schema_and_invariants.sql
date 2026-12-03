@@ -2,7 +2,13 @@ begin;
 
 set search_path = public, extensions;
 
+\ir _fixtures.psql
+
 select plan(5);
+
+-- Balance checks are role-gated; run them as an administrator.
+set local role authenticated;
+select set_config('request.jwt.claim.sub', '66666666-6666-6666-6666-666666666666', true);
 
 select is(
     (select count(*)::integer from public.check_balances()),

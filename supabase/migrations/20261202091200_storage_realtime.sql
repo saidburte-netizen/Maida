@@ -44,6 +44,18 @@ begin
             )
         $policy$;
 
+        execute 'drop policy if exists member_ids_staff_select on storage.objects';
+        execute $policy$
+            create policy member_ids_staff_select on storage.objects
+            for select to authenticated
+            using (
+                bucket_id = 'member-ids'
+                and public.has_any_role(
+                    array['secretary', 'admin']::public.app_role[]
+                )
+            )
+        $policy$;
+
         execute 'drop policy if exists member_ids_update_own on storage.objects';
         execute $policy$
             create policy member_ids_update_own on storage.objects

@@ -405,11 +405,63 @@ as $$
         or l.policy_version <> s.policy_version;
 $$;
 
+-- Keep the reconciliation query itself private, and expose it only through a
+-- role-checked wrapper. smoke_check is for service-role health probes.
+alter function public.check_balances() rename to check_balances_internal;
+
+create or replace function public.check_balances()
+returns table (check_code text, expected text, actual text)
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+    perform public.require_balance_reader();
+    return query select * from public.check_balances_internal();
+end;
+$$;
+
+create or replace function public.smoke_check()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+    v_failures jsonb;
+begin
+    select coalesce(
+        jsonb_agg(
+            jsonb_build_object(
+                'check_code', c.check_code,
+                'expected', c.expected,
+                'actual', c.actual
+            )
+            order by c.check_code
+        ),
+        '[]'::jsonb
+    )
+    into v_failures
+    from public.check_balances_internal() as c;
+
+    return jsonb_build_object(
+        'healthy', jsonb_array_length(v_failures) = 0,
+        'failures', v_failures
+    );
+end;
+$$;
+
+revoke all on function public.check_balances_internal() from public, anon, authenticated;
+revoke all on function public.smoke_check() from public, anon, authenticated;
+
 grant execute on function public.review_member(uuid, text, text) to authenticated, service_role;
 grant execute on function public.list_member_queue() to authenticated, service_role;
 grant execute on function public.list_audit_log(integer, bigint) to authenticated, service_role;
 grant execute on function public.grant_staff_role(uuid, public.app_role) to authenticated, service_role;
 grant execute on function public.revoke_staff_role(uuid, public.app_role) to authenticated, service_role;
 grant execute on function public.check_balances() to authenticated, service_role;
+grant execute on function public.smoke_check() to service_role;
 
 commit;

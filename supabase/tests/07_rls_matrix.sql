@@ -120,9 +120,18 @@ select throws_like(
 
 reset role;
 
--- Anonymous can call the aggregate read RPC but not the table.
+-- Anonymous has no access to any RPC or table.
 set local role anon;
-select is(public.get_share_state() ->> 'currency', 'ETB', 'anon can poll share state through the RPC');
+select throws_like(
+    $$select public.get_share_state()$$,
+    'permission denied%',
+    'anon cannot call get_share_state'
+);
+select throws_like(
+    $$select public.get_share_history(10, null)$$,
+    'permission denied%',
+    'anon cannot call get_share_history'
+);
 select throws_like(
     $$select count(*) from public.share_state$$,
     'permission denied%',
