@@ -6,6 +6,9 @@ env/*.json
 !env/example.json
 app/env/*.json
 !app/env/example.json
+*.pem
+*.key
+signing_keys.json
 
 # Flutter / Dart
 **/build/
@@ -28,20 +31,28 @@ app/env/*.json
 key.properties
 android/key.properties
 
-# IDE
+# IDE / OS
 .idea/
 .vscode/
 *.iml
 .DS_Store
 
-# Supabase
+# Supabase local state
 supabase/.branches
 supabase/.temp
+supabase/.env
+supabase/.env.*
 .supabase
 
-# Node/Deno
+# Node / Deno
 node_modules/
+npm-debug.log*
+deno.lock
+
+# Test output
+test-results/
+*.tap
+*.log
 
 # Misc
-*.log
 /tmp/

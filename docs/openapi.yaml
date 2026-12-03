@@ -1,41 +1,220 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
-  title: Maida SACCO Integration API v1
-  version: 0.1.0
-  description: Additive integration API for future Maida main system.
+  title: Maida SACCO Integration API
+  version: "1.0.0"
+  description: |
+    Read-only server-to-server API exposed by the `api-v1` Supabase Edge
+    Function. Money is a decimal string with exactly two places; volumes are
+    integers; timestamps are ISO-8601 UTC with milliseconds.
+
+    Authenticate with `Authorization: Bearer <api key>`. The key is shown once
+    when the client is created; only its SHA-256 digest is stored.
 servers:
-  - url: https://<project-ref>.supabase.co/functions/v1/api-v1
+  - url: https://{project_ref}.supabase.co/functions/v1/api-v1
+    variables:
+      project_ref:
+        default: your-project-ref
+security:
+  - apiKey: []
+tags:
+  - name: System
+  - name: Shares
+  - name: Members
 paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Liveness probe
+      security: []
+      responses:
+        "200":
+          description: Service is up.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service, time]
+                properties:
+                  status: { type: string, const: ok }
+                  service: { type: string, const: maida-api-v1 }
+                  time: { type: string, format: date-time }
   /v1/share-state:
     get:
-      summary: Get current share state
+      tags: [Shares]
+      summary: Current share state
+      description: Requires scope `read:share_state`.
       responses:
-        '200':
-          description: Share state
-  /v1/members:
+        "200":
+          description: Current aggregate state.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/ShareState" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/share-history:
     get:
-      summary: List members updated since timestamp
+      tags: [Shares]
+      summary: Snapshot history, newest first
+      description: Requires scope `read:history`.
       parameters:
-        - in: query
-          name: updated_since
-          schema: { type: string, format: date-time }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+        - name: before_version
+          in: query
+          schema: { type: integer, format: int64, minimum: 1 }
       responses:
-        '200': { description: Members }
-  /v1/ledger/shares:
+        "200":
+          description: A page of snapshots.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [items]
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: "#/components/schemas/ShareSnapshot" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+  /v1/members/{member_id}/holdings:
     get:
-      summary: List share ledger after id
+      tags: [Members]
+      summary: A member's share holding
+      description: Requires scope `read:members`.
       parameters:
-        - in: query
-          name: after_id
+        - name: member_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: The member's holding and current valuation.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: "#/components/schemas/MemberHolding" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: API key created by an administrator; sent as a Bearer token.
+  responses:
+    Unauthorized:
+      description: Missing, invalid or disabled API key.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Forbidden:
+      description: The key does not have the required scope.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: The requested resource does not exist.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    RateLimited:
+      description: Per-minute rate limit exceeded. Retry after the window resets.
+      headers:
+        retry-after:
           schema: { type: string }
-      responses:
-        '200': { description: Share ledger }
-  /v1/ledger/cash:
-    get:
-      summary: List cash ledger after id
-      parameters:
-        - in: query
-          name: after_id
-          schema: { type: string }
-      responses:
-        '200': { description: Cash ledger }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Money:
+      type: string
+      pattern: "^-?[0-9]+\\.[0-9]{2}$"
+      examples: ["1250.00"]
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code: { type: string, examples: [insufficient_scope] }
+            message: { type: string }
+            request_id: { type: string }
+    Policy:
+      type: object
+      required: [code, version]
+      properties:
+        code: { type: string, examples: [nav_v1] }
+        version: { type: integer }
+    ShareState:
+      type: object
+      required:
+        - version
+        - as_of
+        - currency
+        - authorized_shares
+        - sold_shares
+        - remaining_shares
+        - offer_price
+        - sold_value
+        - remaining_value
+        - pooled_cash
+        - current_share_value
+        - policy
+      properties:
+        version: { type: integer, format: int64 }
+        as_of: { type: string, format: date-time }
+        currency: { type: string, examples: [ETB] }
+        authorized_shares: { type: integer, format: int64 }
+        sold_shares: { type: integer, format: int64 }
+        remaining_shares: { type: integer, format: int64 }
+        offer_price: { $ref: "#/components/schemas/Money" }
+        sold_value: { $ref: "#/components/schemas/Money" }
+        remaining_value: { $ref: "#/components/schemas/Money" }
+        pooled_cash: { $ref: "#/components/schemas/Money" }
+        current_share_value: { $ref: "#/components/schemas/Money" }
+        policy: { $ref: "#/components/schemas/Policy" }
+    ShareSnapshot:
+      allOf:
+        - $ref: "#/components/schemas/ShareState"
+        - type: object
+          required: [net_other_assets]
+          properties:
+            net_other_assets: { $ref: "#/components/schemas/Money" }
+    MemberHolding:
+      type: object
+      required:
+        - member_id
+        - member_no
+        - status
+        - shares
+        - current_share_value
+        - value
+        - as_of
+        - version
+      properties:
+        member_id: { type: string, format: uuid }
+        member_no: { type: string, examples: ["MD-000042"] }
+        status: { type: string, enum: [draft, pending_review, verified, rejected, suspended] }
+        shares: { type: integer, format: int64 }
+        current_share_value: { $ref: "#/components/schemas/Money" }
+        value: { $ref: "#/components/schemas/Money" }
+        as_of: { type: string, format: date-time }
+        version: { type: integer, format: int64 }
