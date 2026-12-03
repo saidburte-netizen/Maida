@@ -1,0 +1,30 @@
+name: One-off format app code
+on:
+  push:
+    branches: [group-a-buildable]
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: dart format lib test integration_test
+      - name: Commit formatting
+        working-directory: ${{ github.workspace }}
+        run: |
+          git config user.name "Maida Builder"
+          git config user.email "builder@maida.local"
+          git add app/lib app/test app/integration_test
+          git diff --cached --quiet || git commit -m "style(app): apply dart format"
+          git push origin HEAD:group-a-buildable
