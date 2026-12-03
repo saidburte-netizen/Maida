@@ -1,6 +1,11 @@
 name: One-off scaffold platforms
 on:
   workflow_dispatch:
+  push:
+    branches: [group-a-buildable]
+    paths-ignore:
+      - "app/android/**"
+      - "app/ios/**"
 permissions:
   contents: write
 jobs:
