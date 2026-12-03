@@ -131,7 +131,6 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(registrationControllerProvider);
-    final controller = ref.read(registrationControllerProvider.notifier);
     ref.listen(registrationControllerProvider, (previous, next) {
       if (next.step == RegistrationStep.underReview && mounted) {
         context.go('/under-review');
@@ -166,7 +165,6 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   }
 
   Widget _phoneStep(BuildContext context, RegistrationState state) {
-    final controller = ref.read(registrationControllerProvider.notifier);
     return Form(
       key: _phoneFormKey,
       child: Column(
@@ -231,7 +229,6 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   }
 
   Widget _otpStep(BuildContext context, RegistrationState state) {
-    final controller = ref.read(registrationControllerProvider.notifier);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

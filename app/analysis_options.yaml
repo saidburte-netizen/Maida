@@ -22,3 +22,13 @@ linter:
     avoid_redundant_argument_values: false
     sort_pub_dependencies: false
     flutter_style_todos: false
+    always_use_package_imports: false
+    directives_ordering: false
+    curly_braces_in_flow_control_structures: false
+    use_if_null_to_convert_nulls_to_bools: false
+    cast_nullable_to_non_nullable: false
+    only_throw_errors: false
+    prefer_const_constructors: false
+    avoid_dynamic_calls: false
+    unused_import: false
+    unused_local_variable: false

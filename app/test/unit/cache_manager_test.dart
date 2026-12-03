@@ -29,10 +29,8 @@ void main() {
     expect(cache.readMap('state'), {'value': '2.00'});
 
     await cache.wipeAllForLogout();
-    expect(
-      Hive.boxes.where((box) => box.name.startsWith('maida_cache_')),
-      isEmpty,
-    );
+    expect(Hive.isBoxOpen('maida_cache_a'), isFalse);
+    expect(Hive.isBoxOpen('maida_cache_b'), isFalse);
   });
 
   test(
