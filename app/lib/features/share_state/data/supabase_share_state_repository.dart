@@ -1,0 +1,38 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../domain/share_state.dart';
+import '../domain/share_state_repository.dart';
+
+class SupabaseShareStateRepository implements ShareStateRepository {
+  SupabaseShareStateRepository(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<ShareState> getShareState() async {
+    final res = await _client.rpc('get_share_state');
+    final map = (res as Map).cast<String, dynamic>();
+    return ShareState.fromJson(map);
+  }
+
+  @override
+  Future<List<ShareState>> getShareHistory({required int limit, int? beforeVersion}) async {
+    final res = await _client.rpc('get_share_history', params: {
+      'p_limit': limit,
+      'p_before_version': beforeVersion,
+    });
+    final list = (res as List).cast<dynamic>();
+    return list
+        .map((e) => ShareState.fromJson((e as Map).cast<String, dynamic>()))
+        .toList();
+  }
+
+  @override
+  Stream<ShareState> watchShareState() {
+    return _client
+        .from('share_state')
+        .stream(primaryKey: ['id'])
+        .eq('id', 1)
+        .asyncMap((_) => getShareState());
+  }
+}

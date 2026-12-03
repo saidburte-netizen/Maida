@@ -1,23 +1,49 @@
-# Maida SACCO — Supabase backend
+# Maida SACCO
 
-Backend for the Maida SACCO shares and savings app. It provides the PostgreSQL
-schema, RLS, append-only ledgers, maker-checker approvals, RPCs used by the
-mobile app, a read-only integration API, an outbox dispatcher, and the full test
-and deploy pipeline.
+Maida SACCO is a member-owned, interest-free savings and financing cooperative in
+Ethiopia. This monorepo contains:
 
-The Expo/app code is a separate deliverable. This repository’s backend changes
-live in `supabase/`, `scripts/`, `docs/` and `.github/workflows/`.
+- `app/` — Flutter mobile app (Android first, iOS-ready)
+- `supabase/` — Supabase backend (migrations, tests, Edge Functions)
+- `scripts/` — regression, upgrade and local database tooling
+- `docs/` — shared contract, setup, rollout, and review docs
 
-## What is implemented
+## Product scope (v1)
+- Current share value and share-state transparency
+- Member registration with phone OTP
+- Role-gated staff operations (confirm purchases, cash entries, approvals, member review, balance check)
+- Auditable, append-only financial ledgers
+- Read-only integration API and signed outbox events
+
+## Repository layout
+```text
+app/                 Flutter application
+supabase/
+  config.toml        local Supabase settings (OTP, storage, auth)
+  seed.sql           local-only seed (never deployed to production)
+  migrations/        forward-only schema, RPCs, RLS, storage
+  tests/             pgTAP suites + shared fixtures
+  functions/         api-v1, outbox-dispatcher, shared helpers/tests
+scripts/
+  sql/               native-Postgres shim and API-client helper
+  regression/        Node concurrency/randomized ledger tests
+  upgrade-test.sh    baseline-tag upgrade verification
+docs/                contract, setup, acceptance, rollback, API docs
+.github/workflows/   CI/CD
+```
+
+## Backend
+
+The backend implements SHARED CONTRACT v1:
 
 - **Money-safe share accounting** — offer price, authorized/sold shares, pooled
   cash, net other assets, NAV, per-member holdings and an append-only share
-  ledger. All money crosses the API boundary as decimal strings with two places.
-- **Purchases** — verified member requests shares; secretary/treasurer/admin
-  confirms cash received (must equal shares × current offer price) and issues
+  ledger. Money crosses the API boundary as decimal strings with two places.
+- **Purchases** — verified members request shares; secretary/treasurer/admin
+  confirms cash received (exactly shares × current offer price) and issues
   shares atomically.
 - **Redemptions** — staff request, board chair/admin approve at the NAV in force
-  when the approval executes.
+  when approval executes.
 - **Maker-checker approvals** — price changes, authorized-share changes,
   valuation adjustments, large cash outflows, redemptions and ledger reversals.
   A requester can never approve their own request.
@@ -27,8 +53,8 @@ live in `supabase/`, `scripts/`, `docs/` and `.github/workflows/`.
   staff access follows `staff_roles`; the control committee is read-only.
 - **Private ID storage** — the `member-ids` bucket with per-member folder
   policies, never public URLs.
-- **Auth** — phone OTP settings (6 digits, 5-minute expiry, resend throttle),
-  local-only test numbers, email fallback disabled by default.
+- **Auth** — phone OTP (6 digits, 5-minute expiry, resend throttle), local-only
+  test numbers, email fallback disabled by default.
 - **Idempotency** — every money-moving RPC takes a UUID key and replays the
   original response instead of double-posting.
 - **Integration API** — key-hashed, scoped, rate-limited read API in
@@ -39,33 +65,14 @@ live in `supabase/`, `scripts/`, `docs/` and `.github/workflows/`.
   randomized regression with independent ledger recomputation, an upgrade-path
   test, Deno unit tests, SQL lint, and staging/production deploy workflows.
 
-## Layout
-
-```
-supabase/
-  config.toml                 local Supabase settings (OTP, storage, auth)
-  seed.sql                    local-only seed (never deployed to production)
-  migrations/                 forward-only schema, RPCs, RLS, storage
-  tests/                      pgTAP suites + shared fixtures
-  functions/
-    api-v1/                   read-only integration API
-    outbox-dispatcher/        webhook delivery worker
-    _shared/                  pure helpers + Deno tests
-scripts/
-  sql/bootstrap-supabase-shim.sql   native-Postgres/Supabase shim
-  sql/create-api-client.sql         hash + upsert an API client
-  regression/                       Node concurrency/randomized ledger tests
-  upgrade-test.sh                   baseline-tag upgrade verification
-docs/
-  CONTRACT.md                 SHARED CONTRACT v1 (RPCs, shapes, errors)
-  openapi.yaml                integration API
-  DEV_SETUP.md                local setup and verification
-  ROLLBACK.md                 recovery and per-migration notes
-  SMS_PROVIDER.md             provider decision and security checklist
-```
+See [`docs/CONTRACT.md`](docs/CONTRACT.md) for RPC names, JSON shapes, money and
+time conventions, and stable error prefixes.
 
 ## Quick start
+### App
+See [`app/README.md`](app/README.md) and [`docs/DEV_SETUP.md`](docs/DEV_SETUP.md).
 
+### Backend
 With Docker:
 
 ```bash
@@ -105,8 +112,9 @@ any database whose name does not end in `_test` unless
 
 ## Deploy
 
-- `db-ci.yml` runs lint, pgTAP, regression and Deno tests on every PR.
-- `db-deploy.yml` is manual/tag-driven, links the Supabase project with
+- `app-ci.yml`: analyze, format, tests, coverage, debug APK.
+- `db-ci.yml`: lint, pgTAP, regression, upgrade and Deno checks on every PR.
+- `db-deploy.yml`: manual/tag-driven, links the Supabase project with
   `SUPABASE_ACCESS_TOKEN`/`SUPABASE_PROJECT_ID`, and runs `supabase db push`.
   The `production` GitHub environment should require a reviewer.
 - Migrations are forward-only. Read [`docs/ROLLBACK.md`](docs/ROLLBACK.md)
@@ -127,8 +135,13 @@ decisions still needed from the board/operations:
 7. Whether redemption quotes should be firm and time-limited.
 
 ## Security
+- Never commit secrets, keystores, real env files or a GitHub token.
+- Money is never represented as floating point.
+- All balance changes go through backend RPCs in transactions.
+- RLS is enabled on every table.
 
-Never commit the Supabase service-role key, API keys, SMS credentials, database
-passwords or a GitHub token. Secrets belong in the Supabase project secret store
-or GitHub environment secrets. See
-[`docs/DEV_SETUP.md`](docs/DEV_SETUP.md#production-secrets).
+## Status
+
+Backend verification evidence is tracked in
+[`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md). The app is a separate deliverable;
+its runtime checks require a provisioned Flutter/Android environment.

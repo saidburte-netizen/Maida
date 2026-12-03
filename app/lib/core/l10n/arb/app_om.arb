@@ -1,0 +1,61 @@
+{
+  "@@locale": "om",
+  "appTitle": "Maida SACCO",
+  "slogan": "Waliin qusannaa. Waliin guddannaa.",
+  "currentShareValue": "Gatii qooda ammaa",
+  "soldShares": "Qoodni gurgurame",
+  "remainingShares": "Qoodni hafe",
+  "pooledCash": "Maallaqa walitti qabame",
+  "offerPrice": "Gatii dhiyeessaa",
+  "asOf": "As of {time}",
+  "@asOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "updatedJustNow": "Updated just now",
+  "offlineStale": "Offline: showing saved value from {time}",
+  "@offlineStale": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "refresh": "Haaromsi",
+  "register": "Galmaa'i",
+  "login": "Seeni",
+  "phoneNumber": "Lakkoofsa bilbilaa",
+  "enterOtp": "Koodii dijitii 6 galchi",
+  "resendIn": "Resend in {seconds}s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verify": "Mirkaneessi",
+  "profile": "Ibsa mataa",
+  "fullName": "Maqaa guutuu",
+  "emailOptional": "Email (optional)",
+  "town": "Kebele/Town",
+  "occupation": "Occupation",
+  "referrerMemberNo": "Referrer member number (optional)",
+  "uploadId": "Upload ID photo",
+  "consent": "I confirm the information is accurate and I agree to the SACCO terms.",
+  "submit": "Galchi",
+  "underReview": "Gamaaggama jala",
+  "myShares": "Qooda koo",
+  "requestToBuyShares": "Request to buy shares",
+  "settings": "Qindaa'ina",
+  "language": "Afaan",
+  "logout": "Ba'i",
+  "requestDataDeletion": "Request data deletion",
+  "staffDashboard": "Daashboordii hojjettootaa",
+  "retry": "Irra deebi'ii yaali",
+  "offlineBanner": "Toora ala jirtu. Gochoonni barreessuu cufamaniiru.",
+  "genericError": "Rakkoon uumameera. Mee irra deebi'ii yaali."
+}
