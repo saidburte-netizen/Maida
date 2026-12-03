@@ -30,29 +30,11 @@
   "phoneRequired": "Enter your phone number.",
   "otpTitle": "Enter verification code",
   "enterOtp": "Enter the 6-digit code",
-  "otpSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
+  "otpSentTo": "We sent a 6-digit code to {phone}.",
   "verify": "Verify",
-  "resendIn": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
+  "resendIn": "Resend in {seconds}s",
   "resend": "Resend code",
-  "attemptsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "attemptsRemaining": "Attempts remaining: {count}",
   "attemptsExceeded": "Too many attempts. Request a new code.",
   "invalidOtp": "The code is incorrect or has expired. Please try again.",
   "otpExpired": "This code has expired. Request a new code.",
@@ -93,13 +75,7 @@
   "remainingShares": "Remaining shares",
   "pooledCash": "Pooled cash",
   "offerPrice": "Offer price",
-  "asOf": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
+  "asOf": "As of {time} (Addis time)",
   "updatedJustNow": "Updated just now",
   "staleBadge": "Saved value from {time}",
   "offlineStale": "Offline: showing saved value from {time}",
@@ -114,13 +90,7 @@
   "requestBuyShares": "Request to buy shares",
   "sharesToBuy": "Shares to buy",
   "total": "Total",
-  "remainingAvailable": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "remainingAvailable": "{count} shares available",
   "submitRequest": "Submit request",
   "myRequests": "My requests",
   "noRequests": "No requests yet.",
@@ -231,43 +201,13 @@
   "serverError": "A server error occurred. Please try again later.",
   "unknownError": "Something went wrong. Please try again.",
   "otpRateLimited": "Too many code requests. Please wait before trying again.",
-  "stepOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "appVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "memberSince": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
+  "stepOf": "Step {current} of {total}",
+  "appVersion": "Version {version}",
+  "memberSince": "Member since {date}",
   "shareValueUpdated": "Share value updated.",
   "requestFailed": "The request could not be completed.",
   "photoSelected": "ID photo selected.",
-  "purchaseRequestedBy": {
-    "placeholders": {
-      "shares": {
-        "type": "int"
-      },
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
+  "purchaseRequestedBy": "Requested {shares} shares for ETB {amount}",
   "approvalPending": "Pending approval",
   "approvedStatus": "Approved",
   "rejectedStatus": "Rejected",
@@ -286,21 +226,93 @@
   "categoryAdjustment": "Adjustment",
   "memberNumberOptional": "e.g. MD-000001",
   "phoneExample": "+251 912 345 678",
-  "shareCount": {
+  "shareCount": "{count} shares",
+  "etbAmount": "ETB {amount}",
+  "percentValue": "{value}%",
+  "@otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@attemptsRemaining": {
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "etbAmount": {
+  "@asOf": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@remainingAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@purchaseRequestedBy": {
+    "placeholders": {
+      "shares": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@shareCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@etbAmount": {
     "placeholders": {
       "amount": {
         "type": "String"
       }
     }
   },
-  "percentValue": {
+  "@percentValue": {
     "placeholders": {
       "value": {
         "type": "String"
