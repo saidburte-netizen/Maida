@@ -2,20 +2,22 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/cache/cache_policy.dart';
-import '../data/cached_share_state_repository.dart';
-import '../domain/share_state.dart';
+import 'package:maida_sacco/core/cache/cache_policy.dart';
+import 'package:maida_sacco/features/share_state/domain/share_state.dart';
+import 'share_state_providers.dart';
 
-final shareStateRepositoryProvider = Provider<CachedShareStateRepository>((ref) {
-  throw UnimplementedError('Provide CachedShareStateRepository in main/bootstrap');
-});
-
-final shareStateControllerProvider = AsyncNotifierProvider<ShareStateController, ShareStateViewData>(
-  ShareStateController.new,
-);
+final shareStateControllerProvider =
+    AsyncNotifierProvider<ShareStateController, ShareStateViewData>(
+      ShareStateController.new,
+    );
 
 class ShareStateViewData {
-  const ShareStateViewData({required this.state, required this.isStale, required this.fetchedAt});
+  const ShareStateViewData({
+    required this.state,
+    required this.isStale,
+    required this.fetchedAt,
+  });
+
   final ShareState state;
   final bool isStale;
   final DateTime fetchedAt;
@@ -24,26 +26,28 @@ class ShareStateViewData {
 class ShareStateController extends AsyncNotifier<ShareStateViewData> {
   static const _policy = CachePolicy();
   Timer? _pollTimer;
-  StreamSubscription<ShareState>? _sub;
+  StreamSubscription<ShareState>? _subscription;
+  int? _lastVersion;
 
   @override
   Future<ShareStateViewData> build() async {
     ref.onDispose(() {
       _pollTimer?.cancel();
-      _sub?.cancel();
+      _subscription?.cancel();
     });
-    final repo = ref.read(shareStateRepositoryProvider);
-    final cached = repo.readCached();
-    final fetchedAt = repo.readFetchedAt();
+    await ref.watch(cacheScopeProvider.future);
+    final repository = ref.read(shareStateRepositoryProvider);
+    final cached = repository.readCached();
+    final fetchedAt = repository.readFetchedAt();
     if (cached != null && fetchedAt != null) {
+      _lastVersion = cached.version;
       final cacheState = _policy.evaluate(
         fetchedAt: fetchedAt,
         now: DateTime.now().toUtc(),
         cachedVersion: cached.version,
-        lastSeenVersion: cached.version,
+        lastSeenVersion: _lastVersion,
       );
       if (cacheState != CacheState.expired && cacheState != CacheState.ignore) {
-        // Return cached immediately, refresh in background.
         unawaited(_refresh(silent: true));
         _startWatch();
         return ShareStateViewData(
@@ -53,47 +57,79 @@ class ShareStateController extends AsyncNotifier<ShareStateViewData> {
         );
       }
     }
-    final fresh = await repo.getShareState();
+    final fresh = await repository.getShareState();
+    _lastVersion = fresh.version;
     _startWatch();
-    return ShareStateViewData(state: fresh, isStale: false, fetchedAt: DateTime.now().toUtc());
+    return ShareStateViewData(
+      state: fresh,
+      isStale: false,
+      fetchedAt: DateTime.now().toUtc(),
+    );
   }
 
   Future<void> refresh() => _refresh(silent: false);
 
   Future<void> _refresh({required bool silent}) async {
-    final repo = ref.read(shareStateRepositoryProvider);
+    final repository = ref.read(shareStateRepositoryProvider);
     try {
-      final fresh = await repo.getShareState();
+      final fresh = await repository.getShareState();
+      if (!_acceptVersion(fresh.version)) return;
+      _lastVersion = fresh.version;
+      state = AsyncData(
+        ShareStateViewData(
+          state: fresh,
+          isStale: false,
+          fetchedAt: DateTime.now().toUtc(),
+        ),
+      );
+    } catch (error, stack) {
       final current = state.valueOrNull;
-      if (current != null && fresh.version < current.state.version) {
-        return; // Ignore version regression.
-      }
-      state = AsyncData(ShareStateViewData(state: fresh, isStale: false, fetchedAt: DateTime.now().toUtc()));
-    } catch (e, st) {
-      if (!silent || state.valueOrNull == null) {
-        state = AsyncError(e, st);
+      if (!silent || current == null) {
+        state = AsyncError(error, stack);
       } else {
-        final current = state.valueOrNull!;
-        state = AsyncData(ShareStateViewData(state: current.state, isStale: true, fetchedAt: current.fetchedAt));
+        state = AsyncData(
+          ShareStateViewData(
+            state: current.state,
+            isStale: true,
+            fetchedAt: current.fetchedAt,
+          ),
+        );
       }
     }
   }
 
+  bool _acceptVersion(int version) {
+    final last = _lastVersion;
+    return last == null || version >= last;
+  }
+
   void _startWatch() {
-    final repo = ref.read(shareStateRepositoryProvider);
-    _sub?.cancel();
-    _sub = repo.watchShareState().listen((s) {
-      final current = state.valueOrNull;
-      if (current != null && s.version < current.state.version) return;
-      state = AsyncData(ShareStateViewData(state: s, isStale: false, fetchedAt: DateTime.now().toUtc()));
-    }, onError: (_, __) {
-      _startPollingFallback();
-    });
+    final repository = ref.read(shareStateRepositoryProvider);
+    _subscription?.cancel();
+    _subscription = repository.watchShareState().listen(
+      (next) {
+        if (!_acceptVersion(next.version)) return;
+        _lastVersion = next.version;
+        state = AsyncData(
+          ShareStateViewData(
+            state: next,
+            isStale: false,
+            fetchedAt: DateTime.now().toUtc(),
+          ),
+        );
+      },
+      onError: (Object _, StackTrace __) {
+        _startPollingFallback();
+      },
+    );
     _startPollingFallback();
   }
 
   void _startPollingFallback() {
     _pollTimer?.cancel();
-    _pollTimer = Timer.periodic(const Duration(seconds: 30), (_) => _refresh(silent: true));
+    _pollTimer = Timer.periodic(
+      const Duration(seconds: 30),
+      (_) => _refresh(silent: true),
+    );
   }
 }
