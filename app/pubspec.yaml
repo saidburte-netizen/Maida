@@ -51,7 +51,6 @@ flutter:
   generate: true
   assets:
     - assets/branding/
-    - env/example.json
   fonts:
     - family: Caladea
       fonts:
@@ -67,9 +66,9 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
-  image_path: assets/branding/maida_logo.png
+  image_path: assets/branding/maida_launcher.png
   adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: assets/branding/maida_logo.png
+  adaptive_icon_foreground: assets/branding/maida_launcher.png
 
 flutter_native_splash:
   color: "#FFFFFF"

@@ -1,0 +1,34 @@
+name: One-off scaffold platforms
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: group-a-buildable
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Create platform folders
+        working-directory: app
+        run: flutter create . --platforms android,ios --org et.maida --project-name maida_sacco
+      - name: Pub get and generate branding
+        working-directory: app
+        run: |
+          flutter pub get
+          dart run flutter_launcher_icons
+          dart run flutter_native_splash:create
+      - name: Commit generated files
+        run: |
+          git config user.name "Maida Builder"
+          git config user.email "builder@maida.local"
+          git add app/android app/ios app/pubspec.yaml app/pubspec.lock app/.metadata app/test
+          git status --short
+          git commit -m "chore(app): scaffold android/ios platforms and generated branding" || echo "nothing to commit"
+          git push origin HEAD:group-a-buildable
