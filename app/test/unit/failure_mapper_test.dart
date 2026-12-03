@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -7,22 +8,43 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
   test('maps socket exception to network', () {
-    final f = FailureMapper.from(const SocketException('down'));
-    expect(f, isA<NetworkFailure>());
+    final failure = FailureMapper.from(const SocketException('down'));
+    expect(failure, isA<NetworkFailure>());
   });
 
-  test('maps insufficient_remaining_shares', () {
-    final f = FailureMapper.from(const PostgrestException(message: 'insufficient_remaining_shares: no shares'));
-    expect(f, isA<InsufficientSharesFailure>());
+  test('maps timeout', () {
+    final failure = FailureMapper.from(TimeoutException('slow'));
+    expect(failure, isA<TimeoutFailure>());
   });
 
-  test('maps version_conflict', () {
-    final f = FailureMapper.from(const PostgrestException(message: 'version_conflict'));
-    expect(f, isA<ConflictFailure>());
+  test('maps every contract error prefix', () {
+    const cases = <String, Type>{
+      'insufficient_remaining_shares': InsufficientSharesFailure,
+      'insufficient_cash': InsufficientCashFailure,
+      'version_conflict': ConflictFailure,
+      'forbidden': ForbiddenFailure,
+      'validation_failed': ValidationFailure,
+      'approval_required': ApprovalRequiredFailure,
+      'not_verified': NotVerifiedFailure,
+    };
+    for (final entry in cases.entries) {
+      final failure = FailureMapper.from(PostgrestException(message: '${entry.key}: detail'));
+      expect(failure.runtimeType, entry.value, reason: entry.key);
+    }
   });
 
-  test('maps approval_required', () {
-    final f = FailureMapper.from(const PostgrestException(message: 'approval_required: maker-checker'));
-    expect(f, isA<ApprovalRequiredFailure>());
+  test('maps postgres permission error', () {
+    const error = PostgrestException(message: 'denied', code: '42501');
+    expect(FailureMapper.from(error), isA<ForbiddenFailure>());
+  });
+
+  test('maps unique violation to conflict', () {
+    const error = PostgrestException(message: 'duplicate', code: '23505');
+    expect(FailureMapper.from(error), isA<ConflictFailure>());
+  });
+
+  test('keeps an existing app failure', () {
+    const failure = NotVerifiedFailure();
+    expect(FailureMapper.from(failure), same(failure));
   });
 }

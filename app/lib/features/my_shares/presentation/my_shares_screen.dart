@@ -1,13 +1,211 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-class MySharesScreen extends StatelessWidget {
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/addis_time.dart';
+import '../../../core/utils/money.dart';
+import '../../../core/widgets/app_error_view.dart';
+import 'my_shares_providers.dart';
+
+class MySharesScreen extends ConsumerStatefulWidget {
   const MySharesScreen({super.key});
 
   @override
+  ConsumerState<MySharesScreen> createState() => _MySharesScreenState();
+}
+
+class _MySharesScreenState extends ConsumerState<MySharesScreen> {
+  int _transactionLimit = 20;
+
+  @override
   Widget build(BuildContext context) {
+    final holdings = ref.watch(holdingsProvider);
+    final requests = ref.watch(myRequestsProvider);
+    final transactions = ref.watch(myTransactionsProvider(_transactionLimit));
     return Scaffold(
-      appBar: AppBar(title: const Text('My Shares')),
-      body: const Center(child: Text('Scaffolded - implementation pending.')),
+      appBar: AppBar(
+        title: Text(context.l10n.myShares),
+        actions: [
+          IconButton(
+            onPressed: () {
+              ref.invalidate(holdingsProvider);
+              ref.invalidate(myRequestsProvider);
+              ref.invalidate(myTransactionsProvider);
+            },
+            tooltip: context.l10n.refresh,
+            icon: const Icon(Icons.refresh),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            ref.invalidate(holdingsProvider);
+            ref.invalidate(myRequestsProvider);
+            ref.invalidate(myTransactionsProvider);
+          },
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              holdings.when(
+                data: (value) => Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.savings, size: 40, color: AppColors.gold),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.l10n.sharesHeld,
+                                style: Theme.of(context).textTheme.bodyMedium,
+                              ),
+                              Text(
+                                '${value.shares}',
+                                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                                      color: AppColors.navy,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                loading: () => const Center(child: Padding(
+                  padding: EdgeInsets.all(24),
+                  child: CircularProgressIndicator(),
+                )),
+                error: (error, _) => AppErrorView(error: error),
+              ),
+              const SizedBox(height: 12),
+              ElevatedButton.icon(
+                onPressed: () => context.go('/my-shares/request'),
+                icon: const Icon(Icons.add_shopping_cart),
+                label: Text(context.l10n.requestBuyShares),
+              ),
+              const SizedBox(height: 24),
+              Text(context.l10n.myRequests, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              requests.when(
+                data: (items) => items.isEmpty
+                    ? Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Center(child: Text(context.l10n.noRequests)),
+                        ),
+                      )
+                    : Column(
+                        children: [
+                          for (final request in items)
+                            Card(
+                              child: ListTile(
+                                leading: const Icon(Icons.receipt_long_outlined),
+                                title: Text(context.l10n.shareCount(request.shares)),
+                                subtitle: request.createdAt == null
+                                    ? null
+                                    : Text(AddisTime.format(request.createdAt!)),
+                                trailing: _StatusChip(status: request.status),
+                              ),
+                            ),
+                        ],
+                      ),
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (error, _) => AppErrorView(error: error),
+              ),
+              const SizedBox(height: 24),
+              Text(context.l10n.transactions, style: Theme.of(context).textTheme.titleLarge),
+              const SizedBox(height: 8),
+              transactions.when(
+                data: (items) => Column(
+                  children: [
+                    if (items.isEmpty)
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Center(child: Text(context.l10n.noTransactions)),
+                        ),
+                      ),
+                    for (final item in items)
+                      Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.swap_horiz),
+                          title: Text(_transactionLabel(context, item.kind)),
+                          subtitle: Text(
+                            [
+                              if (item.createdAt != null) AddisTime.format(item.createdAt!),
+                              if (item.memo != null && item.memo!.isNotEmpty) item.memo!,
+                            ].join(' · '),
+                          ),
+                          trailing: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              if (item.shares != null)
+                                Text(context.l10n.shareCount(item.shares!)),
+                              if (item.amount != null)
+                                Text(Money.formatEtb(item.amount!)),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (items.length >= _transactionLimit)
+                      TextButton(
+                        onPressed: () => setState(() => _transactionLimit += 20),
+                        child: Text(context.l10n.loadMore),
+                      ),
+                  ],
+                ),
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (error, _) => AppErrorView(error: error),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  static String _transactionLabel(BuildContext context, String kind) {
+    return switch (kind) {
+      'share_purchase' => context.l10n.categorySharePurchase,
+      'share_redemption' => context.l10n.categoryShareRedemption,
+      'deposit' => context.l10n.categoryDeposit,
+      'withdrawal' => context.l10n.categoryWithdrawal,
+      'expense' => context.l10n.categoryExpense,
+      'income' => context.l10n.categoryIncome,
+      'adjustment' => context.l10n.categoryAdjustment,
+      _ => kind,
+    };
+  }
+}
+
+class _StatusChip extends StatelessWidget {
+  const _StatusChip({required this.status});
+
+  final PurchaseRequestStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, color) = switch (status) {
+      PurchaseRequestStatus.pending => (context.l10n.requestStatusPending, AppColors.darkGold),
+      PurchaseRequestStatus.confirmed => (context.l10n.requestStatusConfirmed, AppColors.success),
+      PurchaseRequestStatus.rejected => (context.l10n.requestStatusRejected, AppColors.alert),
+      PurchaseRequestStatus.cancelled => (context.l10n.requestStatusCancelled, AppColors.slate),
+      PurchaseRequestStatus.expired => (context.l10n.requestStatusExpired, AppColors.slate),
+      PurchaseRequestStatus.unknown => (context.l10n.statusUnknown, AppColors.slate),
+    };
+    return Chip(
+      label: Text(label),
+      backgroundColor: color.withValues(alpha: 0.12),
+      side: BorderSide.none,
+      labelStyle: TextStyle(color: color, fontWeight: FontWeight.w600),
     );
   }
 }

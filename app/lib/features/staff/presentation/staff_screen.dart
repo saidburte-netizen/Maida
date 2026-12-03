@@ -1,13 +1,1004 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class StaffScreen extends StatelessWidget {
+import '../../../core/errors/failure_l10n.dart';
+import '../../../core/errors/failure_mapper.dart';
+import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/addis_time.dart';
+import '../../../core/utils/idempotency.dart';
+import '../../../core/utils/money.dart';
+import '../../../core/widgets/app_error_view.dart';
+import '../../auth/domain/member_profile.dart';
+import '../../auth/presentation/auth_providers.dart';
+import '../../my_shares/presentation/my_shares_providers.dart';
+import '../../share_state/presentation/share_state_controller.dart';
+import '../../share_state/presentation/share_state_providers.dart';
+import '../domain/staff_models.dart';
+import 'staff_providers.dart';
+import 'widgets/confirmation_sheet.dart';
+
+class StaffScreen extends ConsumerStatefulWidget {
   const StaffScreen({super.key});
 
   @override
+  ConsumerState<StaffScreen> createState() => _StaffScreenState();
+}
+
+class _StaffScreenState extends ConsumerState<StaffScreen> {
+  final Set<String> _busy = <String>{};
+
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _run(
+    String key,
+    Future<void> Function() action, {
+    required String success,
+    VoidCallback? refresh,
+  }) async {
+    setState(() => _busy.add(key));
+    try {
+      await action();
+      refresh?.call();
+      ref.invalidate(shareStateControllerProvider);
+      ref.invalidate(shareHistoryProvider);
+      ref.invalidate(holdingsProvider);
+      ref.invalidate(balanceCheckProvider);
+      ref.invalidate(auditLogProvider);
+      _showMessage(success);
+    } catch (error) {
+      if (mounted) _showMessage(failureMessage(context, FailureMapper.from(error)));
+    } finally {
+      if (mounted) setState(() => _busy.remove(key));
+    }
+  }
+
+  Future<void> _confirmPurchase(PendingPurchaseRequest request) async {
+    final values = await _showFields(
+      title: context.l10n.confirmPurchase,
+      fields: [
+        _FieldSpec(
+          key: 'cash',
+          label: context.l10n.cashReceived,
+          hint: context.l10n.cashReceivedHint,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        ),
+        _FieldSpec(
+          key: 'reference',
+          label: context.l10n.paymentReference,
+          hint: context.l10n.paymentRef,
+        ),
+      ],
+    );
+    if (values == null || !mounted) return;
+    final cash = values['cash']!;
+    final paymentRef = values['reference']!;
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: context.l10n.confirmPurchase,
+      rows: [
+        (label: context.l10n.requestId, value: request.id),
+        (label: context.l10n.sharesLabel, value: '${request.shares}'),
+        if (request.memberNo != null) (label: context.l10n.memberNoLabel, value: request.memberNo!),
+        (label: context.l10n.cashReceived, value: _amount(cash)),
+        (label: context.l10n.paymentReference, value: paymentRef),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    final key = Idempotency.next();
+    await _run(
+      'purchase-${request.id}',
+      () => ref.read(staffRepositoryProvider).confirmPurchase(
+            requestId: request.id,
+            cashReceived: cash,
+            paymentRef: paymentRef,
+            idempotencyKey: key,
+          ),
+      success: context.l10n.purchaseConfirmed,
+      refresh: () => ref.invalidate(pendingRequestsProvider),
+    );
+  }
+
+  Future<void> _rejectPurchase(PendingPurchaseRequest request) async {
+    final values = await _showFields(
+      title: context.l10n.reject,
+      fields: [
+        _FieldSpec(
+          key: 'reason',
+          label: context.l10n.reason,
+          hint: context.l10n.reasonHint,
+          maxLines: 3,
+        ),
+      ],
+    );
+    if (values == null || !mounted) return;
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: context.l10n.reject,
+      rows: [
+        (label: context.l10n.requestId, value: request.id),
+        (label: context.l10n.sharesLabel, value: '${request.shares}'),
+        (label: context.l10n.reason, value: values['reason']!),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    await _run(
+      'reject-${request.id}',
+      () => ref.read(staffRepositoryProvider).rejectPurchase(
+            requestId: request.id,
+            reason: values['reason']!,
+          ),
+      success: context.l10n.purchaseRejected,
+      refresh: () => ref.invalidate(pendingRequestsProvider),
+    );
+  }
+
+  Future<void> _postCash() async {
+    final values = await _showFields(
+      title: context.l10n.postCashEntry,
+      fields: [
+        _FieldSpec(
+          key: 'amount',
+          label: context.l10n.amount,
+          hint: context.l10n.cashReceivedHint,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        ),
+        _FieldSpec(
+          key: 'category',
+          label: context.l10n.category,
+          hint: context.l10n.categoryDeposit,
+        ),
+        _FieldSpec(
+          key: 'direction',
+          label: context.l10n.direction,
+          hint: context.l10n.cashDirectionIn,
+        ),
+        _FieldSpec(
+          key: 'memo',
+          label: context.l10n.memo,
+          hint: context.l10n.noteHint,
+          maxLines: 2,
+        ),
+      ],
+    );
+    if (values == null || !mounted) return;
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: context.l10n.postCashEntry,
+      rows: [
+        (label: context.l10n.amount, value: _amount(values['amount']!)),
+        (label: context.l10n.category, value: values['category']!),
+        (label: context.l10n.direction, value: values['direction']!),
+        (label: context.l10n.memo, value: values['memo']!),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    final key = Idempotency.next();
+    await _run(
+      'cash',
+      () => ref.read(staffRepositoryProvider).postCashEntry(
+            category: values['category']!,
+            direction: values['direction']!,
+            amount: values['amount']!,
+            memo: values['memo']!,
+            idempotencyKey: key,
+          ),
+      success: context.l10n.cashPosted,
+    );
+  }
+
+  Future<void> _redeemShares() async {
+    final values = await _showFields(
+      title: context.l10n.redeemShares,
+      fields: [
+        _FieldSpec(
+          key: 'member',
+          label: context.l10n.memberId,
+          hint: context.l10n.memberIdHint,
+        ),
+        _FieldSpec(
+          key: 'shares',
+          label: context.l10n.sharesLabel,
+          hint: context.l10n.sharesHint,
+          keyboardType: TextInputType.number,
+        ),
+      ],
+    );
+    if (values == null || !mounted) return;
+    final shares = int.tryParse(values['shares']!) ?? 0;
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: context.l10n.redeemShares,
+      rows: [
+        (label: context.l10n.memberId, value: values['member']!),
+        (label: context.l10n.sharesLabel, value: '$shares'),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    final key = Idempotency.next();
+    await _run(
+      'redeem',
+      () => ref.read(staffRepositoryProvider).redeemShares(
+            memberId: values['member']!,
+            shares: shares,
+            idempotencyKey: key,
+          ),
+      success: context.l10n.sharesRedeemed,
+    );
+  }
+
+  Future<void> _setOfferPrice() async {
+    final values = await _showFields(
+      title: context.l10n.setOfferPrice,
+      fields: [
+        _FieldSpec(
+          key: 'price',
+          label: context.l10n.newPrice,
+          hint: context.l10n.offerPriceHint,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        ),
+        _FieldSpec(
+          key: 'reason',
+          label: context.l10n.reason,
+          hint: context.l10n.reasonHint,
+          maxLines: 3,
+        ),
+      ],
+    );
+    if (values == null || !mounted) return;
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: context.l10n.setOfferPrice,
+      rows: [
+        (label: context.l10n.newPrice, value: _amount(values['price']!)),
+        (label: context.l10n.reason, value: values['reason']!),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    await _run(
+      'price',
+      () => ref.read(staffRepositoryProvider).setOfferPrice(
+            newPrice: values['price']!,
+            reason: values['reason']!,
+          ),
+      success: context.l10n.priceUpdated,
+    );
+  }
+
+  Future<void> _increaseAuthorizedShares() async {
+    final values = await _showFields(
+      title: context.l10n.increaseAuthorizedShares,
+      fields: [
+        _FieldSpec(
+          key: 'shares',
+          label: context.l10n.additionalShares,
+          hint: context.l10n.sharesHint,
+          keyboardType: TextInputType.number,
+        ),
+        _FieldSpec(
+          key: 'reason',
+          label: context.l10n.reason,
+          hint: context.l10n.reasonHint,
+          maxLines: 3,
+        ),
+      ],
+    );
+    if (values == null || !mounted) return;
+    final shares = int.tryParse(values['shares']!) ?? 0;
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: context.l10n.increaseAuthorizedShares,
+      rows: [
+        (label: context.l10n.additionalShares, value: '$shares'),
+        (label: context.l10n.reason, value: values['reason']!),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    await _run(
+      'authorized',
+      () => ref.read(staffRepositoryProvider).increaseAuthorizedShares(
+            additional: shares,
+            reason: values['reason']!,
+          ),
+      success: context.l10n.authorizedSharesUpdated,
+    );
+  }
+
+  Future<void> _approve(StaffApproval approval) async {
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: context.l10n.approvals,
+      rows: [
+        (label: context.l10n.requestId, value: approval.id),
+        (label: context.l10n.statusLabel, value: approval.action),
+        ...approval.payload.entries.map(
+          (entry) => (label: entry.key, value: '${entry.value}'),
+        ),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    await _run(
+      'approve-${approval.id}',
+      () => ref.read(staffRepositoryProvider).approvePending(approval.id),
+      success: context.l10n.approvalRecorded,
+      refresh: () => ref.invalidate(approvalsProvider),
+    );
+  }
+
+  Future<void> _rejectApproval(StaffApproval approval) async {
+    final values = await _showFields(
+      title: context.l10n.reject,
+      fields: [
+        _FieldSpec(
+          key: 'reason',
+          label: context.l10n.reason,
+          hint: context.l10n.reasonHint,
+          maxLines: 3,
+        ),
+      ],
+    );
+    if (values == null || !mounted) return;
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: context.l10n.reject,
+      rows: [
+        (label: context.l10n.requestId, value: approval.id),
+        (label: context.l10n.reason, value: values['reason']!),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    await _run(
+      'reject-approval-${approval.id}',
+      () => ref.read(staffRepositoryProvider).rejectPending(
+            approvalId: approval.id,
+            reason: values['reason']!,
+          ),
+      success: context.l10n.purchaseRejected,
+      refresh: () => ref.invalidate(approvalsProvider),
+    );
+  }
+
+  Future<void> _reviewMember(MemberQueueItem member, String decision) async {
+    final values = await _showFields(
+      title: decision == 'verified' ? context.l10n.verifyMember : context.l10n.rejectMember,
+      fields: [
+        _FieldSpec(
+          key: 'note',
+          label: context.l10n.note,
+          hint: context.l10n.noteHint,
+          maxLines: 3,
+        ),
+      ],
+    );
+    if (values == null || !mounted) return;
+    final confirmed = await showConfirmationSheet(
+      context,
+      title: decision == 'verified' ? context.l10n.verifyMember : context.l10n.rejectMember,
+      rows: [
+        (label: context.l10n.memberNoLabel, value: member.memberNo),
+        (label: context.l10n.fullName, value: member.fullName),
+        (label: context.l10n.statusLabel, value: decision),
+        (label: context.l10n.note, value: values['note']!),
+      ],
+    );
+    if (!confirmed || !mounted) return;
+    await _run(
+      'review-${member.id}',
+      () => ref.read(staffRepositoryProvider).reviewMember(
+            memberId: member.id,
+            decision: decision,
+            note: values['note']!,
+          ),
+      success: decision == 'verified'
+          ? context.l10n.memberVerified
+          : context.l10n.memberRejected,
+      refresh: () => ref.invalidate(memberQueueProvider),
+    );
+  }
+
+  Future<void> _viewPhoto(MemberQueueItem member) async {
+    final path = member.idPhotoPath;
+    if (path == null || path.isEmpty) {
+      _showMessage(context.l10n.photoUnavailable);
+      return;
+    }
+    try {
+      final url = await ref.read(staffRepositoryProvider).createIdPhotoSignedUrl(path);
+      if (!mounted) return;
+      if (url == null) {
+        _showMessage(context.l10n.photoUnavailable);
+        return;
+      }
+      await showDialog<void>(
+        context: context,
+        builder: (context) => Dialog(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: InteractiveViewer(
+                  child: Image.network(
+                    url,
+                    errorBuilder: (context, error, stackTrace) => Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(context.l10n.photoUnavailable),
+                    ),
+                  ),
+                ),
+              ),
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: Text(context.l10n.done),
+              ),
+            ],
+          ),
+        ),
+      );
+    } catch (error) {
+      if (mounted) _showMessage(failureMessage(context, FailureMapper.from(error)));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Staff')),
-      body: const Center(child: Text('Scaffolded - implementation pending.')),
+    final profileAsync = ref.watch(profileProvider);
+    final profile = profileAsync.valueOrNull;
+    if (profile == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(context.l10n.staffDashboard)),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (!profile.isStaff) {
+      return Scaffold(
+        appBar: AppBar(title: Text(context.l10n.staffDashboard)),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(context.l10n.accessDenied, textAlign: TextAlign.center),
+          ),
+        ),
+      );
+    }
+    final tabs = <({String label, Widget view})>[
+      (label: context.l10n.dashboard, view: _dashboardTab()),
+      if (profile.canTreasurer) (label: context.l10n.treasurerTools, view: _treasurerTab()),
+      if (profile.canBoardChair) (label: context.l10n.boardChairTools, view: _boardTab()),
+      if (profile.canSecretary) (label: context.l10n.secretaryTools, view: _secretaryTab()),
+      if (profile.canControlCommittee)
+        (label: context.l10n.controlCommitteeTools, view: _controlTab()),
+    ];
+    return DefaultTabController(
+      length: tabs.length,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(context.l10n.staffDashboard),
+          bottom: TabBar(
+            isScrollable: true,
+            tabs: [for (final tab in tabs) Tab(text: tab.label)],
+          ),
+        ),
+        body: TabBarView(children: [for (final tab in tabs) tab.view]),
+      ),
+    );
+  }
+
+  Widget _dashboardTab() {
+    final balance = ref.watch(balanceCheckProvider);
+    final share = ref.watch(shareStateControllerProvider);
+    return RefreshIndicator(
+      onRefresh: () async {
+        ref.invalidate(balanceCheckProvider);
+        await ref.read(shareStateControllerProvider.notifier).refresh();
+      },
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          share.when(
+            data: (data) => Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    const Icon(Icons.savings, color: AppColors.gold, size: 36),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        '${context.l10n.currentShareValue}: ${Money.formatEtb(data.state.currentShareValue)}',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            loading: () => const Card(
+              child: Padding(padding: EdgeInsets.all(16), child: LinearProgressIndicator()),
+            ),
+            error: (error, _) => AppErrorView(error: error),
+          ),
+          const SizedBox(height: 16),
+          Text(context.l10n.balanceCheck, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          balance.when(
+            data: (checks) => checks.isEmpty
+                ? Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.check_circle, color: AppColors.success),
+                      title: Text(context.l10n.allChecksPass),
+                    ),
+                  )
+                : Card(
+                    child: Column(
+                      children: [
+                        ListTile(
+                          leading: const Icon(Icons.error_outline, color: AppColors.alert),
+                          title: Text(context.l10n.failedChecks),
+                        ),
+                        for (final check in checks)
+                          ListTile(
+                            title: Text(check.checkCode),
+                            subtitle: Text(
+                              '${context.l10n.expected}: ${check.expected} · ${context.l10n.actual}: ${check.actual}',
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(balanceCheckProvider),
+            ),
+          ),
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: () => ref.invalidate(balanceCheckProvider),
+            icon: const Icon(Icons.refresh),
+            label: Text(context.l10n.balanceCheck),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _treasurerTab() {
+    final pending = ref.watch(pendingRequestsProvider);
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(pendingRequestsProvider),
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ElevatedButton.icon(
+                onPressed: _busy.contains('cash') ? null : _postCash,
+                icon: const Icon(Icons.add_card),
+                label: Text(context.l10n.postCashEntry),
+              ),
+              OutlinedButton.icon(
+                onPressed: _busy.contains('redeem') ? null : _redeemShares,
+                icon: const Icon(Icons.currency_exchange),
+                label: Text(context.l10n.redeemShares),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(context.l10n.pendingRequests, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          pending.when(
+            data: (items) => items.isEmpty
+                ? Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Center(child: Text(context.l10n.noData)),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final request in items)
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  [
+                                    if (request.memberNo != null) request.memberNo!,
+                                    if (request.fullName != null) request.fullName!,
+                                  ].where((value) => value.isNotEmpty).join(' · '),
+                                  style: Theme.of(context).textTheme.titleMedium,
+                                ),
+                                const SizedBox(height: 4),
+                                Text(context.l10n.shareCount(request.shares)),
+                                if (request.createdAt != null)
+                                  Text(
+                                    AddisTime.format(request.createdAt!),
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    ElevatedButton(
+                                      onPressed: _busy.contains('purchase-${request.id}')
+                                          ? null
+                                          : () => _confirmPurchase(request),
+                                      child: _busy.contains('purchase-${request.id}')
+                                          ? const SizedBox(
+                                              width: 18,
+                                              height: 18,
+                                              child: CircularProgressIndicator(strokeWidth: 2),
+                                            )
+                                          : Text(context.l10n.confirmPurchase),
+                                    ),
+                                    OutlinedButton(
+                                      onPressed: _busy.contains('reject-${request.id}')
+                                          ? null
+                                          : () => _rejectPurchase(request),
+                                      child: Text(context.l10n.reject),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(pendingRequestsProvider),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _boardTab() {
+    final approvals = ref.watch(approvalsProvider);
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(approvalsProvider),
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ElevatedButton.icon(
+                onPressed: _busy.contains('price') ? null : _setOfferPrice,
+                icon: const Icon(Icons.price_change_outlined),
+                label: Text(context.l10n.setOfferPrice),
+              ),
+              OutlinedButton.icon(
+                onPressed: _busy.contains('authorized') ? null : _increaseAuthorizedShares,
+                icon: const Icon(Icons.add_chart),
+                label: Text(context.l10n.increaseAuthorizedShares),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(context.l10n.approvals, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          approvals.when(
+            data: (items) => items.isEmpty
+                ? Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Center(child: Text(context.l10n.noData)),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final approval in items)
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(approval.action, style: Theme.of(context).textTheme.titleMedium),
+                                Text('${context.l10n.statusLabel}: ${approval.status}'),
+                                if (approval.createdAt != null)
+                                  Text(
+                                    AddisTime.format(approval.createdAt!),
+                                    style: Theme.of(context).textTheme.bodySmall,
+                                  ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    ElevatedButton(
+                                      onPressed: _busy.contains('approve-${approval.id}')
+                                          ? null
+                                          : () => _approve(approval),
+                                      child: Text(context.l10n.confirm),
+                                    ),
+                                    OutlinedButton(
+                                      onPressed: _busy.contains('reject-approval-${approval.id}')
+                                          ? null
+                                          : () => _rejectApproval(approval),
+                                      child: Text(context.l10n.reject),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(approvalsProvider),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _secretaryTab() {
+    final queue = ref.watch(memberQueueProvider);
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(memberQueueProvider),
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(context.l10n.memberQueue, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          queue.when(
+            data: (items) => items.isEmpty
+                ? Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Center(child: Text(context.l10n.noData)),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final member in items)
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(member.fullName, style: Theme.of(context).textTheme.titleMedium),
+                                Text('${context.l10n.memberNoLabel}: ${member.memberNo}'),
+                                if (member.phone != null) Text(member.phone!),
+                                if (member.town != null) Text(member.town!),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    OutlinedButton.icon(
+                                      onPressed: () => _viewPhoto(member),
+                                      icon: const Icon(Icons.badge_outlined),
+                                      label: Text(context.l10n.viewPhoto),
+                                    ),
+                                    ElevatedButton(
+                                      onPressed: _busy.contains('review-${member.id}')
+                                          ? null
+                                          : () => _reviewMember(member, 'verified'),
+                                      child: Text(context.l10n.verifyMember),
+                                    ),
+                                    OutlinedButton(
+                                      onPressed: _busy.contains('review-${member.id}')
+                                          ? null
+                                          : () => _reviewMember(member, 'rejected'),
+                                      child: Text(context.l10n.rejectMember),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(memberQueueProvider),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _controlTab() {
+    final audit = ref.watch(auditLogProvider);
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(auditLogProvider),
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            color: AppColors.tint,
+            child: ListTile(
+              leading: const Icon(Icons.visibility_outlined, color: AppColors.navy),
+              title: Text(context.l10n.readOnlyNotice),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(context.l10n.balanceCheck, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          ref.watch(balanceCheckProvider).when(
+                data: (checks) => checks.isEmpty
+                    ? Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.check_circle, color: AppColors.success),
+                          title: Text(context.l10n.allChecksPass),
+                        ),
+                      )
+                    : Card(
+                        child: Column(
+                          children: [
+                            for (final check in checks)
+                              ListTile(
+                                title: Text(check.checkCode),
+                                subtitle: Text(
+                                  '${context.l10n.expected}: ${check.expected} · ${context.l10n.actual}: ${check.actual}',
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (error, _) => AppErrorView(error: error),
+              ),
+          const SizedBox(height: 16),
+          Text(context.l10n.auditLog, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          audit.when(
+            data: (items) => items.isEmpty
+                ? Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Center(child: Text(context.l10n.noAuditEntries)),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final entry in items)
+                        Card(
+                          child: ListTile(
+                            title: Text('${entry.action} · ${entry.entity}'),
+                            subtitle: Text(
+                              [
+                                if (entry.actor != null) entry.actor!,
+                                if (entry.createdAt != null) AddisTime.format(entry.createdAt!),
+                              ].join(' · '),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(auditLogProvider),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<Map<String, String>?> _showFields({
+    required String title,
+    required List<_FieldSpec> fields,
+  }) {
+    return showDialog<Map<String, String>>(
+      context: context,
+      builder: (context) => _FieldsDialog(title: title, fields: fields),
+    );
+  }
+
+  static String _amount(String value) {
+    try {
+      return Money.formatEtb(value);
+    } catch (_) {
+      return value;
+    }
+  }
+}
+
+class _FieldSpec {
+  const _FieldSpec({
+    required this.key,
+    required this.label,
+    this.hint,
+    this.maxLines = 1,
+    this.keyboardType,
+  });
+
+  final String key;
+  final String label;
+  final String? hint;
+  final int maxLines;
+  final TextInputType? keyboardType;
+}
+
+class _FieldsDialog extends StatefulWidget {
+  const _FieldsDialog({required this.title, required this.fields});
+
+  final String title;
+  final List<_FieldSpec> fields;
+
+  @override
+  State<_FieldsDialog> createState() => _FieldsDialogState();
+}
+
+class _FieldsDialogState extends State<_FieldsDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final Map<String, TextEditingController> _controllers = {
+    for (final field in widget.fields) field.key: TextEditingController(),
+  };
+
+  @override
+  void dispose() {
+    for (final controller in _controllers.values) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final field in widget.fields)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: TextFormField(
+                    controller: _controllers[field.key],
+                    keyboardType: field.keyboardType,
+                    maxLines: field.maxLines,
+                    decoration: InputDecoration(labelText: field.label, hintText: field.hint),
+                    validator: (value) =>
+                        (value ?? '').trim().isEmpty ? context.l10n.requiredField : null,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(context.l10n.cancel),
+        ),
+        ElevatedButton(
+          onPressed: () {
+            if (!(_formKey.currentState?.validate() ?? false)) return;
+            Navigator.of(context).pop({
+              for (final entry in _controllers.entries) entry.key: entry.value.text.trim(),
+            });
+          },
+          child: Text(context.l10n.continueLabel),
+        ),
+      ],
     );
   }
 }

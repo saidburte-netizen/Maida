@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
+import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/addis_time.dart';
 import '../../../../core/utils/money.dart';
 import '../../domain/share_state.dart';
 
@@ -21,10 +22,12 @@ class ShareValueHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asOf = DateFormat('dd MMM yyyy, HH:mm', 'en').format(state.asOf.toLocal());
-    final badgeText = isOffline || isStale
-        ? 'Offline/stale: showing saved value from $asOf'
-        : 'Updated just now';
+    final asOf = AddisTime.format(state.asOf);
+    final badgeText = isOffline
+        ? context.l10n.offlineStale(asOf)
+        : isStale
+            ? context.l10n.staleBadge(asOf)
+            : context.l10n.updatedJustNow;
     final badgeColor = isOffline || isStale ? AppColors.darkGold : AppColors.success;
     return Card(
       child: Padding(
@@ -32,31 +35,38 @@ class ShareValueHeroCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Current share value', style: Theme.of(context).textTheme.titleLarge),
+            Text(context.l10n.currentShareValue, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
-            Text(
-              Money.formatEtb(state.currentShareValue),
-              style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                    color: AppColors.navy,
-                    fontSize: 36,
-                  ),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                Money.formatEtb(state.currentShareValue),
+                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                      color: AppColors.navy,
+                      fontSize: 36,
+                    ),
+              ),
             ),
             const SizedBox(height: 8),
-            Text('As of $asOf (Addis time)', style: Theme.of(context).textTheme.bodySmall),
+            Text(context.l10n.asOf(asOf), style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: badgeColor.withOpacity(0.12),
+                color: badgeColor.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: Text(badgeText, style: TextStyle(color: badgeColor, fontWeight: FontWeight.w600)),
+              child: Text(
+                badgeText,
+                style: TextStyle(color: badgeColor, fontWeight: FontWeight.w600),
+              ),
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: onRefresh,
               icon: const Icon(Icons.refresh),
-              label: const Text('Refresh'),
+              label: Text(context.l10n.refresh),
             ),
           ],
         ),

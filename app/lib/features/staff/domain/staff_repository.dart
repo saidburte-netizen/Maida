@@ -1,0 +1,38 @@
+import 'staff_models.dart';
+
+abstract class StaffRepository {
+  Future<List<PendingPurchaseRequest>> listPendingRequests();
+  Future<void> confirmPurchase({
+    required String requestId,
+    required String cashReceived,
+    required String paymentRef,
+    required String idempotencyKey,
+  });
+  Future<void> rejectPurchase({required String requestId, required String reason});
+  Future<void> postCashEntry({
+    required String category,
+    required String direction,
+    required String amount,
+    required String memo,
+    required String idempotencyKey,
+  });
+  Future<void> redeemShares({
+    required String memberId,
+    required int shares,
+    required String idempotencyKey,
+  });
+  Future<List<StaffApproval>> listApprovals();
+  Future<void> approvePending(String approvalId);
+  Future<void> rejectPending({required String approvalId, required String reason});
+  Future<void> setOfferPrice({required String newPrice, required String reason});
+  Future<void> increaseAuthorizedShares({required int additional, required String reason});
+  Future<void> reviewMember({
+    required String memberId,
+    required String decision,
+    required String note,
+  });
+  Future<List<MemberQueueItem>> listMemberQueue();
+  Future<List<BalanceCheckFailure>> checkBalances();
+  Future<List<AuditEntry>> listAuditLog({required int limit, String? beforeId});
+  Future<String?> createIdPhotoSignedUrl(String path);
+}

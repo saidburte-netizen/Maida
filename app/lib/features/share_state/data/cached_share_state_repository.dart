@@ -1,12 +1,12 @@
-import '../../share_state/domain/share_state.dart';
-import '../../share_state/domain/share_state_repository.dart';
-import '../../../core/cache/cache_store.dart';
+import '../../../core/cache/cache_manager.dart';
+import '../domain/share_state.dart';
+import '../domain/share_state_repository.dart';
 
 class CachedShareStateRepository implements ShareStateRepository {
   CachedShareStateRepository(this._remote, this._cache);
 
   final ShareStateRepository _remote;
-  final CacheStore _cache;
+  final CacheManager _cache;
 
   static const cacheKey = 'share_state';
   static const fetchedAtKey = 'share_state_fetched_at';
@@ -14,23 +14,18 @@ class CachedShareStateRepository implements ShareStateRepository {
   @override
   Future<ShareState> getShareState() async {
     final state = await _remote.getShareState();
-    await _cache.putJson(cacheKey, state.toJson());
-    await _cache.putJson(fetchedAtKey, {'at': DateTime.now().toUtc().toIso8601String()});
+    await _cache.putMap(cacheKey, state.toJson());
+    await _cache.putTime(fetchedAtKey, DateTime.now().toUtc());
     return state;
   }
 
   ShareState? readCached() {
-    final json = _cache.getJson(cacheKey);
+    final json = _cache.readMap(cacheKey);
     if (json == null) return null;
     return ShareState.fromJson(json);
   }
 
-  DateTime? readFetchedAt() {
-    final json = _cache.getJson(fetchedAtKey);
-    final at = json?['at'];
-    if (at is String) return DateTime.tryParse(at);
-    return null;
-  }
+  DateTime? readFetchedAt() => _cache.readTime(fetchedAtKey);
 
   @override
   Future<List<ShareState>> getShareHistory({required int limit, int? beforeVersion}) {

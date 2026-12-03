@@ -1,40 +1,52 @@
 class Validators {
   static final _phone = RegExp(r'^\+251[79]\d{8}$');
   static final _memberNo = RegExp(r'^MD-\d{6}$');
+  static final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
   static String? phone(String? value) {
     final v = (value ?? '').trim();
-    if (v.isEmpty) return 'Phone number is required.';
-    if (!_phone.hasMatch(v)) return 'Use +251 9XXXXXXXX or +251 7XXXXXXXX.';
+    if (v.isEmpty) return 'required';
+    if (!_phone.hasMatch(v)) return 'invalid_phone';
     return null;
   }
 
   static String? requiredName(String? value) {
     final v = (value ?? '').trim();
-    if (v.isEmpty) return 'Full name is required.';
-    if (v.length < 2) return 'Name is too short.';
+    if (v.isEmpty) return 'required';
+    if (v.length < 2) return 'invalid_name';
+    return null;
+  }
+
+  static String? email(String? value) {
+    final v = (value ?? '').trim();
+    if (v.isEmpty) return null;
+    if (!_email.hasMatch(v)) return 'invalid_email';
     return null;
   }
 
   static String? positiveInt(String? value) {
-    final v = (value ?? '').trim();
-    final n = int.tryParse(v);
-    if (n == null || n <= 0) return 'Enter a positive whole number.';
+    final n = int.tryParse((value ?? '').trim());
+    if (n == null || n <= 0) return 'positive_number';
     return null;
   }
 
   static String? money(String? value) {
     final v = (value ?? '').trim();
-    if (v.isEmpty) return 'Amount is required.';
+    if (v.isEmpty) return 'required';
     final n = num.tryParse(v);
-    if (n == null || n < 0) return 'Enter a valid amount.';
+    if (n == null || n < 0) return 'invalid_amount';
     return null;
   }
 
   static String? optionalMemberNo(String? value) {
     final v = (value ?? '').trim();
     if (v.isEmpty) return null;
-    if (!_memberNo.hasMatch(v)) return 'Use format MD-000001.';
+    if (!_memberNo.hasMatch(v)) return 'invalid_member_no';
+    return null;
+  }
+
+  static String? required(String? value) {
+    if ((value ?? '').trim().isEmpty) return 'required';
     return null;
   }
 }

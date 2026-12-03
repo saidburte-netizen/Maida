@@ -1,14 +1,99 @@
 {
-  "@@locale": "en",
   "appTitle": "Maida SACCO",
   "slogan": "Save together. Grow together.",
+  "continueLabel": "Continue",
+  "getStarted": "Get started",
+  "skip": "Skip",
+  "back": "Back",
+  "next": "Next",
+  "done": "Done",
+  "languageTitle": "Choose your language",
+  "languageSubtitle": "You can change this later in Settings.",
+  "english": "English",
+  "amharic": "አማርኛ",
+  "oromo": "Afaan Oromoo",
+  "onboardingTitle1": "A SACCO is your cooperative",
+  "onboardingBody1": "Members pool savings and finance each other interest-free, with transparent books and shared ownership.",
+  "onboardingTitle2": "Shares build shared value",
+  "onboardingBody2": "Each share represents your stake. The current share value is calculated from pooled cash and other net assets.",
+  "onboardingTitle3": "Interest-free by design",
+  "onboardingBody3": "Maida SACCO finances members without interest. Save together, grow together.",
+  "register": "Register",
+  "login": "Log in",
+  "welcomeBack": "Welcome back",
+  "createAccount": "Create an account",
+  "alreadyMember": "Already a member?",
+  "noAccount": "New to Maida SACCO?",
+  "phoneNumber": "Phone number",
+  "phoneHint": "+251 9XXXXXXXX or +251 7XXXXXXXX",
+  "sendOtp": "Send code",
+  "phoneRequired": "Enter your phone number.",
+  "otpTitle": "Enter verification code",
+  "enterOtp": "Enter the 6-digit code",
+  "otpSentTo": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "verify": "Verify",
+  "resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "resend": "Resend code",
+  "attemptsRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "attemptsExceeded": "Too many attempts. Request a new code.",
+  "invalidOtp": "The code is incorrect or has expired. Please try again.",
+  "otpExpired": "This code has expired. Request a new code.",
+  "profileTitle": "Complete your profile",
+  "fullName": "Full name",
+  "emailOptional": "Email (optional)",
+  "town": "Kebele / Town",
+  "occupation": "Occupation",
+  "referrerMemberNo": "Referrer member number (optional)",
+  "memberNoLabel": "Member number",
+  "emailLabel": "Email",
+  "townLabel": "Town",
+  "occupationLabel": "Occupation",
+  "requiredField": "This field is required.",
+  "invalidPhone": "Use +251 9XXXXXXXX or +251 7XXXXXXXX.",
+  "invalidEmail": "Enter a valid email address.",
+  "invalidMemberNo": "Use format MD-000001.",
+  "positiveNumber": "Enter a positive whole number.",
+  "invalidAmount": "Enter a valid amount.",
+  "idPhotoTitle": "Identity document",
+  "chooseCamera": "Take photo",
+  "chooseGallery": "Choose from gallery",
+  "uploadId": "Upload ID photo",
+  "idPhotoRequired": "Upload an identity document photo.",
+  "photoTooLarge": "The selected photo is still too large. Choose a smaller image.",
+  "photoCompressionFailed": "Could not prepare the photo. Try another image.",
+  "consent": "I confirm the information is accurate and I agree to the SACCO terms.",
+  "consentRequired": "You must confirm the consent statement.",
+  "submit": "Submit",
+  "underReviewTitle": "Under review",
+  "underReviewBody": "Your registration is complete. Our team is reviewing your identity document. You will be able to use member features after verification.",
+  "refreshStatus": "Refresh status",
+  "accountRejected": "Your registration was rejected. Please contact the SACCO office.",
+  "accountSuspended": "Your account is suspended. Please contact the SACCO office.",
+  "statusUnknown": "Account status unavailable.",
   "currentShareValue": "Current share value",
   "soldShares": "Sold shares",
   "remainingShares": "Remaining shares",
   "pooledCash": "Pooled cash",
   "offerPrice": "Offer price",
-  "asOf": "As of {time}",
-  "@asOf": {
+  "asOf": {
     "placeholders": {
       "time": {
         "type": "String"
@@ -16,46 +101,210 @@
     }
   },
   "updatedJustNow": "Updated just now",
+  "staleBadge": "Saved value from {time}",
   "offlineStale": "Offline: showing saved value from {time}",
-  "@offlineStale": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "refresh": "Refresh",
-  "register": "Register",
-  "login": "Log in",
-  "phoneNumber": "Phone number",
-  "enterOtp": "Enter the 6-digit code",
-  "resendIn": "Resend in {seconds}s",
-  "@resendIn": {
+  "shareHistory": "Share value history",
+  "shareValueHelp": "Current value is pooled cash plus net other assets, divided by sold shares. It equals the offer price when no shares are sold.",
+  "myShares": "My shares",
+  "mySharesCard": "Your shares",
+  "sharesHeld": "Shares held",
+  "currentValue": "Current value",
+  "noHoldings": "No shares recorded yet.",
+  "requestBuyShares": "Request to buy shares",
+  "sharesToBuy": "Shares to buy",
+  "total": "Total",
+  "remainingAvailable": {
     "placeholders": {
-      "seconds": {
+      "count": {
         "type": "int"
       }
     }
   },
-  "verify": "Verify",
-  "profile": "Profile",
-  "fullName": "Full name",
-  "emailOptional": "Email (optional)",
-  "town": "Kebele/Town",
-  "occupation": "Occupation",
-  "referrerMemberNo": "Referrer member number (optional)",
-  "uploadId": "Upload ID photo",
-  "consent": "I confirm the information is accurate and I agree to the SACCO terms.",
-  "submit": "Submit",
-  "underReview": "Under review",
-  "myShares": "My shares",
-  "requestToBuyShares": "Request to buy shares",
+  "submitRequest": "Submit request",
+  "myRequests": "My requests",
+  "noRequests": "No requests yet.",
+  "transactions": "Transactions",
+  "noTransactions": "No transactions yet.",
+  "loadMore": "Load more",
+  "requestSubmitted": "Purchase request submitted.",
+  "purchaseConfirmed": "Purchase confirmed.",
+  "requestStatusPending": "Pending",
+  "requestStatusConfirmed": "Confirmed",
+  "requestStatusRejected": "Rejected",
+  "requestStatusCancelled": "Cancelled",
+  "requestStatusExpired": "Expired",
   "settings": "Settings",
   "language": "Language",
+  "profile": "Profile",
   "logout": "Log out",
+  "logoutConfirm": "Log out?",
+  "confirmLogoutBody": "Your cached data will be cleared from this device.",
+  "cancel": "Cancel",
   "requestDataDeletion": "Request data deletion",
+  "dataDeletionUnavailable": "Data deletion requests are not yet available in the backend contract. Please contact the SACCO office.",
+  "dataDeletionBody": "A data deletion request asks the SACCO to remove your personal data where legally permitted.",
+  "contactSupport": "Contact support",
+  "loggedOut": "Logged out.",
+  "deleteCacheDone": "Cached data cleared.",
   "staffDashboard": "Staff dashboard",
-  "retry": "Try again",
+  "dashboard": "Dashboard",
+  "balanceCheck": "Balance check",
+  "allChecksPass": "All balance checks passed.",
+  "failedChecks": "Failed checks",
+  "pendingRequests": "Pending purchase requests",
+  "confirmPurchase": "Confirm purchase",
+  "cashReceived": "Cash received",
+  "paymentReference": "Payment reference",
+  "confirm": "Confirm",
+  "reject": "Reject",
+  "reason": "Reason",
+  "postCashEntry": "Post cash entry",
+  "amount": "Amount",
+  "memo": "Memo",
+  "category": "Category",
+  "direction": "Direction",
+  "redeemShares": "Redeem shares",
+  "memberId": "Member ID",
+  "approvals": "Approvals",
+  "setOfferPrice": "Set offer price",
+  "newPrice": "New offer price",
+  "increaseAuthorizedShares": "Increase authorized shares",
+  "additionalShares": "Additional shares",
+  "memberQueue": "Member review queue",
+  "verifyMember": "Verify member",
+  "rejectMember": "Reject member",
+  "note": "Note",
+  "auditLog": "Audit log",
+  "noAuditEntries": "No audit entries yet.",
+  "readOnlyNotice": "Read-only: control committee members cannot make changes.",
+  "viewPhoto": "View ID photo",
+  "photoUnavailable": "ID photo unavailable.",
+  "signedUrlFailed": "Could not open the ID photo.",
+  "purchaseRejected": "Purchase request rejected.",
+  "memberVerified": "Member verified.",
+  "memberRejected": "Member rejected.",
+  "priceUpdated": "Offer price updated.",
+  "authorizedSharesUpdated": "Authorized shares updated.",
+  "cashPosted": "Cash entry posted.",
+  "sharesRedeemed": "Shares redeemed.",
+  "approvalRecorded": "Approval recorded.",
+  "requestId": "Request ID",
+  "paymentRef": "Payment reference",
+  "cashReceivedHint": "Amount received in ETB",
+  "offerPriceHint": "New price per share in ETB",
+  "sharesHint": "Number of shares",
+  "memberIdHint": "Member UUID",
+  "reasonHint": "Explain the reason",
+  "noteHint": "Optional note",
+  "staffOnly": "Staff only",
+  "accessDenied": "You do not have access to this area.",
+  "roleMember": "Member",
+  "roleSecretary": "Secretary",
+  "roleTreasurer": "Treasurer",
+  "roleBoardChair": "Board chair",
+  "roleControlCommittee": "Control committee",
+  "roleAdmin": "Admin",
+  "shareValueHelpTitle": "How is it calculated?",
+  "remainingFormula": "Remaining shares = authorized shares - sold shares",
+  "currentValueFormula": "Current share value = (pooled cash + net other assets) / sold shares",
+  "confirmTitle": "Confirm this action",
+  "exactNumbers": "Please check the exact numbers before submitting.",
+  "cannotWriteOffline": "You are offline. Write actions are disabled.",
   "offlineBanner": "You are offline. Write actions are disabled.",
-  "genericError": "Something went wrong. Please try again."
+  "genericError": "Something went wrong. Please try again.",
+  "tryAgain": "Try again",
+  "loading": "Loading...",
+  "noData": "Nothing to show yet.",
+  "loadFailed": "Could not load this page.",
+  "networkError": "No internet connection. Check your network and try again.",
+  "timeoutError": "The request took too long. Please try again.",
+  "unauthorizedError": "Your session has expired. Please log in again.",
+  "forbiddenError": "You do not have permission to perform this action.",
+  "validationError": "Please check the information you entered.",
+  "rateLimitedError": "Too many attempts. Please wait and try again.",
+  "conflictError": "This action conflicts with a recent update. Refresh and try again.",
+  "insufficientSharesError": "Not enough shares are available for this request.",
+  "insufficientCashError": "Insufficient cash for this operation.",
+  "approvalRequiredError": "This action requires approval before it can be applied.",
+  "notVerifiedError": "Your account must be verified before performing this action.",
+  "serverError": "A server error occurred. Please try again later.",
+  "unknownError": "Something went wrong. Please try again.",
+  "otpRateLimited": "Too many code requests. Please wait before trying again.",
+  "stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "shareValueUpdated": "Share value updated.",
+  "requestFailed": "The request could not be completed.",
+  "photoSelected": "ID photo selected.",
+  "purchaseRequestedBy": {
+    "placeholders": {
+      "shares": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalPending": "Pending approval",
+  "approvedStatus": "Approved",
+  "rejectedStatus": "Rejected",
+  "statusLabel": "Status",
+  "dateLabel": "Date",
+  "sharesLabel": "Shares",
+  "amountLabel": "Amount",
+  "cashDirectionIn": "Cash in",
+  "cashDirectionOut": "Cash out",
+  "categorySharePurchase": "Share purchase",
+  "categoryShareRedemption": "Share redemption",
+  "categoryDeposit": "Deposit",
+  "categoryWithdrawal": "Withdrawal",
+  "categoryExpense": "Expense",
+  "categoryIncome": "Income",
+  "categoryAdjustment": "Adjustment",
+  "memberNumberOptional": "e.g. MD-000001",
+  "phoneExample": "+251 912 345 678",
+  "shareCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "etbAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "percentValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

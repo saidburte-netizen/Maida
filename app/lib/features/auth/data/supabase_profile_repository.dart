@@ -1,0 +1,25 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../domain/member_profile.dart';
+import '../domain/profile_repository.dart';
+
+class SupabaseProfileRepository implements ProfileRepository {
+  SupabaseProfileRepository(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Future<MemberProfile?> getMyProfile() async {
+    final response = await _client.rpc('get_my_profile');
+    if (response == null) return null;
+    if (response is Map<String, dynamic>) return MemberProfile.fromJson(response);
+    if (response is Map) return MemberProfile.fromJson(response.cast<String, dynamic>());
+    return null;
+  }
+
+  @override
+  Future<String?> createIdPhotoSignedUrl(String path) async {
+    if (path.isEmpty) return null;
+    return _client.storage.from('member-ids').createSignedUrl(path, 120);
+  }
+}

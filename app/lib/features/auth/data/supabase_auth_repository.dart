@@ -1,0 +1,41 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../domain/app_user.dart';
+import '../domain/auth_repository.dart';
+
+class SupabaseAuthRepository implements AuthRepository {
+  SupabaseAuthRepository(this._client);
+
+  final SupabaseClient _client;
+
+  @override
+  Stream<AppUser?> authStateChanges() {
+    return _client.auth.onAuthStateChange.map((state) {
+      final user = state.session?.user;
+      if (user == null) return null;
+      return AppUser(id: user.id, phone: user.phone);
+    });
+  }
+
+  @override
+  AppUser? get currentUser {
+    final user = _client.auth.currentUser;
+    if (user == null) return null;
+    return AppUser(id: user.id, phone: user.phone);
+  }
+
+  @override
+  Future<void> sendOtp(String phone) async {
+    await _client.auth.signInWithOtp(phone: phone);
+  }
+
+  @override
+  Future<void> verifyOtp(String phone, String token) async {
+    await _client.auth.verifyOTP(phone: phone, token: token, type: OtpType.sms);
+  }
+
+  @override
+  Future<void> signOut() async {
+    await _client.auth.signOut();
+  }
+}
