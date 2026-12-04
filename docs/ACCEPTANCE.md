@@ -31,6 +31,8 @@ and Supabase auth/storage stubs:
   `15_profile_and_access_contract.sql` — all passed, including the new
   notifications/announcements, KYC, courses, pool-disbursement and
   profile/access tests.
+- Edge Functions with Deno 2.9.8 — `deno fmt --check`, `deno lint`,
+  `deno check` and `deno test` all passed; 17 shared-function tests passed.
 
 ## Environment limitations
 

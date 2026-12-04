@@ -71,7 +71,11 @@ Deno.serve(async (request) => {
         return error(400, 'validation_failed', 'A JSON body is required.');
     }
     const documentId = typeof body.document_id === 'string' ? body.document_id.trim() : '';
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(documentId)) {
+    if (
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+            documentId,
+        )
+    ) {
         return error(400, 'validation_failed', 'document_id must be a UUID.');
     }
 

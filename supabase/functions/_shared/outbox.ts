@@ -21,7 +21,7 @@ export function truncateError(error: unknown, maximum = 2000): string {
     return text.length <= maximum ? text : `${text.slice(0, maximum - 1)}…`;
 }
 
-async function hmacKey(secret: string): Promise<CryptoKey> {
+function hmacKey(secret: string): Promise<CryptoKey> {
     return crypto.subtle.importKey(
         'raw',
         new TextEncoder().encode(secret),
