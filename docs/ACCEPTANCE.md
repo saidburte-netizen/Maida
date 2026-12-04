@@ -15,7 +15,7 @@ Status is evidence-based. Do not mark PASS without reproducible evidence.
 | 9 | Logout wipes cache | FAIL | Cache clear hook scaffolded; runtime verification pending. |
 | 10 | `flutter analyze` zero warnings | PASS | Local Flutter 3.50.1 (Dart 3.14.0, linux-arm64): `flutter analyze` reported `No issues found!` on 2026-12-04. |
 | 11 | `dart format` clean | PASS | Local Flutter 3.50.1: `dart format --output=none --set-exit-if-changed lib test integration_test` formatted 116 files, 0 changed on 2026-12-04. |
-| 12 | App unit/widget/golden/integration tests pass | FAIL | Local `flutter test` passed all 22 existing unit tests on 2026-12-04. Widget, golden and Supabase-backed integration suites are not yet present. |
+| 12 | App unit/widget/golden/integration tests pass | FAIL | Local `flutter test` passed all 25 tests on 2026-12-04, including 3 pool-screen widget tests. Golden and Supabase-backed integration suites are not yet present. |
 | 13 | Supabase migrations apply cleanly | PASS | [DB CI run 47120234598](https://github.com/saidburte-netizen/Maida/actions/runs/47120234598): `supabase db reset` from `supabase/migrations/` plus seed, `supabase db lint --level warning`, pgTAP, and the `v0.1.0` upgrade path all passed. |
 | 14 | `check_balances()` clean after randomized test | PASS | [DB CI run 47120234598](https://github.com/saidburte-netizen/Maida/actions/runs/47120234598): 500 randomized operations, concurrency and double-confirm races, independent BigInt ledger/holdings/snapshot recomputation, and empty `check_balances()` after the run; `smoke_check()` reported healthy. |
 
@@ -26,7 +26,7 @@ and Supabase auth/storage stubs:
 
 - `flutter analyze` — `No issues found!`
 - `dart format --output=none --set-exit-if-changed lib test integration_test` — 0 changed
-- `flutter test` — all 22 existing unit tests passed
+- `flutter test` — all 25 tests passed, including 3 pool-screen widget tests
 - pgTAP `01_schema_and_invariants.sql` through
   `15_profile_and_access_contract.sql` — all passed, including the new
   notifications/announcements, KYC, courses, pool-disbursement and
