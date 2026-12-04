@@ -33,6 +33,9 @@ and Supabase auth/storage stubs:
   profile/access tests.
 - Edge Functions with Deno 2.9.8 — `deno fmt --check`, `deno lint`,
   `deno check` and `deno test` all passed; 17 shared-function tests passed.
+- `flutter_launcher_icons` and `flutter_native_splash:create` regenerated the
+  Android and iOS assets with no image or launch-screen differences; only
+  `Info.plist` indentation changed.
 
 ## Environment limitations
 

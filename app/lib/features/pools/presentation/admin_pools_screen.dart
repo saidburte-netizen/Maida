@@ -33,7 +33,8 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     if (profile == null ||
         !(profile.canTreasurer ||
             profile.canBoardChair ||
-            profile.canControlCommittee)) {
+            profile.canControlCommittee ||
+            profile.canSecretary)) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.liquidityPools)),
         body: Center(child: Text(context.l10n.accessDenied)),
@@ -75,6 +76,7 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
                     _OverviewTab(
                       overview: overview,
                       busy: _busy,
+                      canMove: profile.canTreasurer,
                       onRefresh: _refresh,
                       onAllocate: _allocate,
                       onTransfer: _transfer,
@@ -84,6 +86,8 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
                       overview: overview.valueOrNull,
                       policies: policies,
                       busy: _busy,
+                      canPropose: profile.canTreasurer || profile.canBoardChair,
+                      canDecide: profile.canBoardChair,
                       onRefresh: _refresh,
                       onPropose: _propose,
                       onDecide: _decide,
@@ -321,6 +325,7 @@ class _OverviewTab extends StatelessWidget {
   const _OverviewTab({
     required this.overview,
     required this.busy,
+    required this.canMove,
     required this.onRefresh,
     required this.onAllocate,
     required this.onTransfer,
@@ -329,6 +334,7 @@ class _OverviewTab extends StatelessWidget {
 
   final AsyncValue<PoolOverview> overview;
   final bool busy;
+  final bool canMove;
   final Future<void> Function() onRefresh;
   final Future<void> Function(PoolOverview) onAllocate;
   final Future<void> Function(PoolOverview) onTransfer;
@@ -398,21 +404,23 @@ class _OverviewTab extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                FilledButton.icon(
-                  onPressed: busy ? null : () => onAllocate(data),
-                  icon: const Icon(Icons.call_split),
-                  label: Text(context.l10n.allocateToPool),
-                ),
-                OutlinedButton.icon(
-                  onPressed: busy ? null : () => onTransfer(data),
-                  icon: const Icon(Icons.swap_horiz),
-                  label: Text(context.l10n.transferBetweenPools),
-                ),
-                OutlinedButton.icon(
-                  onPressed: busy ? null : () => onDisburse(data),
-                  icon: const Icon(Icons.payments_outlined),
-                  label: Text(context.l10n.disburse),
-                ),
+                if (canMove) ...[
+                  FilledButton.icon(
+                    onPressed: busy ? null : () => onAllocate(data),
+                    icon: const Icon(Icons.call_split),
+                    label: Text(context.l10n.allocateToPool),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: busy ? null : () => onTransfer(data),
+                    icon: const Icon(Icons.swap_horiz),
+                    label: Text(context.l10n.transferBetweenPools),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: busy ? null : () => onDisburse(data),
+                    icon: const Icon(Icons.payments_outlined),
+                    label: Text(context.l10n.disburse),
+                  ),
+                ],
                 OutlinedButton.icon(
                   onPressed: busy ? null : onRefresh,
                   icon: const Icon(Icons.refresh),
@@ -486,6 +494,8 @@ class _PoliciesTab extends StatelessWidget {
     required this.overview,
     required this.policies,
     required this.busy,
+    required this.canPropose,
+    required this.canDecide,
     required this.onRefresh,
     required this.onPropose,
     required this.onDecide,
@@ -494,6 +504,8 @@ class _PoliciesTab extends StatelessWidget {
   final PoolOverview? overview;
   final AsyncValue<List<PoolPolicy>> policies;
   final bool busy;
+  final bool canPropose;
+  final bool canDecide;
   final Future<void> Function() onRefresh;
   final Future<void> Function(PoolOverview) onPropose;
   final Future<void> Function(PoolPolicy, String) onDecide;
@@ -506,7 +518,7 @@ class _PoliciesTab extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            if (overview != null && overview!.pools.isNotEmpty)
+            if (canPropose && overview != null && overview!.pools.isNotEmpty)
               Align(
                 alignment: Alignment.centerLeft,
                 child: FilledButton.icon(
@@ -560,7 +572,7 @@ class _PoliciesTab extends StatelessWidget {
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],
-                      if (policy.isPending) ...[
+                      if (canDecide && policy.isPending) ...[
                         const SizedBox(height: 8),
                         Wrap(
                           spacing: 8,
