@@ -11,8 +11,8 @@ final staffRepositoryProvider = Provider<StaffRepository>((ref) {
 
 final pendingRequestsProvider =
     FutureProvider.autoDispose<List<PendingPurchaseRequest>>((ref) {
-  return ref.watch(staffRepositoryProvider).listPendingRequests();
-});
+      return ref.watch(staffRepositoryProvider).listPendingRequests();
+    });
 
 final approvalsProvider = FutureProvider.autoDispose<List<StaffApproval>>((
   ref,
@@ -28,8 +28,8 @@ final memberQueueProvider = FutureProvider.autoDispose<List<MemberQueueItem>>((
 
 final balanceCheckProvider =
     FutureProvider.autoDispose<List<BalanceCheckFailure>>((ref) {
-  return ref.watch(staffRepositoryProvider).checkBalances();
-});
+      return ref.watch(staffRepositoryProvider).checkBalances();
+    });
 
 final auditLogProvider = FutureProvider.autoDispose<List<AuditEntry>>((ref) {
   return ref.watch(staffRepositoryProvider).listAuditLog(limit: 100);
@@ -45,5 +45,5 @@ final staffListProvider = FutureProvider.autoDispose<List<StaffMember>>((ref) {
 
 final staffPerformanceProvider =
     FutureProvider.autoDispose<List<StaffPerformance>>((ref) {
-  return ref.watch(staffRepositoryProvider).performance();
-});
+      return ref.watch(staffRepositoryProvider).performance();
+    });

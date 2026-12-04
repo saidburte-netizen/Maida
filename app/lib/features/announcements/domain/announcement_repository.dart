@@ -8,11 +8,11 @@ abstract class AnnouncementRepository {
   Future<List<Announcement>> listAdmin({String? status});
 
   Future<Announcement> save({
-    String? id,
     required String title,
     required String body,
     required String audience,
     required bool pinned,
+    String? id,
     DateTime? expiresAt,
   });
 

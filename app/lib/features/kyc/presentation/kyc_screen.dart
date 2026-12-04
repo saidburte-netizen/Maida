@@ -80,7 +80,9 @@ class _KycScreenState extends ConsumerState<KycScreen> {
       await _uploadFile(type, picked.path);
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -101,9 +103,7 @@ class _KycScreenState extends ConsumerState<KycScreen> {
         }
         return;
       }
-      await ref
-          .read(kycRepositoryProvider)
-          .submit(docType: type, bytes: bytes);
+      await ref.read(kycRepositoryProvider).submit(docType: type, bytes: bytes);
       await _clearPending();
       ref.invalidate(myKycDocumentsProvider);
       if (mounted) {
@@ -260,17 +260,14 @@ class _KycScreenState extends ConsumerState<KycScreen> {
             Expanded(
               child: docs.when(
                 data: (items) => RefreshIndicator(
-                  onRefresh: () async =>
-                      ref.invalidate(myKycDocumentsProvider),
+                  onRefresh: () async => ref.invalidate(myKycDocumentsProvider),
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
                     children: [
                       _KycIntro(documents: items),
                       const SizedBox(height: 16),
                       if (items.isEmpty)
-                        _EmptyDocuments(
-                          onUpload: _busy ? null : _startUpload,
-                        )
+                        _EmptyDocuments(onUpload: _busy ? null : _startUpload)
                       else
                         for (final doc in items)
                           _DocumentCard(
@@ -280,8 +277,7 @@ class _KycScreenState extends ConsumerState<KycScreen> {
                     ],
                   ),
                 ),
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => AppErrorView(
                   error: error,
                   onRetry: () => ref.invalidate(myKycDocumentsProvider),
@@ -314,7 +310,9 @@ class _KycIntro extends StatelessWidget {
             Row(
               children: [
                 Icon(
-                  approvedIdentity ? Icons.verified : Icons.verified_user_outlined,
+                  approvedIdentity
+                      ? Icons.verified
+                      : Icons.verified_user_outlined,
                   color: approvedIdentity ? AppColors.navy : AppColors.gold,
                 ),
                 const SizedBox(width: 8),
@@ -362,10 +360,7 @@ class _EmptyDocuments extends StatelessWidget {
           children: [
             const Icon(Icons.folder_open_outlined, size: 48),
             const SizedBox(height: 12),
-            Text(
-              context.l10n.kycNoDocuments,
-              textAlign: TextAlign.center,
-            ),
+            Text(context.l10n.kycNoDocuments, textAlign: TextAlign.center),
             const SizedBox(height: 12),
             FilledButton.icon(
               onPressed: onUpload,

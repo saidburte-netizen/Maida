@@ -74,7 +74,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _notice = null;
     });
     try {
-      await ref.read(authRepositoryProvider).signInWithPassword(
+      await ref
+          .read(authRepositoryProvider)
+          .signInWithPassword(
             phone: _phone.text.trim(),
             password: _password.text,
           );
@@ -155,7 +157,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _error = null;
     });
     try {
-      await ref.read(authRepositoryProvider).resetPasswordWithOtp(
+      await ref
+          .read(authRepositoryProvider)
+          .resetPasswordWithOtp(
             phone: _phone.text.trim(),
             token: token,
             newPassword: _newPassword.text,
@@ -189,13 +193,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   String get _title => switch (_mode) {
-        _LoginMode.password => context.l10n.welcomeBack,
-        _LoginMode.otp =>
-          _otpSent ? context.l10n.otpTitle : context.l10n.otpLoginTitle,
-        _LoginMode.reset => _otpSent
-            ? context.l10n.resetPasswordTitle
-            : context.l10n.forgotPassword,
-      };
+    _LoginMode.password => context.l10n.welcomeBack,
+    _LoginMode.otp =>
+      _otpSent ? context.l10n.otpTitle : context.l10n.otpLoginTitle,
+    _LoginMode.reset =>
+      _otpSent ? context.l10n.resetPasswordTitle : context.l10n.forgotPassword,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -219,8 +222,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 _mode == _LoginMode.password
                     ? context.l10n.slogan
                     : _otpSent
-                        ? context.l10n.otpSentTo(_phone.text.trim())
-                        : context.l10n.loginWithOtpSubtitle,
+                    ? context.l10n.otpSentTo(_phone.text.trim())
+                    : context.l10n.loginWithOtpSubtitle,
                 textAlign: TextAlign.center,
                 style: Theme.of(
                   context,
@@ -228,10 +231,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               const SizedBox(height: 28),
               if (_notice != null) ...[
-                Text(
-                  _notice!,
-                  style: const TextStyle(color: AppColors.navy),
-                ),
+                Text(_notice!, style: const TextStyle(color: AppColors.navy)),
                 const SizedBox(height: 12),
               ],
               _buildForm(context),
@@ -334,10 +334,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _phoneField(enabled: !_busy),
-          if (_otpSent) ...[
-            const SizedBox(height: 16),
-            _otpField(context),
-          ],
+          if (_otpSent) ...[const SizedBox(height: 16), _otpField(context)],
         ],
       ),
     );
@@ -396,8 +393,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ElevatedButton(
-            onPressed:
-                _busy ? null : () => _sendOtp(reset: _mode == _LoginMode.reset),
+            onPressed: _busy
+                ? null
+                : () => _sendOtp(reset: _mode == _LoginMode.reset),
             child: _progressOrText(
               _mode == _LoginMode.reset
                   ? context.l10n.sendResetOtp
@@ -471,8 +469,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Widget _resendButton({required bool reset}) {
     return TextButton(
-      onPressed:
-          _resendSeconds == 0 && !_busy ? () => _sendOtp(reset: reset) : null,
+      onPressed: _resendSeconds == 0 && !_busy
+          ? () => _sendOtp(reset: reset)
+          : null,
       child: Text(
         _resendSeconds > 0
             ? context.l10n.resendIn(_resendSeconds)

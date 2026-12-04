@@ -1,3 +1,5 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -34,7 +36,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get languageTitle => 'Afaan kee filadhu';
 
   @override
-  String get languageSubtitle => 'Kana booda Qindaa\'ina keessatti jijjiiruu dandeessa.';
+  String get languageSubtitle =>
+      'Kana booda Qindaa\'ina keessatti jijjiiruu dandeessa.';
 
   @override
   String get english => 'English';
@@ -49,19 +52,22 @@ class AppLocalizationsOm extends AppLocalizations {
   String get onboardingTitle1 => 'SACCO waldaa keessani';
 
   @override
-  String get onboardingBody1 => 'Miseensonni maallaqa walitti qabanii waliif dhala malee deeggaru, galmee ifaafi qabeenya waliin qabu.';
+  String get onboardingBody1 =>
+      'Miseensonni maallaqa walitti qabanii waliif dhala malee deeggaru, galmee ifaafi qabeenya waliin qabu.';
 
   @override
   String get onboardingTitle2 => 'Qoodni gatii waliin ijaara';
 
   @override
-  String get onboardingBody2 => 'Qoodni tokko qooda kee bakka bu\'a. Gatii qooda ammaa maallaqa walitti qabameefi qabeenya biraa irraa shallagama.';
+  String get onboardingBody2 =>
+      'Qoodni tokko qooda kee bakka bu\'a. Gatii qooda ammaa maallaqa walitti qabameefi qabeenya biraa irraa shallagama.';
 
   @override
   String get onboardingTitle3 => 'Dhala malee karoorfame';
 
   @override
-  String get onboardingBody3 => 'Maida SACCO miseensota dhala malee deeggarti. Waliin qusannaa. Waliin guddannaa.';
+  String get onboardingBody3 =>
+      'Maida SACCO miseensota dhala malee deeggarti. Waliin qusannaa. Waliin guddannaa.';
 
   @override
   String get register => 'Galmaa\'i';
@@ -124,10 +130,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get attemptsExceeded => 'Yaaliwwan baay\'ee. Koodii haaraa gaafadhu.';
 
   @override
-  String get invalidOtp => 'Koodiin sirrii miti yookaan yeroon isaa darbeera. Irra deebi\'ii yaali.';
+  String get invalidOtp =>
+      'Koodiin sirrii miti yookaan yeroon isaa darbeera. Irra deebi\'ii yaali.';
 
   @override
-  String get otpExpired => 'Koodiin kun yeroon isaa darbeera. Koodii haaraa gaafadhu.';
+  String get otpExpired =>
+      'Koodiin kun yeroon isaa darbeera. Koodii haaraa gaafadhu.';
 
   @override
   String get profileTitle => 'Ibsa mataa kee guuti';
@@ -193,13 +201,16 @@ class AppLocalizationsOm extends AppLocalizations {
   String get idPhotoRequired => 'Suuraa ragaa eenyummaa ol kaa\'i.';
 
   @override
-  String get photoTooLarge => 'Suuraan filatame ammas guddaa dha. Suuraa xiqqaa filadhu.';
+  String get photoTooLarge =>
+      'Suuraan filatame ammas guddaa dha. Suuraa xiqqaa filadhu.';
 
   @override
-  String get photoCompressionFailed => 'Suuraa qopheessuu hin dandeenye. Suuraa biraa yaali.';
+  String get photoCompressionFailed =>
+      'Suuraa qopheessuu hin dandeenye. Suuraa biraa yaali.';
 
   @override
-  String get consent => 'Odeeffannoon sirrii ta\'uu mirkaneessa; haala SACCO fudhadheera.';
+  String get consent =>
+      'Odeeffannoon sirrii ta\'uu mirkaneessa; haala SACCO fudhadheera.';
 
   @override
   String get consentRequired => 'Ibsa walii-galtee mirkaneessuu qabda.';
@@ -211,16 +222,19 @@ class AppLocalizationsOm extends AppLocalizations {
   String get underReviewTitle => 'Gamaaggama jala';
 
   @override
-  String get underReviewBody => 'Galmeen kee xumurameera. Gareen keenya ragaa eenyummaa kee ilaalaa jira. Mirkaneessa booda faayidaa miseensummaa fayyaduu dandeessa.';
+  String get underReviewBody =>
+      'Galmeen kee xumurameera. Gareen keenya ragaa eenyummaa kee ilaalaa jira. Mirkaneessa booda faayidaa miseensummaa fayyaduu dandeessa.';
 
   @override
   String get refreshStatus => 'Haala haaromsi';
 
   @override
-  String get accountRejected => 'Galmeen kee hin fudhatamne. Maaloo waajjira SACCO qunnami.';
+  String get accountRejected =>
+      'Galmeen kee hin fudhatamne. Maaloo waajjira SACCO qunnami.';
 
   @override
-  String get accountSuspended => 'Herregni kee dhaabbateera. Maaloo waajjira SACCO qunnami.';
+  String get accountSuspended =>
+      'Herregni kee dhaabbateera. Maaloo waajjira SACCO qunnami.';
 
   @override
   String get statusUnknown => 'Haala herregaa hin argamne.';
@@ -249,12 +263,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get updatedJustNow => 'Amma haaromfame';
 
   @override
-  String staleBadge(Object time) {
+  String staleBadge(String time) {
     return 'Gatii $time irraa olkaa\'ame';
   }
 
   @override
-  String offlineStale(Object time) {
+  String offlineStale(String time) {
     return 'Toora ala: gatii $time irraa olkaa\'ame agarsiisaa jira';
   }
 
@@ -265,7 +279,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get shareHistory => 'Seenaa gatii qoodaa';
 
   @override
-  String get shareValueHelp => 'Gatiin ammaa maallaqa walitti qabame fi qabeenya biraa qulqulluu qoodni gurgurameef qooduudhaan shallagama. Yeroo qoodni hin gurguramne gatii dhiyeessaa wajjin walqixa.';
+  String get shareValueHelp =>
+      'Gatiin ammaa maallaqa walitti qabame fi qabeenya biraa qulqulluu qoodni gurgurameef qooduudhaan shallagama. Yeroo qoodni hin gurguramne gatii dhiyeessaa wajjin walqixa.';
 
   @override
   String get myShares => 'Qooda koo';
@@ -351,7 +366,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get logoutConfirm => 'Ba\'uu?';
 
   @override
-  String get confirmLogoutBody => 'Daataa olkaa\'ame meeshaa kana irraa haqama.';
+  String get confirmLogoutBody =>
+      'Daataa olkaa\'ame meeshaa kana irraa haqama.';
 
   @override
   String get cancel => 'Haqi';
@@ -360,10 +376,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get requestDataDeletion => 'Daataa haquu gaafadhu';
 
   @override
-  String get dataDeletionUnavailable => 'Gaaffiin daataa haquu amma waliigaltee backend keessatti hin argamne. Maaloo waajjira SACCO qunnami.';
+  String get dataDeletionUnavailable =>
+      'Gaaffiin daataa haquu amma waliigaltee backend keessatti hin argamne. Maaloo waajjira SACCO qunnami.';
 
   @override
-  String get dataDeletionBody => 'Gaaffiin daataa haquu SACCO\'n yoo seeraan hayyamame daataa dhuunfaa kee haquu gaafata.';
+  String get dataDeletionBody =>
+      'Gaaffiin daataa haquu SACCO\'n yoo seeraan hayyamame daataa dhuunfaa kee haquu gaafata.';
 
   @override
   String get contactSupport => 'Deeggarsa qunnami';
@@ -465,7 +483,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get noAuditEntries => 'Ammaaf galmeen oditii hin jiru.';
 
   @override
-  String get readOnlyNotice => 'Dubbisuu qofa: miseensonni komii to\'annoo jijjiirama gochuu hin danda\'an.';
+  String get readOnlyNotice =>
+      'Dubbisuu qofa: miseensonni komii to\'annoo jijjiirama gochuu hin danda\'an.';
 
   @override
   String get viewPhoto => 'Suuraa eenyummaa ilaali';
@@ -552,10 +571,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get shareValueHelpTitle => 'Akkamitti shallagama?';
 
   @override
-  String get remainingFormula => 'Qoodni hafe = qooda hayyamame - qooda gurgurame';
+  String get remainingFormula =>
+      'Qoodni hafe = qooda hayyamame - qooda gurgurame';
 
   @override
-  String get currentValueFormula => 'Gatii qooda ammaa = (maallaqa walitti qabame + qabeenya biraa qulqulluu) / qooda gurgurame';
+  String get currentValueFormula =>
+      'Gatii qooda ammaa = (maallaqa walitti qabame + qabeenya biraa qulqulluu) / qooda gurgurame';
 
   @override
   String get confirmTitle => 'Gocha kana mirkaneessi';
@@ -564,10 +585,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get exactNumbers => 'Galchuu kee dura lakkoofsota sirrii mirkaneessi.';
 
   @override
-  String get cannotWriteOffline => 'Toora ala jirta. Gochoonni barreessuu cufamaniiru.';
+  String get cannotWriteOffline =>
+      'Toora ala jirta. Gochoonni barreessuu cufamaniiru.';
 
   @override
-  String get offlineBanner => 'Toora ala jirta. Gochoonni barreessuu cufamaniiru.';
+  String get offlineBanner =>
+      'Toora ala jirta. Gochoonni barreessuu cufamaniiru.';
 
   @override
   String get genericError => 'Rakkoon uumameera. Irra deebi\'ii yaali.';
@@ -585,13 +608,16 @@ class AppLocalizationsOm extends AppLocalizations {
   String get loadFailed => 'Fuula kana fe\'uu hin dandeenye.';
 
   @override
-  String get networkError => 'Walqunnamtii interneetii hin jiru. Network kee mirkaneessi.';
+  String get networkError =>
+      'Walqunnamtii interneetii hin jiru. Network kee mirkaneessi.';
 
   @override
-  String get timeoutError => 'Gaaffiin yeroo baay\'ee fudhate. Irra deebi\'ii yaali.';
+  String get timeoutError =>
+      'Gaaffiin yeroo baay\'ee fudhate. Irra deebi\'ii yaali.';
 
   @override
-  String get unauthorizedError => 'Yeroon seshiniin darbeera. Irra deebi\'ii seeni.';
+  String get unauthorizedError =>
+      'Yeroon seshiniin darbeera. Irra deebi\'ii seeni.';
 
   @override
   String get forbiddenError => 'Gocha kana raawwachuuf hayyamni hin qabu.';
@@ -600,22 +626,27 @@ class AppLocalizationsOm extends AppLocalizations {
   String get validationError => 'Odeeffannoo galchite mirkaneessi.';
 
   @override
-  String get rateLimitedError => 'Yaaliwwan baay\'ee. Mee eegii irra deebi\'ii yaali.';
+  String get rateLimitedError =>
+      'Yaaliwwan baay\'ee. Mee eegii irra deebi\'ii yaali.';
 
   @override
-  String get conflictError => 'Gochi kun jijjiirama dhiyoo wajjin walitti bu\'a. Haaromsiitii yaali.';
+  String get conflictError =>
+      'Gochi kun jijjiirama dhiyoo wajjin walitti bu\'a. Haaromsiitii yaali.';
 
   @override
-  String get insufficientSharesError => 'Gaaffii kanaaf qoodni gahaan hin jiru.';
+  String get insufficientSharesError =>
+      'Gaaffii kanaaf qoodni gahaan hin jiru.';
 
   @override
   String get insufficientCashError => 'Gocha kanaaf maallaqni gahaan hin jiru.';
 
   @override
-  String get approvalRequiredError => 'Gochi kun hojiirra ooluu dura mirkaneessa barbaada.';
+  String get approvalRequiredError =>
+      'Gochi kun hojiirra ooluu dura mirkaneessa barbaada.';
 
   @override
-  String get notVerifiedError => 'Gocha kana raawwachuu dura herregni kee mirkanaa\'uu qaba.';
+  String get notVerifiedError =>
+      'Gocha kana raawwachuu dura herregni kee mirkanaa\'uu qaba.';
 
   @override
   String get serverError => 'Dogoggorri serverii uumame. Booda yaali.';
@@ -754,7 +785,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get announcementManagement => 'Labsiiwwan';
 
   @override
-  String get announcementManagementSubtitle => 'Beeksisaa memberootaa qopheessaa fi maxxansa';
+  String get announcementManagementSubtitle =>
+      'Beeksisaa memberootaa qopheessaa fi maxxansa';
 
   @override
   String get announcementSaved => 'Labsii kaa\'amee jira';
@@ -923,7 +955,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get deactivateStaff => 'Hojiilee dhaabuu';
 
   @override
-  String get deactivateStaffBody => 'Kun dirii hojiilee hunda ka\'aa. Itti fufa?';
+  String get deactivateStaffBody =>
+      'Kun dirii hojiilee hunda ka\'aa. Itti fufa?';
 
   @override
   String get edit => 'Jijjiiri';
@@ -965,7 +998,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get kycIdentityApproved => 'Mirkaneessaan mirkanaa\'e';
 
   @override
-  String get kycIdentityRequired => 'Tajaajila memberootaaf mirkaneessaa ta\'uu qabda';
+  String get kycIdentityRequired =>
+      'Tajaajila memberootaaf mirkaneessaa ta\'uu qabda';
 
   @override
   String get kycKebeleId => 'ID keebelii';
@@ -1007,7 +1041,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get kycReviewsSubtitle => 'Dokumeentii memberootaa mirkaneessaa';
 
   @override
-  String get kycSavedOffline => 'Offline ta\'ee kaa\'ame. Yeroo internet deebi\'etti sink godhaa';
+  String get kycSavedOffline =>
+      'Offline ta\'ee kaa\'ame. Yeroo internet deebi\'etti sink godhaa';
 
   @override
   String get kycSelfie => 'Ofii koo suuraa';
@@ -1022,7 +1057,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get kycTitle => 'Mirkaneessa mirkanaa\'uu';
 
   @override
-  String get kycTurnaround => 'Mirkaneessaan yeroo baay\'ee guyyaa hojii lamaa keessatti xumurama';
+  String get kycTurnaround =>
+      'Mirkaneessaan yeroo baay\'ee guyyaa hojii lamaa keessatti xumurama';
 
   @override
   String get kycUploaded => 'Dokumeentiin saagamee jira';
@@ -1034,10 +1070,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get liquidityPools => 'Poolii darbii maallaqaa';
 
   @override
-  String get liquidityPoolsSubtitle => 'Maallaqa walitti qabame qusaa fi daangaa eessaa';
+  String get liquidityPoolsSubtitle =>
+      'Maallaqa walitti qabame qusaa fi daangaa eessaa';
 
   @override
-  String get loginWithOtpSubtitle => 'Koodii tokko yy\'ee fi phone keetti ergaa\'e galuuf itti fayyadami';
+  String get loginWithOtpSubtitle =>
+      'Koodii tokko yy\'ee fi phone keetti ergaa\'e galuuf itti fayyadami';
 
   @override
   String get markAllRead => 'Hunda dubbisaa\'e jedhee mallattoo';
@@ -1049,7 +1087,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get membersReviewed => 'Memberoota mirkaneessaa\'e';
 
   @override
-  String get minReserve => 'Eessaa hammaata';
+  String get minReserve => 'Eessaan hammaata';
 
   @override
   String get minReservePct => 'Eessaa hammaata (%)';
@@ -1124,7 +1162,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get passwordMismatch => 'Jechoota darbii wal hin qaqqabu';
 
   @override
-  String get passwordResetSuccess => 'Jecha darbii haaromfame. Isaa haaraatin galii';
+  String get passwordResetSuccess =>
+      'Jecha darbii haaromfame. Isaa haaraatin galii';
 
   @override
   String get passwordsDoNotMatch => 'Jechoota darbii wal hin qaqqabu';
@@ -1202,7 +1241,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get shareOperations => 'Hojii qusaa';
 
   @override
-  String get shareOperationsSubtitle => 'Gaafannaa ilaalaa fi galii qusaa galchi';
+  String get shareOperationsSubtitle =>
+      'Gaafannaa ilaalaa fi galii qusaa galchi';
 
   @override
   String get shareRequestsDecided => 'Murtiin gaafannaa qusaa kenneera';
@@ -1214,7 +1254,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get signOutEverywhere => 'Hundatti keessaa ba\'i';
 
   @override
-  String get signOutEverywhereBody => 'Kun sessionoota hunda kamiyyuu keessatti xumura';
+  String get signOutEverywhereBody =>
+      'Kun sessionoota hunda kamiyyuu keessatti xumura';
 
   @override
   String get staffCreated => 'Akaawunti hojiilee uumamee jira';
@@ -1226,7 +1267,8 @@ class AppLocalizationsOm extends AppLocalizations {
   String get staffManagement => 'Hojiilee';
 
   @override
-  String get staffManagementSubtitle => 'Akaawunti hojiilee uumi fi dirii qusaa';
+  String get staffManagementSubtitle =>
+      'Akaawunti hojiilee uumi fi dirii qusaa';
 
   @override
   String get staffPerformance => 'Dandeettii hojii';
@@ -1279,13 +1321,13 @@ class AppLocalizationsOm extends AppLocalizations {
   String get viewDocument => 'Dokumeentii ilaali';
 
   @override
+  String get kycNationalId => 'ID biyyoolessaa';
+
+  @override
   String get disburse => 'Baasi gaafadhu';
 
   @override
   String get disbursementRequested => 'Gaaffiin baasi hayyamaaf dhiyaateera';
-
-  @override
-  String get kycNationalId => 'ID biyyoolessaa';
 
   @override
   String get treasurerTools => 'Treasurer tools';

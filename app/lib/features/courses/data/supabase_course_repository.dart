@@ -45,9 +45,9 @@ class SupabaseCourseRepository implements CourseRepository {
 
   @override
   Future<Course> saveCourse({
-    String? id,
     required String code,
     required String title,
+    String? id,
     String? titleAm,
     String? titleOm,
     String? summary,
@@ -94,9 +94,9 @@ class SupabaseCourseRepository implements CourseRepository {
 
   @override
   Future<void> saveOffering({
-    String? id,
     required String courseId,
     required String title,
+    String? id,
     DateTime? startsOn,
     DateTime? endsOn,
     int? capacity,

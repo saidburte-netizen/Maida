@@ -19,10 +19,7 @@ class AdminConsoleScreen extends ConsumerWidget {
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Text(
-              context.l10n.accessDenied,
-              textAlign: TextAlign.center,
-            ),
+            child: Text(context.l10n.accessDenied, textAlign: TextAlign.center),
           ),
         ),
       );
@@ -120,9 +117,7 @@ class AdminConsoleScreen extends ConsumerWidget {
                           children: [
                             Text(
                               profile.fullName,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
+                              style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(color: Colors.white),
                             ),
                             const SizedBox(height: 2),
@@ -131,9 +126,7 @@ class AdminConsoleScreen extends ConsumerWidget {
                                   .where((role) => role != StaffRole.member)
                                   .map(roleLabel)
                                   .join(' · '),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
+                              style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(color: Colors.white70),
                             ),
                           ],

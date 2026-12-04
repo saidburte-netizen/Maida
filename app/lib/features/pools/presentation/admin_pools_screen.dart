@@ -78,6 +78,7 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
                       onRefresh: _refresh,
                       onAllocate: _allocate,
                       onTransfer: _transfer,
+                      onDisburse: _disburse,
                     ),
                     _PoliciesTab(
                       overview: overview.valueOrNull,
@@ -121,7 +122,9 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     }
     setState(() => _busy = true);
     try {
-      await ref.read(poolRepositoryProvider).allocate(
+      await ref
+          .read(poolRepositoryProvider)
+          .allocate(
             poolCode: result.fromCode,
             amount: result.amount,
             memo: result.memo,
@@ -132,7 +135,8 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -155,7 +159,9 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     }
     setState(() => _busy = true);
     try {
-      await ref.read(poolRepositoryProvider).transfer(
+      await ref
+          .read(poolRepositoryProvider)
+          .transfer(
             fromCode: result.fromCode,
             toCode: result.toCode!,
             amount: result.amount,
@@ -167,7 +173,53 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _disburse(PoolOverview overview) async {
+    final result = await showDialog<_MovementResult>(
+      context: context,
+      builder: (context) => _MovementDialog(
+        title: context.l10n.disburse,
+        pools: overview.pools,
+        requireDestination: false,
+        requireMemo: true,
+      ),
+    );
+    if (result == null) return;
+    if (ref.read(isOfflineProvider)) {
+      setState(() => _error = context.l10n.cannotWriteOffline);
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final check = await ref
+          .read(poolRepositoryProvider)
+          .canDisburse(poolCode: result.fromCode, amount: result.amount);
+      if (!check.ok) {
+        setState(() => _error = check.reason ?? context.l10n.validationError);
+        return;
+      }
+      await ref
+          .read(poolRepositoryProvider)
+          .disburse(
+            poolCode: result.fromCode,
+            amount: result.amount,
+            memo: result.memo,
+            idempotencyKey: Idempotency.next(),
+          );
+      await _refresh();
+      if (mounted) _snack(context.l10n.disbursementRequested);
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -186,7 +238,9 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     }
     setState(() => _busy = true);
     try {
-      await ref.read(poolRepositoryProvider).proposePolicy(
+      await ref
+          .read(poolRepositoryProvider)
+          .proposePolicy(
             allocations: result.allocations,
             minReservePct: result.minReservePct,
             note: result.note,
@@ -196,7 +250,8 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -235,7 +290,9 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     if (note == null) return;
     setState(() => _busy = true);
     try {
-      await ref.read(poolRepositoryProvider).decidePolicy(
+      await ref
+          .read(poolRepositoryProvider)
+          .decidePolicy(
             version: policy.version,
             decision: decision,
             note: note.isEmpty ? null : note,
@@ -245,7 +302,8 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -253,8 +311,9 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 }
 
@@ -265,6 +324,7 @@ class _OverviewTab extends StatelessWidget {
     required this.onRefresh,
     required this.onAllocate,
     required this.onTransfer,
+    required this.onDisburse,
   });
 
   final AsyncValue<PoolOverview> overview;
@@ -272,6 +332,7 @@ class _OverviewTab extends StatelessWidget {
   final Future<void> Function() onRefresh;
   final Future<void> Function(PoolOverview) onAllocate;
   final Future<void> Function(PoolOverview) onTransfer;
+  final Future<void> Function(PoolOverview) onDisburse;
 
   @override
   Widget build(BuildContext context) {
@@ -348,6 +409,11 @@ class _OverviewTab extends StatelessWidget {
                   label: Text(context.l10n.transferBetweenPools),
                 ),
                 OutlinedButton.icon(
+                  onPressed: busy ? null : () => onDisburse(data),
+                  icon: const Icon(Icons.payments_outlined),
+                  label: Text(context.l10n.disburse),
+                ),
+                OutlinedButton.icon(
                   onPressed: busy ? null : onRefresh,
                   icon: const Icon(Icons.refresh),
                   label: Text(context.l10n.refresh),
@@ -378,9 +444,7 @@ class _OverviewTab extends StatelessWidget {
                           ),
                           Text(
                             Money.formatEtb(pool.balance),
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleMedium
+                            style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(
                                   color: AppColors.navy,
                                   fontWeight: FontWeight.bold,
@@ -407,10 +471,7 @@ class _OverviewTab extends StatelessWidget {
         ),
       ),
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, _) => AppErrorView(
-        error: error,
-        onRetry: onRefresh,
-      ),
+      error: (error, _) => AppErrorView(error: error, onRetry: onRefresh),
     );
   }
 
@@ -461,10 +522,7 @@ class _PoliciesTab extends StatelessWidget {
                   const SizedBox(height: 40),
                   const Icon(Icons.policy_outlined, size: 56),
                   const SizedBox(height: 12),
-                  Text(
-                    context.l10n.noPolicies,
-                    textAlign: TextAlign.center,
-                  ),
+                  Text(context.l10n.noPolicies, textAlign: TextAlign.center),
                 ],
               )
             else
@@ -529,10 +587,7 @@ class _PoliciesTab extends StatelessWidget {
         ),
       ),
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (error, _) => AppErrorView(
-        error: error,
-        onRetry: onRefresh,
-      ),
+      error: (error, _) => AppErrorView(error: error, onRetry: onRefresh),
     );
   }
 }
@@ -597,11 +652,7 @@ class _BalancesTab extends ConsumerWidget {
 }
 
 class _MoneyRow extends StatelessWidget {
-  const _MoneyRow({
-    required this.label,
-    required this.value,
-    this.raw = false,
-  });
+  const _MoneyRow({required this.label, required this.value, this.raw = false});
 
   final String label;
   final String value;
@@ -655,9 +706,7 @@ class _PolicyFormDialog extends StatefulWidget {
 class _PolicyFormDialogState extends State<_PolicyFormDialog> {
   late final Map<String, TextEditingController> _controllers = {
     for (final pool in widget.pools)
-      pool.code: TextEditingController(
-        text: pool.targetPct.toStringAsFixed(2),
-      ),
+      pool.code: TextEditingController(text: pool.targetPct.toStringAsFixed(2)),
   };
   final _reserve = TextEditingController(text: '20');
   final _note = TextEditingController();
@@ -689,12 +738,14 @@ class _PolicyFormDialogState extends State<_PolicyFormDialog> {
                     decimal: true,
                   ),
                   inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                    FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
                   ],
                   decoration: InputDecoration(
                     labelText: '${pool.name} (%)',
-                    helperText:
-                        '${context.l10n.allowedRange(pool.minPct.toStringAsFixed(1), pool.maxPct.toStringAsFixed(1))}',
+                    helperText: context.l10n.allowedRange(
+                      pool.minPct.toStringAsFixed(1),
+                      pool.maxPct.toStringAsFixed(1),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -771,11 +822,13 @@ class _MovementDialog extends StatefulWidget {
     required this.title,
     required this.pools,
     required this.requireDestination,
+    this.requireMemo = false,
   });
 
   final String title;
   final List<LiquidityPool> pools;
   final bool requireDestination;
+  final bool requireMemo;
 
   @override
   State<_MovementDialog> createState() => _MovementDialogState();
@@ -828,9 +881,7 @@ class _MovementDialogState extends State<_MovementDialog> {
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
                 value: _to,
-                decoration: InputDecoration(
-                  labelText: context.l10n.toPool,
-                ),
+                decoration: InputDecoration(labelText: context.l10n.toPool),
                 items: [
                   for (final pool in widget.pools)
                     if (pool.code != _from)
@@ -849,7 +900,7 @@ class _MovementDialogState extends State<_MovementDialog> {
                 decimal: true,
               ),
               inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                FilteringTextInputFormatter.allow(RegExp('[0-9.]')),
               ],
               decoration: InputDecoration(
                 labelText: context.l10n.amount,
@@ -873,6 +924,12 @@ class _MovementDialogState extends State<_MovementDialog> {
           onPressed: () {
             final raw = _amount.text.trim();
             final parsed = double.tryParse(raw);
+            if (widget.requireMemo && _memo.text.trim().isEmpty) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(context.l10n.validationError)),
+              );
+              return;
+            }
             if (_from == null ||
                 parsed == null ||
                 parsed <= 0 ||

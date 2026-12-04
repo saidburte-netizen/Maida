@@ -9,10 +9,11 @@ final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {
   return SupabaseNotificationRepository(ref.watch(supabaseClientProvider));
 });
 
-final notificationsProvider =
-    FutureProvider.autoDispose<List<AppNotification>>((ref) {
-      return ref.watch(notificationRepositoryProvider).list();
-    });
+final notificationsProvider = FutureProvider.autoDispose<List<AppNotification>>(
+  (ref) {
+    return ref.watch(notificationRepositoryProvider).list();
+  },
+);
 
 final unreadNotificationCountProvider = FutureProvider.autoDispose<int>((
   ref,

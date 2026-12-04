@@ -56,7 +56,10 @@ class PoolOverview {
       pools: rawPools is List
           ? rawPools
                 .whereType<Map>()
-                .map((item) => LiquidityPool.fromJson(item.cast<String, dynamic>()))
+                .map(
+                  (item) =>
+                      LiquidityPool.fromJson(item.cast<String, dynamic>()),
+                )
                 .toList()
           : const [],
     );

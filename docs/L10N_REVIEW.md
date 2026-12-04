@@ -16,6 +16,8 @@ Machine-generated or draft translations requiring human review before production
 | otpPrompt | Enter the 6-digit code | ባለ 6 አሃዝ ኮድ ያስገቡ | Koodii dijitii 6 galchi | Human review |
 | underReview | Under review | በግምገማ ላይ | Gamaaggama jala | Human review |
 | offlineStale | Offline: showing saved value from {time} | ከመስመር ውጭ፡ ከ{time} የተቀመጠ ዋጋ በማሳየት ላይ | Toora ala: gatii olkaa'ame {time} irraa agarsiisaa jira | Human review |
+| disburse | Request disbursement | ክፍያ ጠይቅ | Baasi gaafadhu | Human review |
+| disbursementRequested | Disbursement request submitted for approval | የክፍያ ጥያቄው ለማጽደቅ ቀርቧል | Gaaffiin baasi hayyamaaf dhiyaateera | Human review |
 
 All am/om strings in ARB files should be reviewed by native speakers before release.
 

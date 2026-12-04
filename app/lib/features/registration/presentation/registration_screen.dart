@@ -157,11 +157,11 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             RegistrationStep.otp => _otpStep(context, state),
             RegistrationStep.profile => _profileStep(context, state),
             RegistrationStep.underReview => const Center(
-                child: Padding(
-                  padding: EdgeInsets.all(24),
-                  child: CircularProgressIndicator(),
-                ),
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: CircularProgressIndicator(),
               ),
+            ),
           },
         ),
       ),
@@ -242,10 +242,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     if (_phoneFormKey.currentState?.validate() ?? false) {
                       ref
                           .read(registrationControllerProvider.notifier)
-                          .beginSignUp(
-                            _phone.text.trim(),
-                            _password.text,
-                          );
+                          .beginSignUp(_phone.text.trim(), _password.text);
                     }
                   },
             child: state.busy
@@ -307,8 +304,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           onPressed: state.busy
               ? null
               : () => ref
-                  .read(registrationControllerProvider.notifier)
-                  .verifyOtp(_otp.text.trim()),
+                    .read(registrationControllerProvider.notifier)
+                    .verifyOtp(_otp.text.trim()),
           child: state.busy
               ? const SizedBox(
                   width: 22,
@@ -449,8 +446,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                       _picking
                           ? context.l10n.loading
                           : _photoPath == null
-                              ? context.l10n.uploadId
-                              : context.l10n.chooseGallery,
+                          ? context.l10n.uploadId
+                          : context.l10n.chooseGallery,
                     ),
                   ),
                 ],

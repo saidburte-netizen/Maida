@@ -179,10 +179,7 @@ class SupabaseStaffRepository implements StaffRepository {
 
   @override
   Future<List<StaffDuty>> listDuties() async {
-    return _list(
-      await _client.rpc<dynamic>('list_duties'),
-      StaffDuty.fromJson,
-    );
+    return _list(await _client.rpc<dynamic>('list_duties'), StaffDuty.fromJson);
   }
 
   @override

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:maida_sacco/core/errors/failure_l10n.dart';
@@ -9,6 +8,7 @@ import 'package:maida_sacco/core/network/connectivity_provider.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
 import 'package:maida_sacco/core/widgets/offline_banner.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/staff/domain/staff_models.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
@@ -101,8 +101,7 @@ class _AdminStaffScreenState extends ConsumerState<AdminStaffScreen> {
                           ),
                         ),
                 ),
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => AppErrorView(
                   error: error,
                   onRetry: () => ref.invalidate(staffListProvider),
@@ -142,7 +141,9 @@ class _AdminStaffScreenState extends ConsumerState<AdminStaffScreen> {
       if (mounted) _snack(context.l10n.staffCreated);
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -169,7 +170,9 @@ class _AdminStaffScreenState extends ConsumerState<AdminStaffScreen> {
       ref.invalidate(staffListProvider);
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -217,7 +220,9 @@ class _AdminStaffScreenState extends ConsumerState<AdminStaffScreen> {
       ref.invalidate(staffListProvider);
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -245,14 +250,14 @@ class _AdminStaffScreenState extends ConsumerState<AdminStaffScreen> {
     if (confirmed != true) return;
     setState(() => _busyId = member.userId);
     try {
-      await ref
-          .read(staffRepositoryProvider)
-          .deactivateStaff(member.userId);
+      await ref.read(staffRepositoryProvider).deactivateStaff(member.userId);
       ref.invalidate(staffListProvider);
       if (mounted) _snack(context.l10n.staffDeactivated);
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -260,7 +265,9 @@ class _AdminStaffScreenState extends ConsumerState<AdminStaffScreen> {
   }
 
   void _snack(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 }
 
@@ -324,8 +331,7 @@ class _StaffCard extends StatelessWidget {
               spacing: 6,
               runSpacing: 6,
               children: [
-                for (final duty in member.duties)
-                  Chip(label: Text(duty.title)),
+                for (final duty in member.duties) Chip(label: Text(duty.title)),
               ],
             ),
           if (canManage) ...[
@@ -413,9 +419,7 @@ class _StaffFormDialogState extends State<_StaffFormDialog> {
               children: [
                 TextFormField(
                   controller: _displayName,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.fullName,
-                  ),
+                  decoration: InputDecoration(labelText: context.l10n.fullName),
                   validator: (value) => (value?.trim().isEmpty ?? true)
                       ? context.l10n.requiredField
                       : null,
@@ -455,9 +459,7 @@ class _StaffFormDialogState extends State<_StaffFormDialog> {
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: _role,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.role,
-                  ),
+                  decoration: InputDecoration(labelText: context.l10n.role),
                   items: const [
                     DropdownMenuItem(
                       value: 'secretary',
@@ -511,11 +513,7 @@ class _StaffFormDialogState extends State<_StaffFormDialog> {
 }
 
 class _ProfileFormResult {
-  const _ProfileFormResult({
-    required this.displayName,
-    this.title,
-    this.phone,
-  });
+  const _ProfileFormResult({required this.displayName, this.title, this.phone});
 
   final String displayName;
   final String? title;

@@ -100,7 +100,9 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
     }
     setState(() => _busyId = 'new-course');
     try {
-      final course = await ref.read(courseRepositoryProvider).saveCourse(
+      final course = await ref
+          .read(courseRepositoryProvider)
+          .saveCourse(
             code: result.code,
             title: result.title,
             titleAm: result.titleAm,
@@ -117,14 +119,15 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
       ref.invalidate(allCoursesProvider);
       ref.invalidate(coursesProvider);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.courseSaved)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.courseSaved)));
       }
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -143,7 +146,9 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
     }
     setState(() => _busyId = course.id);
     try {
-      await ref.read(courseRepositoryProvider).saveOffering(
+      await ref
+          .read(courseRepositoryProvider)
+          .saveOffering(
             courseId: course.id,
             title: result.title,
             startsOn: result.startsOn,
@@ -153,14 +158,15 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
       ref.invalidate(allCoursesProvider);
       ref.invalidate(coursesProvider);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.offeringSaved)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.offeringSaved)));
       }
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -185,7 +191,8 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -202,7 +209,8 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -222,14 +230,15 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
           .completeEnrollment(enrollmentId: item.id, note: note);
       ref.invalidate(adminEnrollmentsProvider(null));
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.certificateIssued)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.certificateIssued)));
       }
     } catch (error) {
       if (mounted) {
         setState(
-            () => _error = failureMessage(context, FailureMapper.from(error)));
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -455,10 +464,8 @@ class _EnrollmentQueueState extends ConsumerState<_EnrollmentQueue> {
                                     tooltip: context.l10n.approve,
                                     onPressed: busy
                                         ? null
-                                        : () => widget.onDecide(
-                                              item,
-                                              'approved',
-                                            ),
+                                        : () =>
+                                              widget.onDecide(item, 'approved'),
                                     icon: const Icon(Icons.check),
                                   ),
                                 if (item.status == 'applied')
@@ -466,10 +473,8 @@ class _EnrollmentQueueState extends ConsumerState<_EnrollmentQueue> {
                                     tooltip: context.l10n.reject,
                                     onPressed: busy
                                         ? null
-                                        : () => widget.onDecide(
-                                              item,
-                                              'rejected',
-                                            ),
+                                        : () =>
+                                              widget.onDecide(item, 'rejected'),
                                     icon: const Icon(Icons.close),
                                   ),
                                 if (item.status == 'approved')
@@ -571,17 +576,18 @@ class _CourseFormDialogState extends State<_CourseFormDialog> {
                     hintText: 'financial-basics',
                   ),
                   validator: (value) =>
-                      RegExp(r'^[a-z0-9][a-z0-9-]{1,40}$').hasMatch(
-                    value?.trim() ?? '',
-                  )
-                          ? null
-                          : context.l10n.validationError,
+                      RegExp(
+                        r'^[a-z0-9][a-z0-9-]{1,40}$',
+                      ).hasMatch(value?.trim() ?? '')
+                      ? null
+                      : context.l10n.validationError,
                 ),
                 const SizedBox(height: 8),
                 TextFormField(
                   controller: _title,
-                  decoration:
-                      InputDecoration(labelText: context.l10n.courseTitle),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.courseTitle,
+                  ),
                   validator: (value) => (value?.trim().isEmpty ?? true)
                       ? context.l10n.requiredField
                       : null,
@@ -603,9 +609,7 @@ class _CourseFormDialogState extends State<_CourseFormDialog> {
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: _category,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.category,
-                  ),
+                  decoration: InputDecoration(labelText: context.l10n.category),
                   items: const [
                     DropdownMenuItem(
                       value: 'entrepreneurship',
@@ -619,10 +623,7 @@ class _CourseFormDialogState extends State<_CourseFormDialog> {
                       value: 'cooperative',
                       child: Text('cooperative'),
                     ),
-                    DropdownMenuItem(
-                      value: 'general',
-                      child: Text('general'),
-                    ),
+                    DropdownMenuItem(value: 'general', child: Text('general')),
                   ],
                   onChanged: (value) =>
                       setState(() => _category = value ?? 'general'),
@@ -745,9 +746,7 @@ class _OfferingFormDialogState extends State<_OfferingFormDialog> {
               TextFormField(
                 controller: _capacity,
                 keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: context.l10n.capacity,
-                ),
+                decoration: InputDecoration(labelText: context.l10n.capacity),
               ),
               const SizedBox(height: 8),
               ListTile(

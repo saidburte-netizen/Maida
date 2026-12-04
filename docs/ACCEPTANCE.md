@@ -13,11 +13,28 @@ Status is evidence-based. Do not mark PASS without reproducible evidence.
 | 7 | Role gating for staff screens/actions | FAIL | Router/domain role checks scaffolded; runtime verification pending. |
 | 8 | Language switch (en/am/om) | FAIL | ARB/l10n scaffolded; human review and runtime verification pending. |
 | 9 | Logout wipes cache | FAIL | Cache clear hook scaffolded; runtime verification pending. |
-| 10 | `flutter analyze` zero warnings | FAIL | Flutter not installed in environment; CI workflow configured. |
-| 11 | `dart format` clean | FAIL | Flutter/Dart tooling not installed in environment; CI workflow configured. |
-| 12 | App unit/widget/golden/integration tests pass | FAIL | Tests scaffolded partially; execution pending in CI/local Flutter environment. |
+| 10 | `flutter analyze` zero warnings | PASS | Local Flutter 3.50.1 (Dart 3.14.0, linux-arm64): `flutter analyze` reported `No issues found!` on 2026-12-04. |
+| 11 | `dart format` clean | PASS | Local Flutter 3.50.1: `dart format --output=none --set-exit-if-changed lib test integration_test` formatted 116 files, 0 changed on 2026-12-04. |
+| 12 | App unit/widget/golden/integration tests pass | FAIL | Local `flutter test` passed all 22 existing unit tests on 2026-12-04. Widget, golden and Supabase-backed integration suites are not yet present. |
 | 13 | Supabase migrations apply cleanly | PASS | [DB CI run 47120234598](https://github.com/saidburte-netizen/Maida/actions/runs/47120234598): `supabase db reset` from `supabase/migrations/` plus seed, `supabase db lint --level warning`, pgTAP, and the `v0.1.0` upgrade path all passed. |
 | 14 | `check_balances()` clean after randomized test | PASS | [DB CI run 47120234598](https://github.com/saidburte-netizen/Maida/actions/runs/47120234598): 500 randomized operations, concurrency and double-confirm races, independent BigInt ledger/holdings/snapshot recomputation, and empty `check_balances()` after the run; `smoke_check()` reported healthy. |
 
+## Local verification (2026-12-04)
+
+Flutter 3.50.1 (Dart 3.14.0) was run locally on linux-arm64 with PostgreSQL 16
+and Supabase auth/storage stubs:
+
+- `flutter analyze` — `No issues found!`
+- `dart format --output=none --set-exit-if-changed lib test integration_test` — 0 changed
+- `flutter test` — all 22 existing unit tests passed
+- pgTAP `01_schema_and_invariants.sql` through
+  `15_profile_and_access_contract.sql` — all passed, including the new
+  notifications/announcements, KYC, courses, pool-disbursement and
+  profile/access tests.
+
 ## Environment limitations
-The local build environment lacked Flutter/FVM, Android SDK, and Docker, so the app rows above remain unverified locally. Backend verification was executed in GitHub Actions with the Supabase CLI stack; the successful `db-ci` run is linked in rows 13 and 14.
+
+The local build environment still lacks the Android SDK and Docker, and no
+Supabase project credentials are available, so end-to-end device, Edge
+Function and SMS checks remain unverified. Backend migration CI evidence is
+linked in rows 13 and 14.

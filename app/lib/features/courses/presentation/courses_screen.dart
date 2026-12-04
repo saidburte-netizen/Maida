@@ -86,13 +86,15 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
         ..invalidate(coursesProvider)
         ..invalidate(myEnrollmentsProvider);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.courseApplied)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.courseApplied)));
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -114,13 +116,15 @@ class _CoursesScreenState extends ConsumerState<CoursesScreen> {
         ..invalidate(coursesProvider)
         ..invalidate(myEnrollmentsProvider);
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.courseWithdrawn)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.courseWithdrawn)));
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -152,10 +156,7 @@ class _CatalogTab extends ConsumerWidget {
                   const SizedBox(height: 60),
                   const Icon(Icons.school_outlined, size: 56),
                   const SizedBox(height: 12),
-                  Text(
-                    context.l10n.noCourses,
-                    textAlign: TextAlign.center,
-                  ),
+                  Text(context.l10n.noCourses, textAlign: TextAlign.center),
                 ],
               )
             : ListView.separated(
@@ -311,10 +312,7 @@ class _MyLearningTab extends ConsumerWidget {
                   const SizedBox(height: 60),
                   const Icon(Icons.workspace_premium_outlined, size: 56),
                   const SizedBox(height: 12),
-                  Text(
-                    context.l10n.noEnrollments,
-                    textAlign: TextAlign.center,
-                  ),
+                  Text(context.l10n.noEnrollments, textAlign: TextAlign.center),
                 ],
               )
             : ListView.separated(

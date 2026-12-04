@@ -23,10 +23,7 @@ class SupabaseNotificationRepository implements NotificationRepository {
 
   @override
   Future<void> markRead(String id) async {
-    await _client.rpc<dynamic>(
-      'mark_notification_read',
-      params: {'p_id': id},
-    );
+    await _client.rpc<dynamic>('mark_notification_read', params: {'p_id': id});
   }
 
   @override

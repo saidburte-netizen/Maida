@@ -40,9 +40,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         title: Text(context.l10n.notificationsTitle),
         actions: [
           TextButton(
-            onPressed: _busy || offline
-                ? null
-                : () => _markAllRead(context),
+            onPressed: _busy || offline ? null : () => _markAllRead(context),
             child: Text(context.l10n.markAllRead),
           ),
         ],
@@ -104,8 +102,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                           ),
                         ),
                 ),
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => AppErrorView(
                   error: error,
                   onRetry: () => ref.invalidate(notificationsProvider),
@@ -118,10 +115,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     );
   }
 
-  Future<void> _markRead(
-    BuildContext context,
-    AppNotification item,
-  ) async {
+  Future<void> _markRead(BuildContext context, AppNotification item) async {
     if (!item.isUnread) return;
     try {
       await ref.read(notificationRepositoryProvider).markRead(item.id);
@@ -130,7 +124,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         ..invalidate(unreadNotificationCountProvider);
     } catch (error) {
       if (!mounted) return;
-      setState(() => _actionError = failureMessage(context, FailureMapper.from(error)));
+      setState(
+        () => _actionError = failureMessage(context, FailureMapper.from(error)),
+      );
     }
   }
 
@@ -147,10 +143,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     } catch (error) {
       if (mounted) {
         setState(
-          () => _actionError = failureMessage(
-            context,
-            FailureMapper.from(error),
-          ),
+          () =>
+              _actionError = failureMessage(context, FailureMapper.from(error)),
         );
       }
     } finally {

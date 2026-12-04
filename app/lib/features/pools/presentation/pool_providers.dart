@@ -13,7 +13,9 @@ final poolOverviewProvider = FutureProvider.autoDispose<PoolOverview>((ref) {
   return ref.watch(poolRepositoryProvider).overview();
 });
 
-final poolPoliciesProvider = FutureProvider.autoDispose<List<PoolPolicy>>((ref) {
+final poolPoliciesProvider = FutureProvider.autoDispose<List<PoolPolicy>>((
+  ref,
+) {
   return ref.watch(poolRepositoryProvider).policies();
 });
 

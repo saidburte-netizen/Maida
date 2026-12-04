@@ -1,3 +1,5 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -49,19 +51,22 @@ class AppLocalizationsAm extends AppLocalizations {
   String get onboardingTitle1 => 'ሳኮ የእርስዎ የትብብር ማህበር ነው';
 
   @override
-  String get onboardingBody1 => 'አባላት ገንዘብ በመሰብሰብ ያለ ወለድ እርስ በርስ ይደጋገፋሉ፣ ግልጽ መዝገብ እና የጋራ ባለቤትነት አላቸው።';
+  String get onboardingBody1 =>
+      'አባላት ገንዘብ በመሰብሰብ ያለ ወለድ እርስ በርስ ይደጋገፋሉ፣ ግልጽ መዝገብ እና የጋራ ባለቤትነት አላቸው።';
 
   @override
   String get onboardingTitle2 => 'ድርሻዎች የጋራ ዋጋ ይገነባሉ';
 
   @override
-  String get onboardingBody2 => 'እያንዳንዱ ድርሻ የእርስዎን ድርሻ ይወክላል። የአሁኑ የድርሻ ዋጋ ከተሰበሰበ ገንዘብ እና ሌሎች የተጣራ ሀብቶች ይሰላል።';
+  String get onboardingBody2 =>
+      'እያንዳንዱ ድርሻ የእርስዎን ድርሻ ይወክላል። የአሁኑ የድርሻ ዋጋ ከተሰበሰበ ገንዘብ እና ሌሎች የተጣራ ሀብቶች ይሰላል።';
 
   @override
   String get onboardingTitle3 => 'በንድፈ ሀሳብ ያለ ወለድ';
 
   @override
-  String get onboardingBody3 => 'ማይዳ ሳኮ አባላትን ያለ ወለድ ያጠናክራል። አብረን እናድን። አብረን እናድግ።';
+  String get onboardingBody3 =>
+      'ማይዳ ሳኮ አባላትን ያለ ወለድ ያጠናክራል። አብረን እናድን። አብረን እናድግ።';
 
   @override
   String get register => 'ይመዝገቡ';
@@ -211,7 +216,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get underReviewTitle => 'በግምገማ ላይ';
 
   @override
-  String get underReviewBody => 'ምዝገባዎ ተጠናቅቋል። ቡድናችን የመታወቂያ ሰነድዎን እያየ ነው። ከማረጋገጫ በኋላ የአባል ባህሪያትን መጠቀም ይችላሉ።';
+  String get underReviewBody =>
+      'ምዝገባዎ ተጠናቅቋል። ቡድናችን የመታወቂያ ሰነድዎን እያየ ነው። ከማረጋገጫ በኋላ የአባል ባህሪያትን መጠቀም ይችላሉ።';
 
   @override
   String get refreshStatus => 'ሁኔታ አድስ';
@@ -249,12 +255,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get updatedJustNow => 'አሁን ተዘምኗል';
 
   @override
-  String staleBadge(Object time) {
+  String staleBadge(String time) {
     return 'ከ$time የተቀመጠ ዋጋ';
   }
 
   @override
-  String offlineStale(Object time) {
+  String offlineStale(String time) {
     return 'ከመስመር ውጭ፡ ከ$time የተቀመጠ ዋጋ በማሳየት ላይ';
   }
 
@@ -265,7 +271,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareHistory => 'የድርሻ ዋጋ ታሪክ';
 
   @override
-  String get shareValueHelp => 'የአሁኑ ዋጋ የተሰበሰበ ገንዘብ እና የተጣራ ሌሎች ሀብቶች ድምር ለተሸጡ ድርሻዎች ሲካፈል ነው። ድርሻ ካልተሸጠ ከሽያጭ ዋጋ ጋር እኩል ነው።';
+  String get shareValueHelp =>
+      'የአሁኑ ዋጋ የተሰበሰበ ገንዘብ እና የተጣራ ሌሎች ሀብቶች ድምር ለተሸጡ ድርሻዎች ሲካፈል ነው። ድርሻ ካልተሸጠ ከሽያጭ ዋጋ ጋር እኩል ነው።';
 
   @override
   String get myShares => 'የእኔ ድርሻዎች';
@@ -360,10 +367,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get requestDataDeletion => 'የመረጃ ስረዛ ይጠይቁ';
 
   @override
-  String get dataDeletionUnavailable => 'የመረጃ ስረዛ ጥያቄዎች በአሁኑ የባክኤንድ ውል አልተካተቱም። እባክዎ የሳኮ ቢሮን ያግኙ።';
+  String get dataDeletionUnavailable =>
+      'የመረጃ ስረዛ ጥያቄዎች በአሁኑ የባክኤንድ ውል አልተካተቱም። እባክዎ የሳኮ ቢሮን ያግኙ።';
 
   @override
-  String get dataDeletionBody => 'የመረጃ ስረዛ ጥያቄ ሳኮው በህጋዊ መልኩ ከፈቀደ የግል መረጃዎን እንዲያስወግድ ይጠይቃል።';
+  String get dataDeletionBody =>
+      'የመረጃ ስረዛ ጥያቄ ሳኮው በህጋዊ መልኩ ከፈቀደ የግል መረጃዎን እንዲያስወግድ ይጠይቃል።';
 
   @override
   String get contactSupport => 'ድጋፍ ያግኙ';
@@ -555,7 +564,8 @@ class AppLocalizationsAm extends AppLocalizations {
   String get remainingFormula => 'የቀሩ ድርሻዎች = የተፈቀዱ ድርሻዎች - የተሸጡ ድርሻዎች';
 
   @override
-  String get currentValueFormula => 'የአሁኑ የድርሻ ዋጋ = (የተሰበሰበ ገንዘብ + የተጣራ ሌሎች ሀብቶች) / የተሸጡ ድርሻዎች';
+  String get currentValueFormula =>
+      'የአሁኑ የድርሻ ዋጋ = (የተሰበሰበ ገንዘብ + የተጣራ ሌሎች ሀብቶች) / የተሸጡ ድርሻዎች';
 
   @override
   String get confirmTitle => 'ይህን እርምጃ ያረጋግጡ';
@@ -1279,13 +1289,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get viewDocument => 'ሰነዱን ይመልከቱ';
 
   @override
+  String get kycNationalId => 'ብሔራዊ መታወቂያ';
+
+  @override
   String get disburse => 'ክፍያ ጠይቅ';
 
   @override
   String get disbursementRequested => 'የክፍያ ጥያቄው ለማጽደቅ ቀርቧል';
-
-  @override
-  String get kycNationalId => 'ብሔራዊ መታወቂያ';
 
   @override
   String get treasurerTools => 'Treasurer tools';

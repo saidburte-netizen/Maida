@@ -65,9 +65,8 @@ class _AdminKycScreenState extends ConsumerState<AdminKycScreen> {
             Expanded(
               child: queue.when(
                 data: (items) => RefreshIndicator(
-                  onRefresh: () async => ref.invalidate(
-                    kycQueueForStatusProvider(_status),
-                  ),
+                  onRefresh: () async =>
+                      ref.invalidate(kycQueueForStatusProvider(_status)),
                   child: items.isEmpty
                       ? ListView(
                           padding: const EdgeInsets.all(24),
@@ -91,22 +90,17 @@ class _AdminKycScreenState extends ConsumerState<AdminKycScreen> {
                             busy: _busyId == items[index].documentId,
                             offline: offline,
                             onView: () => _view(items[index]),
-                            onApprove: () => _review(
-                              items[index],
-                              'approved',
-                              null,
-                            ),
+                            onApprove: () =>
+                                _review(items[index], 'approved', null),
                             onReject: () => _reject(items[index]),
                           ),
                         ),
                 ),
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => AppErrorView(
                   error: error,
-                  onRetry: () => ref.invalidate(
-                    kycQueueForStatusProvider(_status),
-                  ),
+                  onRetry: () =>
+                      ref.invalidate(kycQueueForStatusProvider(_status)),
                 ),
               ),
             ),
@@ -167,7 +161,9 @@ class _AdminKycScreenState extends ConsumerState<AdminKycScreen> {
       );
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -207,11 +203,7 @@ class _AdminKycScreenState extends ConsumerState<AdminKycScreen> {
     await _review(item, 'rejected', reason);
   }
 
-  Future<void> _review(
-    KycQueueItem item,
-    String decision,
-    String? note,
-  ) async {
+  Future<void> _review(KycQueueItem item, String decision, String? note) async {
     if (ref.read(isOfflineProvider)) {
       setState(() => _error = context.l10n.cannotWriteOffline);
       return;
@@ -241,7 +233,9 @@ class _AdminKycScreenState extends ConsumerState<AdminKycScreen> {
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -310,8 +304,7 @@ class _QueueCard extends StatelessWidget {
             Text(
               [
                 kycStatusLabel(context, item.status),
-                if (item.createdAt != null)
-                  AddisTime.format(item.createdAt!),
+                if (item.createdAt != null) AddisTime.format(item.createdAt!),
               ].join(' · '),
               style: Theme.of(context).textTheme.bodySmall,
             ),

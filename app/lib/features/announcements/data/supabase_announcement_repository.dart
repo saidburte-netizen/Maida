@@ -20,10 +20,7 @@ class SupabaseAnnouncementRepository implements AnnouncementRepository {
 
   @override
   Future<void> markRead(String id) async {
-    await _client.rpc<dynamic>(
-      'mark_announcement_read',
-      params: {'p_id': id},
-    );
+    await _client.rpc<dynamic>('mark_announcement_read', params: {'p_id': id});
   }
 
   @override
@@ -37,11 +34,11 @@ class SupabaseAnnouncementRepository implements AnnouncementRepository {
 
   @override
   Future<Announcement> save({
-    String? id,
     required String title,
     required String body,
     required String audience,
     required bool pinned,
+    String? id,
     DateTime? expiresAt,
   }) async {
     final response = await _client.rpc<dynamic>(
@@ -60,18 +57,12 @@ class SupabaseAnnouncementRepository implements AnnouncementRepository {
 
   @override
   Future<void> publish(String id) async {
-    await _client.rpc<dynamic>(
-      'publish_announcement',
-      params: {'p_id': id},
-    );
+    await _client.rpc<dynamic>('publish_announcement', params: {'p_id': id});
   }
 
   @override
   Future<void> archive(String id) async {
-    await _client.rpc<dynamic>(
-      'archive_announcement',
-      params: {'p_id': id},
-    );
+    await _client.rpc<dynamic>('archive_announcement', params: {'p_id': id});
   }
 
   static List<Announcement> _list(Object? value) {

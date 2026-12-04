@@ -9,16 +9,17 @@ final kycRepositoryProvider = Provider<KycRepository>((ref) {
   return SupabaseKycRepository(ref.watch(supabaseClientProvider));
 });
 
-final myKycDocumentsProvider =
-    FutureProvider.autoDispose<List<KycDocument>>((ref) {
-      return ref.watch(kycRepositoryProvider).listMine();
-    });
+final myKycDocumentsProvider = FutureProvider.autoDispose<List<KycDocument>>((
+  ref,
+) {
+  return ref.watch(kycRepositoryProvider).listMine();
+});
 
 final kycQueueProvider = FutureProvider.autoDispose<List<KycQueueItem>>((ref) {
   return ref.watch(kycRepositoryProvider).queue();
 });
 
-final kycQueueForStatusProvider =
-    FutureProvider.autoDispose.family<List<KycQueueItem>, String>((ref, status) {
+final kycQueueForStatusProvider = FutureProvider.autoDispose
+    .family<List<KycQueueItem>, String>((ref, status) {
       return ref.watch(kycRepositoryProvider).queue(status: status);
     });

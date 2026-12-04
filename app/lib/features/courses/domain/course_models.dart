@@ -61,7 +61,10 @@ class Course {
       offerings: raw is List
           ? raw
                 .whereType<Map>()
-                .map((item) => CourseOffering.fromJson(item.cast<String, dynamic>()))
+                .map(
+                  (item) =>
+                      CourseOffering.fromJson(item.cast<String, dynamic>()),
+                )
                 .toList()
           : const [],
     );

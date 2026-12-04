@@ -16,7 +16,7 @@ import 'settings_controller.dart';
 Future<void> showLanguageDialog(BuildContext context, WidgetRef ref) async {
   final current =
       ref.read(settingsControllerProvider).valueOrNull?.locale.languageCode ??
-          'en';
+      'en';
   final selected = await showDialog<String>(
     context: context,
     builder: (context) => SimpleDialog(
@@ -301,26 +301,27 @@ class SettingsScreen extends ConsumerWidget {
       return;
     }
     try {
-      await ref.read(profileRepositoryProvider).updateMyProfile(
+      await ref
+          .read(profileRepositoryProvider)
+          .updateMyProfile(
             fullName: fullName.text.trim(),
             email: email.text.trim().isEmpty ? null : email.text.trim(),
             town: town.text.trim().isEmpty ? null : town.text.trim(),
-            occupation:
-                occupation.text.trim().isEmpty ? null : occupation.text.trim(),
+            occupation: occupation.text.trim().isEmpty
+                ? null
+                : occupation.text.trim(),
           );
       ref.invalidate(profileProvider);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.profileUpdated)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.profileUpdated)));
       }
     } catch (error) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              failureMessage(context, FailureMapper.from(error)),
-            ),
+            content: Text(failureMessage(context, FailureMapper.from(error))),
             backgroundColor: AppColors.alert,
           ),
         );

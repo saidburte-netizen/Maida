@@ -7,6 +7,9 @@ class FakeStaffRepository implements StaffRepository {
   List<MemberQueueItem> queue = <MemberQueueItem>[];
   List<BalanceCheckFailure> balances = <BalanceCheckFailure>[];
   List<AuditEntry> audit = <AuditEntry>[];
+  List<StaffDuty> duties = <StaffDuty>[];
+  List<StaffMember> staff = <StaffMember>[];
+  List<StaffPerformance> performanceRows = <StaffPerformance>[];
   Object? error;
   int confirmCalls = 0;
   final List<String> idempotencyKeys = <String>[];
@@ -97,5 +100,61 @@ class FakeStaffRepository implements StaffRepository {
   Future<void> setOfferPrice({
     required String newPrice,
     required String reason,
+  }) async {}
+
+  @override
+  Future<List<StaffDuty>> listDuties() async => duties;
+
+  @override
+  Future<List<StaffMember>> listStaff({String? query}) async {
+    final needle = query?.trim().toLowerCase();
+    if (needle == null || needle.isEmpty) return staff;
+    return staff
+        .where(
+          (item) =>
+              item.displayName.toLowerCase().contains(needle) ||
+              (item.phone ?? '').contains(needle) ||
+              item.roles.any((role) => role.contains(needle)),
+        )
+        .toList();
+  }
+
+  @override
+  Future<List<StaffPerformance>> performance({
+    DateTime? from,
+    DateTime? to,
+  }) async => performanceRows;
+
+  @override
+  Future<void> upsertStaffProfile({
+    required String userId,
+    required String displayName,
+    String? title,
+    String? phone,
+    bool active = true,
+  }) async {}
+
+  @override
+  Future<void> assignDuty({
+    required String userId,
+    required String dutyCode,
+  }) async {}
+
+  @override
+  Future<void> endDuty({
+    required String userId,
+    required String dutyCode,
+  }) async {}
+
+  @override
+  Future<void> deactivateStaff(String userId) async {}
+
+  @override
+  Future<void> createStaff({
+    required String phone,
+    required String password,
+    required String displayName,
+    required String title,
+    required String role,
   }) async {}
 }

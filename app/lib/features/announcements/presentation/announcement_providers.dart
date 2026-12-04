@@ -15,11 +15,8 @@ final announcementsProvider = FutureProvider.autoDispose<List<Announcement>>((
   return ref.watch(announcementRepositoryProvider).list();
 });
 
-final adminAnnouncementsProvider =
-    FutureProvider.autoDispose.family<List<Announcement>, String?>((
-      ref,
-      status,
-    ) {
+final adminAnnouncementsProvider = FutureProvider.autoDispose
+    .family<List<Announcement>, String?>((ref, status) {
       return ref
           .watch(announcementRepositoryProvider)
           .listAdmin(status: status);

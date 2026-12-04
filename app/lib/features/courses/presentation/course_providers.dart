@@ -25,5 +25,7 @@ final myEnrollmentsProvider = FutureProvider.autoDispose<List<Enrollment>>((
 
 final adminEnrollmentsProvider = FutureProvider.autoDispose
     .family<List<AdminEnrollment>, String?>((ref, status) {
-  return ref.watch(courseRepositoryProvider).listEnrollments(status: status);
-});
+      return ref
+          .watch(courseRepositoryProvider)
+          .listEnrollments(status: status);
+    });

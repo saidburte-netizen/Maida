@@ -55,8 +55,7 @@ class AnnouncementsScreen extends ConsumerWidget {
                           ),
                         ),
                 ),
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => AppErrorView(
                   error: error,
                   onRetry: () => ref.invalidate(announcementsProvider),
@@ -141,11 +140,7 @@ class _AnnouncementCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 4),
-            Text(
-              item.body,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+            Text(item.body, maxLines: 2, overflow: TextOverflow.ellipsis),
             if (item.publishedAt != null) ...[
               const SizedBox(height: 4),
               Text(

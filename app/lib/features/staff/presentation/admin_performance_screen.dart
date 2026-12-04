@@ -42,7 +42,8 @@ class AdminPerformanceScreen extends ConsumerWidget {
             Expanded(
               child: performance.when(
                 data: (items) => RefreshIndicator(
-                  onRefresh: () async => ref.invalidate(staffPerformanceProvider),
+                  onRefresh: () async =>
+                      ref.invalidate(staffPerformanceProvider),
                   child: items.isEmpty
                       ? ListView(
                           padding: const EdgeInsets.all(24),
@@ -61,13 +62,11 @@ class AdminPerformanceScreen extends ConsumerWidget {
                           itemCount: items.length,
                           separatorBuilder: (_, __) =>
                               const SizedBox(height: 8),
-                          itemBuilder: (context, index) => _PerformanceCard(
-                            item: items[index],
-                          ),
+                          itemBuilder: (context, index) =>
+                              _PerformanceCard(item: items[index]),
                         ),
                 ),
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => AppErrorView(
                   error: error,
                   onRetry: () => ref.invalidate(staffPerformanceProvider),

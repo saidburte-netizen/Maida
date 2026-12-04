@@ -57,10 +57,7 @@ abstract class StaffRepository {
     String? phone,
     bool active = true,
   });
-  Future<void> assignDuty({
-    required String userId,
-    required String dutyCode,
-  });
+  Future<void> assignDuty({required String userId, required String dutyCode});
   Future<void> endDuty({required String userId, required String dutyCode});
   Future<void> deactivateStaff(String userId);
   Future<void> createStaff({

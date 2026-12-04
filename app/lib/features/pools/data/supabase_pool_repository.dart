@@ -56,11 +56,7 @@ class SupabasePoolRepository implements PoolRepository {
   }) async {
     await _client.rpc<dynamic>(
       'decide_pool_policy',
-      params: {
-        'p_version': version,
-        'p_decision': decision,
-        'p_note': note,
-      },
+      params: {'p_version': version, 'p_decision': decision, 'p_note': note},
     );
   }
 
@@ -141,8 +137,9 @@ class SupabasePoolRepository implements PoolRepository {
     if (response is List) {
       return response
           .whereType<Map>()
-          .map((item) =>
-              PoolBalanceProblem.fromJson(item.cast<String, dynamic>()))
+          .map(
+            (item) => PoolBalanceProblem.fromJson(item.cast<String, dynamic>()),
+          )
           .toList();
     }
     if (response is Map) {

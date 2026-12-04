@@ -44,7 +44,7 @@ class _AdminAnnouncementsScreenState
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.announcementManagement)),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: _busyId == null ? () => _edit() : null,
+        onPressed: _busyId == null ? _edit : null,
         icon: const Icon(Icons.add),
         label: Text(context.l10n.newAnnouncement),
       ),
@@ -183,8 +183,7 @@ class _AdminAnnouncementsScreenState
                           },
                         ),
                 ),
-                loading: () =>
-                    const Center(child: CircularProgressIndicator()),
+                loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => AppErrorView(
                   error: error,
                   onRetry: () =>
@@ -224,13 +223,15 @@ class _AdminAnnouncementsScreenState
         ref.invalidate(adminAnnouncementsProvider(status));
       }
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(context.l10n.announcementSaved)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.announcementSaved)));
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -246,7 +247,9 @@ class _AdminAnnouncementsScreenState
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -262,7 +265,9 @@ class _AdminAnnouncementsScreenState
       }
     } catch (error) {
       if (mounted) {
-        setState(() => _error = failureMessage(context, FailureMapper.from(error)));
+        setState(
+          () => _error = failureMessage(context, FailureMapper.from(error)),
+        );
       }
     } finally {
       if (mounted) setState(() => _busyId = null);
@@ -335,7 +340,9 @@ class _AnnouncementFormDialogState extends State<_AnnouncementFormDialog> {
               children: [
                 TextFormField(
                   controller: _title,
-                  decoration: InputDecoration(labelText: context.l10n.titleLabel),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.titleLabel,
+                  ),
                   validator: (value) => (value?.trim().isEmpty ?? true)
                       ? context.l10n.requiredField
                       : null,
@@ -345,7 +352,9 @@ class _AnnouncementFormDialogState extends State<_AnnouncementFormDialog> {
                   controller: _body,
                   minLines: 4,
                   maxLines: 8,
-                  decoration: InputDecoration(labelText: context.l10n.bodyLabel),
+                  decoration: InputDecoration(
+                    labelText: context.l10n.bodyLabel,
+                  ),
                   validator: (value) => (value?.trim().isEmpty ?? true)
                       ? context.l10n.requiredField
                       : null,
@@ -353,9 +362,7 @@ class _AnnouncementFormDialogState extends State<_AnnouncementFormDialog> {
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   value: _audience,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.audience,
-                  ),
+                  decoration: InputDecoration(labelText: context.l10n.audience),
                   items: [
                     DropdownMenuItem(
                       value: 'members',

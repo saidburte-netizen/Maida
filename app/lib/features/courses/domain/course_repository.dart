@@ -12,9 +12,9 @@ abstract class CourseRepository {
   Future<List<Enrollment>> myEnrollments();
 
   Future<Course> saveCourse({
-    String? id,
     required String code,
     required String title,
+    String? id,
     String? titleAm,
     String? titleOm,
     String? summary,
@@ -25,9 +25,9 @@ abstract class CourseRepository {
   Future<void> setCourseStatus(String id, String status);
 
   Future<void> saveOffering({
-    String? id,
     required String courseId,
     required String title,
+    String? id,
     DateTime? startsOn,
     DateTime? endsOn,
     int? capacity,
@@ -45,8 +45,5 @@ abstract class CourseRepository {
     String? note,
   });
 
-  Future<void> completeEnrollment({
-    required String enrollmentId,
-    String? note,
-  });
+  Future<void> completeEnrollment({required String enrollmentId, String? note});
 }

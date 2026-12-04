@@ -344,28 +344,30 @@ them to `OUTBOX_WEBHOOK_URL`, and retries with exponential backoff
   provided, must be valid and is kept in sync with Auth. SECURITY DEFINER;
   RLS still applies to `members`.
 - `record_pool_disbursement(p_pool_code text, p_amount numeric, p_memo text, p_idempotency_key uuid)`
-  returns jsonb. Requires treasurer/board-chair/admin. Validates pool exists,
-  amount is positive, memo is present, idempotency key is present. Creates a
+  returns jsonb. Requires treasurer/admin. Validates pool exists, amount is
+  positive, memo is present, idempotency key is present. Creates a
   `cash_outflow` approval whose payload records `pool_code`, `amount`, `memo`,
-  `source='pool_disbursement'`, and `idempotency_key`. The caller cannot approve
-  their own request. Approval by `board_chair`/`admin` fires a cash-ledger
-  trigger that appends pool `disbursement` `pool_ledger` and `pool_disbursement`
-  `cash_ledger` rows atomically, checks pooled cash and minimum reserve, updates
-  `pools.balance`, `financials.pooled_cash`, and records idempotent replay.
+  and `idempotency_key`. The caller cannot approve their own request. Approval
+  by `board_chair`/`admin` fires a cash-ledger trigger that appends pool
+  `disbursement` `pool_ledger` and `pool_disbursement` `cash_ledger` rows
+  atomically, checks pooled cash and minimum reserve, updates
+  `share_state.pooled_cash`, and records idempotent replay.
   `check_pool_balances()` is added and included in `smoke_check()`; staff can
   call `check_pool_balances()`, other callers receive `forbidden`.
+  `apply_pool_disbursement_to_ledger()` is trigger-only and not executable by
+  `anon` or `authenticated`.
 - `list_all_courses()` returns all courses (published + unpublished + archived)
-  for `secretary`/`admin` course management. `list_courses()` remains
+  for `secretary`/`admin` course management. Its boolean `published`/`archived`
+  fields are derived from `courses.status`. `list_courses()` remains
   member-facing published courses only.
-- Edge Function `kyc-signed-url` (`POST`): staff-only (`secretary`,`admin`,
-  `control_committee`,`board_chair`,`treasurer`,`admin`); accepts
-  `kyc_document_id` (or `document_id`) and `expires_in` seconds (default 300,
-  max 3600); returns `{ signed_url, expires_in }`; never exposes raw stored
-  paths to members. Staff storage policy reconciliation is still pending.
+- Edge Function `kyc-signed-url` (`POST`): `secretary`/`admin` only; accepts a
+  `document_id` UUID; returns a 300-second `{ signed_url, expires_in }`; never
+  exposes raw stored paths to members. Direct staff SELECT on the
+  `kyc-documents` storage bucket is removed; review uses this signed-URL path.
 - Edge Function `admin-create-staff` (`POST`): `admin`-only; accepts
-  `full_name`, `email`, `phone`, `role`, optional `password`, optional
-  `member_id`; creates auth user + `staff_roles` + `members` profile with
-  rollback on failure; returns `{ staff_id, user_id, member_id, role }`; does
+  `display_name`, `phone`, `password`, `role`, optional `title`; creates auth
+  user + `staff_roles` + `staff_profiles`, marks the member verified with
+  rollback on failure; returns `{ user_id, role, phone, display_name }`; does
   not return secrets.
 - New app screens/routes are wired; loading/empty/error/offline states and
   en/am/om strings are required. Amharic/Oromo strings in this branch are

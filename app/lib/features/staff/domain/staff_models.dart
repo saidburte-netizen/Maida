@@ -112,11 +112,7 @@ class BalanceCheckFailure {
 }
 
 class StaffDuty {
-  const StaffDuty({
-    required this.code,
-    required this.title,
-    this.description,
-  });
+  const StaffDuty({required this.code, required this.title, this.description});
 
   factory StaffDuty.fromJson(Map<String, dynamic> json) {
     return StaffDuty(
@@ -151,13 +147,14 @@ class StaffMember {
       title: json['title'] as String?,
       phone: json['phone'] as String?,
       active: json['active'] as bool? ?? true,
-      roles:
-          rawRoles is List ? rawRoles.whereType<String>().toList() : const [],
+      roles: rawRoles is List
+          ? rawRoles.whereType<String>().toList()
+          : const [],
       duties: rawDuties is List
           ? rawDuties
-              .whereType<Map>()
-              .map((item) => StaffDuty.fromJson(item.cast<String, dynamic>()))
-              .toList()
+                .whereType<Map>()
+                .map((item) => StaffDuty.fromJson(item.cast<String, dynamic>()))
+                .toList()
           : const [],
     );
   }
@@ -194,8 +191,8 @@ class StaffPerformance {
       roles: (json['roles'] as List?)?.whereType<String>().toList() ?? const [],
       kycReviewed: (json['kyc_reviewed'] as num?)?.toInt() ?? 0,
       kycApproved: (json['kyc_approved'] as num?)?.toInt() ?? 0,
-      kycAvgTurnaroundMinutes:
-          (json['kyc_avg_turnaround_minutes'] as num?)?.toDouble(),
+      kycAvgTurnaroundMinutes: (json['kyc_avg_turnaround_minutes'] as num?)
+          ?.toDouble(),
       membersReviewed: (json['members_reviewed'] as num?)?.toInt() ?? 0,
       shareRequestsDecided:
           (json['share_requests_decided'] as num?)?.toInt() ?? 0,

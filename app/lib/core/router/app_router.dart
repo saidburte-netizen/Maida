@@ -94,10 +94,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/change-password',
         builder: (_, __) => const ChangePasswordScreen(),
       ),
-      GoRoute(
-        path: '/admin/kyc',
-        builder: (_, __) => const AdminKycScreen(),
-      ),
+      GoRoute(path: '/admin/kyc', builder: (_, __) => const AdminKycScreen()),
       GoRoute(
         path: '/admin/courses',
         builder: (_, __) => const AdminCoursesScreen(),
@@ -158,10 +155,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/staff',
                 builder: (_, __) => const AdminConsoleScreen(),
               ),
-              GoRoute(
-                path: 'shares',
-                builder: (_, __) => const StaffScreen(),
-              ),
+              GoRoute(path: 'shares', builder: (_, __) => const StaffScreen()),
             ],
           ),
         ],

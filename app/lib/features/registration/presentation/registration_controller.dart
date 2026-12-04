@@ -65,8 +65,8 @@ class RegistrationState {
 
 final registrationControllerProvider =
     AutoDisposeNotifierProvider<RegistrationController, RegistrationState>(
-  RegistrationController.new,
-);
+      RegistrationController.new,
+    );
 
 class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
   Timer? _timer;
@@ -188,7 +188,8 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     try {
       final bytes = await _readPhoto(idPhotoPath);
       final repository = ref.read(registrationRepositoryProvider);
-      final uploadedPath = state.uploadedPhotoPath ??
+      final uploadedPath =
+          state.uploadedPhotoPath ??
           await repository.uploadIdPhoto(userId: user.id, bytes: bytes);
       await repository.completeRegistration(
         input: RegistrationInput(
@@ -221,7 +222,8 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       final seconds = state.resendSeconds - 1;
-      final expired = _otpSentAt != null &&
+      final expired =
+          _otpSentAt != null &&
           DateTime.now().difference(_otpSentAt!) > const Duration(minutes: 5);
       state = state.copyWith(
         resendSeconds: seconds < 0 ? 0 : seconds,
