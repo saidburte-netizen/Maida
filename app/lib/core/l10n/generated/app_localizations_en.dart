@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -51,22 +49,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingTitle1 => 'A SACCO is your cooperative';
 
   @override
-  String get onboardingBody1 =>
-      'Members pool savings and finance each other interest-free, with transparent books and shared ownership.';
+  String get onboardingBody1 => 'Members pool savings and finance each other interest-free, with transparent books and shared ownership.';
 
   @override
   String get onboardingTitle2 => 'Shares build shared value';
 
   @override
-  String get onboardingBody2 =>
-      'Each share represents your stake. The current share value is calculated from pooled cash and other net assets.';
+  String get onboardingBody2 => 'Each share represents your stake. The current share value is calculated from pooled cash and other net assets.';
 
   @override
   String get onboardingTitle3 => 'Interest-free by design';
 
   @override
-  String get onboardingBody3 =>
-      'Maida SACCO finances members without interest. Save together, grow together.';
+  String get onboardingBody3 => 'Maida SACCO finances members without interest. Save together, grow together.';
 
   @override
   String get register => 'Register';
@@ -129,8 +124,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attemptsExceeded => 'Too many attempts. Request a new code.';
 
   @override
-  String get invalidOtp =>
-      'The code is incorrect or has expired. Please try again.';
+  String get invalidOtp => 'The code is incorrect or has expired. Please try again.';
 
   @override
   String get otpExpired => 'This code has expired. Request a new code.';
@@ -199,16 +193,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get idPhotoRequired => 'Upload an identity document photo.';
 
   @override
-  String get photoTooLarge =>
-      'The selected photo is still too large. Choose a smaller image.';
+  String get photoTooLarge => 'The selected photo is still too large. Choose a smaller image.';
 
   @override
-  String get photoCompressionFailed =>
-      'Could not prepare the photo. Try another image.';
+  String get photoCompressionFailed => 'Could not prepare the photo. Try another image.';
 
   @override
-  String get consent =>
-      'I confirm the information is accurate and I agree to the SACCO terms.';
+  String get consent => 'I confirm the information is accurate and I agree to the SACCO terms.';
 
   @override
   String get consentRequired => 'You must confirm the consent statement.';
@@ -220,19 +211,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get underReviewTitle => 'Under review';
 
   @override
-  String get underReviewBody =>
-      'Your registration is complete. Our team is reviewing your identity document. You will be able to use member features after verification.';
+  String get underReviewBody => 'Your registration is complete. Our team is reviewing your identity document. You will be able to use member features after verification.';
 
   @override
   String get refreshStatus => 'Refresh status';
 
   @override
-  String get accountRejected =>
-      'Your registration was rejected. Please contact the SACCO office.';
+  String get accountRejected => 'Your registration was rejected. Please contact the SACCO office.';
 
   @override
-  String get accountSuspended =>
-      'Your account is suspended. Please contact the SACCO office.';
+  String get accountSuspended => 'Your account is suspended. Please contact the SACCO office.';
 
   @override
   String get statusUnknown => 'Account status unavailable.';
@@ -277,8 +265,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareHistory => 'Share value history';
 
   @override
-  String get shareValueHelp =>
-      'Current value is pooled cash plus net other assets, divided by sold shares. It equals the offer price when no shares are sold.';
+  String get shareValueHelp => 'Current value is pooled cash plus net other assets, divided by sold shares. It equals the offer price when no shares are sold.';
 
   @override
   String get myShares => 'My shares';
@@ -364,8 +351,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutConfirm => 'Log out?';
 
   @override
-  String get confirmLogoutBody =>
-      'Your cached data will be cleared from this device.';
+  String get confirmLogoutBody => 'Your cached data will be cleared from this device.';
 
   @override
   String get cancel => 'Cancel';
@@ -374,12 +360,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestDataDeletion => 'Request data deletion';
 
   @override
-  String get dataDeletionUnavailable =>
-      'Data deletion requests are not yet available in the backend contract. Please contact the SACCO office.';
+  String get dataDeletionUnavailable => 'Data deletion requests are not yet available in the backend contract. Please contact the SACCO office.';
 
   @override
-  String get dataDeletionBody =>
-      'A data deletion request asks the SACCO to remove your personal data where legally permitted.';
+  String get dataDeletionBody => 'A data deletion request asks the SACCO to remove your personal data where legally permitted.';
 
   @override
   String get contactSupport => 'Contact support';
@@ -481,8 +465,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAuditEntries => 'No audit entries yet.';
 
   @override
-  String get readOnlyNotice =>
-      'Read-only: control committee members cannot make changes.';
+  String get readOnlyNotice => 'Read-only: control committee members cannot make changes.';
 
   @override
   String get viewPhoto => 'View ID photo';
@@ -569,23 +552,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareValueHelpTitle => 'How is it calculated?';
 
   @override
-  String get remainingFormula =>
-      'Remaining shares = authorized shares - sold shares';
+  String get remainingFormula => 'Remaining shares = authorized shares - sold shares';
 
   @override
-  String get currentValueFormula =>
-      'Current share value = (pooled cash + net other assets) / sold shares';
+  String get currentValueFormula => 'Current share value = (pooled cash + net other assets) / sold shares';
 
   @override
   String get confirmTitle => 'Confirm this action';
 
   @override
-  String get exactNumbers =>
-      'Please check the exact numbers before submitting.';
+  String get exactNumbers => 'Please check the exact numbers before submitting.';
 
   @override
-  String get cannotWriteOffline =>
-      'You are offline. Write actions are disabled.';
+  String get cannotWriteOffline => 'You are offline. Write actions are disabled.';
 
   @override
   String get offlineBanner => 'You are offline. Write actions are disabled.';
@@ -606,45 +585,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loadFailed => 'Could not load this page.';
 
   @override
-  String get networkError =>
-      'No internet connection. Check your network and try again.';
+  String get networkError => 'No internet connection. Check your network and try again.';
 
   @override
   String get timeoutError => 'The request took too long. Please try again.';
 
   @override
-  String get unauthorizedError =>
-      'Your session has expired. Please log in again.';
+  String get unauthorizedError => 'Your session has expired. Please log in again.';
 
   @override
-  String get forbiddenError =>
-      'You do not have permission to perform this action.';
+  String get forbiddenError => 'You do not have permission to perform this action.';
 
   @override
   String get validationError => 'Please check the information you entered.';
 
   @override
-  String get rateLimitedError =>
-      'Too many attempts. Please wait and try again.';
+  String get rateLimitedError => 'Too many attempts. Please wait and try again.';
 
   @override
-  String get conflictError =>
-      'This action conflicts with a recent update. Refresh and try again.';
+  String get conflictError => 'This action conflicts with a recent update. Refresh and try again.';
 
   @override
-  String get insufficientSharesError =>
-      'Not enough shares are available for this request.';
+  String get insufficientSharesError => 'Not enough shares are available for this request.';
 
   @override
   String get insufficientCashError => 'Insufficient cash for this operation.';
 
   @override
-  String get approvalRequiredError =>
-      'This action requires approval before it can be applied.';
+  String get approvalRequiredError => 'This action requires approval before it can be applied.';
 
   @override
-  String get notVerifiedError =>
-      'Your account must be verified before performing this action.';
+  String get notVerifiedError => 'Your account must be verified before performing this action.';
 
   @override
   String get serverError => 'A server error occurred. Please try again later.';
@@ -653,8 +624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unknownError => 'Something went wrong. Please try again.';
 
   @override
-  String get otpRateLimited =>
-      'Too many code requests. Please wait before trying again.';
+  String get otpRateLimited => 'Too many code requests. Please wait before trying again.';
 
   @override
   String stepOf(int current, int total) {
@@ -753,6 +723,569 @@ class AppLocalizationsEn extends AppLocalizations {
   String percentValue(String value) {
     return '$value%';
   }
+
+  @override
+  String get addOffering => 'Add offering';
+
+  @override
+  String get addStaff => 'Add staff';
+
+  @override
+  String get adminModules => 'Administration';
+
+  @override
+  String get allCaughtUp => 'You are all caught up';
+
+  @override
+  String get allStatuses => 'All statuses';
+
+  @override
+  String get allocateToPool => 'Allocate to pool';
+
+  @override
+  String get allocated => 'Allocated';
+
+  @override
+  String allowedRange(String min, String max) {
+    return 'Allowed range: $min% - $max%';
+  }
+
+  @override
+  String get announcementManagement => 'Announcements';
+
+  @override
+  String get announcementManagementSubtitle => 'Draft and publish member notices';
+
+  @override
+  String get announcementSaved => 'Announcement saved';
+
+  @override
+  String get announcementsSubtitle => 'News from your SACCO';
+
+  @override
+  String get announcementsTitle => 'Announcements';
+
+  @override
+  String get approvalsDecided => 'Approvals decided';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get approvePolicy => 'Approve policy';
+
+  @override
+  String get archiveAnnouncement => 'Archive';
+
+  @override
+  String get archiveCourse => 'Archive course';
+
+  @override
+  String get assignDuty => 'Assign duty';
+
+  @override
+  String get audience => 'Audience';
+
+  @override
+  String get audienceAll => 'Everyone';
+
+  @override
+  String get audienceMembers => 'Members';
+
+  @override
+  String get audienceStaff => 'Staff';
+
+  @override
+  String get auditActions => 'Audit actions';
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
+  String get bodyLabel => 'Message';
+
+  @override
+  String get capacity => 'Capacity';
+
+  @override
+  String get certificateIssued => 'Certificate issued';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get completeCourse => 'Course completed';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get courseApplied => 'Applied to course';
+
+  @override
+  String get courseApply => 'Apply';
+
+  @override
+  String get courseCatalog => 'Course catalog';
+
+  @override
+  String get courseCategoryCooperative => 'Cooperative';
+
+  @override
+  String get courseCategoryEntrepreneurship => 'Entrepreneurship';
+
+  @override
+  String get courseCategoryFinancial => 'Financial literacy';
+
+  @override
+  String get courseCategoryGeneral => 'General';
+
+  @override
+  String courseCertificate(String code) {
+    return 'Certificate $code';
+  }
+
+  @override
+  String get courseCode => 'Course code';
+
+  @override
+  String get courseDescription => 'Description';
+
+  @override
+  String get courseFull => 'Course full';
+
+  @override
+  String get courseManagement => 'Courses';
+
+  @override
+  String get courseManagementSubtitle => 'Manage courses, offerings and enrollments';
+
+  @override
+  String get courseSaved => 'Course saved';
+
+  @override
+  String courseSeats(int taken, int capacity) {
+    return '$taken/$capacity seats';
+  }
+
+  @override
+  String get courseStatusApplied => 'Applied';
+
+  @override
+  String get courseStatusApproved => 'Approved';
+
+  @override
+  String get courseStatusCompleted => 'Completed';
+
+  @override
+  String get courseStatusRejected => 'Rejected';
+
+  @override
+  String get courseStatusWithdrawn => 'Withdrawn';
+
+  @override
+  String get courseSummary => 'Summary';
+
+  @override
+  String get courseTitle => 'Course title';
+
+  @override
+  String get courseTitleAm => 'Title (Amharic)';
+
+  @override
+  String get courseTitleOm => 'Title (Oromo)';
+
+  @override
+  String get courseWithdraw => 'Withdraw application';
+
+  @override
+  String get courseWithdrawn => 'Application withdrawn';
+
+  @override
+  String get coursesSubtitle => 'Learn and grow with your cooperative';
+
+  @override
+  String get coursesTitle => 'Courses';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get currentDuties => 'Current duties';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get deactivate => 'Deactivate';
+
+  @override
+  String get deactivateStaff => 'Deactivate staff';
+
+  @override
+  String get deactivateStaffBody => 'This removes all staff roles. Continue?';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String get enrollments => 'Enrollments';
+
+  @override
+  String get enrollmentsDecided => 'Enrollments decided';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get fromPool => 'From pool';
+
+  @override
+  String get kycAddDocument => 'Add document';
+
+  @override
+  String get kycApproved => 'KYC approved';
+
+  @override
+  String get kycApprovedLabel => 'Approved';
+
+  @override
+  String get kycChooseType => 'Choose document type';
+
+  @override
+  String get kycDrivingLicense => 'Driving licence';
+
+  @override
+  String get kycIdentityApproved => 'Identity verified';
+
+  @override
+  String get kycIdentityRequired => 'Verify your identity to use member services';
+
+  @override
+  String get kycKebeleId => 'Kebele ID';
+
+  @override
+  String get kycNoDocuments => 'No documents submitted yet';
+
+  @override
+  String get kycOther => 'Other';
+
+  @override
+  String get kycPassport => 'Passport';
+
+  @override
+  String get kycPending => 'Pending review';
+
+  @override
+  String get kycPendingUpload => 'Upload a document to continue';
+
+  @override
+  String get kycProofOfAddress => 'Proof of address';
+
+  @override
+  String get kycQueueEmpty => 'No documents to review';
+
+  @override
+  String get kycRejected => 'KYC rejected';
+
+  @override
+  String get kycResubmit => 'Resubmit';
+
+  @override
+  String get kycReviewed => 'KYC reviewed';
+
+  @override
+  String get kycReviews => 'KYC reviews';
+
+  @override
+  String get kycReviewsSubtitle => 'Review member identity documents';
+
+  @override
+  String get kycSavedOffline => 'Saved offline. It will sync when you are back online.';
+
+  @override
+  String get kycSelfie => 'Selfie';
+
+  @override
+  String get kycSubtitle => 'Upload one document to verify your identity';
+
+  @override
+  String get kycSuperseded => 'Superseded';
+
+  @override
+  String get kycTitle => 'Identity verification';
+
+  @override
+  String get kycTurnaround => 'Reviews are usually completed within two working days';
+
+  @override
+  String get kycUploaded => 'Document uploaded';
+
+  @override
+  String get lastActive => 'Last active';
+
+  @override
+  String get liquidityPools => 'Liquidity pools';
+
+  @override
+  String get liquidityPoolsSubtitle => 'Allocate pooled cash and set reserve limits';
+
+  @override
+  String get loginWithOtpSubtitle => 'Sign in with a one-time code sent to your phone';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get memberServices => 'Member services';
+
+  @override
+  String get membersReviewed => 'Members reviewed';
+
+  @override
+  String get minReserve => 'Minimum reserve';
+
+  @override
+  String get minReservePct => 'Minimum reserve (%)';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get myCourses => 'My courses';
+
+  @override
+  String get newAnnouncement => 'New announcement';
+
+  @override
+  String get newCourse => 'New course';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get noAnnouncements => 'No announcements yet';
+
+  @override
+  String get noCourseOfferings => 'No course offerings';
+
+  @override
+  String get noCourses => 'No courses yet';
+
+  @override
+  String get noDuties => 'No active duties';
+
+  @override
+  String get noEnrollments => 'No enrollments';
+
+  @override
+  String get noNotifications => 'No notifications yet';
+
+  @override
+  String get noPolicies => 'No pool policies yet';
+
+  @override
+  String get noStaff => 'No staff members';
+
+  @override
+  String get notificationsSubtitle => 'Stay up to date with your SACCO';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get offeringSaved => 'Offering saved';
+
+  @override
+  String get offeringTitle => 'Offering title';
+
+  @override
+  String get otpLoginTitle => 'Sign in with a code';
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordChanged => 'Password changed';
+
+  @override
+  String get passwordMinHint => 'At least 8 characters';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match';
+
+  @override
+  String get passwordResetSuccess => 'Password reset. Sign in with your new password.';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get pinned => 'Pinned';
+
+  @override
+  String get policies => 'Policies';
+
+  @override
+  String get policyDecided => 'Policy decision recorded';
+
+  @override
+  String get policyProposed => 'Policy proposed';
+
+  @override
+  String get policyVersion => 'Policy version';
+
+  @override
+  String get pool => 'Pool';
+
+  @override
+  String get poolAllocated => 'Pool allocated';
+
+  @override
+  String get poolBalances => 'Pool balances';
+
+  @override
+  String get poolTransferred => 'Cash moved between pools';
+
+  @override
+  String get profileUpdated => 'Profile updated';
+
+  @override
+  String get proposePolicy => 'Propose policy';
+
+  @override
+  String get publishAnnouncement => 'Publish announcement';
+
+  @override
+  String get publishCourse => 'Publish course';
+
+  @override
+  String get rejectDocument => 'Reject document';
+
+  @override
+  String get rejectPolicy => 'Reject policy';
+
+  @override
+  String get reserveBreached => 'Minimum reserve breached';
+
+  @override
+  String get reserveHealthy => 'Reserve healthy';
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String get resetPasswordTitle => 'Choose a new password';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get sendResetOtp => 'Send reset code';
+
+  @override
+  String get shareOperations => 'Share operations';
+
+  @override
+  String get shareOperationsSubtitle => 'Review requests and post share ledger entries';
+
+  @override
+  String get shareRequestsDecided => 'Share requests decided';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signOutEverywhere => 'Sign out everywhere';
+
+  @override
+  String get signOutEverywhereBody => 'This ends all active sessions on every device.';
+
+  @override
+  String get staffCreated => 'Staff account created';
+
+  @override
+  String get staffDeactivated => 'Staff deactivated';
+
+  @override
+  String get staffManagement => 'Staff';
+
+  @override
+  String get staffManagementSubtitle => 'Create staff accounts and assign duties';
+
+  @override
+  String get staffPerformance => 'Performance';
+
+  @override
+  String get staffPerformanceSubtitle => 'Activity across reviews, approvals and enrollments';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusArchived => 'Archived';
+
+  @override
+  String get statusDraft => 'Draft';
+
+  @override
+  String get statusPendingApproval => 'Pending approval';
+
+  @override
+  String get statusPublished => 'Published';
+
+  @override
+  String get statusSuperseded => 'Superseded';
+
+  @override
+  String get titleLabel => 'Title';
+
+  @override
+  String get toPool => 'To pool';
+
+  @override
+  String get transferBetweenPools => 'Transfer between pools';
+
+  @override
+  String get unallocated => 'Unallocated';
+
+  @override
+  String unreadNotifications(int count) {
+    return '$count unread notifications';
+  }
+
+  @override
+  String get useOtpInstead => 'Sign in with a one-time code';
+
+  @override
+  String get viewDocument => 'View document';
+
+  @override
+  String get disburse => 'Request disbursement';
+
+  @override
+  String get disbursementRequested => 'Disbursement request submitted for approval';
+
+  @override
+  String get kycNationalId => 'National ID';
 
   @override
   String get treasurerTools => 'Treasurer tools';

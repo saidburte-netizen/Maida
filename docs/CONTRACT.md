@@ -26,8 +26,11 @@ decimals.
 
 ## 2. Authentication and roles
 
-The client authenticates with Supabase Auth (phone OTP in production). With
-PostgREST this means a JWT whose `sub` is the member's `auth.users.id`.
+The client authenticates with Supabase Auth. Phone+password sign-up/login is
+supported with phone+email OTP verification, phone-OTP sign-in, OTP password
+reset, and authenticated password change with re-authentication. Passwords are
+at least 8 characters. With PostgREST this means a JWT whose `sub` is the
+member's `auth.users.id`.
 
 | Role | How it is obtained | Capabilities |
 | --- | --- | --- |
@@ -163,9 +166,11 @@ newest first. Nullable fields are `null`, never omitted.
 
 ### `complete_registration(p_full_name, p_email, p_town, p_occupation, p_referrer_member_no, p_id_photo_path)`
 
-All parameters are `text`; nullable fields may be `null`. Requires
-authentication. The member moves to `pending_review`; ID review is separate.
-Returns the profile object from `get_my_profile()`.
+All parameters are `text`. `p_full_name` is required; `p_email` is required and
+must be a valid email (the app blocks empty email before calling); nullable
+fields `p_town`, `p_occupation`, `p_referrer_member_no`, and `p_id_photo_path`
+may be `null`. Requires authentication. The member moves to `pending_review`;
+ID review is separate. Returns the profile object from `get_my_profile()`.
 
 ### `request_share_purchase(p_shares bigint, p_idempotency_key uuid)`
 
@@ -331,6 +336,40 @@ Every state change writes `outbox_events` and a snapshot. The
 them to `OUTBOX_WEBHOOK_URL`, and retries with exponential backoff
 (30 s → 1 h cap). Receivers verify
 `x-maida-signature: sha256=HMAC_SHA256(secret, timestamp + "." + raw_body)`.
+
+## Phase B/C/E app additions (draft; requires owner sign-off)
+
+- `update_my_profile(p_full_name text, p_town text default null, p_occupation text default null, p_email text default null)`
+  returns `get_my_profile()` JSON for the authenticated member; `p_email`, when
+  provided, must be valid and is kept in sync with Auth. SECURITY DEFINER;
+  RLS still applies to `members`.
+- `record_pool_disbursement(p_pool_code text, p_amount numeric, p_memo text, p_idempotency_key uuid)`
+  returns jsonb. Requires treasurer/board-chair/admin. Validates pool exists,
+  amount is positive, memo is present, idempotency key is present. Creates a
+  `cash_outflow` approval whose payload records `pool_code`, `amount`, `memo`,
+  `source='pool_disbursement'`, and `idempotency_key`. The caller cannot approve
+  their own request. Approval by `board_chair`/`admin` fires a cash-ledger
+  trigger that appends pool `disbursement` `pool_ledger` and `pool_disbursement`
+  `cash_ledger` rows atomically, checks pooled cash and minimum reserve, updates
+  `pools.balance`, `financials.pooled_cash`, and records idempotent replay.
+  `check_pool_balances()` is added and included in `smoke_check()`; staff can
+  call `check_pool_balances()`, other callers receive `forbidden`.
+- `list_all_courses()` returns all courses (published + unpublished + archived)
+  for `secretary`/`admin` course management. `list_courses()` remains
+  member-facing published courses only.
+- Edge Function `kyc-signed-url` (`POST`): staff-only (`secretary`,`admin`,
+  `control_committee`,`board_chair`,`treasurer`,`admin`); accepts
+  `kyc_document_id` (or `document_id`) and `expires_in` seconds (default 300,
+  max 3600); returns `{ signed_url, expires_in }`; never exposes raw stored
+  paths to members. Staff storage policy reconciliation is still pending.
+- Edge Function `admin-create-staff` (`POST`): `admin`-only; accepts
+  `full_name`, `email`, `phone`, `role`, optional `password`, optional
+  `member_id`; creates auth user + `staff_roles` + `members` profile with
+  rollback on failure; returns `{ staff_id, user_id, member_id, role }`; does
+  not return secrets.
+- New app screens/routes are wired; loading/empty/error/offline states and
+  en/am/om strings are required. Amharic/Oromo strings in this branch are
+  machine-assisted and require human review (`docs/L10N_REVIEW.md`).
 
 ## 12. Ambiguities and decisions still needed
 

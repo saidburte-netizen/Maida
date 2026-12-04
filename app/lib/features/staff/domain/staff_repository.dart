@@ -47,4 +47,27 @@ abstract class StaffRepository {
   Future<List<BalanceCheckFailure>> checkBalances();
   Future<List<AuditEntry>> listAuditLog({required int limit, String? beforeId});
   Future<String?> createIdPhotoSignedUrl(String path);
+  Future<List<StaffDuty>> listDuties();
+  Future<List<StaffMember>> listStaff({String? query});
+  Future<List<StaffPerformance>> performance({DateTime? from, DateTime? to});
+  Future<void> upsertStaffProfile({
+    required String userId,
+    required String displayName,
+    String? title,
+    String? phone,
+    bool active = true,
+  });
+  Future<void> assignDuty({
+    required String userId,
+    required String dutyCode,
+  });
+  Future<void> endDuty({required String userId, required String dutyCode});
+  Future<void> deactivateStaff(String userId);
+  Future<void> createStaff({
+    required String phone,
+    required String password,
+    required String displayName,
+    required String title,
+    required String role,
+  });
 }

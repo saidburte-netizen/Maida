@@ -1,5 +1,3 @@
-// ignore: unused_import
-import 'package:intl/intl.dart' as intl;
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -51,22 +49,19 @@ class AppLocalizationsAm extends AppLocalizations {
   String get onboardingTitle1 => 'ሳኮ የእርስዎ የትብብር ማህበር ነው';
 
   @override
-  String get onboardingBody1 =>
-      'አባላት ገንዘብ በመሰብሰብ ያለ ወለድ እርስ በርስ ይደጋገፋሉ፣ ግልጽ መዝገብ እና የጋራ ባለቤትነት አላቸው።';
+  String get onboardingBody1 => 'አባላት ገንዘብ በመሰብሰብ ያለ ወለድ እርስ በርስ ይደጋገፋሉ፣ ግልጽ መዝገብ እና የጋራ ባለቤትነት አላቸው።';
 
   @override
   String get onboardingTitle2 => 'ድርሻዎች የጋራ ዋጋ ይገነባሉ';
 
   @override
-  String get onboardingBody2 =>
-      'እያንዳንዱ ድርሻ የእርስዎን ድርሻ ይወክላል። የአሁኑ የድርሻ ዋጋ ከተሰበሰበ ገንዘብ እና ሌሎች የተጣራ ሀብቶች ይሰላል።';
+  String get onboardingBody2 => 'እያንዳንዱ ድርሻ የእርስዎን ድርሻ ይወክላል። የአሁኑ የድርሻ ዋጋ ከተሰበሰበ ገንዘብ እና ሌሎች የተጣራ ሀብቶች ይሰላል።';
 
   @override
   String get onboardingTitle3 => 'በንድፈ ሀሳብ ያለ ወለድ';
 
   @override
-  String get onboardingBody3 =>
-      'ማይዳ ሳኮ አባላትን ያለ ወለድ ያጠናክራል። አብረን እናድን። አብረን እናድግ።';
+  String get onboardingBody3 => 'ማይዳ ሳኮ አባላትን ያለ ወለድ ያጠናክራል። አብረን እናድን። አብረን እናድግ።';
 
   @override
   String get register => 'ይመዝገቡ';
@@ -216,8 +211,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get underReviewTitle => 'በግምገማ ላይ';
 
   @override
-  String get underReviewBody =>
-      'ምዝገባዎ ተጠናቅቋል። ቡድናችን የመታወቂያ ሰነድዎን እያየ ነው። ከማረጋገጫ በኋላ የአባል ባህሪያትን መጠቀም ይችላሉ።';
+  String get underReviewBody => 'ምዝገባዎ ተጠናቅቋል። ቡድናችን የመታወቂያ ሰነድዎን እያየ ነው። ከማረጋገጫ በኋላ የአባል ባህሪያትን መጠቀም ይችላሉ።';
 
   @override
   String get refreshStatus => 'ሁኔታ አድስ';
@@ -271,8 +265,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get shareHistory => 'የድርሻ ዋጋ ታሪክ';
 
   @override
-  String get shareValueHelp =>
-      'የአሁኑ ዋጋ የተሰበሰበ ገንዘብ እና የተጣራ ሌሎች ሀብቶች ድምር ለተሸጡ ድርሻዎች ሲካፈል ነው። ድርሻ ካልተሸጠ ከሽያጭ ዋጋ ጋር እኩል ነው።';
+  String get shareValueHelp => 'የአሁኑ ዋጋ የተሰበሰበ ገንዘብ እና የተጣራ ሌሎች ሀብቶች ድምር ለተሸጡ ድርሻዎች ሲካፈል ነው። ድርሻ ካልተሸጠ ከሽያጭ ዋጋ ጋር እኩል ነው።';
 
   @override
   String get myShares => 'የእኔ ድርሻዎች';
@@ -367,12 +360,10 @@ class AppLocalizationsAm extends AppLocalizations {
   String get requestDataDeletion => 'የመረጃ ስረዛ ይጠይቁ';
 
   @override
-  String get dataDeletionUnavailable =>
-      'የመረጃ ስረዛ ጥያቄዎች በአሁኑ የባክኤንድ ውል አልተካተቱም። እባክዎ የሳኮ ቢሮን ያግኙ።';
+  String get dataDeletionUnavailable => 'የመረጃ ስረዛ ጥያቄዎች በአሁኑ የባክኤንድ ውል አልተካተቱም። እባክዎ የሳኮ ቢሮን ያግኙ።';
 
   @override
-  String get dataDeletionBody =>
-      'የመረጃ ስረዛ ጥያቄ ሳኮው በህጋዊ መልኩ ከፈቀደ የግል መረጃዎን እንዲያስወግድ ይጠይቃል።';
+  String get dataDeletionBody => 'የመረጃ ስረዛ ጥያቄ ሳኮው በህጋዊ መልኩ ከፈቀደ የግል መረጃዎን እንዲያስወግድ ይጠይቃል።';
 
   @override
   String get contactSupport => 'ድጋፍ ያግኙ';
@@ -564,8 +555,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get remainingFormula => 'የቀሩ ድርሻዎች = የተፈቀዱ ድርሻዎች - የተሸጡ ድርሻዎች';
 
   @override
-  String get currentValueFormula =>
-      'የአሁኑ የድርሻ ዋጋ = (የተሰበሰበ ገንዘብ + የተጣራ ሌሎች ሀብቶች) / የተሸጡ ድርሻዎች';
+  String get currentValueFormula => 'የአሁኑ የድርሻ ዋጋ = (የተሰበሰበ ገንዘብ + የተጣራ ሌሎች ሀብቶች) / የተሸጡ ድርሻዎች';
 
   @override
   String get confirmTitle => 'ይህን እርምጃ ያረጋግጡ';
@@ -733,6 +723,569 @@ class AppLocalizationsAm extends AppLocalizations {
   String percentValue(String value) {
     return '$value%';
   }
+
+  @override
+  String get addOffering => 'አቅርቦት ጨምር';
+
+  @override
+  String get addStaff => 'ሰራተኛ ጨምር';
+
+  @override
+  String get adminModules => 'አስተዳደር';
+
+  @override
+  String get allCaughtUp => 'ሁሉንም አይተዋለህ';
+
+  @override
+  String get allStatuses => 'ሁሉም ሁኔታዎች';
+
+  @override
+  String get allocateToPool => 'ወደ ገንዘብ ገንዳ ይመድቡ';
+
+  @override
+  String get allocated => 'ተመድቧል';
+
+  @override
+  String allowedRange(String min, String max) {
+    return 'የተፈቀደው ክልል፡ $min% - $max%';
+  }
+
+  @override
+  String get announcementManagement => 'ማስታወቂያዎች';
+
+  @override
+  String get announcementManagementSubtitle => 'የአባል ማስታወቂያዎችን ያዘጋጁ እና ያትሙ';
+
+  @override
+  String get announcementSaved => 'ማስታወቂያው ተስቷል';
+
+  @override
+  String get announcementsSubtitle => 'ከሳኮዎ የሚመጡ ዜናዎች';
+
+  @override
+  String get announcementsTitle => 'ማስታወቂያዎች';
+
+  @override
+  String get approvalsDecided => 'ይሁንታዎች ተወስነዋል';
+
+  @override
+  String get approve => 'ይሁን ይበሉ';
+
+  @override
+  String get approvePolicy => 'ፖሊሲውን ይሁን ይበሉ';
+
+  @override
+  String get archiveAnnouncement => 'ወደ ማህደር ያስገቡ';
+
+  @override
+  String get archiveCourse => 'ስልጠናውን ወደ ማህደር ያስገቡ';
+
+  @override
+  String get assignDuty => 'ግዴታ ይመድቡ';
+
+  @override
+  String get audience => 'ታላሚ';
+
+  @override
+  String get audienceAll => 'ሁሉም';
+
+  @override
+  String get audienceMembers => 'አባላት';
+
+  @override
+  String get audienceStaff => 'ሰራተኞች';
+
+  @override
+  String get auditActions => 'የምርመራ ተግባራት';
+
+  @override
+  String get backToSignIn => 'ወደ ግባ ተመለስ';
+
+  @override
+  String get bodyLabel => 'መልዕክት';
+
+  @override
+  String get capacity => 'አቅም';
+
+  @override
+  String get certificateIssued => 'የምስክር ወረቀት ተሰጥቷል';
+
+  @override
+  String get changePassword => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get completeCourse => 'ስልጠናው ተጠናቀቀ';
+
+  @override
+  String get confirmPassword => 'የይለፍ ቃል አረጋግጥ';
+
+  @override
+  String get courseApplied => 'ለስልጠና አመልክቷል';
+
+  @override
+  String get courseApply => 'አመልክት';
+
+  @override
+  String get courseCatalog => 'የስልጠናዎች ዝርዝር';
+
+  @override
+  String get courseCategoryCooperative => 'ትብብር';
+
+  @override
+  String get courseCategoryEntrepreneurship => 'ስራ ፈጣሪነት';
+
+  @override
+  String get courseCategoryFinancial => 'የገንዘብ ግንዛቤ';
+
+  @override
+  String get courseCategoryGeneral => 'አጠቃላይ';
+
+  @override
+  String courseCertificate(String code) {
+    return 'የምስክር ወረቀት $code';
+  }
+
+  @override
+  String get courseCode => 'የስልጠና ኮድ';
+
+  @override
+  String get courseDescription => 'መግለጫ';
+
+  @override
+  String get courseFull => 'ስልጠናው ሞልቷል';
+
+  @override
+  String get courseManagement => 'ስልጠናዎች';
+
+  @override
+  String get courseManagementSubtitle => 'ስልጠናዎችን፣ አቅርቦቶችን እና ምዝገባዎችን ያስተዳድሩ';
+
+  @override
+  String get courseSaved => 'ስልጠናው ተስቷል';
+
+  @override
+  String courseSeats(int taken, int capacity) {
+    return '$taken/$capacity መቀመጫ';
+  }
+
+  @override
+  String get courseStatusApplied => 'አመልክቷል';
+
+  @override
+  String get courseStatusApproved => 'ተቀባይነት አግኝቷል';
+
+  @override
+  String get courseStatusCompleted => 'ተጠናቀቀ';
+
+  @override
+  String get courseStatusRejected => 'ተቀባይነት አላገኘም';
+
+  @override
+  String get courseStatusWithdrawn => 'ተሰርዟል';
+
+  @override
+  String get courseSummary => 'ማጠቃለያ';
+
+  @override
+  String get courseTitle => 'የስልጠና ርዕስ';
+
+  @override
+  String get courseTitleAm => 'ርዕስ (አማርኛ)';
+
+  @override
+  String get courseTitleOm => 'ርዕስ (ኦሮምኛ)';
+
+  @override
+  String get courseWithdraw => 'ማመልከቻውን ሰርዝ';
+
+  @override
+  String get courseWithdrawn => 'ማመልከቻው ተሰርዟል';
+
+  @override
+  String get coursesSubtitle => 'ከትብብርዎ ጋር ይማሩ እና ያድጉ';
+
+  @override
+  String get coursesTitle => 'ስልጠናዎች';
+
+  @override
+  String get create => 'ፍጠር';
+
+  @override
+  String get currentDuties => 'አሁን ያሉ ግዴታዎች';
+
+  @override
+  String get currentPassword => 'አሁን ያለው የይለፍ ቃል';
+
+  @override
+  String get deactivate => 'አቦዝን';
+
+  @override
+  String get deactivateStaff => 'ሰራተኛውን አቦዝን';
+
+  @override
+  String get deactivateStaffBody => 'ይህ ሁሉንም የሰራተኛ ሚናዎች ያስወግዳል። ቀጥል?';
+
+  @override
+  String get edit => 'አርም';
+
+  @override
+  String get editProfile => 'መገለጫውን አርም';
+
+  @override
+  String get endDate => 'የመጨረሻ ቀን';
+
+  @override
+  String get enrollments => 'ምዝገባዎች';
+
+  @override
+  String get enrollmentsDecided => 'ምዝገባዎች ተወስነዋል';
+
+  @override
+  String get forgotPassword => 'የይለፍ ቃል ረስተዋል?';
+
+  @override
+  String get fromPool => 'ከገንዘብ ገንዳ';
+
+  @override
+  String get kycAddDocument => 'ሰነድ ጨምር';
+
+  @override
+  String get kycApproved => 'ማንነት ተረጋግጧል';
+
+  @override
+  String get kycApprovedLabel => 'ተቀባይነት አግኝቷል';
+
+  @override
+  String get kycChooseType => 'የሰነድ አይነት ምረጥ';
+
+  @override
+  String get kycDrivingLicense => 'የመንጃ ፍቃድ';
+
+  @override
+  String get kycIdentityApproved => 'ማንነትዎ ተረጋግጧል';
+
+  @override
+  String get kycIdentityRequired => 'የአባል አገልግሎት ለመጠቀም ማንነትዎን ያረጋግጡ';
+
+  @override
+  String get kycKebeleId => 'የቀበሌ መታወቂያ';
+
+  @override
+  String get kycNoDocuments => 'ምንም ሰነድ አልቀረበም';
+
+  @override
+  String get kycOther => 'ሌላ';
+
+  @override
+  String get kycPassport => 'ፓስፖርት';
+
+  @override
+  String get kycPending => 'በግምገማ ላይ';
+
+  @override
+  String get kycPendingUpload => 'ለመቀጠል ሰነድ ይስቀሉ';
+
+  @override
+  String get kycProofOfAddress => 'የአድራሻ ማረጋገጫ';
+
+  @override
+  String get kycQueueEmpty => 'ለመገምገም ሰነድ የለም';
+
+  @override
+  String get kycRejected => 'ማንነት ማረጋገጫ ተቀባይነት አላገኘም';
+
+  @override
+  String get kycResubmit => 'እንደገና አስገባ';
+
+  @override
+  String get kycReviewed => 'ማንነት ገምግሟል';
+
+  @override
+  String get kycReviews => 'የማንነት ግምገማዎች';
+
+  @override
+  String get kycReviewsSubtitle => 'የአባላትን የመታወቂያ ሰነዶች ገምግሙ';
+
+  @override
+  String get kycSavedOffline => 'ከመስመር ውጭ ተስቷል። እንደገና ሲገናኝ ይመሳሰላል።';
+
+  @override
+  String get kycSelfie => 'ራስ ፎቶ';
+
+  @override
+  String get kycSubtitle => 'ማንነትዎን ለማረጋገጥ አንድ ሰነድ ይስቀሉ';
+
+  @override
+  String get kycSuperseded => 'ተተክቷል';
+
+  @override
+  String get kycTitle => 'የማንነት ማረጋገጫ';
+
+  @override
+  String get kycTurnaround => 'ግምገማዎች በተለይ ከሁለት የስራ ቀናት ውስጥ ይጠናቀቃሉ';
+
+  @override
+  String get kycUploaded => 'ሰነድ ተስቀልዋል';
+
+  @override
+  String get lastActive => 'ለመጨረሻ ጊዜ ንቁ የነበረ';
+
+  @override
+  String get liquidityPools => 'የፈሳሽነት ገንዳዎች';
+
+  @override
+  String get liquidityPoolsSubtitle => 'የተሰበሰበ ገንዘብ ይመድቡ እና የመጠባበቂያ ገደቦችን ያዘጋጁ';
+
+  @override
+  String get loginWithOtpSubtitle => 'በስልክዎ ወደሚላክ ባለ አንድ ጊዜ ኮድ ይግቡ';
+
+  @override
+  String get markAllRead => 'ሁሉንም አንብቤያለሁ ምልክት አድርግ';
+
+  @override
+  String get memberServices => 'የአባል አገልግሎቶች';
+
+  @override
+  String get membersReviewed => 'አባላት ገምግሟል';
+
+  @override
+  String get minReserve => 'ዝቅተኛ መጠባበቂያ';
+
+  @override
+  String get minReservePct => 'ዝቅተኛ መጠባበቂያ (%)';
+
+  @override
+  String get more => 'ተጨማሪ';
+
+  @override
+  String get myCourses => 'የእኔ ስልጠናዎች';
+
+  @override
+  String get newAnnouncement => 'አዲስ ማስታወቂያ';
+
+  @override
+  String get newCourse => 'አዲስ ስልጠና';
+
+  @override
+  String get newPassword => 'አዲስ የይለፍ ቃል';
+
+  @override
+  String get noAnnouncements => 'ማስታወቂያ የለም';
+
+  @override
+  String get noCourseOfferings => 'የስልጠና አቅርቦት የለም';
+
+  @override
+  String get noCourses => 'ስልጠና የለም';
+
+  @override
+  String get noDuties => 'ንቁ ግዴታ የለም';
+
+  @override
+  String get noEnrollments => 'ምዝገባ የለም';
+
+  @override
+  String get noNotifications => 'ማሳወቂያ የለም';
+
+  @override
+  String get noPolicies => 'የገንዳ ፖሊሲ የለም';
+
+  @override
+  String get noStaff => 'ሰራተኛ የለም';
+
+  @override
+  String get notificationsSubtitle => 'ከሳኮዎ ጋር እንደተገናኙ ይቆዩ';
+
+  @override
+  String get notificationsTitle => 'ማሳወቂያዎች';
+
+  @override
+  String get offeringSaved => 'አቅርቦቱ ተስቷል';
+
+  @override
+  String get offeringTitle => 'የአቅርቦት ርዕስ';
+
+  @override
+  String get otpLoginTitle => 'በኮድ ይግቡ';
+
+  @override
+  String get overview => 'አጠቃላይ እይታ';
+
+  @override
+  String get password => 'የይለፍ ቃል';
+
+  @override
+  String get passwordChanged => 'የይለፍ ቃል ተቀይሯል';
+
+  @override
+  String get passwordMinHint => 'ቢያንስ 8 ፊደላት';
+
+  @override
+  String get passwordMismatch => 'የይለፍ ቃላት አይዛመዱም';
+
+  @override
+  String get passwordResetSuccess => 'የይለፍ ቃል ተስተካክሏል። በአዲሱ ይግቡ።';
+
+  @override
+  String get passwordsDoNotMatch => 'የይለፍ ቃላት አይዛመዱም';
+
+  @override
+  String get pinned => 'ተሰክቷል';
+
+  @override
+  String get policies => 'ፖሊሲዎች';
+
+  @override
+  String get policyDecided => 'የፖሊሲ ውሳኔ ተዘግቧል';
+
+  @override
+  String get policyProposed => 'ፖሊሲ ቀርቧል';
+
+  @override
+  String get policyVersion => 'የፖሊሲ ስሪት';
+
+  @override
+  String get pool => 'ገንዳ';
+
+  @override
+  String get poolAllocated => 'ገንዳ ተመድቧል';
+
+  @override
+  String get poolBalances => 'የገንዳ ቀሪ ሂሳቦች';
+
+  @override
+  String get poolTransferred => 'ገንዘብ በገንዳዎች መካከል ተዛውሯል';
+
+  @override
+  String get profileUpdated => 'መገለጫው ተዘምኗል';
+
+  @override
+  String get proposePolicy => 'ፖሊሲ አቅርብ';
+
+  @override
+  String get publishAnnouncement => 'ማስታወቂያ አትም';
+
+  @override
+  String get publishCourse => 'ስልጠና አትም';
+
+  @override
+  String get rejectDocument => 'ሰነድ ውድቅ አድርግ';
+
+  @override
+  String get rejectPolicy => 'ፖሊሲ ውድቅ አድርግ';
+
+  @override
+  String get reserveBreached => 'ዝቅተኛው መጠባበቂያ ተጣስቷል';
+
+  @override
+  String get reserveHealthy => 'መጠባበቂያው ጤናማ ነው';
+
+  @override
+  String get resetPassword => 'የይለፍ ቃል ዳግም አስጀምር';
+
+  @override
+  String get resetPasswordTitle => 'አዲስ የይለፍ ቃል ምረጥ';
+
+  @override
+  String get retry => 'እንደገና ሞክር';
+
+  @override
+  String get role => 'ሚና';
+
+  @override
+  String get save => 'አስቀምጥ';
+
+  @override
+  String get sendResetOtp => 'የማስተካከያ ኮድ ላክ';
+
+  @override
+  String get shareOperations => 'የድርሻ ስራዎች';
+
+  @override
+  String get shareOperationsSubtitle => 'ጥያቄዎችን ገምግመው የድርሻ መዝገብ ያስገቡ';
+
+  @override
+  String get shareRequestsDecided => 'የድርሻ ጥያቄዎች ተወስነዋል';
+
+  @override
+  String get signIn => 'ግባ';
+
+  @override
+  String get signOutEverywhere => 'በሁሉም መሳሪያዎች ውጣ';
+
+  @override
+  String get signOutEverywhereBody => 'ይህ በሁሉም መሳሪያዎች ላይ ያሉ ክፍለ ጊዜዎችን ያበቃል።';
+
+  @override
+  String get staffCreated => 'የሰራተኛ መለያ ተፈጠረ';
+
+  @override
+  String get staffDeactivated => 'ሰራተኛው ተቦዝኗል';
+
+  @override
+  String get staffManagement => 'ሰራተኞች';
+
+  @override
+  String get staffManagementSubtitle => 'የሰራተኛ መለያዎችን ፍጠሩ እና ግዴታዎችን ይመድቡ';
+
+  @override
+  String get staffPerformance => 'አፈጻጸም';
+
+  @override
+  String get staffPerformanceSubtitle => 'በግምገማዎች፣ ይሁንታዎች እና ምዝገባዎች ያለው እንቅስቃሴ';
+
+  @override
+  String get startDate => 'የጀመረበት ቀን';
+
+  @override
+  String get statusActive => 'ንቁ';
+
+  @override
+  String get statusArchived => 'በማህደር ውስጥ';
+
+  @override
+  String get statusDraft => 'ረቂቅ';
+
+  @override
+  String get statusPendingApproval => 'ይሁንታ በመጠበቅ ላይ';
+
+  @override
+  String get statusPublished => 'የታተመ';
+
+  @override
+  String get statusSuperseded => 'ተተክቷል';
+
+  @override
+  String get titleLabel => 'ርዕስ';
+
+  @override
+  String get toPool => 'ወደ ገንዳ';
+
+  @override
+  String get transferBetweenPools => 'በገንዳዎች መካከል ያዛውሩ';
+
+  @override
+  String get unallocated => 'ልክ ያልተመደበ';
+
+  @override
+  String unreadNotifications(int count) {
+    return '$count ያልተነበቡ ማሳወቂያዎች';
+  }
+
+  @override
+  String get useOtpInstead => 'በባለ አንድ ጊዜ ኮድ ይግቡ';
+
+  @override
+  String get viewDocument => 'ሰነዱን ይመልከቱ';
+
+  @override
+  String get disburse => 'ክፍያ ጠይቅ';
+
+  @override
+  String get disbursementRequested => 'የክፍያ ጥያቄው ለማጽደቅ ቀርቧል';
+
+  @override
+  String get kycNationalId => 'ብሔራዊ መታወቂያ';
 
   @override
   String get treasurerTools => 'Treasurer tools';

@@ -65,8 +65,8 @@ class RegistrationState {
 
 final registrationControllerProvider =
     AutoDisposeNotifierProvider<RegistrationController, RegistrationState>(
-      RegistrationController.new,
-    );
+  RegistrationController.new,
+);
 
 class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
   Timer? _timer;
@@ -81,6 +81,26 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
       step: RegistrationStep.profile,
       phone: user.phone ?? '',
     );
+  }
+
+  Future<void> beginSignUp(String phone, String password) async {
+    state = state.copyWith(busy: true, clearError: true, phone: phone);
+    try {
+      await ref
+          .read(authRepositoryProvider)
+          .signUpWithPassword(phone: phone, password: password);
+      _otpSentAt = DateTime.now();
+      state = state.copyWith(
+        step: RegistrationStep.otp,
+        busy: false,
+        attemptsLeft: 5,
+        resendSeconds: 60,
+        otpExpired: false,
+      );
+      _startTimer();
+    } catch (error) {
+      state = state.copyWith(busy: false, error: FailureMapper.from(error));
+    }
   }
 
   Future<void> sendOtp(String phone) async {
@@ -168,8 +188,7 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     try {
       final bytes = await _readPhoto(idPhotoPath);
       final repository = ref.read(registrationRepositoryProvider);
-      final uploadedPath =
-          state.uploadedPhotoPath ??
+      final uploadedPath = state.uploadedPhotoPath ??
           await repository.uploadIdPhoto(userId: user.id, bytes: bytes);
       await repository.completeRegistration(
         input: RegistrationInput(
@@ -202,8 +221,7 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       final seconds = state.resendSeconds - 1;
-      final expired =
-          _otpSentAt != null &&
+      final expired = _otpSentAt != null &&
           DateTime.now().difference(_otpSentAt!) > const Duration(minutes: 5);
       state = state.copyWith(
         resendSeconds: seconds < 0 ? 0 : seconds,

@@ -111,6 +111,115 @@ class BalanceCheckFailure {
   final String actual;
 }
 
+class StaffDuty {
+  const StaffDuty({
+    required this.code,
+    required this.title,
+    this.description,
+  });
+
+  factory StaffDuty.fromJson(Map<String, dynamic> json) {
+    return StaffDuty(
+      code: json['code'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      description: json['description'] as String?,
+    );
+  }
+
+  final String code;
+  final String title;
+  final String? description;
+}
+
+class StaffMember {
+  const StaffMember({
+    required this.userId,
+    required this.displayName,
+    required this.active,
+    this.title,
+    this.phone,
+    this.roles = const [],
+    this.duties = const [],
+  });
+
+  factory StaffMember.fromJson(Map<String, dynamic> json) {
+    final rawRoles = json['roles'];
+    final rawDuties = json['duties'];
+    return StaffMember(
+      userId: json['user_id'] as String? ?? '',
+      displayName: json['display_name'] as String? ?? '',
+      title: json['title'] as String?,
+      phone: json['phone'] as String?,
+      active: json['active'] as bool? ?? true,
+      roles:
+          rawRoles is List ? rawRoles.whereType<String>().toList() : const [],
+      duties: rawDuties is List
+          ? rawDuties
+              .whereType<Map>()
+              .map((item) => StaffDuty.fromJson(item.cast<String, dynamic>()))
+              .toList()
+          : const [],
+    );
+  }
+
+  final String userId;
+  final String displayName;
+  final String? title;
+  final String? phone;
+  final bool active;
+  final List<String> roles;
+  final List<StaffDuty> duties;
+}
+
+class StaffPerformance {
+  const StaffPerformance({
+    required this.userId,
+    required this.displayName,
+    this.roles = const [],
+    this.kycReviewed = 0,
+    this.kycApproved = 0,
+    this.kycAvgTurnaroundMinutes,
+    this.membersReviewed = 0,
+    this.shareRequestsDecided = 0,
+    this.approvalsDecided = 0,
+    this.enrollmentsDecided = 0,
+    this.auditActions = 0,
+    this.lastActiveAt,
+  });
+
+  factory StaffPerformance.fromJson(Map<String, dynamic> json) {
+    return StaffPerformance(
+      userId: json['user_id'] as String? ?? '',
+      displayName: json['display_name'] as String? ?? '',
+      roles: (json['roles'] as List?)?.whereType<String>().toList() ?? const [],
+      kycReviewed: (json['kyc_reviewed'] as num?)?.toInt() ?? 0,
+      kycApproved: (json['kyc_approved'] as num?)?.toInt() ?? 0,
+      kycAvgTurnaroundMinutes:
+          (json['kyc_avg_turnaround_minutes'] as num?)?.toDouble(),
+      membersReviewed: (json['members_reviewed'] as num?)?.toInt() ?? 0,
+      shareRequestsDecided:
+          (json['share_requests_decided'] as num?)?.toInt() ?? 0,
+      approvalsDecided: (json['approvals_decided'] as num?)?.toInt() ?? 0,
+      enrollmentsDecided: (json['enrollments_decided'] as num?)?.toInt() ?? 0,
+      auditActions: (json['audit_actions'] as num?)?.toInt() ?? 0,
+      lastActiveAt: DateTime.tryParse(json['last_active_at'] as String? ?? ''),
+    );
+  }
+
+  final String userId;
+  final String displayName;
+  final List<String> roles;
+  final int kycReviewed;
+  final int kycApproved;
+  final double? kycAvgTurnaroundMinutes;
+  final int membersReviewed;
+  final int shareRequestsDecided;
+  final int approvalsDecided;
+  final int enrollmentsDecided;
+  final int auditActions;
+  final DateTime? lastActiveAt;
+}
+
 class AuditEntry {
   const AuditEntry({
     required this.id,

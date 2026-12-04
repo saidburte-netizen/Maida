@@ -18,3 +18,7 @@ Machine-generated or draft translations requiring human review before production
 | offlineStale | Offline: showing saved value from {time} | ከመስመር ውጭ፡ ከ{time} የተቀመጠ ዋጋ በማሳየት ላይ | Toora ala: gatii olkaa'ame {time} irraa agarsiisaa jira | Human review |
 
 All am/om strings in ARB files should be reviewed by native speakers before release.
+
+## Phase B/C-E additions
+
+All newly added keys in this branch (auth password/OTP reset, KYC, courses, announcements, notifications, admin, pools, settings) are draft en + machine-assisted am/om and **require native-speaker review** before release.

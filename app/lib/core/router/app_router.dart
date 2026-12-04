@@ -5,17 +5,30 @@ import 'package:go_router/go_router.dart';
 import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/auth/presentation/login_screen.dart';
+import 'package:maida_sacco/features/announcements/presentation/announcements_screen.dart';
+import 'package:maida_sacco/features/announcements/presentation/admin_announcements_screen.dart';
+import 'package:maida_sacco/features/courses/presentation/courses_screen.dart';
+import 'package:maida_sacco/features/courses/presentation/admin_courses_screen.dart';
+import 'package:maida_sacco/features/kyc/presentation/kyc_screen.dart';
+import 'package:maida_sacco/features/kyc/presentation/admin_kyc_screen.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_screen.dart';
 import 'package:maida_sacco/features/my_shares/presentation/request_purchase_screen.dart';
 import 'package:maida_sacco/features/onboarding/presentation/language_picker_screen.dart';
 import 'package:maida_sacco/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:maida_sacco/features/navigation/presentation/more_screen.dart';
+import 'package:maida_sacco/features/notifications/presentation/notifications_screen.dart';
 import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart';
+import 'package:maida_sacco/features/pools/presentation/admin_pools_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/account_status_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/under_review_screen.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
+import 'package:maida_sacco/features/settings/presentation/change_password_screen.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_console_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_performance_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
 
@@ -67,6 +80,44 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/account-status',
         builder: (_, __) => const AccountStatusScreen(),
       ),
+      GoRoute(path: '/kyc', builder: (_, __) => const KycScreen()),
+      GoRoute(path: '/courses', builder: (_, __) => const CoursesScreen()),
+      GoRoute(
+        path: '/announcements',
+        builder: (_, __) => const AnnouncementsScreen(),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (_, __) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/change-password',
+        builder: (_, __) => const ChangePasswordScreen(),
+      ),
+      GoRoute(
+        path: '/admin/kyc',
+        builder: (_, __) => const AdminKycScreen(),
+      ),
+      GoRoute(
+        path: '/admin/courses',
+        builder: (_, __) => const AdminCoursesScreen(),
+      ),
+      GoRoute(
+        path: '/admin/announcements',
+        builder: (_, __) => const AdminAnnouncementsScreen(),
+      ),
+      GoRoute(
+        path: '/admin/pools',
+        builder: (_, __) => const AdminPoolsScreen(),
+      ),
+      GoRoute(
+        path: '/admin/staff',
+        builder: (_, __) => const AdminStaffScreen(),
+      ),
+      GoRoute(
+        path: '/admin/performance',
+        builder: (_, __) => const AdminPerformanceScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             MemberShell(navigationShell: navigationShell, showStaff: isStaff),
@@ -90,6 +141,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
+              GoRoute(path: '/more', builder: (_, __) => const MoreScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
               GoRoute(
                 path: '/settings',
                 builder: (_, __) => const SettingsScreen(),
@@ -98,7 +154,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/staff', builder: (_, __) => const StaffScreen()),
+              GoRoute(
+                path: '/staff',
+                builder: (_, __) => const AdminConsoleScreen(),
+              ),
+              GoRoute(
+                path: 'shares',
+                builder: (_, __) => const StaffScreen(),
+              ),
             ],
           ),
         ],
@@ -147,15 +210,24 @@ String? resolveRedirect({
     return register;
   }
   if (status == MemberStatus.pendingReview) {
-    if (location == underReview || location == splash) return null;
+    if (location == underReview || location == splash || location == '/kyc') {
+      return null;
+    }
     return underReview;
   }
-  if (status == MemberStatus.rejected || status == MemberStatus.suspended) {
+  if (status == MemberStatus.rejected) {
+    if (location == accountStatus || location == splash || location == '/kyc') {
+      return null;
+    }
+    return accountStatus;
+  }
+  if (status == MemberStatus.suspended) {
     if (location == accountStatus || location == splash) return null;
     return accountStatus;
   }
   if (status == MemberStatus.verified) {
     if (location.startsWith('/staff') && !current.isStaff) return home;
+    if (location.startsWith('/admin') && !current.isStaff) return home;
     const preAuthRoutes = {
       splash,
       language,
@@ -193,6 +265,11 @@ class MemberShell extends StatelessWidget {
         icon: const Icon(Icons.savings_outlined),
         activeIcon: const Icon(Icons.savings),
         label: context.l10n.myShares,
+      ),
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.grid_view_outlined),
+        activeIcon: const Icon(Icons.grid_view),
+        label: context.l10n.more,
       ),
       BottomNavigationBarItem(
         icon: const Icon(Icons.settings_outlined),
