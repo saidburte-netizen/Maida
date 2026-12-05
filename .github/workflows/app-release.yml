@@ -49,12 +49,16 @@ jobs:
         run: |
           test -n "$SUPABASE_URL"
           test -n "$SUPABASE_ANON_KEY"
+          if echo "$SUPABASE_URL" | grep -q "your-project"; then
+            echo "SUPABASE_URL is still a placeholder" >&2
+            exit 1
+          fi
           mkdir -p env
           jq -n \
             --arg url "$SUPABASE_URL" \
             --arg key "$SUPABASE_ANON_KEY" \
-            '{SUPABASE_URL:$url,SUPABASE_ANON_KEY:$key,SENTRY_DSN:"",APP_ENV:"production"}' \
-            > env/production.json
+            '{SUPABASE_URL:$url,SUPABASE_ANON_KEY:$key,SENTRY_DSN:"",APP_ENV:"prod"}' \
+            > env/prod.json
 
       - name: Decode keystore
         env:
@@ -113,7 +117,7 @@ jobs:
           --split-debug-info=build/symbols
           --build-number=${{ github.run_number }}
           --build-name=${{ steps.release_version.outputs.name }}
-          --dart-define-from-file=env/production.json
+          --dart-define-from-file=env/prod.json
 
       - name: Verify AAB signature
         shell: bash

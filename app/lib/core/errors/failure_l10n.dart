@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import 'package:maida_sacco/core/l10n/l10n.dart';
@@ -5,7 +6,7 @@ import 'app_failure.dart';
 
 String failureMessage(BuildContext context, AppFailure failure) {
   final l10n = context.l10n;
-  return switch (failure) {
+  final message = switch (failure) {
     NetworkFailure() => l10n.networkError,
     TimeoutFailure() => l10n.timeoutError,
     UnauthorizedFailure() => l10n.unauthorizedError,
@@ -21,4 +22,8 @@ String failureMessage(BuildContext context, AppFailure failure) {
     ServerFailure() => l10n.serverError,
     UnknownFailure() => l10n.unknownError,
   };
+  if (kDebugMode && failure.debugMessage != null && failure.debugMessage!.isNotEmpty) {
+    return '$message\n(${failure.debugMessage})';
+  }
+  return message;
 }

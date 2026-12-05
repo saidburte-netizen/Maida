@@ -30,12 +30,17 @@ class FailureMapper {
     if (message.contains('rate') || message.contains('too many')) {
       return const RateLimitedFailure();
     }
-    if (message.contains('otp') ||
-        message.contains('expired') ||
-        message.contains('invalid')) {
-      return const ValidationFailure();
+    if (message.contains('otp') && (message.contains('expired') || message.contains('invalid'))) {
+      return ValidationFailure('validation_failed', error.message);
     }
-    return const UnauthorizedFailure();
+    if (message.contains('invalid login credentials') ||
+        message.contains('email not confirmed') ||
+        message.contains('user not found') ||
+        message.contains('invalid') ||
+        message.contains('password')) {
+      return UnauthorizedFailure('unauthorized', error.message);
+    }
+    return UnauthorizedFailure('unauthorized', error.message);
   }
 
   static AppFailure _fromPostgrest(PostgrestException error) {

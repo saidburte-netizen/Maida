@@ -1,10 +1,11 @@
 sealed class AppFailure implements Exception {
-  const AppFailure([this.code]);
+  const AppFailure([this.code, this.debugMessage]);
 
   final String? code;
+  final String? debugMessage;
 
   @override
-  String toString() => 'AppFailure($code)';
+  String toString() => 'AppFailure($code, $debugMessage)';
 }
 
 class NetworkFailure extends AppFailure {
@@ -16,15 +17,15 @@ class TimeoutFailure extends AppFailure {
 }
 
 class UnauthorizedFailure extends AppFailure {
-  const UnauthorizedFailure() : super('unauthorized');
+  const UnauthorizedFailure([super.code = 'unauthorized', super.debugMessage]);
 }
 
 class ForbiddenFailure extends AppFailure {
-  const ForbiddenFailure([super.code = 'forbidden']);
+  const ForbiddenFailure([super.code = 'forbidden', super.debugMessage]);
 }
 
 class ValidationFailure extends AppFailure {
-  const ValidationFailure([super.code = 'validation_failed']);
+  const ValidationFailure([super.code = 'validation_failed', super.debugMessage]);
 }
 
 class RateLimitedFailure extends AppFailure {
@@ -52,9 +53,9 @@ class NotVerifiedFailure extends AppFailure {
 }
 
 class ServerFailure extends AppFailure {
-  const ServerFailure([super.code = 'server']);
+  const ServerFailure([super.code = 'server', super.debugMessage]);
 }
 
 class UnknownFailure extends AppFailure {
-  const UnknownFailure() : super('unknown');
+  const UnknownFailure([super.code = 'unknown', super.debugMessage]);
 }
