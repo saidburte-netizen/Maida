@@ -31,23 +31,6 @@ subprojects {
     }
 }
 
-subprojects {
-    afterEvaluate {
-        val androidExt = extensions.findByName("android") ?: return@afterEvaluate
-        runCatching {
-            val m = androidExt.javaClass.methods.firstOrNull { it.name == "setCompileSdkVersion" && it.parameterCount == 1 && it.parameterTypes[0].name == "int" }
-            m?.invoke(androidExt, 36)
-        }
-        runCatching {
-            val m = androidExt.javaClass.methods.firstOrNull { it.name == "setCompileSdk" && it.parameterCount == 1 }
-            if (m != null) {
-                val p = m.parameterTypes[0]
-                if (p == Int::class.javaPrimitiveType || p.name == "int") m.invoke(androidExt, 36)
-            }
-        }
-    }
-}
-
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
