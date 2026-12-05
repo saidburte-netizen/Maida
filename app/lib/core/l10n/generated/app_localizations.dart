@@ -2625,6 +2625,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Actual'**
   String get actual;
+
+  /// No description provided for @annualResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual results'**
+  String get annualResults;
+
+  /// No description provided for @annualResultsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record audited results and approve the share valuation'**
+  String get annualResultsSubtitle;
+
+  /// No description provided for @recordAnnualResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Record audited results'**
+  String get recordAnnualResults;
+
+  /// No description provided for @annualResultsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No annual results yet'**
+  String get annualResultsEmpty;
+
+  /// No description provided for @annualResultsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved audited results will appear here and update the member share value.'**
+  String get annualResultsEmptyBody;
+
+  /// No description provided for @fiscalYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal year'**
+  String get fiscalYear;
+
+  /// No description provided for @fiscalYearEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Year end'**
+  String get fiscalYearEnd;
+
+  /// No description provided for @auditedNetProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited net surplus / profit'**
+  String get auditedNetProfit;
+
+  /// No description provided for @totalAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Total assets'**
+  String get totalAssets;
+
+  /// No description provided for @totalLiabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Total liabilities'**
+  String get totalLiabilities;
+
+  /// No description provided for @memberSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Member savings (liability)'**
+  String get memberSavings;
+
+  /// No description provided for @totalSharesAtYearEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Total shares at year end'**
+  String get totalSharesAtYearEnd;
+
+  /// No description provided for @soldSharesAtYearEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold shares at year end'**
+  String get soldSharesAtYearEnd;
+
+  /// No description provided for @auditReportRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit report reference'**
+  String get auditReportRef;
+
+  /// No description provided for @auditReportRefHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. AUD-2025-01'**
+  String get auditReportRefHint;
+
+  /// No description provided for @submitAnnualResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for approval'**
+  String get submitAnnualResults;
+
+  /// No description provided for @annualResultsSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual results submitted for approval.'**
+  String get annualResultsSubmitted;
+
+  /// No description provided for @annualResultsApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual results approved. Share value updated when VPS is positive.'**
+  String get annualResultsApproved;
+
+  /// No description provided for @approveAnnualResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve annual results'**
+  String get approveAnnualResults;
+
+  /// No description provided for @approveAnnualResultsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve these annual results?'**
+  String get approveAnnualResultsConfirm;
+
+  /// No description provided for @approveAnnualResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal year {year}. If VPS is positive, the current share value will be updated automatically. The offer price will not change.'**
+  String approveAnnualResultsBody(int year);
+
+  /// No description provided for @annualResultStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get annualResultStatusDraft;
+
+  /// No description provided for @annualResultStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending approval'**
+  String get annualResultStatusPending;
+
+  /// No description provided for @annualResultStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get annualResultStatusApproved;
+
+  /// No description provided for @annualResultStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get annualResultStatusRejected;
+
+  /// No description provided for @annualResultApprovedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved {date}'**
+  String annualResultApprovedOn(String date);
+
+  /// No description provided for @annualResultAwaitingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting second approval'**
+  String get annualResultAwaitingApproval;
+
+  /// No description provided for @cannotApproveOwnResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Another board or control committee member must approve this result.'**
+  String get cannotApproveOwnResult;
+
+  /// No description provided for @auditedShareValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited share value'**
+  String get auditedShareValue;
+
+  /// No description provided for @auditedVps.
+  ///
+  /// In en, this message translates to:
+  /// **'VPS (net assets per share)'**
+  String get auditedVps;
+
+  /// No description provided for @auditedEps.
+  ///
+  /// In en, this message translates to:
+  /// **'EPS (profit per share)'**
+  String get auditedEps;
+
+  /// No description provided for @auditedNetAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Net assets'**
+  String get auditedNetAssets;
+
+  /// No description provided for @auditedAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited, as of {date}'**
+  String auditedAsOf(String date);
+
+  /// No description provided for @valuationNotPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited valuation not published yet'**
+  String get valuationNotPublished;
+
+  /// No description provided for @valuationNotPublishedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The board has not approved annual results for the share value card.'**
+  String get valuationNotPublishedBody;
+
+  /// No description provided for @valuationOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: audited values may be out of date.'**
+  String get valuationOffline;
+
+  /// No description provided for @shareBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Share basis'**
+  String get shareBasis;
+
+  /// No description provided for @shareBasisAuthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorized shares'**
+  String get shareBasisAuthorized;
+
+  /// No description provided for @shareBasisSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold shares'**
+  String get shareBasisSold;
+
+  /// No description provided for @invalidInteger.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number.'**
+  String get invalidInteger;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number.'**
+  String get invalidNumber;
+
+  /// No description provided for @mustBeNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be zero or more.'**
+  String get mustBeNonNegative;
+
+  /// No description provided for @savingsExceedLiabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Member savings cannot exceed total liabilities.'**
+  String get savingsExceedLiabilities;
+
+  /// No description provided for @fiscalYearEndNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The year-end label comes from the office setting (currently Sene 30).'**
+  String get fiscalYearEndNote;
+
+  /// Admin settings
+  ///
+  /// In en, this message translates to:
+  /// **'Admin settings'**
+  String get adminSettings;
+
+  /// Manage approval thresholds and required KYC types
+  ///
+  /// In en, this message translates to:
+  /// **'Manage approval thresholds and required KYC types'**
+  String get adminSettingsSubtitle;
+
+  /// Review the immutable action trail
+  ///
+  /// In en, this message translates to:
+  /// **'Review the immutable action trail'**
+  String get auditLogSubtitle;
+
+  /// Cash approval threshold (ETB)
+  ///
+  /// In en, this message translates to:
+  /// **'Cash approval threshold (ETB)'**
+  String get adminSettingApprovalThreshold;
+
+  /// Rejected ID retention (days)
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected ID retention (days)'**
+  String get adminSettingIdRetention;
+
+  /// Required KYC identity types
+  ///
+  /// In en, this message translates to:
+  /// **'Required KYC identity types'**
+  String get adminSettingKycTypes;
+
+  /// Setting saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting saved.'**
+  String get adminSettingSaved;
+
+  /// Enter a valid setting value.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid setting value.'**
+  String get adminSettingInvalid;
+
+  /// Select at least one identity type.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one identity type.'**
+  String get adminSettingAtLeastOneKyc;
+
+  /// Enter 1 to 3650 days.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 1 to 3650 days.'**
+  String get adminSettingRetentionRange;
 }
 
 class _AppLocalizationsDelegate

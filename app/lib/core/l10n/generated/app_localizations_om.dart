@@ -1346,4 +1346,185 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get actual => 'Actual';
+
+  @override
+  String get annualResults => 'Bu\'aa waggaa';
+
+  @override
+  String get annualResultsSubtitle =>
+      'Bu\'aa sakatta\'ame galmeessiitii gatii qoodaa mirkaneessi';
+
+  @override
+  String get recordAnnualResults => 'Bu\'aa sakatta\'ame galmeessi';
+
+  @override
+  String get annualResultsEmpty => 'Ammaaf bu\'aan waggaa hin jiru';
+
+  @override
+  String get annualResultsEmptyBody =>
+      'Bu\'aan sakatta\'amee mirkanaa\'e asitti mul\'atee gatii qoodaa miseensotaa haaromsa.';
+
+  @override
+  String get fiscalYear => 'Waggaa herregaa';
+
+  @override
+  String get fiscalYearEnd => 'Xumura waggaa';
+
+  @override
+  String get auditedNetProfit => 'Bu\'aa qulqulluu sakatta\'ame';
+
+  @override
+  String get totalAssets => 'Qabeenya waliigalaa';
+
+  @override
+  String get totalLiabilities => 'Liabilitee waliigalaa';
+
+  @override
+  String get memberSavings => 'Qusannaa miseensotaa (liabilitee)';
+
+  @override
+  String get totalSharesAtYearEnd => 'Qooda waliigalaa xumura waggaa';
+
+  @override
+  String get soldSharesAtYearEnd => 'Qooda gurgurame xumura waggaa';
+
+  @override
+  String get auditReportRef => 'Wabii gabaasa sakatta\'a';
+
+  @override
+  String get auditReportRefHint => 'fkn AUD-2025-01';
+
+  @override
+  String get submitAnnualResults => 'Mirkaneessaaf galchi';
+
+  @override
+  String get annualResultsSubmitted =>
+      'Bu\'aan waggaa mirkaneessaaf ergameera.';
+
+  @override
+  String get annualResultsApproved =>
+      'Bu\'aan waggaa mirkanaa\'ee jira. VPS positiivii yoo ta\'e gatii qoodaa haaromfama.';
+
+  @override
+  String get approveAnnualResults => 'Bu\'aa waggaa mirkaneessi';
+
+  @override
+  String get approveAnnualResultsConfirm => 'Bu\'aa waggaa kana mirkaneessaa?';
+
+  @override
+  String approveAnnualResultsBody(int year) {
+    return 'Waggaa herregaa $year. VPS positiivii yoo ta\'e gatii qoodaa ammaa ofumaan haaromfama. Gatii dhiyeessaa hin jijjiiramu.';
+  }
+
+  @override
+  String get annualResultStatusDraft => 'Qorannoo';
+
+  @override
+  String get annualResultStatusPending => 'Mirkaneessa eeggachaa';
+
+  @override
+  String get annualResultStatusApproved => 'Mirkanaa\'eera';
+
+  @override
+  String get annualResultStatusRejected => 'Hin fudhatamne';
+
+  @override
+  String annualResultApprovedOn(String date) {
+    return 'Mirkanaa\'e $date';
+  }
+
+  @override
+  String get annualResultAwaitingApproval => 'Mirkaneessa lammaffaa eeggachaa';
+
+  @override
+  String get cannotApproveOwnResult =>
+      'Miseensa boordii ykn komiitii to\'annoo biraa bu\'aa kana mirkaneessuu qaba.';
+
+  @override
+  String get auditedShareValue => 'Gatii qoodaa sakatta\'ame';
+
+  @override
+  String get auditedVps => 'VPS (qabeenya qulqulluu qooda tokkoof)';
+
+  @override
+  String get auditedEps => 'EPS (bu\'aa qooda tokkoof)';
+
+  @override
+  String get auditedNetAssets => 'Qabeenya qulqulluu';
+
+  @override
+  String auditedAsOf(String date) {
+    return 'Sakatta\'ame, hanga $date';
+  }
+
+  @override
+  String get valuationNotPublished =>
+      'Gatii sakatta\'ame ammaaf hin maxxanfamne';
+
+  @override
+  String get valuationNotPublishedBody =>
+      'Boordiin bu\'aa waggaa kaardii gatii qoodaaf hin mirkaneessine.';
+
+  @override
+  String get valuationOffline =>
+      'Offline: gatiiwwan sakatta\'aman yeroon isaanii darbe ta\'uu danda\'a.';
+
+  @override
+  String get shareBasis => 'Bu\'uura qoodaa';
+
+  @override
+  String get shareBasisAuthorized => 'Qooda hayyamame';
+
+  @override
+  String get shareBasisSold => 'Qooda gurgurame';
+
+  @override
+  String get invalidInteger => 'Lakkoofsa guutuu galchi.';
+
+  @override
+  String get invalidNumber => 'Lakkoofsa sirrii galchi.';
+
+  @override
+  String get mustBeNonNegative => 'Zero ykn isaa ol ta\'uu qaba.';
+
+  @override
+  String get savingsExceedLiabilities =>
+      'Qusannaan miseensotaa liabilitee waliigalaa caalaa hin ta\'u.';
+
+  @override
+  String get fiscalYearEndNote =>
+      'Mallattoon xumura waggaa qindaa\'ina waajjiraa irraa dhufa (amma Sene 30).';
+
+  @override
+  String get adminSettings => 'Qindaa\'ina bulchaa';
+
+  @override
+  String get adminSettingsSubtitle =>
+      'Daangaa mirkaneessaa fi gosa KYC barbaachisaa bulchi';
+
+  @override
+  String get auditLogSubtitle => 'Galmee gochaa hin jijjiiramne gamaaggami';
+
+  @override
+  String get adminSettingApprovalThreshold =>
+      'Daangaa mirkaneessa maallaqaa (ETB)';
+
+  @override
+  String get adminSettingIdRetention => 'Tursiisa ID hin fudhatamne (guuyoota)';
+
+  @override
+  String get adminSettingKycTypes => 'Gosa eenyummaa KYC barbaachisaa';
+
+  @override
+  String get adminSettingSaved => 'Qindaa\'inni olkaa\'ameera.';
+
+  @override
+  String get adminSettingInvalid => 'Gatii qindaa\'ina sirrii galchi.';
+
+  @override
+  String get adminSettingAtLeastOneKyc =>
+      'Gosa eenyummaa tokko yoo xiqqaate filadhu.';
+
+  @override
+  String get adminSettingRetentionRange => 'Guyyaa 1 hanga 3650 galchi.';
 }

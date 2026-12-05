@@ -28,8 +28,11 @@ import 'package:maida_sacco/features/settings/presentation/settings_screen.dart'
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_console_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_performance_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_audit_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_settings_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
+import 'package:maida_sacco/features/valuation/presentation/admin_annual_results_screen.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -114,6 +117,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/admin/performance',
         builder: (_, __) => const AdminPerformanceScreen(),
+      ),
+      GoRoute(
+        path: '/admin/annual-results',
+        builder: (_, __) => const AdminAnnualResultsScreen(),
+      ),
+      GoRoute(
+        path: '/admin/audit',
+        builder: (_, __) => const AdminAuditScreen(),
+      ),
+      GoRoute(
+        path: '/admin/settings',
+        builder: (_, __) => const AdminSettingsScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

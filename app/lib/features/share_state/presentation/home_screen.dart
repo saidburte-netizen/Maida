@@ -13,6 +13,7 @@ import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
+import 'package:maida_sacco/features/valuation/presentation/widgets/audited_share_value_card.dart';
 import 'share_state_controller.dart';
 import 'share_state_providers.dart';
 import 'widgets/share_value_hero_card.dart';
@@ -65,6 +66,8 @@ class HomeScreen extends ConsumerWidget {
                             .read(shareStateControllerProvider.notifier)
                             .refresh(),
                       ),
+                      const SizedBox(height: 16),
+                      const AuditedShareValueCard(),
                       const SizedBox(height: 16),
                       Row(
                         children: [

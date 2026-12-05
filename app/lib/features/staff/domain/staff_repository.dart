@@ -46,6 +46,8 @@ abstract class StaffRepository {
   Future<List<MemberQueueItem>> listMemberQueue();
   Future<List<BalanceCheckFailure>> checkBalances();
   Future<List<AuditEntry>> listAuditLog({required int limit, String? beforeId});
+  Future<List<AdminSetting>> listAdminSettings();
+  Future<void> updateSetting({required String key, required Object value});
   Future<String?> createIdPhotoSignedUrl(String path);
   Future<List<StaffDuty>> listDuties();
   Future<List<StaffMember>> listStaff({String? query});

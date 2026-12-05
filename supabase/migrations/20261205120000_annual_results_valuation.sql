@@ -727,6 +727,70 @@ begin
 end;
 $$;
 
+create or replace function public.list_annual_results()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+    perform public.require_staff(
+        array[
+            'treasurer',
+            'admin',
+            'board_chair',
+            'control_committee'
+        ]::public.app_role[]
+    );
+    return coalesce((
+        select jsonb_agg(
+            jsonb_build_object(
+                'id', a.id,
+                'fiscal_year', a.fiscal_year,
+                'fiscal_year_end_date', a.fiscal_year_end_date,
+                'audited_net_profit', public.format_money(
+                    a.audited_net_profit
+                ),
+                'total_assets', public.format_money(a.total_assets),
+                'total_liabilities', public.format_money(
+                    a.total_liabilities
+                ),
+                'member_savings', public.format_money(a.member_savings),
+                'total_shares_at_year_end', a.total_shares_at_year_end,
+                'sold_shares_at_year_end', a.sold_shares_at_year_end,
+                'audit_report_ref', a.audit_report_ref,
+                'status', a.status,
+                'share_basis', public.valuation_share_basis(),
+                'created_by', a.created_by,
+                'approved_by', a.approved_by,
+                'approved_at', case
+                    when a.approved_at is null then null
+                    else public.iso_utc(a.approved_at)
+                end,
+                'approval_id', ap.id,
+                'approval_status', ap.status,
+                'approval_requested_by', ap.requested_by,
+                'created_at', public.iso_utc(a.created_at)
+            )
+            order by a.fiscal_year desc
+        )
+        from public.annual_results as a
+        left join lateral (
+            select
+                ap_inner.id,
+                ap_inner.status,
+                ap_inner.requested_by
+            from public.approvals as ap_inner
+            where ap_inner.kind = 'annual_results'
+              and ap_inner.payload ->> 'annual_result_id' = a.id::text
+            order by ap_inner.created_at desc
+            limit 1
+        ) as ap on true
+    ), '[]'::jsonb);
+end;
+$$;
+
 commit;
 
 -- PART 9: smoke-check coverage and RPC grants.
@@ -795,7 +859,8 @@ begin
             values
                 ('record_annual_results'),
                 ('approve_annual_results'),
-                ('get_valuation_metrics')
+                ('get_valuation_metrics'),
+                ('list_annual_results')
         ) as v(name)
         where not exists (
             select 1
@@ -826,7 +891,8 @@ begin
           and p.proname = any (array[
               'record_annual_results',
               'approve_annual_results',
-              'get_valuation_metrics'
+              'get_valuation_metrics',
+              'list_annual_results'
           ])
     loop
         execute format(

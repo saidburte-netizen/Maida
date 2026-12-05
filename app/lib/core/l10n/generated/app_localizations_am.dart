@@ -1314,4 +1314,175 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get actual => 'Actual';
+
+  @override
+  String get annualResults => 'ዓመታዊ ውጤቶች';
+
+  @override
+  String get annualResultsSubtitle => 'የተመረመሩ ውጤቶችን ይመዝግቡ እና የድርሻ ግምቱን ያጽድቁ';
+
+  @override
+  String get recordAnnualResults => 'የተመረመሩ ውጤቶችን ይመዝግቡ';
+
+  @override
+  String get annualResultsEmpty => 'እስካሁን ዓመታዊ ውጤቶች የሉም';
+
+  @override
+  String get annualResultsEmptyBody =>
+      'የጸደቁ የተመረመሩ ውጤቶች እዚህ ይታያሉ እና የአባላትን የድርሻ ዋጋ ያዘምናሉ።';
+
+  @override
+  String get fiscalYear => 'የበጀት ዓመት';
+
+  @override
+  String get fiscalYearEnd => 'የዓመት መጨረሻ';
+
+  @override
+  String get auditedNetProfit => 'የተመረመረ የተጣራ ትርፍ';
+
+  @override
+  String get totalAssets => 'ጠቅላላ ሀብቶች';
+
+  @override
+  String get totalLiabilities => 'ጠቅላላ እዳዎች';
+
+  @override
+  String get memberSavings => 'የአባላት ቁጠባ (እዳ)';
+
+  @override
+  String get totalSharesAtYearEnd => 'በዓመቱ መጨረሻ ጠቅላላ ድርሻዎች';
+
+  @override
+  String get soldSharesAtYearEnd => 'በዓመቱ መጨረሻ የተሸጡ ድርሻዎች';
+
+  @override
+  String get auditReportRef => 'የኦዲት ሪፖርት ማጣቀሻ';
+
+  @override
+  String get auditReportRefHint => 'ለምሳሌ AUD-2025-01';
+
+  @override
+  String get submitAnnualResults => 'ለማጽደቅ ያስገቡ';
+
+  @override
+  String get annualResultsSubmitted => 'ዓመታዊ ውጤቶች ለማጽደቅ ተልከዋል።';
+
+  @override
+  String get annualResultsApproved =>
+      'ዓመታዊ ውጤቶች ጸድቀዋል። VPS አዎንታዊ ሲሆን የድርሻ ዋጋ ይዘምናል።';
+
+  @override
+  String get approveAnnualResults => 'ዓመታዊ ውጤቶችን ያጽድቁ';
+
+  @override
+  String get approveAnnualResultsConfirm => 'እነዚህን ዓመታዊ ውጤቶች ያጽድቁ?';
+
+  @override
+  String approveAnnualResultsBody(int year) {
+    return 'የበጀት ዓመት $year። VPS አዎንታዊ ከሆነ የአሁኑ የድርሻ ዋጋ በራስ-ሰር ይዘምናል። የሽያጭ ዋጋ አይቀየርም።';
+  }
+
+  @override
+  String get annualResultStatusDraft => 'ረቂቅ';
+
+  @override
+  String get annualResultStatusPending => 'ማጽደቅ በመጠበቅ ላይ';
+
+  @override
+  String get annualResultStatusApproved => 'ጸድቋል';
+
+  @override
+  String get annualResultStatusRejected => 'ተቀባይነት አላገኘም';
+
+  @override
+  String annualResultApprovedOn(String date) {
+    return 'የጸደቀው $date';
+  }
+
+  @override
+  String get annualResultAwaitingApproval => 'ሁለተኛ ማጽደቅ በመጠበቅ ላይ';
+
+  @override
+  String get cannotApproveOwnResult =>
+      'ሌላ የቦርድ ወይም የቁጥጥር ኮሚቴ አባል ይህን ውጤት ማጽደቅ አለበት።';
+
+  @override
+  String get auditedShareValue => 'የተመረመረ የድርሻ ዋጋ';
+
+  @override
+  String get auditedVps => 'VPS (የተጣራ ሀብት በድርሻ)';
+
+  @override
+  String get auditedEps => 'EPS (ትርፍ በድርሻ)';
+
+  @override
+  String get auditedNetAssets => 'የተጣራ ሀብት';
+
+  @override
+  String auditedAsOf(String date) {
+    return 'የተመረመረ፣ እስከ $date';
+  }
+
+  @override
+  String get valuationNotPublished => 'የተመረመረ ግምት እስካሁን አልታተመም';
+
+  @override
+  String get valuationNotPublishedBody => 'ቦርዱ ለድርሻ ዋጋ ካርዱ ዓመታዊ ውጤቶችን አልጸደቀም።';
+
+  @override
+  String get valuationOffline => 'ከመስመር ውጭ፡ የተመረመሩ እሴቶች ጊዜያቸው ያለፈ ሊሆን ይችላል።';
+
+  @override
+  String get shareBasis => 'የድርሻ መሠረት';
+
+  @override
+  String get shareBasisAuthorized => 'የተፈቀዱ ድርሻዎች';
+
+  @override
+  String get shareBasisSold => 'የተሸጡ ድርሻዎች';
+
+  @override
+  String get invalidInteger => 'ሙሉ ቁጥር ያስገቡ።';
+
+  @override
+  String get invalidNumber => 'ትክክለኛ ቁጥር ያስገቡ።';
+
+  @override
+  String get mustBeNonNegative => 'ዜሮ ወይም ከዚያ በላይ መሆን አለበት።';
+
+  @override
+  String get savingsExceedLiabilities => 'የአባላት ቁጠባ ከጠቅላላ እዳዎች ሊበልጥ አይችልም።';
+
+  @override
+  String get fiscalYearEndNote => 'የዓመት መጨረሻ ስያሜው ከቢሮ ቅንብር ይመጣል (አሁን Sene 30)።';
+
+  @override
+  String get adminSettings => 'የአስተዳዳሪ ቅንብሮች';
+
+  @override
+  String get adminSettingsSubtitle => 'የማጽደቅ ገደብ እና የሚፈለጉ የKYC ዓይነቶችን ያስተዳድሩ';
+
+  @override
+  String get auditLogSubtitle => 'የማይለወጠውን የድርጊት መዝገብ ይገምግሙ';
+
+  @override
+  String get adminSettingApprovalThreshold => 'የጥሬ ገንዘብ ማጽደቅ ገደብ (ብር)';
+
+  @override
+  String get adminSettingIdRetention => 'የተቀባይነት ያላገኘ መታወቂያ ማቆያ (ቀናት)';
+
+  @override
+  String get adminSettingKycTypes => 'የሚፈለጉ የKYC መታወቂያ ዓይነቶች';
+
+  @override
+  String get adminSettingSaved => 'ቅንብሩ ተቀምጧል።';
+
+  @override
+  String get adminSettingInvalid => 'ትክክለኛ የቅንብር እሴት ያስገቡ።';
+
+  @override
+  String get adminSettingAtLeastOneKyc => 'ቢያንስ አንድ የመታወቂያ ዓይነት ይምረጡ።';
+
+  @override
+  String get adminSettingRetentionRange => 'ከ1 እስከ 3650 ቀናት ያስገቡ።';
 }

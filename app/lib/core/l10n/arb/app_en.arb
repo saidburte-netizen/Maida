@@ -557,5 +557,110 @@
         "type": "String"
       }
     }
+  },
+  "annualResults": "Annual results",
+  "annualResultsSubtitle": "Record audited results and approve the share valuation",
+  "recordAnnualResults": "Record audited results",
+  "annualResultsEmpty": "No annual results yet",
+  "annualResultsEmptyBody": "Approved audited results will appear here and update the member share value.",
+  "fiscalYear": "Fiscal year",
+  "fiscalYearEnd": "Year end",
+  "auditedNetProfit": "Audited net surplus / profit",
+  "totalAssets": "Total assets",
+  "totalLiabilities": "Total liabilities",
+  "memberSavings": "Member savings (liability)",
+  "totalSharesAtYearEnd": "Total shares at year end",
+  "soldSharesAtYearEnd": "Sold shares at year end",
+  "auditReportRef": "Audit report reference",
+  "auditReportRefHint": "e.g. AUD-2025-01",
+  "submitAnnualResults": "Submit for approval",
+  "annualResultsSubmitted": "Annual results submitted for approval.",
+  "annualResultsApproved": "Annual results approved. Share value updated when VPS is positive.",
+  "approveAnnualResults": "Approve annual results",
+  "approveAnnualResultsConfirm": "Approve these annual results?",
+  "approveAnnualResultsBody": "Fiscal year {year}. If VPS is positive, the current share value will be updated automatically. The offer price will not change.",
+  "@approveAnnualResultsBody": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "annualResultStatusDraft": "Draft",
+  "annualResultStatusPending": "Pending approval",
+  "annualResultStatusApproved": "Approved",
+  "annualResultStatusRejected": "Rejected",
+  "annualResultApprovedOn": "Approved {date}",
+  "@annualResultApprovedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "annualResultAwaitingApproval": "Awaiting second approval",
+  "cannotApproveOwnResult": "Another board or control committee member must approve this result.",
+  "auditedShareValue": "Audited share value",
+  "auditedVps": "VPS (net assets per share)",
+  "auditedEps": "EPS (profit per share)",
+  "auditedNetAssets": "Net assets",
+  "auditedAsOf": "Audited, as of {date}",
+  "@auditedAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "valuationNotPublished": "Audited valuation not published yet",
+  "valuationNotPublishedBody": "The board has not approved annual results for the share value card.",
+  "valuationOffline": "Offline: audited values may be out of date.",
+  "shareBasis": "Share basis",
+  "shareBasisAuthorized": "Authorized shares",
+  "shareBasisSold": "Sold shares",
+  "invalidInteger": "Enter a whole number.",
+  "invalidNumber": "Enter a valid number.",
+  "mustBeNonNegative": "Must be zero or more.",
+  "savingsExceedLiabilities": "Member savings cannot exceed total liabilities.",
+  "fiscalYearEndNote": "The year-end label comes from the office setting (currently Sene 30).",
+  "adminSettings": "Admin settings",
+  "@adminSettings": {
+    "description": "Admin settings"
+  },
+  "adminSettingsSubtitle": "Manage approval thresholds and required KYC types",
+  "@adminSettingsSubtitle": {
+    "description": "Manage approval thresholds and required KYC types"
+  },
+  "auditLogSubtitle": "Review the immutable action trail",
+  "@auditLogSubtitle": {
+    "description": "Review the immutable action trail"
+  },
+  "adminSettingApprovalThreshold": "Cash approval threshold (ETB)",
+  "@adminSettingApprovalThreshold": {
+    "description": "Cash approval threshold (ETB)"
+  },
+  "adminSettingIdRetention": "Rejected ID retention (days)",
+  "@adminSettingIdRetention": {
+    "description": "Rejected ID retention (days)"
+  },
+  "adminSettingKycTypes": "Required KYC identity types",
+  "@adminSettingKycTypes": {
+    "description": "Required KYC identity types"
+  },
+  "adminSettingSaved": "Setting saved.",
+  "@adminSettingSaved": {
+    "description": "Setting saved."
+  },
+  "adminSettingInvalid": "Enter a valid setting value.",
+  "@adminSettingInvalid": {
+    "description": "Enter a valid setting value."
+  },
+  "adminSettingAtLeastOneKyc": "Select at least one identity type.",
+  "@adminSettingAtLeastOneKyc": {
+    "description": "Select at least one identity type."
+  },
+  "adminSettingRetentionRange": "Enter 1 to 3650 days.",
+  "@adminSettingRetentionRange": {
+    "description": "Enter 1 to 3650 days."
   }
 }

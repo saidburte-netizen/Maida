@@ -217,6 +217,37 @@ class StaffPerformance {
   final DateTime? lastActiveAt;
 }
 
+class AdminSetting {
+  const AdminSetting({
+    required this.key,
+    required this.value,
+    required this.description,
+    this.updatedAt,
+  });
+
+  factory AdminSetting.fromJson(Map<String, dynamic> json) {
+    return AdminSetting(
+      key: json['key'] as String? ?? '',
+      value: json['value'],
+      description: json['description'] as String? ?? '',
+      updatedAt: DateTime.tryParse(json['updated_at'] as String? ?? ''),
+    );
+  }
+
+  final String key;
+  final dynamic value;
+  final String description;
+  final DateTime? updatedAt;
+
+  String get textValue => value?.toString() ?? '';
+
+  List<String> get stringList {
+    final raw = value;
+    if (raw is List) return raw.whereType<String>().toList();
+    return const [];
+  }
+}
+
 class AuditEntry {
   const AuditEntry({
     required this.id,

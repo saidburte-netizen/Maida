@@ -373,6 +373,35 @@ them to `OUTBOX_WEBHOOK_URL`, and retries with exponential backoff
   en/am/om strings are required. Amharic/Oromo strings in this branch are
   machine-assisted and require human review (`docs/L10N_REVIEW.md`).
 
+## Annual results and audited valuation (additive)
+
+- `record_annual_results(p_fiscal_year integer, p_audited_net_profit numeric, p_total_assets numeric, p_total_liabilities numeric, p_member_savings numeric, p_total_shares_at_year_end bigint, p_audit_report_ref text, p_idempotency_key uuid)`
+  is treasurer/admin-only. It stores a draft, snapshots the configured
+  Ethiopian fiscal-year-end label and the sold shares at recording time, and
+  creates a pending `annual_results` approval. Member savings are a liability
+  and must be included in total liabilities.
+- `approve_annual_results(p_annual_results_id uuid)` is board-chair/control-
+  committee only, rejects self-approval, and posts the audited valuation in the
+  same transaction. When VPS is positive it sets `current_share_value` to VPS
+  through the existing state-change/snapshot/audit/outbox path. It never changes
+  `offer_price`; that remains controlled by `set_offer_price`. When VPS is null,
+  zero, or negative, the result is still approved, the price is left unchanged,
+  and distinct board-chair/admin notifications plus `valuation.skipped`
+  audit/outbox events are written.
+- `list_annual_results()` returns the staff list, including status, approval
+  state, share basis, snapshots and formatted amounts.
+- `get_valuation_metrics()` is verified-member-only and returns the latest
+  approved row's EPS, VPS, net assets, fiscal year, Ethiopian year-end label,
+  share basis and audit timestamp. EPS is audited net profit divided by shares;
+  VPS is net assets divided by shares; shares are zero-safe (null metrics).
+- `app_settings.valuation_share_basis` is `'authorized'` or `'sold'` (default
+  `'authorized'`). `app_settings.fiscal_year_end_ethiopian` defaults to
+  `'Sene 30'`. Both are read at runtime, so the owner can change them without a
+  migration.
+- App routes: `/admin/annual-results` (record and approve) and the member
+  “Audited share value” card on the dashboard. Both use loading, empty, error
+  and offline states.
+
 ## 12. Ambiguities and decisions still needed
 
 These are recorded so they are not silently changed:

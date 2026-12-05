@@ -63,6 +63,15 @@ class AdminConsoleScreen extends ConsumerWidget {
           subtitle: context.l10n.liquidityPoolsSubtitle,
           route: '/admin/pools',
         ),
+      if (profile.canTreasurer ||
+          profile.canBoardChair ||
+          profile.canControlCommittee)
+        _AdminModule(
+          icon: Icons.verified_outlined,
+          title: context.l10n.annualResults,
+          subtitle: context.l10n.annualResultsSubtitle,
+          route: '/admin/annual-results',
+        ),
       if (profile.canBoardChair || profile.canControlCommittee)
         _AdminModule(
           icon: Icons.groups_outlined,
@@ -76,6 +85,20 @@ class AdminConsoleScreen extends ConsumerWidget {
           title: context.l10n.staffPerformance,
           subtitle: context.l10n.staffPerformanceSubtitle,
           route: '/admin/performance',
+        ),
+      if (profile.canBoardChair || profile.canControlCommittee)
+        _AdminModule(
+          icon: Icons.history,
+          title: context.l10n.auditLog,
+          subtitle: context.l10n.auditLogSubtitle,
+          route: '/admin/audit',
+        ),
+      if (profile.hasRole(StaffRole.admin))
+        _AdminModule(
+          icon: Icons.tune,
+          title: context.l10n.adminSettings,
+          subtitle: context.l10n.adminSettingsSubtitle,
+          route: '/admin/settings',
         ),
     ];
     return Scaffold(

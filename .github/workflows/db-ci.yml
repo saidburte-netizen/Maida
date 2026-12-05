@@ -135,8 +135,9 @@ jobs:
               and p.proname in (
                 'record_annual_results',
                 'approve_annual_results',
-                'get_valuation_metrics'
-              );" 2>&1 | tee -a /tmp/maida-ci/valuation-smoke.log | grep -qx '3'
+                'get_valuation_metrics',
+                'list_annual_results'
+              );" 2>&1 | tee -a /tmp/maida-ci/valuation-smoke.log | grep -qx '4'
 
       - name: Regression dependencies
         working-directory: scripts/regression

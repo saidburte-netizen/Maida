@@ -24,3 +24,12 @@ All am/om strings in ARB files should be reviewed by native speakers before rele
 ## Phase B/C-E additions
 
 All newly added keys in this branch (auth password/OTP reset, KYC, courses, announcements, notifications, admin, pools, settings) are draft en + machine-assisted am/om and **require native-speaker review** before release.
+
+## Annual results / audited valuation additions
+
+New keys for the admin annual-results screen and the member audited-share-value
+card (`annualResults`, `auditedShareValue`, `auditedVps`, `auditedEps`,
+`auditedNetAssets`, `auditedAsOf`, `valuationNotPublished`,
+`annualResultStatus*`, `shareBasis*`, `fiscalYearEndNote`, validation messages)
+are draft en + machine-assisted am/om. They **require native-speaker review**
+before release.

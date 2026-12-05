@@ -1347,4 +1347,180 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actual => 'Actual';
+
+  @override
+  String get annualResults => 'Annual results';
+
+  @override
+  String get annualResultsSubtitle =>
+      'Record audited results and approve the share valuation';
+
+  @override
+  String get recordAnnualResults => 'Record audited results';
+
+  @override
+  String get annualResultsEmpty => 'No annual results yet';
+
+  @override
+  String get annualResultsEmptyBody =>
+      'Approved audited results will appear here and update the member share value.';
+
+  @override
+  String get fiscalYear => 'Fiscal year';
+
+  @override
+  String get fiscalYearEnd => 'Year end';
+
+  @override
+  String get auditedNetProfit => 'Audited net surplus / profit';
+
+  @override
+  String get totalAssets => 'Total assets';
+
+  @override
+  String get totalLiabilities => 'Total liabilities';
+
+  @override
+  String get memberSavings => 'Member savings (liability)';
+
+  @override
+  String get totalSharesAtYearEnd => 'Total shares at year end';
+
+  @override
+  String get soldSharesAtYearEnd => 'Sold shares at year end';
+
+  @override
+  String get auditReportRef => 'Audit report reference';
+
+  @override
+  String get auditReportRefHint => 'e.g. AUD-2025-01';
+
+  @override
+  String get submitAnnualResults => 'Submit for approval';
+
+  @override
+  String get annualResultsSubmitted => 'Annual results submitted for approval.';
+
+  @override
+  String get annualResultsApproved =>
+      'Annual results approved. Share value updated when VPS is positive.';
+
+  @override
+  String get approveAnnualResults => 'Approve annual results';
+
+  @override
+  String get approveAnnualResultsConfirm => 'Approve these annual results?';
+
+  @override
+  String approveAnnualResultsBody(int year) {
+    return 'Fiscal year $year. If VPS is positive, the current share value will be updated automatically. The offer price will not change.';
+  }
+
+  @override
+  String get annualResultStatusDraft => 'Draft';
+
+  @override
+  String get annualResultStatusPending => 'Pending approval';
+
+  @override
+  String get annualResultStatusApproved => 'Approved';
+
+  @override
+  String get annualResultStatusRejected => 'Rejected';
+
+  @override
+  String annualResultApprovedOn(String date) {
+    return 'Approved $date';
+  }
+
+  @override
+  String get annualResultAwaitingApproval => 'Awaiting second approval';
+
+  @override
+  String get cannotApproveOwnResult =>
+      'Another board or control committee member must approve this result.';
+
+  @override
+  String get auditedShareValue => 'Audited share value';
+
+  @override
+  String get auditedVps => 'VPS (net assets per share)';
+
+  @override
+  String get auditedEps => 'EPS (profit per share)';
+
+  @override
+  String get auditedNetAssets => 'Net assets';
+
+  @override
+  String auditedAsOf(String date) {
+    return 'Audited, as of $date';
+  }
+
+  @override
+  String get valuationNotPublished => 'Audited valuation not published yet';
+
+  @override
+  String get valuationNotPublishedBody =>
+      'The board has not approved annual results for the share value card.';
+
+  @override
+  String get valuationOffline => 'Offline: audited values may be out of date.';
+
+  @override
+  String get shareBasis => 'Share basis';
+
+  @override
+  String get shareBasisAuthorized => 'Authorized shares';
+
+  @override
+  String get shareBasisSold => 'Sold shares';
+
+  @override
+  String get invalidInteger => 'Enter a whole number.';
+
+  @override
+  String get invalidNumber => 'Enter a valid number.';
+
+  @override
+  String get mustBeNonNegative => 'Must be zero or more.';
+
+  @override
+  String get savingsExceedLiabilities =>
+      'Member savings cannot exceed total liabilities.';
+
+  @override
+  String get fiscalYearEndNote =>
+      'The year-end label comes from the office setting (currently Sene 30).';
+
+  @override
+  String get adminSettings => 'Admin settings';
+
+  @override
+  String get adminSettingsSubtitle =>
+      'Manage approval thresholds and required KYC types';
+
+  @override
+  String get auditLogSubtitle => 'Review the immutable action trail';
+
+  @override
+  String get adminSettingApprovalThreshold => 'Cash approval threshold (ETB)';
+
+  @override
+  String get adminSettingIdRetention => 'Rejected ID retention (days)';
+
+  @override
+  String get adminSettingKycTypes => 'Required KYC identity types';
+
+  @override
+  String get adminSettingSaved => 'Setting saved.';
+
+  @override
+  String get adminSettingInvalid => 'Enter a valid setting value.';
+
+  @override
+  String get adminSettingAtLeastOneKyc => 'Select at least one identity type.';
+
+  @override
+  String get adminSettingRetentionRange => 'Enter 1 to 3650 days.';
 }

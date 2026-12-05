@@ -35,6 +35,12 @@ final auditLogProvider = FutureProvider.autoDispose<List<AuditEntry>>((ref) {
   return ref.watch(staffRepositoryProvider).listAuditLog(limit: 100);
 });
 
+final adminSettingsProvider = FutureProvider.autoDispose<List<AdminSetting>>((
+  ref,
+) {
+  return ref.watch(staffRepositoryProvider).listAdminSettings();
+});
+
 final dutiesProvider = FutureProvider.autoDispose<List<StaffDuty>>((ref) {
   return ref.watch(staffRepositoryProvider).listDuties();
 });

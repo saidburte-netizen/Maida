@@ -172,6 +172,25 @@ class SupabaseStaffRepository implements StaffRepository {
   }
 
   @override
+  Future<List<AdminSetting>> listAdminSettings() async {
+    return _list(
+      await _client.rpc<dynamic>('get_admin_settings'),
+      AdminSetting.fromJson,
+    );
+  }
+
+  @override
+  Future<void> updateSetting({
+    required String key,
+    required Object value,
+  }) async {
+    await _client.rpc<dynamic>(
+      'update_setting',
+      params: {'p_key': key, 'p_value': value},
+    );
+  }
+
+  @override
   Future<String?> createIdPhotoSignedUrl(String path) async {
     if (path.isEmpty) return null;
     return _client.storage.from('member-ids').createSignedUrl(path, 120);

@@ -327,6 +327,29 @@ select is(
     'audited',
     'metrics are marked as audited'
 );
+select throws_like(
+    $$select public.list_annual_results()$$,
+    'forbidden%',
+    'ordinary members cannot list annual results'
+);
+
+reset role;
+set local role service_role;
+select set_config(
+    'request.jwt.claim.sub',
+    '33333333-3333-3333-3333-333333333333',
+    true
+);
+select is(
+    public.list_annual_results() -> 0 ->> 'fiscal_year',
+    '2024',
+    'staff list shows the latest fiscal year first'
+);
+select is(
+    public.list_annual_results() -> 0 ->> 'status',
+    'approved',
+    'staff list exposes the annual-results status'
+);
 
 -- Approved rows are append-only.
 reset role;

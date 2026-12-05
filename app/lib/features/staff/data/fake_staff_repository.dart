@@ -10,6 +10,8 @@ class FakeStaffRepository implements StaffRepository {
   List<StaffDuty> duties = <StaffDuty>[];
   List<StaffMember> staff = <StaffMember>[];
   List<StaffPerformance> performanceRows = <StaffPerformance>[];
+  List<AdminSetting> settings = <AdminSetting>[];
+  final Map<String, Object> settingUpdates = <String, Object>{};
   Object? error;
   int confirmCalls = 0;
   final List<String> idempotencyKeys = <String>[];
@@ -25,6 +27,17 @@ class FakeStaffRepository implements StaffRepository {
     required int limit,
     String? beforeId,
   }) async => audit;
+
+  @override
+  Future<List<AdminSetting>> listAdminSettings() async => settings;
+
+  @override
+  Future<void> updateSetting({
+    required String key,
+    required Object value,
+  }) async {
+    settingUpdates[key] = value;
+  }
 
   @override
   Future<List<BalanceCheckFailure>> checkBalances() async => balances;
