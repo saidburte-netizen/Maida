@@ -12,6 +12,8 @@ class FakeAuthRepository implements AuthRepository {
   Object? sendOtpError;
   Object? verifyOtpError;
   int sendOtpCalls = 0;
+  int googleSignInCalls = 0;
+  Object? googleSignInError;
 
   @override
   Stream<AppUser?> authStateChanges() async* {
@@ -25,6 +27,13 @@ class FakeAuthRepository implements AuthRepository {
   void emit(AppUser? user) {
     _user = user;
     _controller.add(user);
+  }
+
+  @override
+  Future<void> signInWithGoogle() async {
+    googleSignInCalls++;
+    if (googleSignInError != null) throw googleSignInError!;
+    emit(const AppUser(id: 'fake-google-user'));
   }
 
   @override

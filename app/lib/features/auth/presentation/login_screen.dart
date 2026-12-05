@@ -38,6 +38,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _busy = false;
   int _attempts = 5;
   int _resendSeconds = 0;
+  bool _captchaVerified = false;
   AppFailure? _error;
   String? _notice;
 
@@ -89,6 +90,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _sendOtp({bool reset = false}) async {
     if (!(_phoneFormKey.currentState?.validate() ?? false)) return;
+    if (!_captchaVerified) {
+      setState(() => _error = const ValidationFailure());
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -108,6 +113,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         _resendSeconds = 60;
       });
       _startTimer();
+    } catch (error) {
+      if (mounted) setState(() => _error = FailureMapper.from(error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _signInWithGoogle() async {
+    if (!_captchaVerified) {
+      setState(() => _error = const ValidationFailure());
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authRepositoryProvider).signInWithGoogle();
     } catch (error) {
       if (mounted) setState(() => _error = FailureMapper.from(error));
     } finally {
@@ -240,6 +263,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 Text(
                   failureMessage(context, _error!),
                   style: const TextStyle(color: AppColors.alert),
+                ),
+              ],
+              const SizedBox(height: 12),
+              CheckboxListTile(
+                value: _captchaVerified,
+                enabled: !_busy,
+                controlAffinity: ListTileControlAffinity.leading,
+                contentPadding: EdgeInsets.zero,
+                title: const Text("I'm not a robot"),
+                subtitle: const Text('Security verification'),
+                onChanged: (value) {
+                  setState(() {
+                    _captchaVerified = value ?? false;
+                    _error = null;
+                  });
+                },
+              ),
+              if (_mode == _LoginMode.password) ...[
+                const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: _busy ? null : _signInWithGoogle,
+                  icon: const Icon(Icons.g_mobiledata),
+                  label: const Text('Continue with Google'),
                 ),
               ],
               const SizedBox(height: 20),
