@@ -1,4 +1,4 @@
-package et.maida.maida_sacco
+package com.maida.myapp
 
 import io.flutter.embedding.android.FlutterActivity
 
