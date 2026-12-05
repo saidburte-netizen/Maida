@@ -484,7 +484,11 @@ select is(
         where n.kind = 'valuation.skipped'
           and n.data ->> 'fiscal_year' = '2025'
     ),
-    2,
+    (
+        select count(distinct sr.user_id)::integer
+        from public.staff_roles as sr
+        where sr.role in ('board_chair', 'admin')
+    ),
     'negative VPS notifies the board chair and admin'
 );
 select is(
@@ -571,7 +575,11 @@ select is(
         where n.kind = 'valuation.skipped'
           and n.data ->> 'fiscal_year' = '2026'
     ),
-    2,
+    (
+        select count(distinct sr.user_id)::integer
+        from public.staff_roles as sr
+        where sr.role in ('board_chair', 'admin')
+    ),
     'zero shares notifies the board chair and admin'
 );
 
