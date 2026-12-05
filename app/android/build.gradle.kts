@@ -31,6 +31,24 @@ subprojects {
     }
 }
 
+subprojects {
+    plugins.withId("com.android.library") {
+        afterEvaluate {
+            val androidExt = extensions.findByName("android") ?: return@afterEvaluate
+            val setCompileSdk = androidExt.javaClass.methods.firstOrNull {
+                it.name == "setCompileSdk" && it.parameterCount == 1
+            }
+            if (setCompileSdk != null) {
+                val p = setCompileSdk.parameterTypes.first()
+                when {
+                    p == Int::class.javaPrimitiveType || p == Int::class.javaObjectType || p.name == "int" -> setCompileSdk.invoke(androidExt, 36)
+                    else -> setCompileSdk.invoke(androidExt, "36")
+                }
+            }
+        }
+    }
+}
+
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
