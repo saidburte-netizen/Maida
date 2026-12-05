@@ -27,6 +27,10 @@ dependencies:
   shared_preferences: ^2.3.3
   image: ^4.3.0
 
+dependency_overrides:
+  # Pin to a version compatible with plugin compileSdk 34 on current CI toolchain.
+  package_info_plus: 8.3.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
