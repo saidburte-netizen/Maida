@@ -33,15 +33,15 @@ subprojects {
 
 subprojects {
     plugins.withId("com.android.library") {
-        afterEvaluate {
-            val androidExt = extensions.findByName("android") ?: return@afterEvaluate
+        val androidExt = extensions.findByName("android") ?: return@withId
+        runCatching {
             val setCompileSdk = androidExt.javaClass.methods.firstOrNull {
                 it.name == "setCompileSdk" && it.parameterCount == 1
             }
             if (setCompileSdk != null) {
                 val p = setCompileSdk.parameterTypes.first()
                 when {
-                    p == Int::class.javaPrimitiveType || p == Int::class.javaObjectType || p.name == "int" -> setCompileSdk.invoke(androidExt, 36)
+                    p == Int::class.javaPrimitiveType || p.name == "int" -> setCompileSdk.invoke(androidExt, 36)
                     else -> setCompileSdk.invoke(androidExt, "36")
                 }
             }
