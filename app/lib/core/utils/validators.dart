@@ -24,6 +24,13 @@ class Validators {
     return null;
   }
 
+  static String? requiredEmail(String? value) {
+    final v = (value ?? '').trim();
+    if (v.isEmpty) return 'required';
+    if (!_email.hasMatch(v)) return 'invalid_email';
+    return null;
+  }
+
   static String? positiveInt(String? value) {
     final n = int.tryParse((value ?? '').trim());
     if (n == null || n <= 0) return 'positive_number';
@@ -47,6 +54,13 @@ class Validators {
 
   static String? required(String? value) {
     if ((value ?? '').trim().isEmpty) return 'required';
+    return null;
+  }
+
+  static String? password(String? value) {
+    final v = value ?? '';
+    if (v.isEmpty) return 'required';
+    if (v.length < 8) return 'weak_password';
     return null;
   }
 }

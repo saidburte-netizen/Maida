@@ -24,6 +24,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   final _phoneFormKey = GlobalKey<FormState>();
   final _profileFormKey = GlobalKey<FormState>();
   final _phone = TextEditingController();
+  final _password = TextEditingController();
+  final _confirmPassword = TextEditingController();
   final _otp = TextEditingController();
   final _fullName = TextEditingController();
   final _email = TextEditingController();
@@ -39,6 +41,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   @override
   void dispose() {
     _phone.dispose();
+    _password.dispose();
+    _confirmPassword.dispose();
     _otp.dispose();
     _fullName.dispose();
     _email.dispose();
@@ -194,6 +198,35 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             validator: (value) =>
                 validationMessage(context, Validators.phone(value)),
           ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _password,
+            obscureText: true,
+            autofillHints: const [AutofillHints.newPassword],
+            decoration: InputDecoration(
+              labelText: context.l10n.password,
+              helperText: context.l10n.passwordMinHint,
+              prefixIcon: const Icon(Icons.lock_outline),
+            ),
+            validator: (value) =>
+                validationMessage(context, Validators.password(value)),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _confirmPassword,
+            obscureText: true,
+            autofillHints: const [AutofillHints.newPassword],
+            decoration: InputDecoration(
+              labelText: context.l10n.confirmPassword,
+              prefixIcon: const Icon(Icons.lock_reset_outlined),
+            ),
+            validator: (value) {
+              if (value != _password.text) {
+                return context.l10n.passwordsDoNotMatch;
+              }
+              return validationMessage(context, Validators.password(value));
+            },
+          ),
           if (state.error != null) ...[
             const SizedBox(height: 12),
             Text(
@@ -209,7 +242,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     if (_phoneFormKey.currentState?.validate() ?? false) {
                       ref
                           .read(registrationControllerProvider.notifier)
-                          .sendOtp(_phone.text.trim());
+                          .beginSignUp(_phone.text.trim(), _password.text);
                     }
                   },
             child: state.busy
@@ -322,11 +355,11 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             controller: _email,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
-              labelText: context.l10n.emailOptional,
+              labelText: context.l10n.emailLabel,
               prefixIcon: const Icon(Icons.mail_outline),
             ),
             validator: (value) =>
-                validationMessage(context, Validators.email(value)),
+                validationMessage(context, Validators.requiredEmail(value)),
           ),
           const SizedBox(height: 12),
           TextFormField(

@@ -24,6 +24,7 @@
   "createAccount": "Create an account",
   "alreadyMember": "Already a member?",
   "noAccount": "New to Maida SACCO?",
+  "email": "Email",
   "phoneNumber": "Phone number",
   "phoneHint": "+251 9XXXXXXXX or +251 7XXXXXXXX",
   "sendOtp": "Send code",
@@ -229,6 +230,191 @@
   "shareCount": "{count} shares",
   "etbAmount": "ETB {amount}",
   "percentValue": "{value}%",
+  "addOffering": "Add offering",
+  "addStaff": "Add staff",
+  "adminModules": "Administration",
+  "allCaughtUp": "You are all caught up",
+  "allStatuses": "All statuses",
+  "allocateToPool": "Allocate to pool",
+  "allocated": "Allocated",
+  "allowedRange": "Allowed range: {min}% - {max}%",
+  "announcementManagement": "Announcements",
+  "announcementManagementSubtitle": "Draft and publish member notices",
+  "announcementSaved": "Announcement saved",
+  "announcementsSubtitle": "News from your SACCO",
+  "announcementsTitle": "Announcements",
+  "approvalsDecided": "Approvals decided",
+  "approve": "Approve",
+  "approvePolicy": "Approve policy",
+  "archiveAnnouncement": "Archive",
+  "archiveCourse": "Archive course",
+  "assignDuty": "Assign duty",
+  "audience": "Audience",
+  "audienceAll": "Everyone",
+  "audienceMembers": "Members",
+  "audienceStaff": "Staff",
+  "auditActions": "Audit actions",
+  "backToSignIn": "Back to sign in",
+  "bodyLabel": "Message",
+  "capacity": "Capacity",
+  "certificateIssued": "Certificate issued",
+  "changePassword": "Change password",
+  "completeCourse": "Course completed",
+  "confirmPassword": "Confirm password",
+  "courseApplied": "Applied to course",
+  "courseApply": "Apply",
+  "courseCatalog": "Course catalog",
+  "courseCategoryCooperative": "Cooperative",
+  "courseCategoryEntrepreneurship": "Entrepreneurship",
+  "courseCategoryFinancial": "Financial literacy",
+  "courseCategoryGeneral": "General",
+  "courseCertificate": "Certificate {code}",
+  "courseCode": "Course code",
+  "courseDescription": "Description",
+  "courseFull": "Course full",
+  "courseManagement": "Courses",
+  "courseManagementSubtitle": "Manage courses, offerings and enrollments",
+  "courseSaved": "Course saved",
+  "courseSeats": "{taken}/{capacity} seats",
+  "courseStatusApplied": "Applied",
+  "courseStatusApproved": "Approved",
+  "courseStatusCompleted": "Completed",
+  "courseStatusRejected": "Rejected",
+  "courseStatusWithdrawn": "Withdrawn",
+  "courseSummary": "Summary",
+  "courseTitle": "Course title",
+  "courseTitleAm": "Title (Amharic)",
+  "courseTitleOm": "Title (Oromo)",
+  "courseWithdraw": "Withdraw application",
+  "courseWithdrawn": "Application withdrawn",
+  "coursesSubtitle": "Learn and grow with your cooperative",
+  "coursesTitle": "Courses",
+  "create": "Create",
+  "currentDuties": "Current duties",
+  "currentPassword": "Current password",
+  "deactivate": "Deactivate",
+  "deactivateStaff": "Deactivate staff",
+  "deactivateStaffBody": "This removes all staff roles. Continue?",
+  "edit": "Edit",
+  "editProfile": "Edit profile",
+  "endDate": "End date",
+  "enrollments": "Enrollments",
+  "enrollmentsDecided": "Enrollments decided",
+  "forgotPassword": "Forgot password?",
+  "fromPool": "From pool",
+  "kycAddDocument": "Add document",
+  "kycApproved": "KYC approved",
+  "kycApprovedLabel": "Approved",
+  "kycChooseType": "Choose document type",
+  "kycDrivingLicense": "Driving licence",
+  "kycIdentityApproved": "Identity verified",
+  "kycIdentityRequired": "Verify your identity to use member services",
+  "kycKebeleId": "Kebele ID",
+  "kycNoDocuments": "No documents submitted yet",
+  "kycOther": "Other",
+  "kycPassport": "Passport",
+  "kycPending": "Pending review",
+  "kycPendingUpload": "Upload a document to continue",
+  "kycProofOfAddress": "Proof of address",
+  "kycQueueEmpty": "No documents to review",
+  "kycRejected": "KYC rejected",
+  "kycResubmit": "Resubmit",
+  "kycReviewed": "KYC reviewed",
+  "kycReviews": "KYC reviews",
+  "kycReviewsSubtitle": "Review member identity documents",
+  "kycSavedOffline": "Saved offline. It will sync when you are back online.",
+  "kycSelfie": "Selfie",
+  "kycSubtitle": "Upload one document to verify your identity",
+  "kycSuperseded": "Superseded",
+  "kycTitle": "Identity verification",
+  "kycTurnaround": "Reviews are usually completed within two working days",
+  "kycUploaded": "Document uploaded",
+  "lastActive": "Last active",
+  "liquidityPools": "Liquidity pools",
+  "liquidityPoolsSubtitle": "Allocate pooled cash and set reserve limits",
+  "loginWithOtpSubtitle": "Sign in with a one-time code sent to your phone",
+  "markAllRead": "Mark all read",
+  "memberServices": "Member services",
+  "membersReviewed": "Members reviewed",
+  "minReserve": "Minimum reserve",
+  "minReservePct": "Minimum reserve (%)",
+  "more": "More",
+  "myCourses": "My courses",
+  "newAnnouncement": "New announcement",
+  "newCourse": "New course",
+  "newPassword": "New password",
+  "noAnnouncements": "No announcements yet",
+  "noCourseOfferings": "No course offerings",
+  "noCourses": "No courses yet",
+  "noDuties": "No active duties",
+  "noEnrollments": "No enrollments",
+  "noNotifications": "No notifications yet",
+  "noPolicies": "No pool policies yet",
+  "noStaff": "No staff members",
+  "notificationsSubtitle": "Stay up to date with your SACCO",
+  "notificationsTitle": "Notifications",
+  "offeringSaved": "Offering saved",
+  "offeringTitle": "Offering title",
+  "otpLoginTitle": "Sign in with a code",
+  "overview": "Overview",
+  "password": "Password",
+  "passwordChanged": "Password changed",
+  "passwordMinHint": "At least 8 characters",
+  "passwordMismatch": "Passwords do not match",
+  "passwordResetSuccess": "Password reset. Sign in with your new password.",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "pinned": "Pinned",
+  "policies": "Policies",
+  "policyDecided": "Policy decision recorded",
+  "policyProposed": "Policy proposed",
+  "policyVersion": "Policy version",
+  "pool": "Pool",
+  "poolAllocated": "Pool allocated",
+  "poolBalances": "Pool balances",
+  "poolTransferred": "Cash moved between pools",
+  "profileUpdated": "Profile updated",
+  "proposePolicy": "Propose policy",
+  "publishAnnouncement": "Publish announcement",
+  "publishCourse": "Publish course",
+  "rejectDocument": "Reject document",
+  "rejectPolicy": "Reject policy",
+  "reserveBreached": "Minimum reserve breached",
+  "reserveHealthy": "Reserve healthy",
+  "resetPassword": "Reset password",
+  "resetPasswordTitle": "Choose a new password",
+  "retry": "Retry",
+  "role": "Role",
+  "save": "Save",
+  "sendResetOtp": "Send reset code",
+  "shareOperations": "Share operations",
+  "shareOperationsSubtitle": "Review requests and post share ledger entries",
+  "shareRequestsDecided": "Share requests decided",
+  "signIn": "Sign in",
+  "signOutEverywhere": "Sign out everywhere",
+  "signOutEverywhereBody": "This ends all active sessions on every device.",
+  "staffCreated": "Staff account created",
+  "staffDeactivated": "Staff deactivated",
+  "staffManagement": "Staff",
+  "staffManagementSubtitle": "Create staff accounts and assign duties",
+  "staffPerformance": "Performance",
+  "staffPerformanceSubtitle": "Activity across reviews, approvals and enrollments",
+  "startDate": "Start date",
+  "statusActive": "Active",
+  "statusArchived": "Archived",
+  "statusDraft": "Draft",
+  "statusPendingApproval": "Pending approval",
+  "statusPublished": "Published",
+  "statusSuperseded": "Superseded",
+  "titleLabel": "Title",
+  "toPool": "To pool",
+  "transferBetweenPools": "Transfer between pools",
+  "unallocated": "Unallocated",
+  "unreadNotifications": "{count} unread notifications",
+  "useOtpInstead": "Sign in with a one-time code",
+  "viewDocument": "View document",
+  "kycNationalId": "National ID",
+  "disburse": "Request disbursement",
+  "disbursementRequested": "Disbursement request submitted for approval",
   "@otpSentTo": {
     "placeholders": {
       "phone": {
@@ -324,5 +510,158 @@
   "secretaryTools": "Secretary tools",
   "controlCommitteeTools": "Control committee tools",
   "expected": "Expected",
-  "actual": "Actual"
+  "actual": "Actual",
+  "@allowedRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "@courseCertificate": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@courseSeats": {
+    "placeholders": {
+      "taken": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
+  "@unreadNotifications": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@offlineStale": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@staleBadge": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "annualResults": "Annual results",
+  "annualResultsSubtitle": "Record audited results and approve the share valuation",
+  "recordAnnualResults": "Record audited results",
+  "annualResultsEmpty": "No annual results yet",
+  "annualResultsEmptyBody": "Approved audited results will appear here and update the member share value.",
+  "fiscalYear": "Fiscal year",
+  "fiscalYearEnd": "Year end",
+  "auditedNetProfit": "Audited net surplus / profit",
+  "totalAssets": "Total assets",
+  "totalLiabilities": "Total liabilities",
+  "memberSavings": "Member savings (liability)",
+  "totalSharesAtYearEnd": "Total shares at year end",
+  "soldSharesAtYearEnd": "Sold shares at year end",
+  "auditReportRef": "Audit report reference",
+  "auditReportRefHint": "e.g. AUD-2025-01",
+  "submitAnnualResults": "Submit for approval",
+  "annualResultsSubmitted": "Annual results submitted for approval.",
+  "annualResultsApproved": "Annual results approved. Share value updated when VPS is positive.",
+  "approveAnnualResults": "Approve annual results",
+  "approveAnnualResultsConfirm": "Approve these annual results?",
+  "approveAnnualResultsBody": "Fiscal year {year}. If VPS is positive, the current share value will be updated automatically. The offer price will not change.",
+  "@approveAnnualResultsBody": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "annualResultStatusDraft": "Draft",
+  "annualResultStatusPending": "Pending approval",
+  "annualResultStatusApproved": "Approved",
+  "annualResultStatusRejected": "Rejected",
+  "annualResultApprovedOn": "Approved {date}",
+  "@annualResultApprovedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "annualResultAwaitingApproval": "Awaiting second approval",
+  "cannotApproveOwnResult": "Another board or control committee member must approve this result.",
+  "auditedShareValue": "Audited share value",
+  "auditedVps": "VPS (net assets per share)",
+  "auditedEps": "EPS (profit per share)",
+  "auditedNetAssets": "Net assets",
+  "auditedAsOf": "Audited, as of {date}",
+  "@auditedAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "valuationNotPublished": "Audited valuation not published yet",
+  "valuationNotPublishedBody": "The board has not approved annual results for the share value card.",
+  "valuationOffline": "Offline: audited values may be out of date.",
+  "shareBasis": "Share basis",
+  "shareBasisAuthorized": "Authorized shares",
+  "shareBasisSold": "Sold shares",
+  "invalidInteger": "Enter a whole number.",
+  "invalidNumber": "Enter a valid number.",
+  "mustBeNonNegative": "Must be zero or more.",
+  "savingsExceedLiabilities": "Member savings cannot exceed total liabilities.",
+  "fiscalYearEndNote": "The year-end label comes from the office setting (currently Sene 30).",
+  "adminSettings": "Admin settings",
+  "@adminSettings": {
+    "description": "Admin settings"
+  },
+  "adminSettingsSubtitle": "Manage approval thresholds and required KYC types",
+  "@adminSettingsSubtitle": {
+    "description": "Manage approval thresholds and required KYC types"
+  },
+  "auditLogSubtitle": "Review the immutable action trail",
+  "@auditLogSubtitle": {
+    "description": "Review the immutable action trail"
+  },
+  "adminSettingApprovalThreshold": "Cash approval threshold (ETB)",
+  "@adminSettingApprovalThreshold": {
+    "description": "Cash approval threshold (ETB)"
+  },
+  "adminSettingIdRetention": "Rejected ID retention (days)",
+  "@adminSettingIdRetention": {
+    "description": "Rejected ID retention (days)"
+  },
+  "adminSettingKycTypes": "Required KYC identity types",
+  "@adminSettingKycTypes": {
+    "description": "Required KYC identity types"
+  },
+  "adminSettingSaved": "Setting saved.",
+  "@adminSettingSaved": {
+    "description": "Setting saved."
+  },
+  "adminSettingInvalid": "Enter a valid setting value.",
+  "@adminSettingInvalid": {
+    "description": "Enter a valid setting value."
+  },
+  "adminSettingAtLeastOneKyc": "Select at least one identity type.",
+  "@adminSettingAtLeastOneKyc": {
+    "description": "Select at least one identity type."
+  },
+  "adminSettingRetentionRange": "Enter 1 to 3650 days.",
+  "@adminSettingRetentionRange": {
+    "description": "Enter 1 to 3650 days."
+  }
 }

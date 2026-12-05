@@ -16,5 +16,20 @@ Machine-generated or draft translations requiring human review before production
 | otpPrompt | Enter the 6-digit code | ባለ 6 አሃዝ ኮድ ያስገቡ | Koodii dijitii 6 galchi | Human review |
 | underReview | Under review | በግምገማ ላይ | Gamaaggama jala | Human review |
 | offlineStale | Offline: showing saved value from {time} | ከመስመር ውጭ፡ ከ{time} የተቀመጠ ዋጋ በማሳየት ላይ | Toora ala: gatii olkaa'ame {time} irraa agarsiisaa jira | Human review |
+| disburse | Request disbursement | ክፍያ ጠይቅ | Baasi gaafadhu | Human review |
+| disbursementRequested | Disbursement request submitted for approval | የክፍያ ጥያቄው ለማጽደቅ ቀርቧል | Gaaffiin baasi hayyamaaf dhiyaateera | Human review |
 
 All am/om strings in ARB files should be reviewed by native speakers before release.
+
+## Phase B/C-E additions
+
+All newly added keys in this branch (auth password/OTP reset, KYC, courses, announcements, notifications, admin, pools, settings) are draft en + machine-assisted am/om and **require native-speaker review** before release.
+
+## Annual results / audited valuation additions
+
+New keys for the admin annual-results screen and the member audited-share-value
+card (`annualResults`, `auditedShareValue`, `auditedVps`, `auditedEps`,
+`auditedNetAssets`, `auditedAsOf`, `valuationNotPublished`,
+`annualResultStatus*`, `shareBasis*`, `fiscalYearEndNote`, validation messages)
+are draft en + machine-assisted am/om. They **require native-speaker review**
+before release.

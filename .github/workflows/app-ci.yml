@@ -42,8 +42,26 @@ jobs:
         with:
           name: app-coverage
           path: app/coverage/lcov.info
+      - name: Create env file
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        shell: bash
+        run: |
+          test -n "$SUPABASE_URL"
+          test -n "$SUPABASE_ANON_KEY"
+          if echo "$SUPABASE_URL" | grep -q "your-project"; then
+            echo "SUPABASE_URL is still a placeholder" >&2
+            exit 1
+          fi
+          mkdir -p env
+          jq -n \
+            --arg url "$SUPABASE_URL" \
+            --arg key "$SUPABASE_ANON_KEY" \
+            '{SUPABASE_URL:$url,SUPABASE_ANON_KEY:$key,SENTRY_DSN:"",APP_ENV:"prod"}' \
+            > env/prod.json
       - name: Build debug APK
-        run: flutter build apk --debug --dart-define-from-file=env/example.json
+        run: flutter build apk --debug --dart-define-from-file=env/prod.json
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:

@@ -172,9 +172,140 @@ class SupabaseStaffRepository implements StaffRepository {
   }
 
   @override
+  Future<List<AdminSetting>> listAdminSettings() async {
+    return _list(
+      await _client.rpc<dynamic>('get_admin_settings'),
+      AdminSetting.fromJson,
+    );
+  }
+
+  @override
+  Future<void> updateSetting({
+    required String key,
+    required Object value,
+  }) async {
+    await _client.rpc<dynamic>(
+      'update_setting',
+      params: {'p_key': key, 'p_value': value},
+    );
+  }
+
+  @override
   Future<String?> createIdPhotoSignedUrl(String path) async {
     if (path.isEmpty) return null;
     return _client.storage.from('member-ids').createSignedUrl(path, 120);
+  }
+
+  @override
+  Future<List<StaffDuty>> listDuties() async {
+    return _list(await _client.rpc<dynamic>('list_duties'), StaffDuty.fromJson);
+  }
+
+  @override
+  Future<List<StaffMember>> listStaff({String? query}) async {
+    final items = _list(
+      await _client.rpc<dynamic>('list_staff'),
+      StaffMember.fromJson,
+    );
+    final needle = query?.trim().toLowerCase();
+    if (needle == null || needle.isEmpty) return items;
+    return items
+        .where(
+          (item) =>
+              item.displayName.toLowerCase().contains(needle) ||
+              (item.phone ?? '').contains(needle) ||
+              item.roles.any((role) => role.contains(needle)),
+        )
+        .toList();
+  }
+
+  @override
+  Future<List<StaffPerformance>> performance({
+    DateTime? from,
+    DateTime? to,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'get_staff_performance',
+      params: {
+        'p_from': from?.toUtc().toIso8601String(),
+        'p_to': to?.toUtc().toIso8601String(),
+      },
+    );
+    return _list(response, StaffPerformance.fromJson);
+  }
+
+  @override
+  Future<void> upsertStaffProfile({
+    required String userId,
+    required String displayName,
+    String? title,
+    String? phone,
+    bool active = true,
+  }) async {
+    await _client.rpc<dynamic>(
+      'upsert_staff_profile',
+      params: {
+        'p_user_id': userId,
+        'p_display_name': displayName,
+        'p_title': title,
+        'p_phone': phone,
+        'p_active': active,
+      },
+    );
+  }
+
+  @override
+  Future<void> assignDuty({
+    required String userId,
+    required String dutyCode,
+  }) async {
+    await _client.rpc<dynamic>(
+      'assign_duty',
+      params: {'p_user_id': userId, 'p_duty_code': dutyCode},
+    );
+  }
+
+  @override
+  Future<void> endDuty({
+    required String userId,
+    required String dutyCode,
+  }) async {
+    await _client.rpc<dynamic>(
+      'end_duty',
+      params: {'p_user_id': userId, 'p_duty_code': dutyCode},
+    );
+  }
+
+  @override
+  Future<void> deactivateStaff(String userId) async {
+    await _client.rpc<dynamic>(
+      'deactivate_staff',
+      params: {'p_user_id': userId},
+    );
+  }
+
+  @override
+  Future<void> createStaff({
+    required String phone,
+    required String password,
+    required String displayName,
+    required String title,
+    required String role,
+  }) async {
+    final response = await _client.functions.invoke(
+      'admin-create-staff',
+      body: {
+        'phone': phone,
+        'password': password,
+        'display_name': displayName,
+        'title': title,
+        'role': role,
+      },
+    );
+    final data = response.data;
+    if (data is Map && data['error'] != null) {
+      throw const ServerFailure();
+    }
   }
 
   static List<T> _list<T>(

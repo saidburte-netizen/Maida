@@ -87,6 +87,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAccount => 'New to Maida SACCO?';
 
   @override
+  String get email => 'Email';
+
+  @override
   String get phoneNumber => 'Phone number';
 
   @override
@@ -261,12 +264,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updatedJustNow => 'Updated just now';
 
   @override
-  String staleBadge(Object time) {
+  String staleBadge(String time) {
     return 'Saved value from $time';
   }
 
   @override
-  String offlineStale(Object time) {
+  String offlineStale(String time) {
     return 'Offline: showing saved value from $time';
   }
 
@@ -755,6 +758,582 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get addOffering => 'Add offering';
+
+  @override
+  String get addStaff => 'Add staff';
+
+  @override
+  String get adminModules => 'Administration';
+
+  @override
+  String get allCaughtUp => 'You are all caught up';
+
+  @override
+  String get allStatuses => 'All statuses';
+
+  @override
+  String get allocateToPool => 'Allocate to pool';
+
+  @override
+  String get allocated => 'Allocated';
+
+  @override
+  String allowedRange(String min, String max) {
+    return 'Allowed range: $min% - $max%';
+  }
+
+  @override
+  String get announcementManagement => 'Announcements';
+
+  @override
+  String get announcementManagementSubtitle =>
+      'Draft and publish member notices';
+
+  @override
+  String get announcementSaved => 'Announcement saved';
+
+  @override
+  String get announcementsSubtitle => 'News from your SACCO';
+
+  @override
+  String get announcementsTitle => 'Announcements';
+
+  @override
+  String get approvalsDecided => 'Approvals decided';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get approvePolicy => 'Approve policy';
+
+  @override
+  String get archiveAnnouncement => 'Archive';
+
+  @override
+  String get archiveCourse => 'Archive course';
+
+  @override
+  String get assignDuty => 'Assign duty';
+
+  @override
+  String get audience => 'Audience';
+
+  @override
+  String get audienceAll => 'Everyone';
+
+  @override
+  String get audienceMembers => 'Members';
+
+  @override
+  String get audienceStaff => 'Staff';
+
+  @override
+  String get auditActions => 'Audit actions';
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
+  String get bodyLabel => 'Message';
+
+  @override
+  String get capacity => 'Capacity';
+
+  @override
+  String get certificateIssued => 'Certificate issued';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get completeCourse => 'Course completed';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get courseApplied => 'Applied to course';
+
+  @override
+  String get courseApply => 'Apply';
+
+  @override
+  String get courseCatalog => 'Course catalog';
+
+  @override
+  String get courseCategoryCooperative => 'Cooperative';
+
+  @override
+  String get courseCategoryEntrepreneurship => 'Entrepreneurship';
+
+  @override
+  String get courseCategoryFinancial => 'Financial literacy';
+
+  @override
+  String get courseCategoryGeneral => 'General';
+
+  @override
+  String courseCertificate(String code) {
+    return 'Certificate $code';
+  }
+
+  @override
+  String get courseCode => 'Course code';
+
+  @override
+  String get courseDescription => 'Description';
+
+  @override
+  String get courseFull => 'Course full';
+
+  @override
+  String get courseManagement => 'Courses';
+
+  @override
+  String get courseManagementSubtitle =>
+      'Manage courses, offerings and enrollments';
+
+  @override
+  String get courseSaved => 'Course saved';
+
+  @override
+  String courseSeats(int taken, int capacity) {
+    return '$taken/$capacity seats';
+  }
+
+  @override
+  String get courseStatusApplied => 'Applied';
+
+  @override
+  String get courseStatusApproved => 'Approved';
+
+  @override
+  String get courseStatusCompleted => 'Completed';
+
+  @override
+  String get courseStatusRejected => 'Rejected';
+
+  @override
+  String get courseStatusWithdrawn => 'Withdrawn';
+
+  @override
+  String get courseSummary => 'Summary';
+
+  @override
+  String get courseTitle => 'Course title';
+
+  @override
+  String get courseTitleAm => 'Title (Amharic)';
+
+  @override
+  String get courseTitleOm => 'Title (Oromo)';
+
+  @override
+  String get courseWithdraw => 'Withdraw application';
+
+  @override
+  String get courseWithdrawn => 'Application withdrawn';
+
+  @override
+  String get coursesSubtitle => 'Learn and grow with your cooperative';
+
+  @override
+  String get coursesTitle => 'Courses';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get currentDuties => 'Current duties';
+
+  @override
+  String get currentPassword => 'Current password';
+
+  @override
+  String get deactivate => 'Deactivate';
+
+  @override
+  String get deactivateStaff => 'Deactivate staff';
+
+  @override
+  String get deactivateStaffBody => 'This removes all staff roles. Continue?';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String get enrollments => 'Enrollments';
+
+  @override
+  String get enrollmentsDecided => 'Enrollments decided';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get fromPool => 'From pool';
+
+  @override
+  String get kycAddDocument => 'Add document';
+
+  @override
+  String get kycApproved => 'KYC approved';
+
+  @override
+  String get kycApprovedLabel => 'Approved';
+
+  @override
+  String get kycChooseType => 'Choose document type';
+
+  @override
+  String get kycDrivingLicense => 'Driving licence';
+
+  @override
+  String get kycIdentityApproved => 'Identity verified';
+
+  @override
+  String get kycIdentityRequired =>
+      'Verify your identity to use member services';
+
+  @override
+  String get kycKebeleId => 'Kebele ID';
+
+  @override
+  String get kycNoDocuments => 'No documents submitted yet';
+
+  @override
+  String get kycOther => 'Other';
+
+  @override
+  String get kycPassport => 'Passport';
+
+  @override
+  String get kycPending => 'Pending review';
+
+  @override
+  String get kycPendingUpload => 'Upload a document to continue';
+
+  @override
+  String get kycProofOfAddress => 'Proof of address';
+
+  @override
+  String get kycQueueEmpty => 'No documents to review';
+
+  @override
+  String get kycRejected => 'KYC rejected';
+
+  @override
+  String get kycResubmit => 'Resubmit';
+
+  @override
+  String get kycReviewed => 'KYC reviewed';
+
+  @override
+  String get kycReviews => 'KYC reviews';
+
+  @override
+  String get kycReviewsSubtitle => 'Review member identity documents';
+
+  @override
+  String get kycSavedOffline =>
+      'Saved offline. It will sync when you are back online.';
+
+  @override
+  String get kycSelfie => 'Selfie';
+
+  @override
+  String get kycSubtitle => 'Upload one document to verify your identity';
+
+  @override
+  String get kycSuperseded => 'Superseded';
+
+  @override
+  String get kycTitle => 'Identity verification';
+
+  @override
+  String get kycTurnaround =>
+      'Reviews are usually completed within two working days';
+
+  @override
+  String get kycUploaded => 'Document uploaded';
+
+  @override
+  String get lastActive => 'Last active';
+
+  @override
+  String get liquidityPools => 'Liquidity pools';
+
+  @override
+  String get liquidityPoolsSubtitle =>
+      'Allocate pooled cash and set reserve limits';
+
+  @override
+  String get loginWithOtpSubtitle =>
+      'Sign in with a one-time code sent to your phone';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get memberServices => 'Member services';
+
+  @override
+  String get membersReviewed => 'Members reviewed';
+
+  @override
+  String get minReserve => 'Minimum reserve';
+
+  @override
+  String get minReservePct => 'Minimum reserve (%)';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get myCourses => 'My courses';
+
+  @override
+  String get newAnnouncement => 'New announcement';
+
+  @override
+  String get newCourse => 'New course';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get noAnnouncements => 'No announcements yet';
+
+  @override
+  String get noCourseOfferings => 'No course offerings';
+
+  @override
+  String get noCourses => 'No courses yet';
+
+  @override
+  String get noDuties => 'No active duties';
+
+  @override
+  String get noEnrollments => 'No enrollments';
+
+  @override
+  String get noNotifications => 'No notifications yet';
+
+  @override
+  String get noPolicies => 'No pool policies yet';
+
+  @override
+  String get noStaff => 'No staff members';
+
+  @override
+  String get notificationsSubtitle => 'Stay up to date with your SACCO';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get offeringSaved => 'Offering saved';
+
+  @override
+  String get offeringTitle => 'Offering title';
+
+  @override
+  String get otpLoginTitle => 'Sign in with a code';
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordChanged => 'Password changed';
+
+  @override
+  String get passwordMinHint => 'At least 8 characters';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match';
+
+  @override
+  String get passwordResetSuccess =>
+      'Password reset. Sign in with your new password.';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get pinned => 'Pinned';
+
+  @override
+  String get policies => 'Policies';
+
+  @override
+  String get policyDecided => 'Policy decision recorded';
+
+  @override
+  String get policyProposed => 'Policy proposed';
+
+  @override
+  String get policyVersion => 'Policy version';
+
+  @override
+  String get pool => 'Pool';
+
+  @override
+  String get poolAllocated => 'Pool allocated';
+
+  @override
+  String get poolBalances => 'Pool balances';
+
+  @override
+  String get poolTransferred => 'Cash moved between pools';
+
+  @override
+  String get profileUpdated => 'Profile updated';
+
+  @override
+  String get proposePolicy => 'Propose policy';
+
+  @override
+  String get publishAnnouncement => 'Publish announcement';
+
+  @override
+  String get publishCourse => 'Publish course';
+
+  @override
+  String get rejectDocument => 'Reject document';
+
+  @override
+  String get rejectPolicy => 'Reject policy';
+
+  @override
+  String get reserveBreached => 'Minimum reserve breached';
+
+  @override
+  String get reserveHealthy => 'Reserve healthy';
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String get resetPasswordTitle => 'Choose a new password';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get sendResetOtp => 'Send reset code';
+
+  @override
+  String get shareOperations => 'Share operations';
+
+  @override
+  String get shareOperationsSubtitle =>
+      'Review requests and post share ledger entries';
+
+  @override
+  String get shareRequestsDecided => 'Share requests decided';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signOutEverywhere => 'Sign out everywhere';
+
+  @override
+  String get signOutEverywhereBody =>
+      'This ends all active sessions on every device.';
+
+  @override
+  String get staffCreated => 'Staff account created';
+
+  @override
+  String get staffDeactivated => 'Staff deactivated';
+
+  @override
+  String get staffManagement => 'Staff';
+
+  @override
+  String get staffManagementSubtitle =>
+      'Create staff accounts and assign duties';
+
+  @override
+  String get staffPerformance => 'Performance';
+
+  @override
+  String get staffPerformanceSubtitle =>
+      'Activity across reviews, approvals and enrollments';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusArchived => 'Archived';
+
+  @override
+  String get statusDraft => 'Draft';
+
+  @override
+  String get statusPendingApproval => 'Pending approval';
+
+  @override
+  String get statusPublished => 'Published';
+
+  @override
+  String get statusSuperseded => 'Superseded';
+
+  @override
+  String get titleLabel => 'Title';
+
+  @override
+  String get toPool => 'To pool';
+
+  @override
+  String get transferBetweenPools => 'Transfer between pools';
+
+  @override
+  String get unallocated => 'Unallocated';
+
+  @override
+  String unreadNotifications(int count) {
+    return '$count unread notifications';
+  }
+
+  @override
+  String get useOtpInstead => 'Sign in with a one-time code';
+
+  @override
+  String get viewDocument => 'View document';
+
+  @override
+  String get kycNationalId => 'National ID';
+
+  @override
+  String get disburse => 'Request disbursement';
+
+  @override
+  String get disbursementRequested =>
+      'Disbursement request submitted for approval';
+
+  @override
   String get treasurerTools => 'Treasurer tools';
 
   @override
@@ -771,4 +1350,180 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actual => 'Actual';
+
+  @override
+  String get annualResults => 'Annual results';
+
+  @override
+  String get annualResultsSubtitle =>
+      'Record audited results and approve the share valuation';
+
+  @override
+  String get recordAnnualResults => 'Record audited results';
+
+  @override
+  String get annualResultsEmpty => 'No annual results yet';
+
+  @override
+  String get annualResultsEmptyBody =>
+      'Approved audited results will appear here and update the member share value.';
+
+  @override
+  String get fiscalYear => 'Fiscal year';
+
+  @override
+  String get fiscalYearEnd => 'Year end';
+
+  @override
+  String get auditedNetProfit => 'Audited net surplus / profit';
+
+  @override
+  String get totalAssets => 'Total assets';
+
+  @override
+  String get totalLiabilities => 'Total liabilities';
+
+  @override
+  String get memberSavings => 'Member savings (liability)';
+
+  @override
+  String get totalSharesAtYearEnd => 'Total shares at year end';
+
+  @override
+  String get soldSharesAtYearEnd => 'Sold shares at year end';
+
+  @override
+  String get auditReportRef => 'Audit report reference';
+
+  @override
+  String get auditReportRefHint => 'e.g. AUD-2025-01';
+
+  @override
+  String get submitAnnualResults => 'Submit for approval';
+
+  @override
+  String get annualResultsSubmitted => 'Annual results submitted for approval.';
+
+  @override
+  String get annualResultsApproved =>
+      'Annual results approved. Share value updated when VPS is positive.';
+
+  @override
+  String get approveAnnualResults => 'Approve annual results';
+
+  @override
+  String get approveAnnualResultsConfirm => 'Approve these annual results?';
+
+  @override
+  String approveAnnualResultsBody(int year) {
+    return 'Fiscal year $year. If VPS is positive, the current share value will be updated automatically. The offer price will not change.';
+  }
+
+  @override
+  String get annualResultStatusDraft => 'Draft';
+
+  @override
+  String get annualResultStatusPending => 'Pending approval';
+
+  @override
+  String get annualResultStatusApproved => 'Approved';
+
+  @override
+  String get annualResultStatusRejected => 'Rejected';
+
+  @override
+  String annualResultApprovedOn(String date) {
+    return 'Approved $date';
+  }
+
+  @override
+  String get annualResultAwaitingApproval => 'Awaiting second approval';
+
+  @override
+  String get cannotApproveOwnResult =>
+      'Another board or control committee member must approve this result.';
+
+  @override
+  String get auditedShareValue => 'Audited share value';
+
+  @override
+  String get auditedVps => 'VPS (net assets per share)';
+
+  @override
+  String get auditedEps => 'EPS (profit per share)';
+
+  @override
+  String get auditedNetAssets => 'Net assets';
+
+  @override
+  String auditedAsOf(String date) {
+    return 'Audited, as of $date';
+  }
+
+  @override
+  String get valuationNotPublished => 'Audited valuation not published yet';
+
+  @override
+  String get valuationNotPublishedBody =>
+      'The board has not approved annual results for the share value card.';
+
+  @override
+  String get valuationOffline => 'Offline: audited values may be out of date.';
+
+  @override
+  String get shareBasis => 'Share basis';
+
+  @override
+  String get shareBasisAuthorized => 'Authorized shares';
+
+  @override
+  String get shareBasisSold => 'Sold shares';
+
+  @override
+  String get invalidInteger => 'Enter a whole number.';
+
+  @override
+  String get invalidNumber => 'Enter a valid number.';
+
+  @override
+  String get mustBeNonNegative => 'Must be zero or more.';
+
+  @override
+  String get savingsExceedLiabilities =>
+      'Member savings cannot exceed total liabilities.';
+
+  @override
+  String get fiscalYearEndNote =>
+      'The year-end label comes from the office setting (currently Sene 30).';
+
+  @override
+  String get adminSettings => 'Admin settings';
+
+  @override
+  String get adminSettingsSubtitle =>
+      'Manage approval thresholds and required KYC types';
+
+  @override
+  String get auditLogSubtitle => 'Review the immutable action trail';
+
+  @override
+  String get adminSettingApprovalThreshold => 'Cash approval threshold (ETB)';
+
+  @override
+  String get adminSettingIdRetention => 'Rejected ID retention (days)';
+
+  @override
+  String get adminSettingKycTypes => 'Required KYC identity types';
+
+  @override
+  String get adminSettingSaved => 'Setting saved.';
+
+  @override
+  String get adminSettingInvalid => 'Enter a valid setting value.';
+
+  @override
+  String get adminSettingAtLeastOneKyc => 'Select at least one identity type.';
+
+  @override
+  String get adminSettingRetentionRange => 'Enter 1 to 3650 days.';
 }

@@ -83,6 +83,26 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     );
   }
 
+  Future<void> beginSignUp(String phone, String password) async {
+    state = state.copyWith(busy: true, clearError: true, phone: phone);
+    try {
+      await ref
+          .read(authRepositoryProvider)
+          .signUpWithPassword(phone: phone, password: password);
+      _otpSentAt = DateTime.now();
+      state = state.copyWith(
+        step: RegistrationStep.otp,
+        busy: false,
+        attemptsLeft: 5,
+        resendSeconds: 60,
+        otpExpired: false,
+      );
+      _startTimer();
+    } catch (error) {
+      state = state.copyWith(busy: false, error: FailureMapper.from(error));
+    }
+  }
+
   Future<void> sendOtp(String phone) async {
     state = state.copyWith(busy: true, clearError: true, phone: phone);
     try {
