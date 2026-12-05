@@ -25,6 +25,7 @@ class LoginScreen extends ConsumerStatefulWidget {
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _phone = TextEditingController();
+  final _email = TextEditingController();
   final _password = TextEditingController();
   final _newPassword = TextEditingController();
   final _confirmPassword = TextEditingController();
@@ -46,6 +47,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   void dispose() {
     _timer?.cancel();
     _phone.dispose();
+    _email.dispose();
     _password.dispose();
     _newPassword.dispose();
     _confirmPassword.dispose();
@@ -78,7 +80,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       await ref
           .read(authRepositoryProvider)
           .signInWithPassword(
-            phone: _phone.text.trim(),
+            email: _email.text.trim(),
             password: _password.text,
           );
     } catch (error) {
@@ -310,7 +312,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _phoneField(enabled: !_busy),
+            TextFormField(
+              controller: _email,
+              enabled: !_busy,
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              autofillHints: const [AutofillHints.email],
+              decoration: InputDecoration(
+                labelText: context.l10n.email,
+                hintText: 'name@example.com',
+                prefixIcon: const Icon(Icons.email_outlined),
+              ),
+              validator: (value) =>
+                  validationMessage(context, Validators.email(value)),
+            ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _password,

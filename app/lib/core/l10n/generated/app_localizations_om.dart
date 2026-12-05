@@ -88,6 +88,9 @@ class AppLocalizationsOm extends AppLocalizations {
   String get noAccount => 'Maida SACCO irratti haaraa dha?';
 
   @override
+  String get email => 'Imeelii';
+
+  @override
   String get phoneNumber => 'Lakkoofsa bilbilaa';
 
   @override

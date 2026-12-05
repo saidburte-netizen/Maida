@@ -87,6 +87,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get noAccount => 'ለማይዳ ሳኮ አዲስ ነዎት?';
 
   @override
+  String get email => 'ኢሜይል';
+
+  @override
   String get phoneNumber => 'ስልክ ቁጥር';
 
   @override

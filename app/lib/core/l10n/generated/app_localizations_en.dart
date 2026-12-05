@@ -87,6 +87,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noAccount => 'New to Maida SACCO?';
 
   @override
+  String get email => 'Email';
+
+  @override
   String get phoneNumber => 'Phone number';
 
   @override

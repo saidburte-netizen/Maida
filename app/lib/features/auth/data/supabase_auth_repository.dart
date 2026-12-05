@@ -52,10 +52,10 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   Future<void> signInWithPassword({
-    required String phone,
+    required String email,
     required String password,
   }) async {
-    await _client.auth.signInWithPassword(phone: phone, password: password);
+    await _client.auth.signInWithPassword(email: email, password: password);
   }
 
   @override

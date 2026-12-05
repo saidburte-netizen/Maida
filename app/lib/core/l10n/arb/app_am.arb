@@ -210,6 +210,7 @@
   "createAccount": "መለያ ይፍጠሩ",
   "alreadyMember": "አባል ነዎት?",
   "noAccount": "ለማይዳ ሳኮ አዲስ ነዎት?",
+  "email": "ኢሜይል",
   "phoneNumber": "ስልክ ቁጥር",
   "phoneHint": "+251 9XXXXXXXX ወይም +251 7XXXXXXXX",
   "sendOtp": "ኮድ ላክ",

@@ -24,6 +24,7 @@
   "createAccount": "Create an account",
   "alreadyMember": "Already a member?",
   "noAccount": "New to Maida SACCO?",
+  "email": "Email",
   "phoneNumber": "Phone number",
   "phoneHint": "+251 9XXXXXXXX or +251 7XXXXXXXX",
   "sendOtp": "Send code",

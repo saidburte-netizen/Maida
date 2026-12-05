@@ -250,6 +250,12 @@ abstract class AppLocalizations {
   /// **'New to Maida SACCO?'**
   String get noAccount;
 
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
   /// No description provided for @phoneNumber.
   ///
   /// In en, this message translates to:
