@@ -56,10 +56,12 @@ flutter:
 
 flutter_launcher_icons:
   android: true
-  ios: true
-  image_path: assets/branding/maida_launcher.png
+  ios: false
+  image_path: assets/branding/maida_icon_master.png
   adaptive_icon_background: "#FFFFFF"
-  adaptive_icon_foreground: assets/branding/maida_launcher.png
+  adaptive_icon_foreground: assets/branding/maida_icon_foreground.png
+  adaptive_icon_monochrome: assets/branding/maida_icon_monochrome.png
+  remove_alpha_ios: true
 
 flutter_native_splash:
   color: "#FFFFFF"
