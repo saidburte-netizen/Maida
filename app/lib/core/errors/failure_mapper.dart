@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app_failure.dart';
@@ -15,11 +16,13 @@ class FailureMapper {
     if (error is FormatException) return const ValidationFailure();
     final message = error.toString().toLowerCase();
     if (message.contains('socketexception') ||
-        message.contains('failed host lookup')) {
+        message.contains('failed host lookup') ||
+        message.contains('network request failed')) {
       return const NetworkFailure();
     }
     if (message.contains('timeout')) return const TimeoutFailure();
-    if (message.contains('jwt') || message.contains('not authenticated')) {
+    if (message.contains('jwt expired') ||
+        (message.contains('jwt') && message.contains('expired'))) {
       return const UnauthorizedFailure();
     }
     return const UnknownFailure();
@@ -27,20 +30,51 @@ class FailureMapper {
 
   static AppFailure _fromAuth(AuthException error) {
     final message = error.message.toLowerCase();
-    if (message.contains('rate') || message.contains('too many')) {
+    final code = (error.code ?? '').toLowerCase();
+    if (kDebugMode) {
+      debugPrint(
+        '[auth-error] code=$code status=${error.statusCode} message=${error.message}',
+      );
+    }
+
+    if (message.contains('failed host lookup') ||
+        message.contains('socketexception') ||
+        message.contains('network request failed')) {
+      return const NetworkFailure();
+    }
+    if (code == 'over_request_rate_limit' ||
+        message.contains('rate limit') ||
+        message.contains('too many')) {
       return const RateLimitedFailure();
     }
-    if (message.contains('otp') && (message.contains('expired') || message.contains('invalid'))) {
-      return ValidationFailure('validation_failed', error.message);
+    if (code == 'captcha_failed' || message.contains('captcha')) {
+      return ValidationFailure('captcha_failed', error.message);
     }
-    if (message.contains('invalid login credentials') ||
-        message.contains('email not confirmed') ||
-        message.contains('user not found') ||
-        message.contains('invalid') ||
-        message.contains('password')) {
-      return UnauthorizedFailure('unauthorized', error.message);
+    if (code == 'invalid_credentials' ||
+        message.contains('invalid login credentials')) {
+      return UnauthorizedFailure('invalid_credentials', error.message);
     }
-    return UnauthorizedFailure('unauthorized', error.message);
+    if (code == 'email_not_confirmed' ||
+        message.contains('email not confirmed')) {
+      return UnauthorizedFailure('email_not_confirmed', error.message);
+    }
+    if (code == 'otp_expired' ||
+        code == 'otp_disabled' ||
+        ((message.contains('otp') || message.contains('token')) &&
+            (message.contains('expired') || message.contains('invalid')))) {
+      return ValidationFailure('invalid_otp', error.message);
+    }
+    if (message.contains('jwt expired') ||
+        message.contains('session expired') ||
+        message.contains('refresh_token_not_found')) {
+      return const UnauthorizedFailure();
+    }
+    if (message.contains('jwt') ||
+        message.contains('not authenticated') ||
+        message.contains('unauthorized')) {
+      return const UnauthorizedFailure();
+    }
+    return ServerFailure('auth_error', error.message);
   }
 
   static AppFailure _fromPostgrest(PostgrestException error) {

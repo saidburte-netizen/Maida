@@ -607,6 +607,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String get unauthorizedError => 'ክፍለ ጊዜዎ አልፎበታል። እባክዎ እንደገና ይግቡ።';
 
   @override
+  String get invalidCredentialsError => 'የተሳሳተ ኢሜይል ወይም የይለፍ ቃል።';
+
+  @override
+  String get emailNotConfirmedError => 'ከመግባትዎ በፊት እባክዎ ኢሜይልዎን ያረጋግጡ።';
+
+  @override
+  String get captchaError => 'የካፕቻ ማረጋገጫ አልተሳካም። እባክዎ እንደገና ይሞክሩ።';
+
+  @override
   String get forbiddenError => 'ይህን እርምጃ ለማከናወን ፈቃድ የለዎትም።';
 
   @override

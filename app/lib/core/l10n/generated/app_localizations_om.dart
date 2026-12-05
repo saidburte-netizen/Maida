@@ -623,6 +623,18 @@ class AppLocalizationsOm extends AppLocalizations {
       'Yeroon seshiniin darbeera. Irra deebi\'ii seeni.';
 
   @override
+  String get invalidCredentialsError =>
+      'Imeelii ykn jecha icciitii sirrii miti.';
+
+  @override
+  String get emailNotConfirmedError =>
+      'Maaloo osoo hin seenin dura imeelii kee mirkaneessi.';
+
+  @override
+  String get captchaError =>
+      'Mirkaneessuun captcha hin milkoofne. Mee irra deebi\'ii yaali.';
+
+  @override
   String get forbiddenError => 'Gocha kana raawwachuuf hayyamni hin qabu.';
 
   @override

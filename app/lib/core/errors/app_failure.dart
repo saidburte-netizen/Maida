@@ -25,7 +25,10 @@ class ForbiddenFailure extends AppFailure {
 }
 
 class ValidationFailure extends AppFailure {
-  const ValidationFailure([super.code = 'validation_failed', super.debugMessage]);
+  const ValidationFailure([
+    super.code = 'validation_failed',
+    super.debugMessage,
+  ]);
 }
 
 class RateLimitedFailure extends AppFailure {

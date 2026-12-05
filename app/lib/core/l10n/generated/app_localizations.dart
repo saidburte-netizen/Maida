@@ -1252,6 +1252,24 @@ abstract class AppLocalizations {
   /// **'Your session has expired. Please log in again.'**
   String get unauthorizedError;
 
+  /// No description provided for @invalidCredentialsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get invalidCredentialsError;
+
+  /// No description provided for @emailNotConfirmedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your email before signing in.'**
+  String get emailNotConfirmedError;
+
+  /// No description provided for @captchaError.
+  ///
+  /// In en, this message translates to:
+  /// **'Captcha verification failed. Please try again.'**
+  String get captchaError;
+
   /// No description provided for @forbiddenError.
   ///
   /// In en, this message translates to:
