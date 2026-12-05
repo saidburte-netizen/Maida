@@ -25,6 +25,14 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> signInWithGoogle() async {
+    await _client.auth.signInWithOAuth(
+      OAuthProvider.google,
+      redirectTo: 'io.supabase.maida://login-callback/',
+    );
+  }
+
+  @override
   Future<void> sendOtp(String phone) async {
     await _client.auth.signInWithOtp(phone: phone);
   }
