@@ -213,6 +213,23 @@ String? resolveRedirect({
   final current = profile;
   if (current == null) return null;
 
+  if (current.isStaff) {
+    if (location.startsWith('/staff') || location.startsWith('/admin')) {
+      return null;
+    }
+    const preAuthRoutes = {
+      splash,
+      language,
+      onboarding,
+      login,
+      register,
+      underReview,
+      accountStatus,
+    };
+    if (preAuthRoutes.contains(location)) return home;
+    return null;
+  }
+
   final status = current.status;
   if (status == MemberStatus.draft) {
     if (location == register || location == splash) return null;

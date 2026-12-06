@@ -9,11 +9,11 @@ sealed class AppFailure implements Exception {
 }
 
 class NetworkFailure extends AppFailure {
-  const NetworkFailure() : super('network');
+  const NetworkFailure([super.code = 'network', super.debugMessage]);
 }
 
 class TimeoutFailure extends AppFailure {
-  const TimeoutFailure() : super('timeout');
+  const TimeoutFailure([super.code = 'timeout', super.debugMessage]);
 }
 
 class UnauthorizedFailure extends AppFailure {
@@ -32,27 +32,36 @@ class ValidationFailure extends AppFailure {
 }
 
 class RateLimitedFailure extends AppFailure {
-  const RateLimitedFailure() : super('rate_limited');
+  const RateLimitedFailure([super.code = 'rate_limited', super.debugMessage]);
 }
 
 class ConflictFailure extends AppFailure {
-  const ConflictFailure() : super('version_conflict');
+  const ConflictFailure([super.code = 'version_conflict', super.debugMessage]);
 }
 
 class InsufficientSharesFailure extends AppFailure {
-  const InsufficientSharesFailure() : super('insufficient_remaining_shares');
+  const InsufficientSharesFailure([
+    super.code = 'insufficient_remaining_shares',
+    super.debugMessage,
+  ]);
 }
 
 class InsufficientCashFailure extends AppFailure {
-  const InsufficientCashFailure() : super('insufficient_cash');
+  const InsufficientCashFailure([
+    super.code = 'insufficient_cash',
+    super.debugMessage,
+  ]);
 }
 
 class ApprovalRequiredFailure extends AppFailure {
-  const ApprovalRequiredFailure() : super('approval_required');
+  const ApprovalRequiredFailure([
+    super.code = 'approval_required',
+    super.debugMessage,
+  ]);
 }
 
 class NotVerifiedFailure extends AppFailure {
-  const NotVerifiedFailure() : super('not_verified');
+  const NotVerifiedFailure([super.code = 'not_verified', super.debugMessage]);
 }
 
 class ServerFailure extends AppFailure {

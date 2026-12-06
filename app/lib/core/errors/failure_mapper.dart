@@ -11,21 +11,25 @@ class FailureMapper {
     if (error is AppFailure) return error;
     if (error is AuthException) return _fromAuth(error);
     if (error is PostgrestException) return _fromPostgrest(error);
-    if (error is SocketException) return const NetworkFailure();
-    if (error is TimeoutException) return const TimeoutFailure();
-    if (error is FormatException) return const ValidationFailure();
+    if (error is SocketException)
+      return NetworkFailure('network', error.message);
+    if (error is TimeoutException)
+      return TimeoutFailure('timeout', error.message);
+    if (error is FormatException)
+      return ValidationFailure('validation_failed', error.message);
     final message = error.toString().toLowerCase();
     if (message.contains('socketexception') ||
         message.contains('failed host lookup') ||
         message.contains('network request failed')) {
-      return const NetworkFailure();
+      return NetworkFailure('network', error.toString());
     }
-    if (message.contains('timeout')) return const TimeoutFailure();
+    if (message.contains('timeout'))
+      return TimeoutFailure('timeout', error.toString());
     if (message.contains('jwt expired') ||
         (message.contains('jwt') && message.contains('expired'))) {
-      return const UnauthorizedFailure();
+      return UnauthorizedFailure('unauthorized', error.toString());
     }
-    return const UnknownFailure();
+    return UnknownFailure('unknown', error.toString());
   }
 
   static AppFailure _fromAuth(AuthException error) {
@@ -80,6 +84,12 @@ class FailureMapper {
   static AppFailure _fromPostgrest(PostgrestException error) {
     final raw = '${error.message} ${error.details ?? ''} ${error.hint ?? ''}'
         .toLowerCase();
+    final detail = [
+      error.message,
+      if (error.details != null) error.details.toString(),
+      if (error.hint != null) error.hint.toString(),
+      if (error.code != null) 'code=${error.code}',
+    ].join(' | ');
     const codes = <String>[
       'insufficient_remaining_shares',
       'insufficient_cash',
@@ -90,26 +100,27 @@ class FailureMapper {
       'not_verified',
     ];
     for (final code in codes) {
-      if (raw.contains(code)) return _forCode(code);
+      if (raw.contains(code)) return _forCode(code, detail);
     }
-    if (error.code == '42501') return const ForbiddenFailure();
+    if (error.code == '42501') return ForbiddenFailure('forbidden', detail);
     if (error.code == 'PGRST301' || raw.contains('jwt')) {
-      return const UnauthorizedFailure();
+      return UnauthorizedFailure('unauthorized', detail);
     }
-    if (error.code == '23505') return const ConflictFailure();
-    return const ServerFailure();
+    if (error.code == '23505')
+      return ConflictFailure('version_conflict', detail);
+    return ServerFailure('server', detail);
   }
 
-  static AppFailure _forCode(String code) {
+  static AppFailure _forCode(String code, [String? debug]) {
     return switch (code) {
-      'insufficient_remaining_shares' => const InsufficientSharesFailure(),
-      'insufficient_cash' => const InsufficientCashFailure(),
-      'version_conflict' => const ConflictFailure(),
-      'forbidden' => const ForbiddenFailure(),
-      'validation_failed' => const ValidationFailure(),
-      'approval_required' => const ApprovalRequiredFailure(),
-      'not_verified' => const NotVerifiedFailure(),
-      _ => const UnknownFailure(),
+      'insufficient_remaining_shares' => InsufficientSharesFailure(code, debug),
+      'insufficient_cash' => InsufficientCashFailure(code, debug),
+      'version_conflict' => ConflictFailure(code, debug),
+      'forbidden' => ForbiddenFailure(code, debug),
+      'validation_failed' => ValidationFailure(code, debug),
+      'approval_required' => ApprovalRequiredFailure(code, debug),
+      'not_verified' => NotVerifiedFailure(code, debug),
+      _ => UnknownFailure(code, debug),
     };
   }
 }
