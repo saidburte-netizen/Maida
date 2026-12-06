@@ -99,8 +99,9 @@ jobs:
           KEYSTORE_PASSWORD="$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '\r\n')"
           KEY_ALIAS="$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n')"
           KEY_PASSWORD="$(printf '%s' "$KEY_PASSWORD" | tr -d '\r\n')"
-          keytool -list -keystore android/app/release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
-          rm -f /tmp/keystore-check.jks
+          keytool -list -keystore android/app/release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/tmp/kt-list.out 2>&1 \
+            || { echo "ERROR: keystore store password or alias is wrong (KEYSTORE_PASSWORD / KEY_ALIAS)." >&2; grep -i "error\|exception\|recover\|password\|alias" /tmp/kt-list.out | head -10 >&2 || true; exit 1; }
+          rm -f /tmp/keystore-check.jks /tmp/kt-import.out
           keytool -importkeystore \
             -srckeystore android/app/release.keystore \
             -srcstorepass "$KEYSTORE_PASSWORD" \
@@ -110,8 +111,10 @@ jobs:
             -deststoretype JKS \
             -deststorepass "$KEYSTORE_PASSWORD" \
             -destkeypass "$KEY_PASSWORD" \
-            -destalias "$KEY_ALIAS" >/dev/null
-          rm -f /tmp/keystore-check.jks
+            -destalias "$KEY_ALIAS" >/tmp/kt-import.out 2>&1 \
+            || { echo "ERROR: key password verification failed (KEY_PASSWORD is wrong or does not match the key entry for the given alias)." >&2; grep -i "error\|exception\|recover\|password\|failed" /tmp/kt-import.out | head -10 >&2 || true; rm -f /tmp/keystore-check.jks /tmp/kt-import.out; exit 1; }
+          rm -f /tmp/keystore-check.jks /tmp/kt-import.out
+          echo "Keystore credentials verified (store password, alias, key password)."
 
       - name: Print signing certificate SHA-256
         env:
