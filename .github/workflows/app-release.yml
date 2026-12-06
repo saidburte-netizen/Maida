@@ -100,9 +100,18 @@ jobs:
           KEY_ALIAS="$(printf '%s' "$KEY_ALIAS" | tr -d '\r\n')"
           KEY_PASSWORD="$(printf '%s' "$KEY_PASSWORD" | tr -d '\r\n')"
           keytool -list -keystore android/app/release.keystore -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
-          rm -f /tmp/keystore-check.p12
-          keytool -importkeystore             -srckeystore android/app/release.keystore             -srcstorepass "$KEYSTORE_PASSWORD"             -srckeypass "$KEY_PASSWORD"             -srcalias "$KEY_ALIAS"             -destkeystore /tmp/keystore-check.p12             -deststoretype PKCS12             -deststorepass "$KEYSTORE_PASSWORD"             -destkeypass "$KEY_PASSWORD"             -destalias "$KEY_ALIAS" >/dev/null
-          rm -f /tmp/keystore-check.p12
+          rm -f /tmp/keystore-check.jks
+          keytool -importkeystore \
+            -srckeystore android/app/release.keystore \
+            -srcstorepass "$KEYSTORE_PASSWORD" \
+            -srckeypass "$KEY_PASSWORD" \
+            -srcalias "$KEY_ALIAS" \
+            -destkeystore /tmp/keystore-check.jks \
+            -deststoretype JKS \
+            -deststorepass "$KEYSTORE_PASSWORD" \
+            -destkeypass "$KEY_PASSWORD" \
+            -destalias "$KEY_ALIAS" >/dev/null
+          rm -f /tmp/keystore-check.jks
 
       - name: Print signing certificate SHA-256
         env:
