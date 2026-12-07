@@ -42,7 +42,7 @@ The schema is managed by ordered SQL migrations in `supabase/migrations/`.
 Core tables include `members`, `staff_roles`, `app_settings`, `valuation_policies`,
 `share_state`, `share_requests`, `member_holdings`, `share_ledger`,
 `cash_ledger`, `share_snapshots`, `approvals`, `audit_log`, `outbox_events`,
-`idempotency_keys`, and integration API tables.
+`idempotency_keys`, integration API tables, and versioned KYC tables.
 
 RLS is enabled on application tables. `anon` and `authenticated` have no direct
 table write grants; members read their own rows and approved aggregates, while
@@ -57,6 +57,26 @@ Account deletion uses a private `account_deletion_requests` table and member-
 or staff-scoped RPCs. The app records the request and its staff review status;
 staff must perform the required identity-data removal outside these RPCs before
 marking it complete. The request RPC does not delete the Auth user or profile.
+
+The additive KYC migration `20261208120000_kyc_submissions.sql` creates
+`kyc_submissions`, `members_kyc_profile`, `kyc_documents`, and configurable
+`kyc_id_types`. Drafts are versioned; only the member's own KYC rows are
+directly readable, while writes use `save_registration_draft`,
+`register_kyc_document`, `submit_registration`, `review_document`,
+`decide_registration`, and `withdraw_submission`. The server validates age,
+verified phone, consent, required document types, uploaded-object MIME/size metadata and request
+sizes. An approval guard prevents the legacy `review_member` RPC from verifying
+a member without an approved KYC submission.
+
+Secretary and admin roles can use `get_review_queue` and
+`get_submission_detail`; opening details writes an audit row. The
+`kyc-submission-detail` Edge Function creates 60-second signed URLs using the
+service role after the authenticated detail RPC succeeds. A restrictive
+Storage policy prevents reviewers from reading other members' files directly.
+Actual byte-level image sniffing remains to be implemented.
+The image-capture/liveness client flow, notifications, and end-to-end deploy
+verification are not yet implemented. Assisted liveness must not be described
+as certified biometric verification.
 
 Financial changes append rows to the share/cash ledgers. Ledger, snapshots and
 audit rows have update/delete guards; corrections are linked reversal entries.
@@ -73,6 +93,7 @@ error codes or JSON fields as part of client work.
 | --- | --- | --- |
 | Share state/value | Per-user Hive box; 60 seconds fresh, up to 24 hours stale. Future-dated, expired and version-regressed entries are ignored. | Manual refresh, realtime update, 30-second polling fallback, and staff mutations. |
 | Share history, holdings, purchase requests, profile, staff queues | Riverpod memory only; no persistent TTL. | Provider invalidation after corresponding write or auth/profile changes. |
+| KYC draft and document metadata | Server-side versioned draft and private Storage object; client autosave/resume flow is not yet wired. | New KYC version after requested changes; sign-out clears user caches, but local upload retry is not implemented. |
 | Language/onboarding preferences | Separate local settings boxes; survive sign-out. | Updated by settings/onboarding actions. |
 
 `CacheManager` names authenticated-user boxes with that user's ID. Sign-out
@@ -145,11 +166,15 @@ flowchart TD
   A[Launch] --> B[Language and onboarding]
   B --> C[Supabase Auth: phone OTP or Google]
   C --> D{Profile status}
-  D -->|draft| E[Complete registration and upload ID]
-  E --> F[pending_review]
-  F --> G[Staff review_member]
-  G -->|approved| H[verified]
-  G -->|rejected| I[Account status]
-  H --> J[Home and member features]
-  D -->|staff role| K[Home with Staff tab]
+  D -->|draft| E[Save versioned KYC draft]
+  E --> F[Upload ID front, back and selfie]
+  F --> G[Submit with consent and idempotency key]
+  G --> H[Pending KYC review]
+  H --> I[Reviewer views audited 60-second signed URLs]
+  I --> J[Review documents and decide registration]
+  J -->|approved| K[verified]
+  J -->|rejected| L[Account status]
+  J -->|needs changes| E
+  K --> M[Home and member features]
+  D -->|staff role| N[Home with Staff tab]
 ```

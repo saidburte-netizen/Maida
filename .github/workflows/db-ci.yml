@@ -64,6 +64,7 @@ jobs:
           deno check \
             supabase/functions/api-v1/index.ts \
             supabase/functions/outbox-dispatcher/index.ts \
+            supabase/functions/kyc-submission-detail/index.ts \
             2>&1 | tee /tmp/maida-ci/deno-check.log
       - name: Upload function reports
         if: always()
