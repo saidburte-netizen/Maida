@@ -1,0 +1,105 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image/image.dart' as image;
+import 'package:maida_sacco/features/auth/data/fake_auth_repository.dart';
+import 'package:maida_sacco/features/auth/domain/app_user.dart';
+import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/registration/data/fake_registration_repository.dart';
+import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
+import 'package:maida_sacco/features/registration/presentation/registration_controller.dart';
+import 'package:maida_sacco/features/registration/presentation/registration_providers.dart';
+
+void main() {
+  late FakeAuthRepository authRepository;
+  late FakeRegistrationRepository registrationRepository;
+  late ProviderContainer container;
+  late ProviderSubscription<RegistrationState> subscription;
+
+  setUp(() {
+    authRepository = FakeAuthRepository(
+      user: const AppUser(id: 'member-1', phone: '+251900000000'),
+    );
+    registrationRepository = FakeRegistrationRepository();
+    container = ProviderContainer(
+      overrides: [
+        authRepositoryProvider.overrideWithValue(authRepository),
+        registrationRepositoryProvider.overrideWithValue(
+          registrationRepository,
+        ),
+      ],
+    );
+    subscription = container.listen(registrationControllerProvider, (_, __) {});
+  });
+
+  tearDown(() async {
+    subscription.close();
+    container.dispose();
+    await authRepository.dispose();
+  });
+
+  test('KYC submission is blocked until every document is uploaded', () async {
+    final controller = container.read(registrationControllerProvider.notifier);
+    await controller.saveKycDraft(_draft);
+
+    expect(await controller.submitKycRegistration(consent: true), isFalse);
+    expect(registrationRepository.lastIdempotencyKey, isNull);
+  });
+
+  test('document upload retry keeps the same document id', () async {
+    final controller = container.read(registrationControllerProvider.notifier);
+    await controller.saveKycDraft(_draft);
+    final file = await _createJpeg();
+    addTearDown(() async {
+      if (await file.parent.exists()) await file.parent.delete(recursive: true);
+    });
+    registrationRepository.kycError = const SocketException('offline');
+
+    expect(
+      await controller.uploadKycDocument(
+        documentType: KycDocumentType.idFront,
+        localPath: file.path,
+      ),
+      isFalse,
+    );
+    final failedDocumentId = container
+        .read(registrationControllerProvider)
+        .pendingKycDocumentIds[KycDocumentType.idFront];
+    expect(failedDocumentId, isNotNull);
+
+    registrationRepository.kycError = null;
+    expect(
+      await controller.uploadKycDocument(
+        documentType: KycDocumentType.idFront,
+        localPath: file.path,
+      ),
+      isTrue,
+    );
+    expect(
+      registrationRepository.uploadedKycDocumentIds[KycDocumentType.idFront],
+      failedDocumentId,
+    );
+  });
+}
+
+final _draft = KycRegistrationDraft(
+  fullName: 'Test Member',
+  town: 'Town',
+  occupation: 'Worker',
+  dateOfBirth: DateTime(1990),
+  gender: 'prefer_not_to_say',
+  idType: 'national_id',
+  idNumber: '123456',
+  region: 'Region',
+  zone: 'Zone',
+  woreda: 'Woreda',
+);
+
+Future<File> _createJpeg() async {
+  final directory = await Directory.systemTemp.createTemp('maida-kyc-test-');
+  final file = File('${directory.path}/document.jpg');
+  final bytes = image.encodeJpg(image.Image(width: 2, height: 2));
+  await file.writeAsBytes(bytes);
+  return file;
+}

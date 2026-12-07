@@ -9,6 +9,7 @@ import 'package:maida_sacco/core/errors/failure_mapper.dart';
 import 'package:maida_sacco/core/utils/image_compressor.dart';
 import 'package:maida_sacco/core/utils/idempotency.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
 import 'package:maida_sacco/features/registration/domain/registration_input.dart';
 import 'registration_providers.dart';
 
@@ -25,6 +26,10 @@ class RegistrationState {
     this.error,
     this.idPhotoPath,
     this.uploadedPhotoPath,
+    this.kycSubmissionId,
+    this.uploadedKycDocuments = const {},
+    this.pendingKycDocumentIds = const {},
+    this.kycSubmissionIdempotencyKey,
   });
 
   final RegistrationStep step;
@@ -36,6 +41,10 @@ class RegistrationState {
   final AppFailure? error;
   final String? idPhotoPath;
   final String? uploadedPhotoPath;
+  final String? kycSubmissionId;
+  final Set<KycDocumentType> uploadedKycDocuments;
+  final Map<KycDocumentType, String> pendingKycDocumentIds;
+  final String? kycSubmissionIdempotencyKey;
 
   RegistrationState copyWith({
     RegistrationStep? step,
@@ -48,6 +57,10 @@ class RegistrationState {
     bool clearError = false,
     String? idPhotoPath,
     String? uploadedPhotoPath,
+    String? kycSubmissionId,
+    Set<KycDocumentType>? uploadedKycDocuments,
+    Map<KycDocumentType, String>? pendingKycDocumentIds,
+    String? kycSubmissionIdempotencyKey,
   }) {
     return RegistrationState(
       step: step ?? this.step,
@@ -59,6 +72,12 @@ class RegistrationState {
       error: clearError ? null : error ?? this.error,
       idPhotoPath: idPhotoPath ?? this.idPhotoPath,
       uploadedPhotoPath: uploadedPhotoPath ?? this.uploadedPhotoPath,
+      kycSubmissionId: kycSubmissionId ?? this.kycSubmissionId,
+      uploadedKycDocuments: uploadedKycDocuments ?? this.uploadedKycDocuments,
+      pendingKycDocumentIds:
+          pendingKycDocumentIds ?? this.pendingKycDocumentIds,
+      kycSubmissionIdempotencyKey:
+          kycSubmissionIdempotencyKey ?? this.kycSubmissionIdempotencyKey,
     );
   }
 }
@@ -140,6 +159,113 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
 
   void setPhotoPath(String? path) {
     state = state.copyWith(idPhotoPath: path);
+  }
+
+  Future<String?> saveKycDraft(KycRegistrationDraft draft) async {
+    if (state.busy) return null;
+    final user = ref.read(authRepositoryProvider).currentUser;
+    if (user == null) {
+      state = state.copyWith(error: const UnauthorizedFailure());
+      return null;
+    }
+    state = state.copyWith(busy: true, clearError: true);
+    try {
+      final submissionId = await ref
+          .read(registrationRepositoryProvider)
+          .saveKycDraft(draft: draft);
+      state = state.copyWith(
+        busy: false,
+        kycSubmissionId: submissionId,
+        uploadedKycDocuments: const {},
+        pendingKycDocumentIds: const {},
+        kycSubmissionIdempotencyKey: Idempotency.next(),
+      );
+      return submissionId;
+    } catch (error) {
+      state = state.copyWith(busy: false, error: FailureMapper.from(error));
+      return null;
+    }
+  }
+
+  Future<bool> uploadKycDocument({
+    required KycDocumentType documentType,
+    required String localPath,
+    Map<String, dynamic>? livenessMetadata,
+  }) async {
+    final user = ref.read(authRepositoryProvider).currentUser;
+    final submissionId = state.kycSubmissionId;
+    if (user == null || submissionId == null) {
+      state = state.copyWith(error: const UnauthorizedFailure());
+      return false;
+    }
+    if (state.busy) return false;
+    final documentId =
+        state.pendingKycDocumentIds[documentType] ?? Idempotency.next();
+    state = state.copyWith(
+      busy: true,
+      clearError: true,
+      uploadedKycDocuments: state.uploadedKycDocuments
+          .where((uploaded) => uploaded != documentType)
+          .toSet(),
+      pendingKycDocumentIds: {
+        ...state.pendingKycDocumentIds,
+        documentType: documentId,
+      },
+    );
+    try {
+      final bytes = await _readPhoto(localPath);
+      await ref
+          .read(registrationRepositoryProvider)
+          .uploadKycDocument(
+            userId: user.id,
+            submissionId: submissionId,
+            documentType: documentType,
+            documentId: documentId,
+            bytes: bytes,
+            livenessMetadata: livenessMetadata,
+          );
+      final pendingIds = Map<KycDocumentType, String>.of(
+        state.pendingKycDocumentIds,
+      )..remove(documentType);
+      state = state.copyWith(
+        busy: false,
+        uploadedKycDocuments: {...state.uploadedKycDocuments, documentType},
+        pendingKycDocumentIds: pendingIds,
+      );
+      return true;
+    } catch (error) {
+      state = state.copyWith(busy: false, error: FailureMapper.from(error));
+      return false;
+    }
+  }
+
+  Future<bool> submitKycRegistration({required bool consent}) async {
+    if (state.busy) return false;
+    const requiredDocuments = KycDocumentType.values;
+    final submissionId = state.kycSubmissionId;
+    final idempotencyKey = state.kycSubmissionIdempotencyKey;
+    if (!consent ||
+        submissionId == null ||
+        idempotencyKey == null ||
+        !requiredDocuments.every(state.uploadedKycDocuments.contains)) {
+      state = state.copyWith(error: const ValidationFailure());
+      return false;
+    }
+    state = state.copyWith(busy: true, clearError: true);
+    try {
+      await ref
+          .read(registrationRepositoryProvider)
+          .submitKycRegistration(
+            submissionId: submissionId,
+            idempotencyKey: idempotencyKey,
+            consentVersion: 'privacy-v1',
+          );
+      state = state.copyWith(step: RegistrationStep.underReview, busy: false);
+      return true;
+    } catch (error) {
+      state = state.copyWith(busy: false, error: FailureMapper.from(error));
+      return false;
+    }
   }
 
   Future<bool> completeRegistration({
