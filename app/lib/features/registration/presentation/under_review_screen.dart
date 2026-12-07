@@ -13,7 +13,12 @@ class UnderReviewScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.underReviewTitle)),
+      appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.headerGradient),
+        ),
+        title: Text(context.l10n.underReviewTitle),
+      ),
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () async => ref.invalidate(profileProvider),
@@ -70,7 +75,9 @@ class UnderReviewScreen extends ConsumerWidget {
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (error, _) => Text(
                   context.l10n.loadFailed,
-                  style: const TextStyle(color: AppColors.alert),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
                 ),
               ),
               const SizedBox(height: 20),

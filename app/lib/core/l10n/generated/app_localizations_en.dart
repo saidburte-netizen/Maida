@@ -391,7 +391,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteCacheDone => 'Cached data cleared.';
 
   @override
-  String get staffDashboard => 'Staff dashboard';
+  String get staffDashboard => 'Staff';
 
   @override
   String get dashboard => 'Dashboard';

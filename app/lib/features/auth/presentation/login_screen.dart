@@ -12,6 +12,7 @@ import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/l10n/validation_l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/validators.dart';
+import 'package:maida_sacco/core/widgets/brand_logo.dart';
 import 'auth_providers.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -127,132 +128,177 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Form(
-            key: _phoneFormKey,
+      backgroundColor: AppColors.navyDeep,
+      body: DecoratedBox(
+        decoration: const BoxDecoration(gradient: AppColors.headerGradient),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SizedBox(height: 24),
-                Image.asset('assets/branding/maida_logo.png', height: 96),
-                const SizedBox(height: 20),
-                Text(
-                  _otpSent ? context.l10n.otpTitle : context.l10n.welcomeBack,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
                 const SizedBox(height: 8),
+                const BrandLogo(size: 112),
+                const SizedBox(height: 12),
                 Text(
-                  _otpSent
-                      ? context.l10n.otpSentTo(_phone.text.trim())
-                      : context.l10n.slogan,
+                  context.l10n.appTitle,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.headlineLarge?.copyWith(color: AppColors.white),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  context.l10n.slogan,
                   textAlign: TextAlign.center,
                   style: Theme.of(
                     context,
-                  ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
+                  ).textTheme.titleMedium?.copyWith(color: AppColors.gold),
                 ),
-                const SizedBox(height: 28),
-                TextFormField(
-                  controller: _phone,
-                  enabled: !_otpSent && !_busy,
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.done,
-                  autofillHints: const [AutofillHints.telephoneNumber],
-                  decoration: InputDecoration(
-                    labelText: context.l10n.phoneNumber,
-                    hintText: context.l10n.phoneExample,
-                    prefixIcon: const Icon(Icons.phone_outlined),
+                const SizedBox(height: 24),
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(28),
                   ),
-                  validator: (value) =>
-                      validationMessage(context, Validators.phone(value)),
-                ),
-                if (_otpSent) ...[
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: _otp,
-                    enabled: !_busy,
-                    keyboardType: TextInputType.number,
-                    maxLength: 6,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: InputDecoration(
-                      labelText: context.l10n.enterOtp,
-                      counterText: '',
-                      prefixIcon: const Icon(Icons.password_outlined),
+                  padding: const EdgeInsets.all(24),
+                  child: Form(
+                    key: _phoneFormKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          _otpSent
+                              ? context.l10n.otpTitle
+                              : context.l10n.welcomeBack,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          _otpSent
+                              ? context.l10n.otpSentTo(_phone.text.trim())
+                              : context.l10n.slogan,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: AppColors.slate),
+                        ),
+                        const SizedBox(height: 28),
+                        TextFormField(
+                          controller: _phone,
+                          enabled: !_otpSent && !_busy,
+                          keyboardType: TextInputType.phone,
+                          textInputAction: TextInputAction.done,
+                          autofillHints: const [AutofillHints.telephoneNumber],
+                          decoration: InputDecoration(
+                            labelText: context.l10n.phoneNumber,
+                            hintText: context.l10n.phoneExample,
+                            prefixIcon: const Icon(Icons.phone_outlined),
+                          ),
+                          validator: (value) => validationMessage(
+                            context,
+                            Validators.phone(value),
+                          ),
+                        ),
+                        if (_otpSent) ...[
+                          const SizedBox(height: 16),
+                          TextField(
+                            controller: _otp,
+                            enabled: !_busy,
+                            keyboardType: TextInputType.number,
+                            maxLength: 6,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                            ],
+                            decoration: InputDecoration(
+                              labelText: context.l10n.enterOtp,
+                              counterText: '',
+                              prefixIcon: const Icon(Icons.password_outlined),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            context.l10n.attemptsRemaining(_attempts),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                        if (_error != null) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            failureMessage(context, _error!),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(color: AppColors.alert),
+                          ),
+                        ],
+                        const SizedBox(height: 20),
+                        CheckboxListTile(
+                          value: _captchaVerified,
+                          enabled: !_busy,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text("I'm not a robot"),
+                          subtitle: const Text('Security verification'),
+                          onChanged: (value) {
+                            setState(() {
+                              _captchaVerified = value ?? false;
+                              _error = null;
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 12),
+                        if (!_otpSent)
+                          ElevatedButton(
+                            onPressed: _busy ? null : _sendOtp,
+                            child: _busy
+                                ? const SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Text(context.l10n.sendOtp),
+                          )
+                        else ...[
+                          ElevatedButton(
+                            onPressed: _busy ? null : _verify,
+                            child: _busy
+                                ? const SizedBox(
+                                    width: 22,
+                                    height: 22,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : Text(context.l10n.verify),
+                          ),
+                          const SizedBox(height: 8),
+                          TextButton(
+                            onPressed: _resendSeconds == 0 && !_busy
+                                ? _sendOtp
+                                : null,
+                            child: Text(
+                              _resendSeconds > 0
+                                  ? context.l10n.resendIn(_resendSeconds)
+                                  : context.l10n.resend,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          onPressed: _busy ? null : _signInWithGoogle,
+                          icon: const Icon(Icons.g_mobiledata),
+                          label: const Text('Continue with Google'),
+                        ),
+                        const SizedBox(height: 12),
+                        TextButton(
+                          onPressed: _busy
+                              ? null
+                              : () => context.go('/register'),
+                          child: Text(context.l10n.noAccount),
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    context.l10n.attemptsRemaining(_attempts),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-                if (_error != null) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    failureMessage(context, _error!),
-                    style: const TextStyle(color: AppColors.alert),
-                  ),
-                ],
-                const SizedBox(height: 20),
-                CheckboxListTile(
-                  value: _captchaVerified,
-                  enabled: !_busy,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text("I'm not a robot"),
-                  subtitle: const Text('Security verification'),
-                  onChanged: (value) {
-                    setState(() {
-                      _captchaVerified = value ?? false;
-                      _error = null;
-                    });
-                  },
-                ),
-                const SizedBox(height: 12),
-                if (!_otpSent)
-                  ElevatedButton(
-                    onPressed: _busy ? null : _sendOtp,
-                    child: _busy
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(context.l10n.sendOtp),
-                  )
-                else ...[
-                  ElevatedButton(
-                    onPressed: _busy ? null : _verify,
-                    child: _busy
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Text(context.l10n.verify),
-                  ),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    onPressed: _resendSeconds == 0 && !_busy ? _sendOtp : null,
-                    child: Text(
-                      _resendSeconds > 0
-                          ? context.l10n.resendIn(_resendSeconds)
-                          : context.l10n.resend,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: _busy ? null : _signInWithGoogle,
-                  icon: const Icon(Icons.g_mobiledata),
-                  label: const Text('Continue with Google'),
-                ),
-                const SizedBox(height: 12),
-                TextButton(
-                  onPressed: _busy ? null : () => context.go('/register'),
-                  child: Text(context.l10n.noAccount),
                 ),
               ],
             ),

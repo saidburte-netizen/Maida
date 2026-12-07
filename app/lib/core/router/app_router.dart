@@ -18,6 +18,7 @@ import 'package:maida_sacco/features/settings/presentation/settings_screen.dart'
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final settings = ref.watch(settingsControllerProvider).valueOrNull;
@@ -45,27 +46,40 @@ final routerProvider = Provider<GoRouter>((ref) {
       );
     },
     routes: [
-      GoRoute(path: '/splash', builder: (_, __) => const SplashScreen()),
+      GoRoute(
+        path: '/splash',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const SplashScreen()),
+      ),
       GoRoute(
         path: '/language',
-        builder: (_, __) => const LanguagePickerScreen(),
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const LanguagePickerScreen()),
       ),
       GoRoute(
         path: '/onboarding',
-        builder: (_, __) => const OnboardingScreen(),
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const OnboardingScreen()),
       ),
-      GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+      GoRoute(
+        path: '/login',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const LoginScreen()),
+      ),
       GoRoute(
         path: '/register',
-        builder: (_, __) => const RegistrationScreen(),
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const RegistrationScreen()),
       ),
       GoRoute(
         path: '/under-review',
-        builder: (_, __) => const UnderReviewScreen(),
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const UnderReviewScreen()),
       ),
       GoRoute(
         path: '/account-status',
-        builder: (_, __) => const AccountStatusScreen(),
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AccountStatusScreen()),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
@@ -73,18 +87,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/home', builder: (_, __) => const HomeScreen()),
+              GoRoute(
+                path: '/home',
+                pageBuilder: (context, state) =>
+                    _fadeSlidePage(state, const HomeScreen()),
+              ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: '/my-shares',
-                builder: (_, __) => const MySharesScreen(),
+                pageBuilder: (context, state) =>
+                    _fadeSlidePage(state, const MySharesScreen()),
               ),
               GoRoute(
                 path: 'request',
-                builder: (_, __) => const RequestPurchaseScreen(),
+                pageBuilder: (context, state) =>
+                    _fadeSlidePage(state, const RequestPurchaseScreen()),
               ),
             ],
           ),
@@ -92,13 +112,18 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/settings',
-                builder: (_, __) => const SettingsScreen(),
+                pageBuilder: (context, state) =>
+                    _fadeSlidePage(state, const SettingsScreen()),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/staff', builder: (_, __) => const StaffScreen()),
+              GoRoute(
+                path: '/staff',
+                pageBuilder: (context, state) =>
+                    _fadeSlidePage(state, const StaffScreen()),
+              ),
             ],
           ),
         ],
@@ -106,6 +131,27 @@ final routerProvider = Provider<GoRouter>((ref) {
     ],
   );
 });
+
+CustomTransitionPage<void> _fadeSlidePage(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 200),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(parent: animation, curve: Curves.easeOut);
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.04),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
 
 String? resolveRedirect({
   required String location,
@@ -202,45 +248,75 @@ class MemberShell extends StatelessWidget {
     final items = <BottomNavigationBarItem>[
       BottomNavigationBarItem(
         icon: const Icon(Icons.home_outlined),
-        activeIcon: const Icon(Icons.home),
+        activeIcon: _selectedTabIcon(Icons.home),
         label: context.l10n.dashboard,
       ),
       BottomNavigationBarItem(
         icon: const Icon(Icons.savings_outlined),
-        activeIcon: const Icon(Icons.savings),
+        activeIcon: _selectedTabIcon(Icons.savings),
         label: context.l10n.myShares,
       ),
       BottomNavigationBarItem(
         icon: const Icon(Icons.settings_outlined),
-        activeIcon: const Icon(Icons.settings),
+        activeIcon: _selectedTabIcon(Icons.settings),
         label: context.l10n.settings,
       ),
       if (showStaff)
         BottomNavigationBarItem(
           icon: const Icon(Icons.admin_panel_settings_outlined),
-          activeIcon: const Icon(Icons.admin_panel_settings),
+          activeIcon: _selectedTabIcon(Icons.admin_panel_settings),
           label: context.l10n.staffDashboard,
         ),
     ];
     final safeIndex = index >= items.length ? 0 : index;
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: safeIndex,
-        onDestinationSelected: (next) => navigationShell.goBranch(
-          next,
-          initialLocation: next == navigationShell.currentIndex,
+      bottomNavigationBar: PhysicalModel(
+        color: AppColors.white,
+        elevation: 8,
+        shadowColor: AppColors.navy.withValues(alpha: 0.12),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        clipBehavior: Clip.antiAlias,
+        child: NavigationBar(
+          selectedIndex: safeIndex,
+          surfaceTintColor: AppColors.white,
+          indicatorShape: const StadiumBorder(),
+          onDestinationSelected: (next) => navigationShell.goBranch(
+            next,
+            initialLocation: next == navigationShell.currentIndex,
+          ),
+          destinations: items
+              .map(
+                (item) => NavigationDestination(
+                  icon: item.icon,
+                  selectedIcon: item.activeIcon,
+                  label: item.label ?? '',
+                ),
+              )
+              .toList(),
         ),
-        destinations: items
-            .map(
-              (item) => NavigationDestination(
-                icon: item.icon,
-                selectedIcon: item.activeIcon,
-                label: item.label ?? '',
-              ),
-            )
-            .toList(),
       ),
+    );
+  }
+
+  static Widget _selectedTabIcon(IconData icon) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Icon(icon, color: AppColors.white),
+        Positioned(
+          right: -2,
+          bottom: -1,
+          child: Container(
+            width: 7,
+            height: 7,
+            decoration: const BoxDecoration(
+              color: AppColors.gold,
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -9,6 +9,7 @@ import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/idempotency.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
@@ -467,7 +468,10 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (profile == null) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.staffDashboard)),
-        body: const Center(child: CircularProgressIndicator()),
+        body: const Padding(
+          padding: EdgeInsets.all(16),
+          child: ShimmerBox(height: 104),
+        ),
       );
     }
     if (!profile.isStaff) {
@@ -496,7 +500,44 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(context.l10n.staffDashboard),
+          flexibleSpace: const DecoratedBox(
+            decoration: BoxDecoration(gradient: AppColors.headerGradient),
+          ),
+          title: Semantics(
+            label: '${profile.fullName}, ${context.l10n.staffOnly}',
+            child: Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: AppColors.gold,
+                  foregroundColor: AppColors.navyDeep,
+                  child: Text(
+                    profile.fullName.trim().isEmpty
+                        ? '?'
+                        : profile.fullName.trim().substring(0, 1).toUpperCase(),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    profile.fullName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Chip(
+                  label: Text(context.l10n.staffOnly),
+                  backgroundColor: AppColors.gold,
+                  labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: AppColors.navyDeep,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  visualDensity: VisualDensity.compact,
+                  side: BorderSide.none,
+                ),
+              ],
+            ),
+          ),
           bottom: TabBar(
             isScrollable: true,
             tabs: [for (final tab in tabs) Tab(text: tab.label)],
@@ -535,12 +576,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                 ),
               ),
             ),
-            loading: () => const Card(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: LinearProgressIndicator(),
-              ),
-            ),
+            loading: () => const ShimmerBox(height: 72),
             error: (error, _) => AppErrorView(error: error),
           ),
           const SizedBox(height: 16),
@@ -580,7 +616,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                       ],
                     ),
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 96),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(balanceCheckProvider),
@@ -705,7 +741,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                     ],
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 120),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(pendingRequestsProvider),
@@ -811,7 +847,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                     ],
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 120),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(approvalsProvider),
@@ -900,7 +936,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                     ],
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 120),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(memberQueueProvider),
@@ -960,7 +996,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                           ],
                         ),
                       ),
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const ShimmerBox(height: 96),
                 error: (error, _) => AppErrorView(error: error),
               ),
           const SizedBox(height: 16),
@@ -994,7 +1030,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                     ],
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 96),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(auditLogProvider),

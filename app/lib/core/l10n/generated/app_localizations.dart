@@ -811,7 +811,7 @@ abstract class AppLocalizations {
   /// No description provided for @staffDashboard.
   ///
   /// In en, this message translates to:
-  /// **'Staff dashboard'**
+  /// **'Staff'**
   String get staffDashboard;
 
   /// No description provided for @dashboard.

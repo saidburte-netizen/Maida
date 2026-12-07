@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/core/widgets/brand_logo.dart';
 import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
@@ -76,30 +77,37 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Image.asset(
-                  'assets/branding/maida_logo.png',
-                  width: 180,
-                  semanticLabel: context.l10n.appTitle,
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  context.l10n.slogan,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(color: AppColors.navy),
-                ),
-                const SizedBox(height: 32),
-                const CircularProgressIndicator(),
-              ],
+      backgroundColor: AppColors.navyDeep,
+      body: DecoratedBox(
+        decoration: const BoxDecoration(gradient: AppColors.headerGradient),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(32),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const BrandLogo(size: 156),
+                  const SizedBox(height: 24),
+                  Text(
+                    context.l10n.appTitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.headlineLarge?.copyWith(color: AppColors.white),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    context.l10n.slogan,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.titleLarge?.copyWith(color: AppColors.gold),
+                  ),
+                  const SizedBox(height: 32),
+                  const CircularProgressIndicator(color: AppColors.gold),
+                ],
+              ),
             ),
           ),
         ),

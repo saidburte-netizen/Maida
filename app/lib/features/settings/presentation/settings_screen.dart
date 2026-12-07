@@ -52,7 +52,12 @@ class SettingsScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider).valueOrNull;
     final settings = ref.watch(settingsControllerProvider).valueOrNull;
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.settings)),
+      appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.headerGradient),
+        ),
+        title: Text(context.l10n.settings),
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),

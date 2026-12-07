@@ -384,7 +384,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get deleteCacheDone => 'የተቀመጠ መረጃ ተሰርዟል።';
 
   @override
-  String get staffDashboard => 'የሰራተኞች ዳሽቦርድ';
+  String get staffDashboard => 'ሰራተኞች';
 
   @override
   String get dashboard => 'ዳሽቦርድ';

@@ -393,7 +393,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get deleteCacheDone => 'Daataan olkaa\'ame haqameera.';
 
   @override
-  String get staffDashboard => 'Daashboordii hojjettootaa';
+  String get staffDashboard => 'Hojjettoota';
 
   @override
   String get dashboard => 'Daashboordii';
