@@ -9,6 +9,7 @@ import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/idempotency.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
@@ -512,19 +513,26 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (profile == null) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.staffDashboard)),
-        body: const Padding(
-          padding: EdgeInsets.all(16),
-          child: ShimmerBox(height: 104),
+        body: BrandedPageBackground(
+          child: const Padding(
+            padding: EdgeInsets.all(16),
+            child: ShimmerBox(height: 104),
+          ),
         ),
       );
     }
     if (!profile.isStaff) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.staffDashboard)),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(context.l10n.accessDenied, textAlign: TextAlign.center),
+        body: BrandedPageBackground(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                context.l10n.accessDenied,
+                textAlign: TextAlign.center,
+              ),
+            ),
           ),
         ),
       );
@@ -587,7 +595,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             tabs: [for (final tab in tabs) Tab(text: tab.label)],
           ),
         ),
-        body: TabBarView(children: [for (final tab in tabs) tab.view]),
+        body: BrandedPageBackground(
+          child: TabBarView(children: [for (final tab in tabs) tab.view]),
+        ),
       ),
     );
   }
