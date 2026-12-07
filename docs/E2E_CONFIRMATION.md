@@ -1,0 +1,44 @@
+# End-to-end functionality confirmation
+
+The complete automated Flutter test suite ran, but no live/staging Supabase
+project, test-member credentials, or Android emulator was available. Therefore
+no user journey below is marked PASS. Unit tests and a compile-only APK build
+are not evidence of an end-to-end result. No real member data was used.
+
+| Journey | Steps | Expected | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| Sign up | Start sign-up, receive OTP, verify | Auth user and draft profile are created | NOT TESTED | Requires Supabase Auth test configuration |
+| Sign in — password | Enter credentials and submit | Valid credentials open the signed-in flow | FAIL | No password form or password sign-in method in the current login screen/repository |
+| Sign in — OTP | Request and verify phone OTP | Authenticated session opens the correct profile route | NOT TESTED | Requires a local/test Auth service and test OTP |
+| Sign in — Google | Complete Google OAuth | Authenticated session opens the correct profile route | NOT TESTED | Requires provider credentials and an Android callback-capable device |
+| Forgot password | Request recovery and set a new password | Recovery completes without exposing account details | FAIL | No recovery screen or recovery route is implemented |
+| Registration with ID photo | Complete profile, choose photo, submit | Private ID upload and pending-review profile | NOT TESTED | Requires local Storage/Auth and test data |
+| Pending review | Sign in as a submitted applicant | Under-review status and refresh are shown | NOT TESTED | Requires database state fixture |
+| Staff approves/rejects KYC | Sign in as staff and decide each test member | Status changes once; maker cannot self-review | NOT TESTED | UI/RPC exist; no local database service available |
+| Verified member home | Sign in as approved member | Share dashboard and member tabs load | NOT TESTED | Requires Auth, seeded database and device |
+| Request to buy shares | Submit a positive share quantity | One pending idempotent request is shown | NOT TESTED | Requires database-backed verified member |
+| Approve purchase and post ledger | Staff confirms a request | Approval and ledger entries are consistent and unique | NOT TESTED | Requires database and two test staff identities |
+| Share value and sold/remaining update | Refresh after an approved purchase | Value and share counts match database state | NOT TESTED | Requires database-backed purchase flow |
+| Courses — list, enroll, staff manage | Open courses, enroll, manage as staff | Course catalog and role-checked enrollment work | FAIL | No course feature, route, or migration is present |
+| Announcements | Staff publishes; member opens announcement | Published content is readable to members | FAIL | No announcement feature, route, or migration is present |
+| Liquidity pools | Open and use a pool | Pool data and actions are role-safe | FAIL | No liquidity-pool feature, route, or migration is present |
+| Notifications | Trigger and open an in-app notification | Relevant event appears without leaking other members' data | FAIL | No notification feature or route is present |
+| Language switch | Change language in Settings | Screens update to the selected supported locale | NOT TESTED | Unit localization-key tests exist; UI journey not run |
+| Sign out | Confirm sign out | Auth ends and user caches are cleared | NOT TESTED | Settings flow exists; no authenticated device test |
+| Session expiry | Expire test JWT and continue using app | Session-expired message and reauthentication flow appear | NOT TESTED | Requires controllable Auth session |
+| Offline start | Launch without network after cached data exists | Cached data is visibly stale/read-only; no false current value | NOT TESTED | Requires device network control and populated cache |
+
+## Validation performed
+
+| Command | Result |
+| --- | --- |
+| `dart format lib test integration_test` (from `app/`) | PASS — 87 files formatted, no changes |
+| `flutter test` (from `app/`) | PASS — 28 unit tests |
+| `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` (from `app/`) | PASS — debug APK compiled with non-secret test values |
+| `supabase test db` | NOT RUN — Supabase CLI is unavailable in this environment |
+| Flutter integration tests | NOT RUN — no emulator/device is connected |
+
+The listed FAIL journeys are launch gaps and must remain open until their
+features are implemented and covered by tests. The NOT TESTED journeys require
+a disposable local/staging project and synthetic accounts before they can be
+confirmed.
