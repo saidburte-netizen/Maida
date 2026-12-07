@@ -77,6 +77,7 @@ void main() {
       'insufficient_remaining_shares': InsufficientSharesFailure,
       'insufficient_cash': InsufficientCashFailure,
       'version_conflict': ConflictFailure,
+      'conflict': ConflictFailure,
       'forbidden': ForbiddenFailure,
       'validation_failed': ValidationFailure,
       'approval_required': ApprovalRequiredFailure,

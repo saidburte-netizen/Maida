@@ -17,6 +17,7 @@ class CachePolicy {
       return CacheState.ignore;
     }
     final age = now.difference(fetchedAt);
+    if (age.isNegative) return CacheState.ignore;
     if (age <= freshDuration) return CacheState.fresh;
     if (age <= staleDuration) return CacheState.stale;
     return CacheState.expired;

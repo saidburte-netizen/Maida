@@ -69,15 +69,23 @@ error codes or JSON fields as part of client work.
 
 ## Cache and invalidation
 
-`CacheManager` stores authenticated-user data in a Hive box named with that
-user's ID. The locale/onboarding settings are stored separately and survive
-logout. The share-state cache uses `CachePolicy` (60 seconds fresh, up to 24
-hours stale), tracks the fetched time and version, and is refreshed manually,
-by realtime updates, or by a 30-second polling fallback. Stale/offline values
-are marked in the UI; expired or older-version data is ignored.
+| Feature data | Persistence and TTL | Invalidation |
+| --- | --- | --- |
+| Share state/value | Per-user Hive box; 60 seconds fresh, up to 24 hours stale. Future-dated, expired and version-regressed entries are ignored. | Manual refresh, realtime update, 30-second polling fallback, and staff mutations. |
+| Share history, holdings, purchase requests, profile, staff queues | Riverpod memory only; no persistent TTL. | Provider invalidation after corresponding write or auth/profile changes. |
+| Language/onboarding preferences | Separate local settings boxes; survive sign-out. | Updated by settings/onboarding actions. |
 
-Other feature providers currently fetch through Riverpod and do not have a
-separate persisted cache policy. Settings exposes configured privacy and
+`CacheManager` names authenticated-user boxes with that user's ID. Sign-out
+closes and deletes all registered user cache boxes. The share-state UI marks
+stale/offline figures and offers refresh; an error does not present an old
+figure as current. Purchase requests are disabled when connectivity reports
+offline and use server idempotency keys while online. There is not yet a
+client-side offline write outbox or a consistent offline gate for every
+write-capable screen. An account-deletion request does not delete the Auth user
+or wipe its local cache; actual deletion/cache erasure needs a separately
+verified completion flow.
+
+Settings exposes configured privacy and
 account-deletion URLs, support email, package version/build, password change,
 profile editing, and an account-deletion request status. Staff can process the
 deletion request queue with explicit status transitions. Staff actions
@@ -92,10 +100,11 @@ financial values as current without checking their age/version.
 `AppFailure` is the client failure model. `FailureMapper` converts socket,
 timeout, auth, PostgREST and validation failures; `failure_l10n.dart` maps them
 to localized messages. Screens use `AppErrorView` for friendly retry states.
-Unhandled Flutter, platform and zone errors go through `ErrorReporter`.
-Sentry is opt-in through `SENTRY_DSN`; before release, verify that reports do
-not include member names, contact details, identity images, tokens or raw
-request payloads.
+Unhandled Flutter, platform and zone errors go through `ErrorReporter`, which
+logs and reports the mapped failure rather than raw exception text. Sentry is
+opt-in through `SENTRY_DSN`, with default PII collection disabled. No member
+names, contact details, identity images, tokens or request payloads should be
+added to telemetry.
 
 ## Environments, CI and release
 

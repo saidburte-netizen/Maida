@@ -53,5 +53,13 @@ confirmed.
 | --- | --- |
 | `flutter test` (from `app/`) | PASS — 31 tests |
 | `flutter test test/unit/auth_repository_test.dart test/unit/arb_keys_test.dart` (from `app/`) | PASS — 3 focused auth/localization tests |
+| `flutter test test/unit/cache_policy_test.dart test/unit/failure_mapper_test.dart` (from `app/`) | PASS — 13 cache/failure tests |
 | `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` with the installed Java 21 and Android SDK environment | PASS — debug APK compiled |
 | `supabase test db` | NOT RUN — Supabase CLI is unavailable |
+
+## Phase 5 follow-up validation
+
+| Command | Result |
+| --- | --- |
+| `flutter test` (from `app/`) | PASS — 32 tests |
+| `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` with the installed Java 21 and Android SDK environment | PASS — debug APK compiled |

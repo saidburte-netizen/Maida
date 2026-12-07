@@ -14,7 +14,7 @@ contracts. Status is `OPEN` unless the item is explicitly marked `EXISTS`.
 | List states | Loading, empty, retry and error treatments vary; several errors have no retry and some lists show only a spinner. | Member shares, staff queues, registration status | OPEN |
 | Feature coverage | Courses, announcements, liquidity pools and notifications have no member-facing routes/screens. | Current feature folders and router | OPEN |
 | Accessibility and regression evidence | Golden/screenshot tests and requested device screenshots are absent. No emulator is connected here. | `app/test`; local device availability | OPEN |
-| Error/cache policy | Failure mapping, privacy-safe Sentry payload review, stale-data policy and deletion-time cache clearing need a complete audit. | `app/lib/core/errors`; `app/lib/core/cache` | OPEN |
+| Error/cache policy | Central failure mapping, localized messages, global error boundary and privacy-safe Sentry reporting are in place; retry states vary by screen. The share-state TTL is enforced, but offline writes lack a client outbox and are not consistently gated. Account deletion/cache erasure is not wired to completion. | `app/lib/core/errors`; `app/lib/core/cache`; write screens | PARTIAL |
 | CI/release | CI still runs `flutter analyze`; release workflow lacks requested obfuscation, symbols and GitHub Release attachment. | `.github/workflows/app-ci.yml`; `.github/workflows/app-release.yml` | OPEN |
 | Security/release | Disposable-database SQL/RLS tests, APK secret inspection, signed AAB and release checks have not been run. | Supabase CLI/device/signing configuration unavailable locally | OPEN |
 
