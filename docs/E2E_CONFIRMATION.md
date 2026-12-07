@@ -25,6 +25,10 @@ are not evidence of an end-to-end result. No real member data was used.
 | Notifications | Trigger and open an in-app notification | Relevant event appears without leaking other members' data | FAIL | No notification feature or route is present |
 | Language switch | Change language in Settings | Screens update to the selected supported locale | NOT TESTED | Unit localization-key tests exist; UI journey not run |
 | Sign out | Confirm sign out | Auth ends and user caches are cleared | NOT TESTED | Settings flow exists; no authenticated device test |
+| Edit profile | Change name, email, town or occupation in Settings | Only the signed-in member's editable fields change | NOT TESTED | `update_my_profile` and Settings form added; local SQL test not run |
+| Change password | Enter and confirm a new password in Settings | Auth updates password and reports errors safely | NOT TESTED | Auth repository method and Settings form added; requires a Supabase Auth test account |
+| Request account deletion | Submit the confirmation dialog, then check Settings | One request is recorded and its status is visible | NOT TESTED | Request/status RPCs and client UI added; SQL test not run |
+| Staff processes deletion | Staff reviews request, records processing/completion or rejection | Role-checked transition is recorded; completion follows permitted data removal | NOT TESTED | Staff queue and RPC added; actual Auth/PII deletion remains manual |
 | Session expiry | Expire test JWT and continue using app | Session-expired message and reauthentication flow appear | NOT TESTED | Requires controllable Auth session |
 | Offline start | Launch without network after cached data exists | Cached data is visibly stale/read-only; no false current value | NOT TESTED | Requires device network control and populated cache |
 
@@ -42,3 +46,12 @@ The listed FAIL journeys are launch gaps and must remain open until their
 features are implemented and covered by tests. The NOT TESTED journeys require
 a disposable local/staging project and synthetic accounts before they can be
 confirmed.
+
+## Phase 4 follow-up validation
+
+| Command | Result |
+| --- | --- |
+| `flutter test` (from `app/`) | PASS — 31 tests |
+| `flutter test test/unit/auth_repository_test.dart test/unit/arb_keys_test.dart` (from `app/`) | PASS — 3 focused auth/localization tests |
+| `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` with the installed Java 21 and Android SDK environment | PASS — debug APK compiled |
+| `supabase test db` | NOT RUN — Supabase CLI is unavailable |

@@ -358,6 +358,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile => 'Profile';
 
   @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get saveProfile => 'Save profile';
+
+  @override
+  String get profileSaved => 'Profile updated.';
+
+  @override
+  String get changePassword => 'Change password';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get confirmPassword => 'Confirm new password';
+
+  @override
+  String get passwordChanged => 'Password changed.';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match.';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 8 characters.';
+
+  @override
   String get logout => 'Log out';
 
   @override
@@ -371,7 +398,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
-  String get requestDataDeletion => 'Request data deletion';
+  String get requestDataDeletion => 'Delete my account';
 
   @override
   String get dataDeletionUnavailable =>
@@ -380,6 +407,77 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dataDeletionBody =>
       'A data deletion request asks the SACCO to remove your personal data where legally permitted.';
+
+  @override
+  String get dataDeletionRetained =>
+      'Your profile details and ID photo will be removed where permitted. Financial and audit records may be retained when required for accounting or legal purposes.';
+
+  @override
+  String get accountDeletionConfirm => 'Submit account deletion request?';
+
+  @override
+  String get accountDeletionSubmitted =>
+      'Your account deletion request was submitted.';
+
+  @override
+  String get accountDeletionStatus => 'Account deletion status';
+
+  @override
+  String get accountDeletionNoRequests =>
+      'You have no account deletion requests.';
+
+  @override
+  String get deletionStatusPending => 'Pending review';
+
+  @override
+  String get deletionStatusProcessing => 'Processing';
+
+  @override
+  String get deletionStatusCompleted => 'Completed';
+
+  @override
+  String get deletionStatusRejected => 'Rejected';
+
+  @override
+  String get accountDeletionQueue => 'Account deletion requests';
+
+  @override
+  String get processDeletionRequest => 'Start processing';
+
+  @override
+  String get completeDeletionRequest => 'Mark completed';
+
+  @override
+  String get accountDeletionStaffInfo =>
+      'Mark completed only after the required personal data has been removed. Keep financial and audit records required for accounting.';
+
+  @override
+  String get confirmDeletionReview =>
+      'Confirm this account deletion request review.';
+
+  @override
+  String get deletionUpdated => 'Account deletion request updated.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get accountDeletionPage => 'Account deletion information';
+
+  @override
+  String get policyLinkUnavailable => 'This policy link is not configured.';
+
+  @override
+  String get supportNotConfigured => 'Support contact is not configured.';
+
+  @override
+  String get linkOpenFailed => 'Could not open this link.';
+
+  @override
+  String get aboutApp => 'About Maida SACCO';
+
+  @override
+  String get appInfoUnavailable => 'App version is unavailable.';
 
   @override
   String get contactSupport => 'Contact support';

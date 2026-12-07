@@ -30,8 +30,9 @@ members to the shell. The database, not client routing, is authoritative for
 authorization.
 
 Supabase Auth supplies the user UUID (`auth.uid()`). An auth trigger creates a
-draft `members` row. Phone OTP and Google sign-in are implemented; password
-sign-in is not currently exposed. Roles come from `staff_roles` and include
+draft `members` row. Phone OTP and Google sign-in are implemented; Settings can change an
+authenticated user's password, but password sign-in and recovery are not
+implemented. Roles come from `staff_roles` and include
 secretary, treasurer, board chair, control committee and admin. Control
 committee access is read-only.
 
@@ -47,9 +48,15 @@ RLS is enabled on application tables. `anon` and `authenticated` have no direct
 table write grants; members read their own rows and approved aggregates, while
 staff reads are role-limited. Writes use authenticated RPCs such as
 `complete_registration`, `request_share_purchase`, `review_member`,
-`confirm_share_purchase`, `set_offer_price`, `approve_pending` and
-`post_cash_entry`. RPCs enforce auth, verification and role requirements.
-Security-definer functions set a restricted `search_path`.
+`confirm_share_purchase`, `set_offer_price`, `approve_pending`,
+`post_cash_entry`, and `update_my_profile`. The profile RPC only changes
+full name, email, town and occupation for `auth.uid()`; it does not accept role,
+status or verification fields. RPCs enforce auth, verification and role
+requirements. Security-definer functions set a restricted `search_path`.
+Account deletion uses a private `account_deletion_requests` table and member-
+or staff-scoped RPCs. The app records the request and its staff review status;
+staff must perform the required identity-data removal outside these RPCs before
+marking it complete. The request RPC does not delete the Auth user or profile.
 
 Financial changes append rows to the share/cash ledgers. Ledger, snapshots and
 audit rows have update/delete guards; corrections are linked reversal entries.
@@ -70,7 +77,11 @@ by realtime updates, or by a 30-second polling fallback. Stale/offline values
 are marked in the UI; expired or older-version data is ignored.
 
 Other feature providers currently fetch through Riverpod and do not have a
-separate persisted cache policy. Staff actions invalidate affected share state,
+separate persisted cache policy. Settings exposes configured privacy and
+account-deletion URLs, support email, package version/build, password change,
+profile editing, and an account-deletion request status. Staff can process the
+deletion request queue with explicit status transitions. Staff actions
+invalidate affected share state,
 history, holdings, balance checks and audit data; purchase, approval and member
 review flows invalidate their corresponding queues. Registration refreshes the
 profile. Sign-out wipes registered user cache boxes. Never treat cached
@@ -89,7 +100,8 @@ request payloads.
 ## Environments, CI and release
 
 The app reads `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SENTRY_DSN` and `APP_ENV`
-from Dart defines. Local builds can supply non-secret test values directly;
+from Dart defines. `PRIVACY_URL`, `DELETE_URL` and `SUPPORT_EMAIL` are optional
+deployment configuration values. Local builds can supply non-secret test values directly;
 `app/env/example.json` contains placeholder values for local build checks. CI
 and release workflows generate ignored `env/prod.json` from GitHub Actions
 secrets and reject a missing or placeholder Supabase URL. Only the public anon

@@ -55,6 +55,9 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          PRIVACY_URL: ${{ vars.PRIVACY_URL }}
+          DELETE_URL: ${{ vars.DELETE_URL }}
+          SUPPORT_EMAIL: ${{ vars.SUPPORT_EMAIL }}
         run: |
           set -eu
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
@@ -75,6 +78,9 @@ jobs:
               "SUPABASE_ANON_KEY": os.environ["SUPABASE_ANON_KEY"],
               "SENTRY_DSN": "",
               "APP_ENV": "prod",
+              "PRIVACY_URL": os.environ.get("PRIVACY_URL", ""),
+              "DELETE_URL": os.environ.get("DELETE_URL", ""),
+              "SUPPORT_EMAIL": os.environ.get("SUPPORT_EMAIL", ""),
           }, open("/dev/stdout", "w"))
           PY
       - run: flutter pub get

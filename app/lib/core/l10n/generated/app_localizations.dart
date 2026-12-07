@@ -748,6 +748,60 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profile;
 
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @saveProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save profile'**
+  String get saveProfile;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated.'**
+  String get profileSaved;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmPassword;
+
+  /// No description provided for @passwordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed.'**
+  String get passwordChanged;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordMismatch;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters.'**
+  String get passwordTooShort;
+
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
@@ -775,7 +829,7 @@ abstract class AppLocalizations {
   /// No description provided for @requestDataDeletion.
   ///
   /// In en, this message translates to:
-  /// **'Request data deletion'**
+  /// **'Delete my account'**
   String get requestDataDeletion;
 
   /// No description provided for @dataDeletionUnavailable.
@@ -789,6 +843,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A data deletion request asks the SACCO to remove your personal data where legally permitted.'**
   String get dataDeletionBody;
+
+  /// No description provided for @dataDeletionRetained.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile details and ID photo will be removed where permitted. Financial and audit records may be retained when required for accounting or legal purposes.'**
+  String get dataDeletionRetained;
+
+  /// No description provided for @accountDeletionConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit account deletion request?'**
+  String get accountDeletionConfirm;
+
+  /// No description provided for @accountDeletionSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account deletion request was submitted.'**
+  String get accountDeletionSubmitted;
+
+  /// No description provided for @accountDeletionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion status'**
+  String get accountDeletionStatus;
+
+  /// No description provided for @accountDeletionNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no account deletion requests.'**
+  String get accountDeletionNoRequests;
+
+  /// No description provided for @deletionStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending review'**
+  String get deletionStatusPending;
+
+  /// No description provided for @deletionStatusProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get deletionStatusProcessing;
+
+  /// No description provided for @deletionStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get deletionStatusCompleted;
+
+  /// No description provided for @deletionStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get deletionStatusRejected;
+
+  /// No description provided for @accountDeletionQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion requests'**
+  String get accountDeletionQueue;
+
+  /// No description provided for @processDeletionRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Start processing'**
+  String get processDeletionRequest;
+
+  /// No description provided for @completeDeletionRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark completed'**
+  String get completeDeletionRequest;
+
+  /// No description provided for @accountDeletionStaffInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark completed only after the required personal data has been removed. Keep financial and audit records required for accounting.'**
+  String get accountDeletionStaffInfo;
+
+  /// No description provided for @confirmDeletionReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this account deletion request review.'**
+  String get confirmDeletionReview;
+
+  /// No description provided for @deletionUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion request updated.'**
+  String get deletionUpdated;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @accountDeletionPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion information'**
+  String get accountDeletionPage;
+
+  /// No description provided for @policyLinkUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy link is not configured.'**
+  String get policyLinkUnavailable;
+
+  /// No description provided for @supportNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Support contact is not configured.'**
+  String get supportNotConfigured;
+
+  /// No description provided for @linkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this link.'**
+  String get linkOpenFailed;
+
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About Maida SACCO'**
+  String get aboutApp;
+
+  /// No description provided for @appInfoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'App version is unavailable.'**
+  String get appInfoUnavailable;
 
   /// No description provided for @contactSupport.
   ///

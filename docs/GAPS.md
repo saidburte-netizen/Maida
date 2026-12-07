@@ -1,0 +1,22 @@
+# Launch gaps
+
+This audit records the launch gaps visible in the current app and backend
+contracts. Status is `OPEN` unless the item is explicitly marked `EXISTS`.
+
+| Area | Gap | Evidence | Status |
+| --- | --- | --- | --- |
+| Account deletion | Member request, status display and secretary/admin queue exist. Queue completion records staff handling; Auth-user removal, PII cleanup and retention execution remain manual and are not verified. | Settings screen; `request_account_deletion`, `list_my_account_deletion_requests`, `list_account_deletion_requests`, `review_account_deletion_request` | PARTIAL |
+| Policy links | Settings reads privacy/deletion URLs from `PRIVACY_URL` and `DELETE_URL`; deployment still needs real URLs configured. | `app/lib/core/config/app_config.dart`; `app/env/example.json`; workflow variables | PARTIAL |
+| Authentication | Password change is available in Settings. Password sign-in and recovery remain unimplemented; OTP and Google flows are unchanged. | `app/lib/features/auth/domain/auth_repository.dart`; login screen and router | OPEN |
+| Profile | Settings updates only full name, email, town and occupation through an authenticated self-service RPC; role, status and verification fields are not editable. Live backend behavior is untested. | Settings screen; `ProfileRepository`; `update_my_profile` | IMPLEMENTED / NOT TESTED |
+| Support and About | Settings has a configured email action and shows package version/build. Support email remains a deployment variable. | `app/lib/features/settings/presentation/settings_screen.dart`; `AppConfig` | PARTIAL |
+| Blocked account | A rejected/suspended account-status screen and route already exist. | `app/lib/features/registration/presentation/account_status_screen.dart`; `/account-status` | EXISTS |
+| List states | Loading, empty, retry and error treatments vary; several errors have no retry and some lists show only a spinner. | Member shares, staff queues, registration status | OPEN |
+| Feature coverage | Courses, announcements, liquidity pools and notifications have no member-facing routes/screens. | Current feature folders and router | OPEN |
+| Accessibility and regression evidence | Golden/screenshot tests and requested device screenshots are absent. No emulator is connected here. | `app/test`; local device availability | OPEN |
+| Error/cache policy | Failure mapping, privacy-safe Sentry payload review, stale-data policy and deletion-time cache clearing need a complete audit. | `app/lib/core/errors`; `app/lib/core/cache` | OPEN |
+| CI/release | CI still runs `flutter analyze`; release workflow lacks requested obfuscation, symbols and GitHub Release attachment. | `.github/workflows/app-ci.yml`; `.github/workflows/app-release.yml` | OPEN |
+| Security/release | Disposable-database SQL/RLS tests, APK secret inspection, signed AAB and release checks have not been run. | Supabase CLI/device/signing configuration unavailable locally | OPEN |
+
+These are tracked implementation and verification gaps, not claims that the
+corresponding user flows have passed.
