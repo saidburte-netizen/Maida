@@ -68,7 +68,7 @@ create table if not exists public.kyc_documents (
     member_id uuid not null references public.members (id) on delete cascade,
     doc_type text not null
         check (doc_type in ('id_front', 'id_back', 'liveness_selfie')),
-    storage_path text not null unique,
+    storage_path text not null,
     sha256 text not null check (sha256 ~ '^[0-9a-f]{64}$'),
     size_bytes bigint not null check (size_bytes between 1 and 5242880),
     status text not null default 'pending'
@@ -92,6 +92,8 @@ create table if not exists public.kyc_documents (
 );
 create index if not exists kyc_documents_submission_idx
     on public.kyc_documents (submission_id, doc_type, created_at desc);
+create unique index if not exists kyc_documents_submission_path_unique
+    on public.kyc_documents (submission_id, storage_path);
 create index if not exists kyc_documents_member_idx
     on public.kyc_documents (member_id, created_at desc);
 
@@ -347,7 +349,7 @@ begin
         raise exception 'validation_failed: liveness metadata is required';
     end if;
     select * into v_doc from public.kyc_documents
-    where storage_path = p_storage_path;
+    where submission_id = p_submission_id and storage_path = p_storage_path;
     if found then
         if v_doc.member_id <> v_uid or v_doc.submission_id <> p_submission_id then
             raise exception 'forbidden: document path already belongs to another submission';
