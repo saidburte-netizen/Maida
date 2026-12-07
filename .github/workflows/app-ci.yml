@@ -43,7 +43,33 @@ jobs:
           name: app-coverage
           path: app/coverage/lcov.info
       - name: Build debug APK
-        run: flutter build apk --debug --dart-define-from-file=env/example.json
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -eu
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Missing required SUPABASE_URL or SUPABASE_ANON_KEY secret." >&2
+            exit 1
+          fi
+          if printf '%s' "$SUPABASE_URL" | grep -qi 'your-project'; then
+            echo "SUPABASE_URL must point to the configured project, not a placeholder." >&2
+            exit 1
+          fi
+          mkdir -p env
+          trap 'rm -f env/prod.json' EXIT
+          python3 - <<'PY' > env/prod.json
+          import json
+          import os
+
+          json.dump({
+              "SUPABASE_URL": os.environ["SUPABASE_URL"],
+              "SUPABASE_ANON_KEY": os.environ["SUPABASE_ANON_KEY"],
+              "SENTRY_DSN": "",
+              "APP_ENV": "prod",
+          }, open("/dev/stdout", "w"))
+          PY
+          flutter build apk --debug --dart-define-from-file=env/prod.json
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:

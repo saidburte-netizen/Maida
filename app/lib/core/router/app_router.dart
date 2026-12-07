@@ -135,11 +135,27 @@ String? resolveRedirect({
     return login;
   }
 
-  if (!languageChosen && location != language && location != splash)
-    return language;
   if (profileLoading && profile == null) return null;
   final current = profile;
   if (current == null) return null;
+
+  if (current.isStaff) {
+    const preAuthRoutes = {
+      splash,
+      language,
+      onboarding,
+      login,
+      register,
+      underReview,
+      accountStatus,
+    };
+    if (preAuthRoutes.contains(location)) return home;
+    return null;
+  }
+
+  if (!languageChosen && location != language && location != splash) {
+    return language;
+  }
 
   final status = current.status;
   if (status == MemberStatus.draft) {

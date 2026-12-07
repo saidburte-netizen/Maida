@@ -617,6 +617,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your session has expired. Please log in again.';
 
   @override
+  String get invalidCredentialsError =>
+      'The username or password is incorrect.';
+
+  @override
+  String get emailNotConfirmedError =>
+      'Confirm your email address before signing in.';
+
+  @override
+  String get captchaError => 'Complete the security check and try again.';
+
+  @override
   String get forbiddenError =>
       'You do not have permission to perform this action.';
 
