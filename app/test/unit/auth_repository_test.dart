@@ -16,10 +16,7 @@ void main() {
     final repository = FakeAuthRepository()
       ..googleSignInError = const FormatException('google login failed');
 
-    expect(
-      repository.signInWithGoogle(),
-      throwsA(isA<FormatException>()),
-    );
+    expect(repository.signInWithGoogle(), throwsA(isA<FormatException>()));
     expect(repository.googleSignInCalls, 1);
     await repository.dispose();
   });

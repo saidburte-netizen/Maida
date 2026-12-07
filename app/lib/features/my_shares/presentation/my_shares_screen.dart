@@ -8,6 +8,7 @@ import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'my_shares_providers.dart';
 
 class MySharesScreen extends ConsumerStatefulWidget {
@@ -27,6 +28,9 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
     final transactions = ref.watch(myTransactionsProvider(_transactionLimit));
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.headerGradient),
+        ),
         title: Text(context.l10n.myShares),
         actions: [
           IconButton(
@@ -52,51 +56,44 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
             children: [
               holdings.when(
                 data: (value) => Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.savings,
-                          size: 40,
-                          color: AppColors.gold,
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                context.l10n.sharesHeld,
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
-                              Text(
-                                '${value.shares}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineMedium
-                                    ?.copyWith(color: AppColors.navy),
-                              ),
-                            ],
+                  clipBehavior: Clip.antiAlias,
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(
+                      gradient: AppColors.headerGradient,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            context.l10n.sharesHeld,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(color: AppColors.white),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          Text(
+                            '${value.shares}',
+                            style: Theme.of(context).textTheme.headlineLarge
+                                ?.copyWith(color: AppColors.white),
+                          ),
+                          const SizedBox(height: 16),
+                          ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.gold,
+                              foregroundColor: AppColors.navyDeep,
+                            ),
+                            onPressed: () => context.go('/my-shares/request'),
+                            icon: const Icon(Icons.add_shopping_cart),
+                            label: Text(context.l10n.requestBuyShares),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-                loading: () => const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: CircularProgressIndicator(),
-                  ),
-                ),
+                loading: () => const ShimmerBox(height: 160),
                 error: (error, _) => AppErrorView(error: error),
-              ),
-              const SizedBox(height: 12),
-              ElevatedButton.icon(
-                onPressed: () => context.go('/my-shares/request'),
-                icon: const Icon(Icons.add_shopping_cart),
-                label: Text(context.l10n.requestBuyShares),
               ),
               const SizedBox(height: 24),
               Text(
@@ -133,7 +130,7 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                             ),
                         ],
                       ),
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const ShimmerBox(height: 88),
                 error: (error, _) => AppErrorView(error: error),
               ),
               const SizedBox(height: 24),
@@ -187,7 +184,7 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                       ),
                   ],
                 ),
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const ShimmerBox(height: 132),
                 error: (error, _) => AppErrorView(error: error),
               ),
             ],
@@ -248,7 +245,10 @@ class _StatusChip extends StatelessWidget {
       label: Text(label),
       backgroundColor: color.withValues(alpha: 0.12),
       side: BorderSide.none,
-      labelStyle: TextStyle(color: color, fontWeight: FontWeight.w600),
+      labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+        color: color,
+        fontWeight: FontWeight.w600,
+      ),
     );
   }
 }

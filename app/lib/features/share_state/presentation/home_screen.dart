@@ -9,6 +9,7 @@ import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
 import 'package:maida_sacco/core/widgets/offline_banner.dart';
+import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
@@ -30,6 +31,9 @@ class HomeScreen extends ConsumerWidget {
     final history = ref.watch(shareHistoryProvider);
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.headerGradient),
+        ),
         title: Text(context.l10n.appTitle),
         actions: [
           IconButton(
@@ -116,9 +120,7 @@ class HomeScreen extends ConsumerWidget {
                               data: (points) => points.isEmpty
                                   ? Center(child: Text(context.l10n.noData))
                                   : _HistoryChart(points: points),
-                              loading: () => const Center(
-                                child: CircularProgressIndicator(),
-                              ),
+                              loading: () => const ShimmerBox(height: 220),
                               error: (error, _) =>
                                   Center(child: Text(context.l10n.loadFailed)),
                             ),
@@ -134,7 +136,24 @@ class HomeScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    const ShimmerBox(height: 176),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        const Expanded(child: ShimmerBox(height: 92)),
+                        const SizedBox(width: 12),
+                        const Expanded(child: ShimmerBox(height: 92)),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    const ShimmerBox(height: 96),
+                    const SizedBox(height: 12),
+                    const ShimmerBox(height: 96),
+                  ],
+                ),
                 error: (error, _) => AppErrorView(
                   error: error,
                   onRetry: () => ref.invalidate(shareStateControllerProvider),
@@ -315,10 +334,9 @@ class _HistoryChart extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
                     AddisTime.formatShort(ordered[index].asOf),
-                    style: const TextStyle(
-                      fontSize: 10,
-                      color: AppColors.slate,
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.labelSmall?.copyWith(color: AppColors.slate),
                   ),
                 );
               },

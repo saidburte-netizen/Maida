@@ -94,6 +94,15 @@ class AppLocalizationsOm extends AppLocalizations {
   String get phoneHint => '+251 9XXXXXXXX yookaan +251 7XXXXXXXX';
 
   @override
+  String get captchaPrompt => 'Ani roobootii miti';
+
+  @override
+  String get captchaSubtitle => 'Mirkaneessa nageenyaa';
+
+  @override
+  String get continueWithGoogle => 'Google waliin itti fufi';
+
+  @override
   String get sendOtp => 'Koodii ergi';
 
   @override
@@ -360,6 +369,34 @@ class AppLocalizationsOm extends AppLocalizations {
   String get profile => 'Ibsa mataa';
 
   @override
+  String get editProfile => 'Profaayilii gulaali';
+
+  @override
+  String get saveProfile => 'Profaayilii olkaa\'i';
+
+  @override
+  String get profileSaved => 'Profaayiliin haaromfameera.';
+
+  @override
+  String get changePassword => 'Jecha icciitii jijjiiri';
+
+  @override
+  String get newPassword => 'Jecha icciitii haaraa';
+
+  @override
+  String get confirmPassword => 'Jecha icciitii haaraa mirkaneessi';
+
+  @override
+  String get passwordChanged => 'Jechi icciitii jijjiirameera.';
+
+  @override
+  String get passwordMismatch => 'Jechoonni icciitii wal hin fakkaatan.';
+
+  @override
+  String get passwordTooShort =>
+      'Jechi icciitii yoo xiqqaate qubee 8 qabaachuu qaba.';
+
+  @override
   String get logout => 'Ba\'i';
 
   @override
@@ -373,7 +410,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get cancel => 'Haqi';
 
   @override
-  String get requestDataDeletion => 'Daataa haquu gaafadhu';
+  String get requestDataDeletion => 'Akawuntii koo haqi';
 
   @override
   String get dataDeletionUnavailable =>
@@ -382,6 +419,77 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get dataDeletionBody =>
       'Gaaffiin daataa haquu SACCO\'n yoo seeraan hayyamame daataa dhuunfaa kee haquu gaafata.';
+
+  @override
+  String get dataDeletionRetained =>
+      'Yeroo seeraan hayyamamu odeeffannoon profaayilii fi suuraan eenyummaa ni haqamu. Galmeen maallaqaa fi odiitii herregaaf ykn seeraaf barbaachisu ni tursiifamuu danda\'a.';
+
+  @override
+  String get accountDeletionConfirm => 'Gaaffii haqama akawuntii erguu?';
+
+  @override
+  String get accountDeletionSubmitted =>
+      'Gaaffiin haqama akawuntii kee ergameera.';
+
+  @override
+  String get accountDeletionStatus => 'Haala haqama akawuntii';
+
+  @override
+  String get accountDeletionNoRequests =>
+      'Gaaffiin haqama akawuntii siif hin jiru.';
+
+  @override
+  String get deletionStatusPending => 'Ilaalamuuf eegaa jira';
+
+  @override
+  String get deletionStatusProcessing => 'Hojjetamaa jira';
+
+  @override
+  String get deletionStatusCompleted => 'Xumurameera';
+
+  @override
+  String get deletionStatusRejected => 'Didee jira';
+
+  @override
+  String get accountDeletionQueue => 'Gaaffiiwwan haqama akawuntii';
+
+  @override
+  String get processDeletionRequest => 'Hojii jalqabi';
+
+  @override
+  String get completeDeletionRequest => 'Xumurame jedhii mallattoo godhi';
+
+  @override
+  String get accountDeletionStaffInfo =>
+      'Odeeffannoon dhuunfaa barbaachisu erga haqamee booda qofa xumurame jedhii mallattoo godhi. Galmee maallaqaa fi odiitii herregaaf barbaachisu tursiisi.';
+
+  @override
+  String get confirmDeletionReview =>
+      'Mirkaneessa gaaffii haqama akawuntii kanaa.';
+
+  @override
+  String get deletionUpdated => 'Gaaffiin haqama akawuntii fooyya\'eera.';
+
+  @override
+  String get privacyPolicy => 'Imaammata iccitii';
+
+  @override
+  String get accountDeletionPage => 'Odeeffannoo haqama akawuntii';
+
+  @override
+  String get policyLinkUnavailable => 'Hidhaan imaammataa hin qindaa\'in.';
+
+  @override
+  String get supportNotConfigured => 'Quunnamtiin deeggarsaa hin qindaa\'in.';
+
+  @override
+  String get linkOpenFailed => 'Hidhaa kana banuun hin danda\'amne.';
+
+  @override
+  String get aboutApp => 'Waa\'ee Maida SACCO';
+
+  @override
+  String get appInfoUnavailable => 'Odeeffannoon fooyya\'iinsa appii hin jiru.';
 
   @override
   String get contactSupport => 'Deeggarsa qunnami';
@@ -393,7 +501,7 @@ class AppLocalizationsOm extends AppLocalizations {
   String get deleteCacheDone => 'Daataan olkaa\'ame haqameera.';
 
   @override
-  String get staffDashboard => 'Daashboordii hojjettootaa';
+  String get staffDashboard => 'Hojjettoota';
 
   @override
   String get dashboard => 'Daashboordii';
@@ -618,6 +726,18 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get unauthorizedError =>
       'Yeroon seshiniin darbeera. Irra deebi\'ii seeni.';
+
+  @override
+  String get invalidCredentialsError =>
+      'Maqaan fayyadamaa yookaan jechi icciitii sirrii miti.';
+
+  @override
+  String get emailNotConfirmedError =>
+      'Seenuu kee dura imeelii kee mirkaneessi.';
+
+  @override
+  String get captchaError =>
+      'Mirkaneessa nageenyaa xumuriitii irra deebi\'ii yaali.';
 
   @override
   String get forbiddenError => 'Gocha kana raawwachuuf hayyamni hin qabu.';

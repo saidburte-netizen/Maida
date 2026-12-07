@@ -4,6 +4,9 @@ class AppConfig {
     required this.supabaseAnonKey,
     required this.sentryDsn,
     required this.appEnv,
+    required this.privacyUrl,
+    required this.deleteUrl,
+    required this.supportEmail,
   });
 
   factory AppConfig.fromEnvironment() {
@@ -12,6 +15,9 @@ class AppConfig {
       supabaseAnonKey: String.fromEnvironment('SUPABASE_ANON_KEY'),
       sentryDsn: String.fromEnvironment('SENTRY_DSN'),
       appEnv: String.fromEnvironment('APP_ENV', defaultValue: 'dev'),
+      privacyUrl: String.fromEnvironment('PRIVACY_URL'),
+      deleteUrl: String.fromEnvironment('DELETE_URL'),
+      supportEmail: String.fromEnvironment('SUPPORT_EMAIL'),
     );
   }
 
@@ -19,6 +25,9 @@ class AppConfig {
   final String supabaseAnonKey;
   final String sentryDsn;
   final String appEnv;
+  final String privacyUrl;
+  final String deleteUrl;
+  final String supportEmail;
 
   bool get sentryEnabled => sentryDsn.isNotEmpty;
   bool get isDev => appEnv == 'dev';

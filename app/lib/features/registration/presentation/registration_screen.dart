@@ -131,6 +131,11 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(registrationControllerProvider);
+    final activeStep = switch (state.step) {
+      RegistrationStep.phone => 0,
+      RegistrationStep.otp => 1,
+      RegistrationStep.profile || RegistrationStep.underReview => 2,
+    };
     ref.listen(registrationControllerProvider, (previous, next) {
       if (next.step == RegistrationStep.underReview && mounted) {
         context.go('/under-review');
@@ -138,27 +143,58 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     });
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.headerGradient),
+        ),
         title: Text(switch (state.step) {
           RegistrationStep.phone => context.l10n.register,
           RegistrationStep.otp => context.l10n.otpTitle,
           RegistrationStep.profile => context.l10n.profileTitle,
           RegistrationStep.underReview => context.l10n.underReviewTitle,
         }),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(12),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+            child: Row(
+              children: [
+                for (var index = 0; index < 3; index++)
+                  Expanded(
+                    child: Container(
+                      height: 4,
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      decoration: BoxDecoration(
+                        color: index <= activeStep
+                            ? AppColors.gold
+                            : AppColors.white.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: switch (state.step) {
-            RegistrationStep.phone => _phoneStep(context, state),
-            RegistrationStep.otp => _otpStep(context, state),
-            RegistrationStep.profile => _profileStep(context, state),
-            RegistrationStep.underReview => const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: CircularProgressIndicator(),
-              ),
+          padding: const EdgeInsets.all(16),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: switch (state.step) {
+                RegistrationStep.phone => _phoneStep(context, state),
+                RegistrationStep.otp => _otpStep(context, state),
+                RegistrationStep.profile => _profileStep(context, state),
+                RegistrationStep.underReview => const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(24),
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
+              },
             ),
-          },
+          ),
         ),
       ),
     );
@@ -198,7 +234,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             const SizedBox(height: 12),
             Text(
               failureMessage(context, state.error!),
-              style: const TextStyle(color: AppColors.alert),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
             ),
           ],
           const SizedBox(height: 24),
@@ -256,14 +294,18 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           const SizedBox(height: 8),
           Text(
             context.l10n.otpExpired,
-            style: const TextStyle(color: AppColors.alert),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
           ),
         ],
         if (state.error != null) ...[
           const SizedBox(height: 8),
           Text(
             failureMessage(context, state.error!),
-            style: const TextStyle(color: AppColors.alert),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
           ),
         ],
         const SizedBox(height: 20),
@@ -402,7 +444,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     const SizedBox(height: 8),
                     Text(
                       _photoError!,
-                      style: const TextStyle(color: AppColors.alert),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
                     ),
                   ],
                   const SizedBox(height: 12),
@@ -432,7 +476,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           if (state.error != null)
             Text(
               failureMessage(context, state.error!),
-              style: const TextStyle(color: AppColors.alert),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
             ),
           const SizedBox(height: 12),
           ElevatedButton(

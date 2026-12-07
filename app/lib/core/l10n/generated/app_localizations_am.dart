@@ -93,6 +93,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String get phoneHint => '+251 9XXXXXXXX ወይም +251 7XXXXXXXX';
 
   @override
+  String get captchaPrompt => 'እኔ ሮቦት አይደለሁም';
+
+  @override
+  String get captchaSubtitle => 'የደህንነት ማረጋገጫ';
+
+  @override
+  String get continueWithGoogle => 'በGoogle ቀጥል';
+
+  @override
   String get sendOtp => 'ኮድ ላክ';
 
   @override
@@ -352,6 +361,33 @@ class AppLocalizationsAm extends AppLocalizations {
   String get profile => 'መገለጫ';
 
   @override
+  String get editProfile => 'መገለጫ አርትዕ';
+
+  @override
+  String get saveProfile => 'መገለጫ አስቀምጥ';
+
+  @override
+  String get profileSaved => 'መገለጫው ተዘምኗል።';
+
+  @override
+  String get changePassword => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get newPassword => 'አዲስ የይለፍ ቃል';
+
+  @override
+  String get confirmPassword => 'አዲሱን የይለፍ ቃል አረጋግጥ';
+
+  @override
+  String get passwordChanged => 'የይለፍ ቃሉ ተቀይሯል።';
+
+  @override
+  String get passwordMismatch => 'የይለፍ ቃሎቹ አይዛመዱም።';
+
+  @override
+  String get passwordTooShort => 'የይለፍ ቃሉ ቢያንስ 8 ቁምፊዎች መሆን አለበት።';
+
+  @override
   String get logout => 'ውጣ';
 
   @override
@@ -364,7 +400,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get cancel => 'ሰርዝ';
 
   @override
-  String get requestDataDeletion => 'የመረጃ ስረዛ ይጠይቁ';
+  String get requestDataDeletion => 'መለያዬን ሰርዝ';
 
   @override
   String get dataDeletionUnavailable =>
@@ -373,6 +409,74 @@ class AppLocalizationsAm extends AppLocalizations {
   @override
   String get dataDeletionBody =>
       'የመረጃ ስረዛ ጥያቄ ሳኮው በህጋዊ መልኩ ከፈቀደ የግል መረጃዎን እንዲያስወግድ ይጠይቃል።';
+
+  @override
+  String get dataDeletionRetained =>
+      'በሚፈቀድበት ጊዜ የመገለጫ መረጃዎና የመታወቂያ ፎቶዎ ይወገዳሉ። ለሂሳብ ወይም ለሕጋዊ ግዴታ የሚያስፈልጉ የገንዘብና የኦዲት መዝገቦች ሊጠበቁ ይችላሉ።';
+
+  @override
+  String get accountDeletionConfirm => 'የመለያ ስረዛ ጥያቄ ይላኩ?';
+
+  @override
+  String get accountDeletionSubmitted => 'የመለያ ስረዛ ጥያቄዎ ተልኳል።';
+
+  @override
+  String get accountDeletionStatus => 'የመለያ ስረዛ ሁኔታ';
+
+  @override
+  String get accountDeletionNoRequests => 'የመለያ ስረዛ ጥያቄ የለዎትም።';
+
+  @override
+  String get deletionStatusPending => 'ግምገማ በመጠባበቅ ላይ';
+
+  @override
+  String get deletionStatusProcessing => 'በሂደት ላይ';
+
+  @override
+  String get deletionStatusCompleted => 'ተጠናቋል';
+
+  @override
+  String get deletionStatusRejected => 'ውድቅ ተደርጓል';
+
+  @override
+  String get accountDeletionQueue => 'የመለያ ስረዛ ጥያቄዎች';
+
+  @override
+  String get processDeletionRequest => 'ማስኬድ ይጀምሩ';
+
+  @override
+  String get completeDeletionRequest => 'ተጠናቋል ብለው ምልክት ያድርጉ';
+
+  @override
+  String get accountDeletionStaffInfo =>
+      'የሚፈለጉ የግል መረጃዎች ከተወገዱ በኋላ ብቻ ተጠናቋል ብለው ምልክት ያድርጉ። ለሂሳብ የሚያስፈልጉ የገንዘብና የኦዲት መዝገቦችን ይጠብቁ።';
+
+  @override
+  String get confirmDeletionReview => 'ይህን የመለያ ስረዛ ጥያቄ ግምገማ ያረጋግጡ።';
+
+  @override
+  String get deletionUpdated => 'የመለያ ስረዛ ጥያቄው ተዘምኗል።';
+
+  @override
+  String get privacyPolicy => 'የግላዊነት ፖሊሲ';
+
+  @override
+  String get accountDeletionPage => 'የመለያ ስረዛ መረጃ';
+
+  @override
+  String get policyLinkUnavailable => 'የፖሊሲ አገናኙ አልተዋቀረም።';
+
+  @override
+  String get supportNotConfigured => 'የድጋፍ አድራሻ አልተዋቀረም።';
+
+  @override
+  String get linkOpenFailed => 'ይህን አገናኝ መክፈት አልተቻለም።';
+
+  @override
+  String get aboutApp => 'ስለ ማይዳ ሳኮ';
+
+  @override
+  String get appInfoUnavailable => 'የመተግበሪያው ስሪት አይገኝም።';
 
   @override
   String get contactSupport => 'ድጋፍ ያግኙ';
@@ -384,7 +488,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get deleteCacheDone => 'የተቀመጠ መረጃ ተሰርዟል።';
 
   @override
-  String get staffDashboard => 'የሰራተኞች ዳሽቦርድ';
+  String get staffDashboard => 'ሰራተኞች';
 
   @override
   String get dashboard => 'ዳሽቦርድ';
@@ -602,6 +706,15 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get unauthorizedError => 'ክፍለ ጊዜዎ አልፎበታል። እባክዎ እንደገና ይግቡ።';
+
+  @override
+  String get invalidCredentialsError => 'የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም።';
+
+  @override
+  String get emailNotConfirmedError => 'ከመግባትዎ በፊት ኢሜይልዎን ያረጋግጡ።';
+
+  @override
+  String get captchaError => 'የደህንነት ማረጋገጫውን ያጠናቅቁና እንደገና ይሞክሩ።';
 
   @override
   String get forbiddenError => 'ይህን እርምጃ ለማከናወን ፈቃድ የለዎትም።';

@@ -44,4 +44,15 @@ void main() {
     );
     expect(state, CacheState.ignore);
   });
+
+  test('ignores a cache timestamp in the future', () {
+    final state = policy.evaluate(
+      fetchedAt: now.add(const Duration(seconds: 1)),
+      now: now,
+      cachedVersion: 1,
+      lastSeenVersion: 1,
+    );
+
+    expect(state, CacheState.ignore);
+  });
 }

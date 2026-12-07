@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app_failure.dart';
@@ -26,16 +27,43 @@ class FailureMapper {
   }
 
   static AppFailure _fromAuth(AuthException error) {
+    if (kDebugMode && error.code != null) {
+      debugPrint('Supabase auth error code: ${error.code}');
+    }
+
+    if (error is AuthRetryableFetchException) return const NetworkFailure();
+
+    final code = error.code?.toLowerCase();
     final message = error.message.toLowerCase();
-    if (message.contains('rate') || message.contains('too many')) {
+    if (code == 'invalid_credentials') {
+      return const InvalidCredentialsFailure();
+    }
+    if (code == 'email_not_confirmed') {
+      return const EmailNotConfirmedFailure();
+    }
+    if (code?.contains('captcha') == true || message.contains('captcha')) {
+      return const CaptchaFailure();
+    }
+    if (code == 'over_request_rate_limit' ||
+        code == 'over_email_send_rate_limit' ||
+        code == 'over_sms_send_rate_limit' ||
+        message.contains('rate limit') ||
+        message.contains('too many')) {
       return const RateLimitedFailure();
     }
-    if (message.contains('otp') ||
-        message.contains('expired') ||
+    if (code == 'session_expired' ||
+        code == 'token_expired' ||
+        message.contains('jwt expired') ||
+        message.contains('token expired')) {
+      return const UnauthorizedFailure();
+    }
+    if (code == 'weak_password' ||
+        code == 'validation_failed' ||
+        message.contains('otp') ||
         message.contains('invalid')) {
       return const ValidationFailure();
     }
-    return const UnauthorizedFailure();
+    return const UnknownFailure();
   }
 
   static AppFailure _fromPostgrest(PostgrestException error) {
@@ -45,6 +73,7 @@ class FailureMapper {
       'insufficient_remaining_shares',
       'insufficient_cash',
       'version_conflict',
+      'conflict',
       'forbidden',
       'validation_failed',
       'approval_required',
@@ -66,6 +95,7 @@ class FailureMapper {
       'insufficient_remaining_shares' => const InsufficientSharesFailure(),
       'insufficient_cash' => const InsufficientCashFailure(),
       'version_conflict' => const ConflictFailure(),
+      'conflict' => const ConflictFailure(),
       'forbidden' => const ForbiddenFailure(),
       'validation_failed' => const ValidationFailure(),
       'approval_required' => const ApprovalRequiredFailure(),
