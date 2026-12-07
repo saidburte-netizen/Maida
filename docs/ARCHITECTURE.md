@@ -1,0 +1,131 @@
+# Maida SACCO app architecture
+
+## Layers and state
+
+The mobile client is Flutter/Dart under `app/lib`. `core/` contains app
+configuration, routing, theme, localization, network access, cache, errors and
+shared widgets. Each feature is split into `domain/` (models and repository
+interfaces), `data/` (Supabase or fake implementations) and `presentation/`
+(Riverpod providers/controllers and screens). `main.dart` initializes Hive,
+Supabase Auth, the global Flutter error handlers and optional Sentry; `app.dart`
+assembles localization, theme and the router.
+
+Riverpod owns auth/profile streams, settings, feature repositories and
+async-loading state. Supabase repositories call RPCs rather than writing
+business tables directly. Fake repositories are used by tests.
+
+## Routing, auth and roles
+
+The router starts at `/splash`. Public setup routes are `/language`,
+`/onboarding` and `/login`; registration uses `/register` and `/under-review`,
+with rejected or suspended accounts sent to `/account-status`. The signed-in
+shell exposes `/home`, `/my-shares` (including `/my-shares/request`),
+`/settings`, and `/staff` for staff profiles.
+
+Redirect rules live in `core/router/app_router.dart`: signed-out users complete
+language/onboarding gates before login; signed-in staff skip member registration
+and review redirects; draft members go to registration, pending-review members
+to under-review, rejected/suspended members to account status, and verified
+members to the shell. The database, not client routing, is authoritative for
+authorization.
+
+Supabase Auth supplies the user UUID (`auth.uid()`). An auth trigger creates a
+draft `members` row. Phone OTP and Google sign-in are implemented; password
+sign-in is not currently exposed. Roles come from `staff_roles` and include
+secretary, treasurer, board chair, control committee and admin. Control
+committee access is read-only.
+
+## Supabase data and write flow
+
+The schema is managed by ordered SQL migrations in `supabase/migrations/`.
+Core tables include `members`, `staff_roles`, `app_settings`, `valuation_policies`,
+`share_state`, `share_requests`, `member_holdings`, `share_ledger`,
+`cash_ledger`, `share_snapshots`, `approvals`, `audit_log`, `outbox_events`,
+`idempotency_keys`, and integration API tables.
+
+RLS is enabled on application tables. `anon` and `authenticated` have no direct
+table write grants; members read their own rows and approved aggregates, while
+staff reads are role-limited. Writes use authenticated RPCs such as
+`complete_registration`, `request_share_purchase`, `review_member`,
+`confirm_share_purchase`, `set_offer_price`, `approve_pending` and
+`post_cash_entry`. RPCs enforce auth, verification and role requirements.
+Security-definer functions set a restricted `search_path`.
+
+Financial changes append rows to the share/cash ledgers. Ledger, snapshots and
+audit rows have update/delete guards; corrections are linked reversal entries.
+Sensitive changes create pending `approvals`; a different eligible staff user
+must approve them, and self-approval is rejected. Write operations use UUID
+idempotency keys bound to the actor and operation; the stored response is
+returned on replay. `outbox_events` records work for the service-role
+dispatcher. See [the v1 contract](./CONTRACT.md); do not change its RPC shapes,
+error codes or JSON fields as part of client work.
+
+## Cache and invalidation
+
+`CacheManager` stores authenticated-user data in a Hive box named with that
+user's ID. The locale/onboarding settings are stored separately and survive
+logout. The share-state cache uses `CachePolicy` (60 seconds fresh, up to 24
+hours stale), tracks the fetched time and version, and is refreshed manually,
+by realtime updates, or by a 30-second polling fallback. Stale/offline values
+are marked in the UI; expired or older-version data is ignored.
+
+Other feature providers currently fetch through Riverpod and do not have a
+separate persisted cache policy. Staff actions invalidate affected share state,
+history, holdings, balance checks and audit data; purchase, approval and member
+review flows invalidate their corresponding queues. Registration refreshes the
+profile. Sign-out wipes registered user cache boxes. Never treat cached
+financial values as current without checking their age/version.
+
+## Errors and privacy
+
+`AppFailure` is the client failure model. `FailureMapper` converts socket,
+timeout, auth, PostgREST and validation failures; `failure_l10n.dart` maps them
+to localized messages. Screens use `AppErrorView` for friendly retry states.
+Unhandled Flutter, platform and zone errors go through `ErrorReporter`.
+Sentry is opt-in through `SENTRY_DSN`; before release, verify that reports do
+not include member names, contact details, identity images, tokens or raw
+request payloads.
+
+## Environments, CI and release
+
+The app reads `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SENTRY_DSN` and `APP_ENV`
+from Dart defines. Local builds can supply non-secret test values directly;
+`app/env/example.json` contains placeholder values for local build checks. CI
+and release workflows generate ignored `env/prod.json` from GitHub Actions
+secrets and reject a missing or placeholder Supabase URL. Only the public anon
+key belongs in the client; never embed a service-role key.
+
+`.github/workflows/app-ci.yml` runs Flutter setup, dependency resolution,
+localization generation, formatting, analysis/tests and a debug APK artifact.
+`.github/workflows/app-release.yml` runs for `v*` tags and signs an Android
+App Bundle using the configured keystore/password/alias secrets. The database
+workflows and `docs/DEV_SETUP.md` describe SQL tests and backend deployment.
+A signed store release requires valid repository signing secrets.
+
+## Adding a feature
+
+1. Define feature models and a repository interface under
+   `app/lib/features/<feature>/domain/`.
+2. Implement the repository under `data/`; use Supabase RPCs and preserve the
+   shared contract, with a fake implementation for isolated tests.
+3. Add Riverpod providers/controllers and accessible loading, empty, error and
+   retry states under `presentation/`.
+4. Add localization keys to every ARB locale and regenerate localization code.
+5. If backend behavior is needed, add a migration and pgTAP coverage; use
+   explicit RLS/grants and append-only/idempotent RPC patterns.
+6. Add focused tests, format `lib`, `test` and `integration_test`, and verify
+   the relevant CI/build path.
+
+```mermaid
+flowchart TD
+  A[Launch] --> B[Language and onboarding]
+  B --> C[Supabase Auth: phone OTP or Google]
+  C --> D{Profile status}
+  D -->|draft| E[Complete registration and upload ID]
+  E --> F[pending_review]
+  F --> G[Staff review_member]
+  G -->|approved| H[verified]
+  G -->|rejected| I[Account status]
+  H --> J[Home and member features]
+  D -->|staff role| K[Home with Staff tab]
+```
