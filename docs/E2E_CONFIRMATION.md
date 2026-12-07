@@ -63,3 +63,12 @@ confirmed.
 | --- | --- |
 | `flutter test` (from `app/`) | PASS — 32 tests |
 | `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` with the installed Java 21 and Android SDK environment | PASS — debug APK compiled |
+
+## Phase 6 follow-up validation
+
+| Command | Result |
+| --- | --- |
+| `flutter test` (from `app/`) | PASS — 37 tests, including five screen goldens |
+| `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` with the installed Java 21 and Android SDK environment | PASS — debug APK compiled |
+| App CI workflow on GitHub | NOT TESTED — no hosted workflow run has been observed |
+| Signed AAB / GitHub Release | NOT TESTED — no release tag or verified signing secrets |

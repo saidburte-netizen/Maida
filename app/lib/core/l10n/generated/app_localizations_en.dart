@@ -93,6 +93,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneHint => '+251 9XXXXXXXX or +251 7XXXXXXXX';
 
   @override
+  String get captchaPrompt => 'I\'m not a robot';
+
+  @override
+  String get captchaSubtitle => 'Security verification';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
   String get sendOtp => 'Send code';
 
   @override

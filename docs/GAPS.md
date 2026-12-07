@@ -13,9 +13,9 @@ contracts. Status is `OPEN` unless the item is explicitly marked `EXISTS`.
 | Blocked account | A rejected/suspended account-status screen and route already exist. | `app/lib/features/registration/presentation/account_status_screen.dart`; `/account-status` | EXISTS |
 | List states | Loading, empty, retry and error treatments vary; several errors have no retry and some lists show only a spinner. | Member shares, staff queues, registration status | OPEN |
 | Feature coverage | Courses, announcements, liquidity pools and notifications have no member-facing routes/screens. | Current feature folders and router | OPEN |
-| Accessibility and regression evidence | Golden/screenshot tests and requested device screenshots are absent. No emulator is connected here. | `app/test`; local device availability | OPEN |
+| Accessibility and regression evidence | Golden tests now cover Login, Splash, Dashboard, My shares and Staff dashboard at 360×800. Before/after device captures and runtime accessibility/font-scale verification still need an emulator. | `app/test/goldens`; local device availability | PARTIAL |
 | Error/cache policy | Central failure mapping, localized messages, global error boundary and privacy-safe Sentry reporting are in place; retry states vary by screen. The share-state TTL is enforced, but offline writes lack a client outbox and are not consistently gated. Account deletion/cache erasure is not wired to completion. | `app/lib/core/errors`; `app/lib/core/cache`; write screens | PARTIAL |
-| CI/release | CI still runs `flutter analyze`; release workflow lacks requested obfuscation, symbols and GitHub Release attachment. | `.github/workflows/app-ci.yml`; `.github/workflows/app-release.yml` | OPEN |
+| CI/release | PR CI now formats/tests/builds without `flutter analyze`, with pub/Gradle caches. Tag release now obfuscates, emits symbols, derives version/build number and uploads/attaches artifacts. Hosted workflow execution, secrets, signed AAB and release artifact remain unverified. | `.github/workflows/app-ci.yml`; `.github/workflows/app-release.yml` | PARTIAL |
 | Security/release | Disposable-database SQL/RLS tests, APK secret inspection, signed AAB and release checks have not been run. | Supabase CLI/device/signing configuration unavailable locally | OPEN |
 
 These are tracked implementation and verification gaps, not claims that the

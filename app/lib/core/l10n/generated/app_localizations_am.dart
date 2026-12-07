@@ -93,6 +93,15 @@ class AppLocalizationsAm extends AppLocalizations {
   String get phoneHint => '+251 9XXXXXXXX ወይም +251 7XXXXXXXX';
 
   @override
+  String get captchaPrompt => 'እኔ ሮቦት አይደለሁም';
+
+  @override
+  String get captchaSubtitle => 'የደህንነት ማረጋገጫ';
+
+  @override
+  String get continueWithGoogle => 'በGoogle ቀጥል';
+
+  @override
   String get sendOtp => 'ኮድ ላክ';
 
   @override

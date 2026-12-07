@@ -262,6 +262,24 @@ abstract class AppLocalizations {
   /// **'+251 9XXXXXXXX or +251 7XXXXXXXX'**
   String get phoneHint;
 
+  /// No description provided for @captchaPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not a robot'**
+  String get captchaPrompt;
+
+  /// No description provided for @captchaSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security verification'**
+  String get captchaSubtitle;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
   /// No description provided for @sendOtp.
   ///
   /// In en, this message translates to:

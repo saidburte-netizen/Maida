@@ -94,6 +94,15 @@ class AppLocalizationsOm extends AppLocalizations {
   String get phoneHint => '+251 9XXXXXXXX yookaan +251 7XXXXXXXX';
 
   @override
+  String get captchaPrompt => 'Ani roobootii miti';
+
+  @override
+  String get captchaSubtitle => 'Mirkaneessa nageenyaa';
+
+  @override
+  String get continueWithGoogle => 'Google waliin itti fufi';
+
+  @override
   String get sendOtp => 'Koodii ergi';
 
   @override

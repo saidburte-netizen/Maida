@@ -116,12 +116,15 @@ and release workflows generate ignored `env/prod.json` from GitHub Actions
 secrets and reject a missing or placeholder Supabase URL. Only the public anon
 key belongs in the client; never embed a service-role key.
 
-`.github/workflows/app-ci.yml` runs Flutter setup, dependency resolution,
-localization generation, formatting, analysis/tests and a debug APK artifact.
-`.github/workflows/app-release.yml` runs for `v*` tags and signs an Android
-App Bundle using the configured keystore/password/alias secrets. The database
-workflows and `docs/DEV_SETUP.md` describe SQL tests and backend deployment.
-A signed store release requires valid repository signing secrets.
+`.github/workflows/app-ci.yml` runs on every pull request, caches pub/Gradle
+dependencies, generates localizations, checks formatting, runs Flutter tests
+and builds a debug APK; it intentionally does not run `flutter analyze`.
+`.github/workflows/app-release.yml` runs for `v*` tags, derives the build name
+from the tag and build number from the Actions run, obfuscates and signs an
+Android App Bundle, uploads symbols and the AAB as artifacts, and attaches
+both to a GitHub Release. A signed store release requires valid repository
+secrets. The database workflows and `docs/DEV_SETUP.md` describe SQL tests and
+backend deployment.
 
 ## Adding a feature
 
