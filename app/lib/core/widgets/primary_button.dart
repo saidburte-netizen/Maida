@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
+
+enum PrimaryButtonTone { primary, accent }
 
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
@@ -6,6 +9,7 @@ class PrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.busy = false,
     this.icon,
+    this.tone = PrimaryButtonTone.primary,
     super.key,
   });
 
@@ -13,11 +17,19 @@ class PrimaryButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final bool busy;
   final IconData? icon;
+  final PrimaryButtonTone tone;
 
   @override
   Widget build(BuildContext context) {
+    final style = tone == PrimaryButtonTone.accent
+        ? ElevatedButton.styleFrom(
+            backgroundColor: AppColors.gold,
+            foregroundColor: AppColors.navy,
+          )
+        : null;
     return ElevatedButton(
       onPressed: busy ? null : onPressed,
+      style: style,
       child: busy
           ? const SizedBox(
               width: 22,

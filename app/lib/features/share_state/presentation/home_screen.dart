@@ -55,84 +55,95 @@ class HomeScreen extends ConsumerWidget {
                       ..invalidate(shareHistoryProvider)
                       ..invalidate(holdingsProvider);
                   },
-                  child: ListView(
-                    padding: const EdgeInsets.all(16),
+                  child: Stack(
                     children: [
-                      ShareValueHeroCard(
-                        state: data.state,
-                        isStale: data.isStale,
-                        isOffline: offline,
-                        onRefresh: () => ref
-                            .read(shareStateControllerProvider.notifier)
-                            .refresh(),
-                      ),
-                      const SizedBox(height: 16),
-                      const AuditedShareValueCard(),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _MetricCard(
-                              label: context.l10n.soldShares,
-                              value: '${data.state.soldShares}',
-                              icon: Icons.pie_chart_outline,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _MetricCard(
-                              label: context.l10n.remainingShares,
-                              value: '${data.state.remainingShares}',
-                              icon: Icons.inventory_2_outlined,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      _MetricCard(
-                        label: context.l10n.pooledCash,
-                        value: Money.formatEtb(data.state.pooledCash),
-                        icon: Icons.account_balance_wallet_outlined,
-                      ),
-                      const SizedBox(height: 12),
-                      _MetricCard(
-                        label: context.l10n.offerPrice,
-                        value: Money.formatEtb(data.state.offerPrice),
-                        icon: Icons.sell_outlined,
-                      ),
-                      if (verified) ...[
-                        const SizedBox(height: 16),
-                        _MySharesCard(holdings: holdings, share: data),
-                      ],
-                      const SizedBox(height: 16),
-                      Text(
-                        context.l10n.shareHistory,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 8),
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(8, 20, 16, 8),
-                          child: SizedBox(
-                            height: 220,
-                            child: history.when(
-                              data: (points) => points.isEmpty
-                                  ? Center(child: Text(context.l10n.noData))
-                                  : _HistoryChart(points: points),
-                              loading: () => const Center(
-                                child: CircularProgressIndicator(),
-                              ),
-                              error: (error, _) =>
-                                  Center(child: Text(context.l10n.loadFailed)),
-                            ),
-                          ),
+                      Container(
+                        height: 220,
+                        decoration: const BoxDecoration(
+                          gradient: AppColors.headerGradient,
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      TextButton.icon(
-                        onPressed: () => _showHelp(context),
-                        icon: const Icon(Icons.info_outline),
-                        label: Text(context.l10n.shareValueHelpTitle),
+                      ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                        children: [
+                          ShareValueHeroCard(
+                            state: data.state,
+                            isStale: data.isStale,
+                            isOffline: offline,
+                            onRefresh: () => ref
+                                .read(shareStateControllerProvider.notifier)
+                                .refresh(),
+                          ),
+                          const SizedBox(height: 16),
+                          const AuditedShareValueCard(),
+                          const SizedBox(height: 16),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _MetricCard(
+                                  label: context.l10n.soldShares,
+                                  value: '${data.state.soldShares}',
+                                  icon: Icons.pie_chart_outline,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: _MetricCard(
+                                  label: context.l10n.remainingShares,
+                                  value: '${data.state.remainingShares}',
+                                  icon: Icons.inventory_2_outlined,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          _MetricCard(
+                            label: context.l10n.pooledCash,
+                            value: Money.formatEtb(data.state.pooledCash),
+                            icon: Icons.account_balance_wallet_outlined,
+                          ),
+                          const SizedBox(height: 12),
+                          _MetricCard(
+                            label: context.l10n.offerPrice,
+                            value: Money.formatEtb(data.state.offerPrice),
+                            icon: Icons.sell_outlined,
+                          ),
+                          if (verified) ...[
+                            const SizedBox(height: 16),
+                            _MySharesCard(holdings: holdings, share: data),
+                          ],
+                          const SizedBox(height: 16),
+                          Text(
+                            context.l10n.shareHistory,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                          const SizedBox(height: 8),
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(8, 20, 16, 8),
+                              child: SizedBox(
+                                height: 220,
+                                child: history.when(
+                                  data: (points) => points.isEmpty
+                                      ? Center(child: Text(context.l10n.noData))
+                                      : _HistoryChart(points: points),
+                                  loading: () => const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                  error: (error, _) => Center(
+                                    child: Text(context.l10n.loadFailed),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          TextButton.icon(
+                            onPressed: () => _showHelp(context),
+                            icon: const Icon(Icons.info_outline),
+                            label: Text(context.l10n.shareValueHelpTitle),
+                          ),
+                        ],
                       ),
                     ],
                   ),

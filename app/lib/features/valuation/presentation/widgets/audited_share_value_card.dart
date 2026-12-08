@@ -159,16 +159,35 @@ class AuditedShareValueCard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _header(context, offline),
-        const SizedBox(height: 10),
-        Text(
-          offline ? context.l10n.valuationOffline : context.l10n.loadFailed,
-          style: Theme.of(context).textTheme.bodySmall,
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            const Icon(
+              Icons.insights_outlined,
+              color: AppColors.slate,
+              size: 28,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                offline
+                    ? context.l10n.valuationOffline
+                    : context.l10n.valuationNotPublishedBody,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        TextButton.icon(
-          onPressed: () => ref.invalidate(valuationMetricsProvider),
-          icon: const Icon(Icons.refresh),
-          label: Text(context.l10n.retry),
+        const SizedBox(height: 10),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () => ref.invalidate(valuationMetricsProvider),
+            icon: const Icon(Icons.refresh),
+            label: Text(context.l10n.retry),
+          ),
         ),
       ],
     );

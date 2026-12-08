@@ -12,6 +12,7 @@ import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/l10n/validation_l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/validators.dart';
+import 'package:maida_sacco/core/widgets/brand_logo.dart';
 import 'auth_providers.dart';
 
 enum _LoginMode { password, otp, reset }
@@ -227,78 +228,146 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 24),
-              Image.asset('assets/branding/maida_logo.png', height: 96),
-              const SizedBox(height: 20),
-              Text(
-                _title,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                _mode == _LoginMode.password
-                    ? context.l10n.slogan
-                    : _otpSent
-                    ? context.l10n.otpSentTo(_phone.text.trim())
-                    : context.l10n.loginWithOtpSubtitle,
-                textAlign: TextAlign.center,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
-              ),
-              const SizedBox(height: 28),
-              if (_notice != null) ...[
-                Text(_notice!, style: const TextStyle(color: AppColors.navy)),
-                const SizedBox(height: 12),
-              ],
-              _buildForm(context),
-              if (_error != null) ...[
-                const SizedBox(height: 12),
-                Text(
-                  failureMessage(context, _error!),
-                  style: const TextStyle(color: AppColors.alert),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
+        body: DecoratedBox(
+          decoration: const BoxDecoration(gradient: AppColors.heroGradient),
+          child: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 8),
+                      const Center(child: BrandLogo(size: 112)),
+                      const SizedBox(height: 20),
+                      Text(
+                        context.l10n.appTitle,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              color: AppColors.white,
+                              fontWeight: FontWeight.w800,
+                            ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        context.l10n.slogan,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(
+                              color: AppColors.gold,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                      const SizedBox(height: 28),
+                      Container(
+                        padding: const EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(28),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.navy.withValues(alpha: 0.12),
+                              blurRadius: 24,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              _title,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              _mode == _LoginMode.password
+                                  ? context.l10n.slogan
+                                  : _otpSent
+                                  ? context.l10n.otpSentTo(_phone.text.trim())
+                                  : context.l10n.loginWithOtpSubtitle,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(color: AppColors.slate),
+                            ),
+                            const SizedBox(height: 24),
+                            if (_notice != null) ...[
+                              Text(
+                                _notice!,
+                                style: const TextStyle(color: AppColors.navy),
+                              ),
+                              const SizedBox(height: 12),
+                            ],
+                            _buildForm(context),
+                            if (_error != null) ...[
+                              const SizedBox(height: 12),
+                              Text(
+                                failureMessage(context, _error!),
+                                style: const TextStyle(color: AppColors.alert),
+                              ),
+                            ],
+                            const SizedBox(height: 12),
+                            CheckboxListTile(
+                              value: _captchaVerified,
+                              enabled: !_busy,
+                              controlAffinity: ListTileControlAffinity.leading,
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text("I'm not a robot"),
+                              subtitle: const Text('Security verification'),
+                              onChanged: (value) {
+                                setState(() {
+                                  _captchaVerified = value ?? false;
+                                  _error = null;
+                                });
+                              },
+                            ),
+                            if (_mode == _LoginMode.password) ...[
+                              const SizedBox(height: 8),
+                              OutlinedButton.icon(
+                                onPressed: _busy ? null : _signInWithGoogle,
+                                style: OutlinedButton.styleFrom(
+                                  backgroundColor: AppColors.white,
+                                  foregroundColor: AppColors.ink,
+                                  side: const BorderSide(
+                                    color: Color(0xFFD4DEEE),
+                                  ),
+                                ),
+                                icon: const Icon(Icons.g_mobiledata),
+                                label: const Text('Continue with Google'),
+                              ),
+                            ],
+                            const SizedBox(height: 20),
+                            _buildActions(context),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      if (_mode == _LoginMode.password)
+                        TextButton(
+                          onPressed: _busy
+                              ? null
+                              : () => context.go('/register'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppColors.white,
+                          ),
+                          child: Text(context.l10n.noAccount),
+                        ),
+                    ],
+                  ),
                 ),
-              ],
-              const SizedBox(height: 12),
-              CheckboxListTile(
-                value: _captchaVerified,
-                enabled: !_busy,
-                controlAffinity: ListTileControlAffinity.leading,
-                contentPadding: EdgeInsets.zero,
-                title: const Text("I'm not a robot"),
-                subtitle: const Text('Security verification'),
-                onChanged: (value) {
-                  setState(() {
-                    _captchaVerified = value ?? false;
-                    _error = null;
-                  });
-                },
               ),
-              if (_mode == _LoginMode.password) ...[
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed: _busy ? null : _signInWithGoogle,
-                  icon: const Icon(Icons.g_mobiledata),
-                  label: const Text('Continue with Google'),
-                ),
-              ],
-              const SizedBox(height: 20),
-              _buildActions(context),
-              const SizedBox(height: 12),
-              if (_mode == _LoginMode.password)
-                TextButton(
-                  onPressed: _busy ? null : () => context.go('/register'),
-                  child: Text(context.l10n.noAccount),
-                ),
-            ],
+            ),
           ),
         ),
       ),

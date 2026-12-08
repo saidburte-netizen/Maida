@@ -34,6 +34,7 @@ import 'package:maida_sacco/features/staff/presentation/admin_staff_screen.dart'
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/features/valuation/presentation/admin_annual_results_screen.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
+import 'package:maida_sacco/core/theme/app_colors.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final settings = ref.watch(settingsControllerProvider).valueOrNull;
@@ -281,52 +282,80 @@ class MemberShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final index = navigationShell.currentIndex;
-    final items = <BottomNavigationBarItem>[
-      BottomNavigationBarItem(
+    Widget selectedIcon(IconData icon) {
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Icon(icon),
+          const Positioned(
+            right: -4,
+            top: -2,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Color(0xFFF4A800),
+                shape: BoxShape.circle,
+              ),
+              child: SizedBox(width: 7, height: 7),
+            ),
+          ),
+        ],
+      );
+    }
+
+    final items = <NavigationDestination>[
+      NavigationDestination(
         icon: const Icon(Icons.home_outlined),
-        activeIcon: const Icon(Icons.home),
+        selectedIcon: selectedIcon(Icons.home),
         label: context.l10n.dashboard,
       ),
-      BottomNavigationBarItem(
+      NavigationDestination(
         icon: const Icon(Icons.savings_outlined),
-        activeIcon: const Icon(Icons.savings),
+        selectedIcon: selectedIcon(Icons.savings),
         label: context.l10n.myShares,
       ),
-      BottomNavigationBarItem(
+      NavigationDestination(
         icon: const Icon(Icons.grid_view_outlined),
-        activeIcon: const Icon(Icons.grid_view),
+        selectedIcon: selectedIcon(Icons.grid_view),
         label: context.l10n.more,
       ),
-      BottomNavigationBarItem(
+      NavigationDestination(
         icon: const Icon(Icons.settings_outlined),
-        activeIcon: const Icon(Icons.settings),
+        selectedIcon: selectedIcon(Icons.settings),
         label: context.l10n.settings,
       ),
       if (showStaff)
-        BottomNavigationBarItem(
+        NavigationDestination(
           icon: const Icon(Icons.admin_panel_settings_outlined),
-          activeIcon: const Icon(Icons.admin_panel_settings),
-          label: context.l10n.staffDashboard,
+          selectedIcon: selectedIcon(Icons.admin_panel_settings),
+          label: 'Staff',
         ),
     ];
     final safeIndex = index >= items.length ? 0 : index;
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: safeIndex,
-        onDestinationSelected: (next) => navigationShell.goBranch(
-          next,
-          initialLocation: next == navigationShell.currentIndex,
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.navy.withValues(alpha: 0.10),
+              blurRadius: 24,
+              offset: const Offset(0, -4),
+            ),
+          ],
         ),
-        destinations: items
-            .map(
-              (item) => NavigationDestination(
-                icon: item.icon,
-                selectedIcon: item.activeIcon,
-                label: item.label ?? '',
-              ),
-            )
-            .toList(),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          child: NavigationBar(
+            selectedIndex: safeIndex,
+            onDestinationSelected: (next) => navigationShell.goBranch(
+              next,
+              initialLocation: next == navigationShell.currentIndex,
+            ),
+            destinations: items,
+          ),
+        ),
       ),
     );
   }
