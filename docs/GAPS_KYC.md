@@ -15,9 +15,9 @@ RPCs. It deliberately does not submit a registration because no verified
 liveness capture is available; the screen tells the member this. The following
 launch requirements remain open:
 
-- Secure autosave/resume, liveness and consent steps, and the privacy-policy
-  link remain incomplete. The current client now has navigable personal,
-  address/work, identity-document, and review steps with a progress indicator.
+- The client now has navigable personal, address/work, identity-document, and
+  review steps with a progress indicator. Text autosave/resume is wired;
+  liveness, consent submission, and the privacy-policy link remain incomplete.
 - Registration text fields and already-uploaded ID document state are saved
   server-side after edits and restored after reopening. Local image paths are
   not durable before upload completes.
@@ -26,8 +26,11 @@ launch requirements remain open:
 - `LivenessProvider`, live front-camera-only capture, on-device face detection,
   randomized challenges, 30-second timeout, permission rationale, fallback,
   challenge-result capture and license verification for ML Kit.
-- Registration status timeline, per-document chips/reasons, one-document
-  resubmission and member notifications.
+- Registration status timeline and per-document chips/reasons are wired.
+  Migration `20261208153000_kyc_resubmission_pending_documents.sql` preserves
+  approved and still-pending documents on a new version while excluding
+  rejected documents; the member-facing document-only resubmission action and
+  notifications remain incomplete and untested.
 - Actual byte-level image-format sniffing. The database currently checks the
   Storage object's MIME/size metadata; metadata alone does not prove file bytes
   are JPEG.

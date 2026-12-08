@@ -64,9 +64,13 @@ The additive KYC migration `20261208120000_kyc_submissions.sql` creates
 directly readable, while writes use `save_registration_draft`,
 `register_kyc_document`, `submit_registration`, `review_document`,
 `decide_registration`, and `withdraw_submission`. The server validates age,
-verified phone, consent, required document types, uploaded-object MIME/size metadata and request
-sizes. An approval guard prevents the legacy `review_member` RPC from verifying
-a member without an approved KYC submission.
+verified phone, consent, required document types, uploaded-object MIME/size
+metadata, and request sizes. An approval guard prevents the legacy
+`review_member` RPC from verifying a member without an approved KYC submission.
+The additive migration `20261208153000_kyc_resubmission_pending_documents.sql`
+preserves approved and still-pending documents when a new version follows
+`needs_changes`; rejected documents are not copied. The client flow for
+re-uploading only the rejected document remains incomplete.
 
 Secretary and admin roles can use `get_review_queue` and
 `get_submission_detail`; opening details writes an audit row. The
@@ -75,11 +79,12 @@ service role after the authenticated detail RPC succeeds. A restrictive
 Storage policy prevents reviewers from reading other members' files directly.
 The staff secretary tab calls this queue and detail endpoint, and sends
 document and registration decisions through the role-checked RPCs. The member
-KYC status/history and resubmission screens are not yet wired.
+status timeline and per-document status/reason display are wired;
+member notifications and the document-only resubmission action are not.
 Actual byte-level image sniffing remains to be implemented.
 The registration screen currently saves the structured KYC draft and ID front
-and back. It does not submit applications: the liveness selfie provider,
-document-review UI, notifications, and end-to-end deploy verification are not
+and back. It does not submit applications: liveness capture and consent
+submission, notifications, and end-to-end deploy verification are not
 implemented. Assisted liveness must not be described as certified biometric
 verification.
 
@@ -98,7 +103,7 @@ error codes or JSON fields as part of client work.
 | --- | --- | --- |
 | Share state/value | Per-user Hive box; 60 seconds fresh, up to 24 hours stale. Future-dated, expired and version-regressed entries are ignored. | Manual refresh, realtime update, 30-second polling fallback, and staff mutations. |
 | Share history, holdings, purchase requests, profile, staff queues | Riverpod memory only; no persistent TTL. | Provider invalidation after corresponding write or auth/profile changes. |
-| KYC draft and document metadata | Server-side versioned draft and private Storage object; client autosave/resume flow is not yet wired. | New KYC version after requested changes; sign-out clears user caches, but local upload retry is not implemented. |
+| KYC draft and document metadata | Server-side versioned draft and private Storage object; text autosave/resume and uploaded-document status restore are wired. | New KYC version after requested changes; approved/pending documents are retained, but rejected-document UI and local upload retry are not implemented. |
 | Language/onboarding preferences | Separate local settings boxes; survive sign-out. | Updated by settings/onboarding actions. |
 
 `CacheManager` names authenticated-user boxes with that user's ID. Sign-out
