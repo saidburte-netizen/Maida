@@ -6,7 +6,7 @@ member data were used.
 
 | Finding | Severity | How reproduced | Fix | Re-test result |
 | --- | --- | --- | --- | --- |
-| The release job invokes `softprops/action-gh-release@v2` by a mutable tag with `contents: write`. The signing keystore and `android/key.properties` remain in the job workspace when that third-party action runs. A compromised or moved action tag could access those signing materials and publish releases. | HIGH (8/10 confidence) | Static review of `.github/workflows/app-release.yml`: workflow write permission at line 12; keystore and password-file creation at lines 54–64; third-party action invocation at line 122. | Pin the action to a verified full commit SHA. Also remove the decoded keystore and password file before invoking third-party publishing code, or isolate publication in a least-privilege job. | NOT RETESTED — finding is documented but not fixed. |
+| The release job invoked `softprops/action-gh-release@v2` by a mutable tag with `contents: write`. The signing keystore and `android/key.properties` remained in the job workspace when that third-party action ran. A compromised or moved action tag could access those signing materials and publish releases. | HIGH (8/10 confidence) | Static review of `.github/workflows/app-release.yml` before commit `503f100`. | Replaced the publisher with GitHub CLI in a separate `contents: write` job; the build job is read-only, all external actions are pinned to full commit SHAs, and the signing keystore/password file are removed before artifact upload. | Static workflow syntax check passed; PR CI and release dry-run are pending. Do not treat this as closed until those checks pass. |
 
 ## Verification limits
 
@@ -15,6 +15,6 @@ member data were used.
 - Release-tag protections, signing secrets, and a signed AAB were not tested.
 - Account-deletion data removal and retention operations were not tested.
 
-This review is not a completed Phase 7 penetration test. The HIGH finding
-remains open; do not create a release tag or publish a store AAB until it is
-fixed and the required security checks are completed.
+This review is not a completed Phase 7 penetration test. The release workflow
+mitigation is awaiting CI and release dry-run verification; do not create a
+release tag or publish a store AAB until required security checks are completed.
