@@ -83,6 +83,7 @@
   "livenessUnavailableBody": "Galmee erguuf mirkaneessi suuraa kallattii barbaachisa. Galmee qopheessaa fi suuraawwan eenyummaa nageenyaan kuusuu dandeessa.",
   "saveKycDraft": "Galmee qopheessaa kuusi",
   "kycDraftSaved": "Galmee qopheessaa fi suuraawwan eenyummaa nageenyaan kuufamaniiru.",
+  "kycStatusUnavailable": "Haalli galmee KYC hanga ammaatti hin argamne.",
   "chooseCamera": "Suuraa fudhadhu",
   "chooseGallery": "Galerii irraa filadhu",
   "uploadId": "Suuraa eenyummaa ol kaa'i",

@@ -271,6 +271,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Registration draft and ID photos saved securely.';
 
   @override
+  String get kycStatusUnavailable =>
+      'No KYC submission status is available yet.';
+
+  @override
   String get chooseCamera => 'Take photo';
 
   @override

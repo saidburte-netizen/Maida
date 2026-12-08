@@ -1,8 +1,11 @@
 import 'dart:typed_data';
 
 import 'kyc_registration_draft.dart';
+import 'kyc_submission_status.dart';
 
 abstract class RegistrationRepository {
+  Future<KycSubmissionStatus?> fetchLatestKycStatus();
+
   Future<String> saveKycDraft({required KycRegistrationDraft draft});
 
   Future<void> uploadKycDocument({

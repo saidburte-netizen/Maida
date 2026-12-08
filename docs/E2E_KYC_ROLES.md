@@ -2,12 +2,13 @@
 
 | Journey | Steps | Expected | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| Register with all steps | Complete personal, address, ID, liveness, consent and submit | Draft resumes; three JPEGs upload; submission is idempotent and queued | NOT TESTED | Screen now saves server draft and uploads ID front/back, but safely blocks submission until live liveness is implemented |
+| Register with all steps | Complete personal, address, ID, liveness, consent and submit | Draft resumes; three JPEGs upload; submission is idempotent and queued | NOT TESTED | Screen saves server draft and uploads ID front/back, but safely blocks submission until live liveness is implemented |
 | Upload failure and resume | Drop network during each upload, reopen app and retry | Local file and progress survive; no duplicate document | NOT TESTED | Upload retry is not implemented |
 | Liveness fail, retry and pass | Run fake-camera challenge sequences | One centered face; five challenges complete within 30 seconds; fail can retry | NOT TESTED | Liveness provider/camera is not implemented |
 | Submit | Submit without consent, a verified phone, complete fields, or all documents | Server rejects invalid submission; replay returns same result | NOT TESTED | `supabase/tests/13_kyc_submissions.sql` added; not run |
 | Reject one document | Secretary rejects one document with a reason | Submission needs changes; reason is visible to member | NOT TESTED | SQL migration added; not run |
 | Resubmit one document | Member creates a new version and uploads only the rejected document | Approved documents remain approved and are not requested again | NOT TESTED | SQL migration added; not run |
+| View status and document decisions | Member refreshes their submitted status | Timeline, per-document status and staff reason are visible | NOT TESTED | Own-row status query and UI are wired; no live Auth/database journey |
 | Approve registration | Secretary approves all documents and registration | Member becomes verified and can open verified home | NOT TESTED | Staff queue/detail and document/registration actions are wired; journey still needs test accounts and live Auth/Storage |
 | Reject registration | Secretary rejects the complete application with a reason | Member sees rejected status and reason | NOT TESTED | SQL migration added; not run |
 | Staff cannot review own submission | Staff attempts to open or decide a self-owned submission | Server rejects the action | NOT TESTED | RPC guard and UI integration exist; requires test staff/member accounts |

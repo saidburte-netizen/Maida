@@ -83,6 +83,7 @@
   "livenessUnavailableBody": "የቀጥታ ሴልፊ ማረጋገጫ እስኪኖር ድረስ ምዝገባ መላክ አይቻልም። ረቂቅዎንና የመታወቂያ ፎቶዎችን በደህና ማስቀመጥ ይችላሉ።",
   "saveKycDraft": "የምዝገባ ረቂቅ አስቀምጥ",
   "kycDraftSaved": "የምዝገባ ረቂቅና የመታወቂያ ፎቶዎች በደህና ተቀምጠዋል።",
+  "kycStatusUnavailable": "የKYC ማመልከቻ ሁኔታ እስካሁን አልተገኘም።",
   "chooseCamera": "ፎቶ አንሳ",
   "chooseGallery": "ከጋለሪ ይምረጡ",
   "uploadId": "የመታወቂያ ፎቶ ይስቀሉ",

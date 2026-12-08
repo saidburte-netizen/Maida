@@ -274,6 +274,10 @@ class AppLocalizationsOm extends AppLocalizations {
       'Galmee qopheessaa fi suuraawwan eenyummaa nageenyaan kuufamaniiru.';
 
   @override
+  String get kycStatusUnavailable =>
+      'Haalli galmee KYC hanga ammaatti hin argamne.';
+
+  @override
   String get chooseCamera => 'Suuraa fudhadhu';
 
   @override

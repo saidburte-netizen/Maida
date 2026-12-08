@@ -598,6 +598,12 @@ abstract class AppLocalizations {
   /// **'Registration draft and ID photos saved securely.'**
   String get kycDraftSaved;
 
+  /// No description provided for @kycStatusUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No KYC submission status is available yet.'**
+  String get kycStatusUnavailable;
+
   /// No description provided for @chooseCamera.
   ///
   /// In en, this message translates to:

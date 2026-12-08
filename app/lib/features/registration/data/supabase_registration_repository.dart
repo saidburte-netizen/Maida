@@ -6,11 +6,30 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:maida_sacco/core/errors/app_failure.dart';
 import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
 import 'package:maida_sacco/features/registration/domain/registration_repository.dart';
+import 'package:maida_sacco/features/registration/domain/kyc_submission_status.dart';
 
 class SupabaseRegistrationRepository implements RegistrationRepository {
   SupabaseRegistrationRepository(this._client);
 
   final SupabaseClient _client;
+
+  @override
+  Future<KycSubmissionStatus?> fetchLatestKycStatus() async {
+    final userId = _client.auth.currentUser?.id;
+    if (userId == null) throw const UnauthorizedFailure();
+
+    final response = await _client
+        .from('kyc_submissions')
+        .select(
+          'id,status,submitted_at,decided_at,decision_reason,'
+          'kyc_documents(doc_type,status,reject_reason,created_at)',
+        )
+        .eq('member_id', userId)
+        .order('created_at', ascending: false)
+        .limit(1)
+        .maybeSingle();
+    return response == null ? null : KycSubmissionStatus.fromJson(response);
+  }
 
   @override
   Future<String> saveKycDraft({required KycRegistrationDraft draft}) async {

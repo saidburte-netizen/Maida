@@ -2,8 +2,10 @@ import 'dart:typed_data';
 
 import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
 import 'package:maida_sacco/features/registration/domain/registration_repository.dart';
+import 'package:maida_sacco/features/registration/domain/kyc_submission_status.dart';
 
 class FakeRegistrationRepository implements RegistrationRepository {
+  KycSubmissionStatus? kycStatus;
   KycRegistrationDraft? lastKycDraft;
   String? lastSubmissionId;
   String? lastIdempotencyKey;
@@ -11,6 +13,12 @@ class FakeRegistrationRepository implements RegistrationRepository {
   final uploadedKycDocuments = <KycDocumentType>[];
   final uploadedKycDocumentIds = <KycDocumentType, String>{};
   Object? kycError;
+
+  @override
+  Future<KycSubmissionStatus?> fetchLatestKycStatus() async {
+    if (kycError != null) throw kycError!;
+    return kycStatus;
+  }
 
   @override
   Future<String> saveKycDraft({required KycRegistrationDraft draft}) async {

@@ -82,6 +82,7 @@
   "livenessUnavailableBody": "Registration cannot be submitted until live selfie verification is available. Your draft and ID photos can be saved securely.",
   "saveKycDraft": "Save registration draft",
   "kycDraftSaved": "Registration draft and ID photos saved securely.",
+  "kycStatusUnavailable": "No KYC submission status is available yet.",
   "chooseCamera": "Take photo",
   "chooseGallery": "Choose from gallery",
   "uploadId": "Upload ID photo",
