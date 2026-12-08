@@ -177,6 +177,70 @@ class SupabaseStaffRepository implements StaffRepository {
     return _client.storage.from('member-ids').createSignedUrl(path, 120);
   }
 
+  @override
+  Future<List<KycReviewItem>> listKycReviewQueue({
+    String filter = 'all',
+    int page = 0,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'get_review_queue',
+      params: {'p_filter': filter, 'p_page': page},
+    );
+    if (response is! Map) throw const ServerFailure();
+    return _list(response['items'], KycReviewItem.fromJson);
+  }
+
+  @override
+  Future<KycReviewDetail> getKycSubmissionDetail(String submissionId) async {
+    final response = await _client.functions.invoke(
+      'kyc-submission-detail',
+      body: {'submission_id': submissionId},
+    );
+    if (response.status < 200 || response.status >= 300) {
+      throw const ServerFailure();
+    }
+    final body = response.data;
+    if (body is! Map || body['data'] is! Map) {
+      throw const ServerFailure();
+    }
+    return KycReviewDetail.fromJson(
+      (body['data'] as Map).cast<String, dynamic>(),
+    );
+  }
+
+  @override
+  Future<void> reviewKycDocument({
+    required String documentId,
+    required String decision,
+    String? reason,
+  }) async {
+    await _client.rpc<dynamic>(
+      'review_document',
+      params: {
+        'p_document_id': documentId,
+        'p_decision': decision,
+        'p_reason': reason,
+      },
+    );
+  }
+
+  @override
+  Future<void> decideKycRegistration({
+    required String submissionId,
+    required String decision,
+    String? reason,
+  }) async {
+    await _client.rpc<dynamic>(
+      'decide_registration',
+      params: {
+        'p_submission_id': submissionId,
+        'p_decision': decision,
+        'p_reason': reason,
+        'p_document_ids': null,
+      },
+    );
+  }
+
   static List<T> _list<T>(
     Object? value,
     T Function(Map<String, dynamic>) parse,

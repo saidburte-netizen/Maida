@@ -652,6 +652,47 @@ class AppLocalizationsOm extends AppLocalizations {
   String get memberQueue => 'Tarree gamaaggama miseensaa';
 
   @override
+  String get kycReviewQueueTitle => 'Tarree gamaaggama KYC';
+
+  @override
+  String get kycQueueEmpty => 'Galmeen KYC gamaaggama barbaadu hin jiru.';
+
+  @override
+  String get kycReviewTitle => 'Galmee gamaaggami';
+
+  @override
+  String kycAgeHours(Object hours) {
+    return 'Sa\'aatii $hours eegaa jira';
+  }
+
+  @override
+  String get kycSubmitted => 'Ergameera';
+
+  @override
+  String get kycInReview => 'Gamaaggama keessa';
+
+  @override
+  String get kycNeedsChanges => 'Jijjiirama barbaada';
+
+  @override
+  String get kycApproveDocument => 'Ragaa mirkaneessi';
+
+  @override
+  String get kycRejectDocument => 'Ragaa didi';
+
+  @override
+  String get kycApproveRegistration => 'Galmee mirkaneessi';
+
+  @override
+  String get kycRejectRegistration => 'Galmee didi';
+
+  @override
+  String get pendingStatus => 'Eegaa jira';
+
+  @override
+  String get livenessSelfie => 'Suuraa kallattii';
+
+  @override
   String get verifyMember => 'Miseensa mirkaneessi';
 
   @override

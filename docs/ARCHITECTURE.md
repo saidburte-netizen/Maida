@@ -73,6 +73,9 @@ Secretary and admin roles can use `get_review_queue` and
 `kyc-submission-detail` Edge Function creates 60-second signed URLs using the
 service role after the authenticated detail RPC succeeds. A restrictive
 Storage policy prevents reviewers from reading other members' files directly.
+The staff secretary tab calls this queue and detail endpoint, and sends
+document and registration decisions through the role-checked RPCs. The member
+KYC status/history and resubmission screens are not yet wired.
 Actual byte-level image sniffing remains to be implemented.
 The registration screen currently saves the structured KYC draft and ID front
 and back. It does not submit applications: the liveness selfie provider,

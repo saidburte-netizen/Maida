@@ -19,6 +19,7 @@ import 'package:maida_sacco/features/settings/domain/account_deletion_request.da
 import 'package:maida_sacco/features/settings/presentation/account_deletion_providers.dart';
 import 'package:maida_sacco/features/settings/presentation/account_deletion_status_text.dart';
 import 'package:maida_sacco/features/staff/domain/staff_models.dart';
+import 'package:maida_sacco/features/staff/presentation/kyc_submission_review_dialog.dart';
 import 'staff_providers.dart';
 import 'widgets/confirmation_sheet.dart';
 
@@ -506,6 +507,18 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     }
   }
 
+  Future<void> _openKycReview(KycReviewItem submission) async {
+    await showDialog<void>(
+      context: context,
+      builder: (context) => KycSubmissionReviewDialog(
+        repository: ref.read(staffRepositoryProvider),
+        submissionId: submission.id,
+        onChanged: () => ref.invalidate(kycReviewQueueProvider),
+      ),
+    );
+    if (mounted) ref.invalidate(kycReviewQueueProvider);
+  }
+
   @override
   Widget build(BuildContext context) {
     final profileAsync = ref.watch(profileProvider);
@@ -914,6 +927,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
 
   Widget _secretaryTab() {
     final queue = ref.watch(memberQueueProvider);
+    final kycQueue = ref.watch(kycReviewQueueProvider);
     final deletionRequests = ref.watch(staffAccountDeletionRequestsProvider);
     return RefreshIndicator(
       onRefresh: () async {
@@ -999,6 +1013,43 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(memberQueueProvider),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            context.l10n.kycReviewQueueTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 8),
+          kycQueue.when(
+            data: (items) => items.isEmpty
+                ? Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Center(child: Text(context.l10n.kycQueueEmpty)),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final submission in items)
+                        Card(
+                          child: ListTile(
+                            title: Text(submission.fullName),
+                            subtitle: Text(
+                              '${submission.memberNo} · '
+                              '${_kycStatusLabel(submission.status)} · '
+                              '${context.l10n.kycAgeHours(submission.ageHours)}',
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => _openKycReview(submission),
+                          ),
+                        ),
+                    ],
+                  ),
+            loading: () => const ShimmerBox(height: 120),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(kycReviewQueueProvider),
             ),
           ),
           const SizedBox(height: 24),
@@ -1121,6 +1172,13 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       ),
     );
   }
+
+  String _kycStatusLabel(String status) => switch (status) {
+    'submitted' => context.l10n.kycSubmitted,
+    'in_review' => context.l10n.kycInReview,
+    'needs_changes' => context.l10n.kycNeedsChanges,
+    _ => status,
+  };
 
   Widget _controlTab() {
     final audit = ref.watch(auditLogProvider);

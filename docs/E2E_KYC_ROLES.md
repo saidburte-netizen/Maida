@@ -8,10 +8,10 @@
 | Submit | Submit without consent, a verified phone, complete fields, or all documents | Server rejects invalid submission; replay returns same result | NOT TESTED | `supabase/tests/13_kyc_submissions.sql` added; not run |
 | Reject one document | Secretary rejects one document with a reason | Submission needs changes; reason is visible to member | NOT TESTED | SQL migration added; not run |
 | Resubmit one document | Member creates a new version and uploads only the rejected document | Approved documents remain approved and are not requested again | NOT TESTED | SQL migration added; not run |
-| Approve registration | Secretary approves all documents and registration | Member becomes verified and can open verified home | NOT TESTED | SQL migration added; not run |
+| Approve registration | Secretary approves all documents and registration | Member becomes verified and can open verified home | NOT TESTED | Staff queue/detail and document/registration actions are wired; journey still needs test accounts and live Auth/Storage |
 | Reject registration | Secretary rejects the complete application with a reason | Member sees rejected status and reason | NOT TESTED | SQL migration added; not run |
-| Staff cannot review own submission | Staff attempts to open or decide a self-owned submission | Server rejects the action | NOT TESTED | RPC guard added; SQL tests not run |
-| Plain member cannot open admin | Member opens review queue and details | Server rejects the RPC; no KYC data is returned | NOT TESTED | RPC role guard added; SQL tests not run |
+| Staff cannot review own submission | Staff attempts to open or decide a self-owned submission | Server rejects the action | NOT TESTED | RPC guard and UI integration exist; requires test staff/member accounts |
+| Plain member cannot open admin | Member opens review queue and details | Server rejects the RPC; no KYC data is returned | NOT TESTED | RPC role guard and staff queue UI exist; requires role-backed test session |
 | Multi-role user sees union | User holds secretary and treasurer roles | Sections reflect the union of permitted roles | NOT TESTED | Permission matrix/UI not implemented |
 | Role grant needs second approval | Admin proposes a role change; second admin approves | No role changes before independent approval | NOT TESTED | Role maker-checker not implemented |
 | Price change needs second approval | Staff proposes a price/liquidity change; eligible reviewer approves | Share state changes only after second approval | NOT TESTED | Share/liquidity admin not implemented |

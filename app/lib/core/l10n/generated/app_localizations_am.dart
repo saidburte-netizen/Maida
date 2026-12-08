@@ -636,6 +636,47 @@ class AppLocalizationsAm extends AppLocalizations {
   String get memberQueue => 'የአባል ግምገማ ወረፋ';
 
   @override
+  String get kycReviewQueueTitle => 'የKYC ግምገማ ዝርዝር';
+
+  @override
+  String get kycQueueEmpty => 'ለግምገማ የሚጠብቅ የKYC ማመልከቻ የለም።';
+
+  @override
+  String get kycReviewTitle => 'ምዝገባን ይገምግሙ';
+
+  @override
+  String kycAgeHours(Object hours) {
+    return '$hours ሰዓታት እየጠበቀ ነው';
+  }
+
+  @override
+  String get kycSubmitted => 'ተልኳል';
+
+  @override
+  String get kycInReview => 'በግምገማ ላይ';
+
+  @override
+  String get kycNeedsChanges => 'ለውጦች ተጠይቀዋል';
+
+  @override
+  String get kycApproveDocument => 'ሰነዱን አጽድቅ';
+
+  @override
+  String get kycRejectDocument => 'ሰነዱን ውድቅ አድርግ';
+
+  @override
+  String get kycApproveRegistration => 'ምዝገባን አጽድቅ';
+
+  @override
+  String get kycRejectRegistration => 'ምዝገባን ውድቅ አድርግ';
+
+  @override
+  String get pendingStatus => 'በመጠባበቅ ላይ';
+
+  @override
+  String get livenessSelfie => 'የቀጥታ ሴልፊ';
+
+  @override
   String get verifyMember => 'አባል አረጋግጥ';
 
   @override

@@ -176,6 +176,9 @@ void main() {
         memberQueueProvider.overrideWith(
           (ref) async => const <MemberQueueItem>[],
         ),
+        kycReviewQueueProvider.overrideWith(
+          (ref) async => const <KycReviewItem>[],
+        ),
         staffAccountDeletionRequestsProvider.overrideWith(
           (ref) async => const <AccountDeletionRequest>[],
         ),

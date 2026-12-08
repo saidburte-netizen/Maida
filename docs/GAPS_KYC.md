@@ -28,10 +28,11 @@ launch requirements remain open:
 - Actual byte-level image-format sniffing. The database currently checks the
   Storage object's MIME/size metadata; metadata alone does not prove file bytes
   are JPEG.
-- Review-detail client for pinch zoom, rotate, side-by-side ID/selfie view,
-  document actions, history and signed-URL expiry handling.
-- Review-queue loading/empty/error/retry, pagination, refresh, cache
-  invalidation and SLA badges.
+- Review-detail fields/history, rotation, side-by-side image comparison, and
+  signed-URL expiry refresh. Current client has a queue with SLA age, retry and
+  pull-to-refresh, audited signed-image viewing with zoom, per-document
+  approve/reject, and registration approve/reject actions.
+- Queue pagination and filters; current first page is limited to 25.
 
 ## Administration and remaining features
 
@@ -43,7 +44,7 @@ launch requirements remain open:
   are not implemented.
 - Courses, announcements, audit export and account-deletion integration into
   the unified inbox remain incomplete.
-- No KYC screen integration, upload integration, or screenshot tests exist yet.
+- No end-to-end KYC upload/review integration or KYC screenshot tests exist yet.
   The initial pgTAP suite passed hosted Database CI run
   48071885683; a complete policy/permission matrix is still missing.
 - No deployment/migration has been applied to a Supabase project.

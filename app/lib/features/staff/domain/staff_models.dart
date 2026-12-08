@@ -91,6 +91,96 @@ class MemberQueueItem {
   final DateTime? createdAt;
 }
 
+class KycReviewItem {
+  const KycReviewItem({
+    required this.id,
+    required this.memberId,
+    required this.memberNo,
+    required this.fullName,
+    required this.version,
+    required this.status,
+    required this.ageHours,
+    this.submittedAt,
+  });
+
+  factory KycReviewItem.fromJson(Map<String, dynamic> json) {
+    return KycReviewItem(
+      id: json['id'] as String? ?? '',
+      memberId: json['member_id'] as String? ?? '',
+      memberNo: json['member_no'] as String? ?? '',
+      fullName: json['full_name'] as String? ?? '',
+      version: (json['version'] as num?)?.toInt() ?? 1,
+      status: json['status'] as String? ?? 'submitted',
+      ageHours: (json['age_hours'] as num?)?.toInt() ?? 0,
+      submittedAt: DateTime.tryParse(json['submitted_at'] as String? ?? ''),
+    );
+  }
+
+  final String id;
+  final String memberId;
+  final String memberNo;
+  final String fullName;
+  final int version;
+  final String status;
+  final int ageHours;
+  final DateTime? submittedAt;
+}
+
+class KycReviewDocument {
+  const KycReviewDocument({
+    required this.id,
+    required this.type,
+    required this.status,
+    required this.signedUrl,
+    this.rejectReason,
+  });
+
+  factory KycReviewDocument.fromJson(Map<String, dynamic> json) {
+    return KycReviewDocument(
+      id: json['id'] as String? ?? '',
+      type: json['doc_type'] as String? ?? '',
+      status: json['status'] as String? ?? 'pending',
+      signedUrl: json['signed_url'] as String? ?? '',
+      rejectReason: json['reject_reason'] as String?,
+    );
+  }
+
+  final String id;
+  final String type;
+  final String status;
+  final String signedUrl;
+  final String? rejectReason;
+}
+
+class KycReviewDetail {
+  const KycReviewDetail({
+    required this.memberName,
+    required this.memberNo,
+    required this.status,
+    required this.documents,
+  });
+
+  factory KycReviewDetail.fromJson(Map<String, dynamic> json) {
+    final submission = (json['submission'] as Map?)?.cast<String, dynamic>();
+    final member = (json['member'] as Map?)?.cast<String, dynamic>();
+    final documents = (json['documents'] as List? ?? const [])
+        .whereType<Map>()
+        .map((item) => KycReviewDocument.fromJson(item.cast<String, dynamic>()))
+        .toList();
+    return KycReviewDetail(
+      memberName: member?['full_name'] as String? ?? '',
+      memberNo: member?['member_no'] as String? ?? '',
+      status: submission?['status'] as String? ?? '',
+      documents: documents,
+    );
+  }
+
+  final String memberName;
+  final String memberNo;
+  final String status;
+  final List<KycReviewDocument> documents;
+}
+
 class BalanceCheckFailure {
   const BalanceCheckFailure({
     required this.checkCode,
