@@ -15,8 +15,9 @@ RPCs. It deliberately does not submit a registration because no verified
 liveness capture is available; the screen tells the member this. The following
 launch requirements remain open:
 
-- Guided five-step flow, automatic secure autosave/resume, review summary,
-  submission consent and privacy-policy link.
+- Secure autosave/resume, liveness and consent steps, and the privacy-policy
+  link remain incomplete. The current client now has navigable personal,
+  address/work, identity-document, and review steps with a progress indicator.
 - Persisted draft restoration after app close; current save action is manual.
 - Framing guides, blur/darkness checks, upload progress, resumable retry/backoff,
   and safe local cleanup/retention after network failure.

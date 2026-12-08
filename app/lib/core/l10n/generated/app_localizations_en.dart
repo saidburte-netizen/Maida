@@ -148,6 +148,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Complete your profile';
 
   @override
+  String get registrationStepPersonal => 'Personal details';
+
+  @override
+  String get registrationStepAddress => 'Address and work';
+
+  @override
+  String get registrationStepIdentity => 'Identity documents';
+
+  @override
+  String get registrationStepReview => 'Review details';
+
+  @override
   String get fullName => 'Full name';
 
   @override

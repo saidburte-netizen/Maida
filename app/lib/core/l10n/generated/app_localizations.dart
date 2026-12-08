@@ -358,6 +358,30 @@ abstract class AppLocalizations {
   /// **'Complete your profile'**
   String get profileTitle;
 
+  /// No description provided for @registrationStepPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get registrationStepPersonal;
+
+  /// No description provided for @registrationStepAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address and work'**
+  String get registrationStepAddress;
+
+  /// No description provided for @registrationStepIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity documents'**
+  String get registrationStepIdentity;
+
+  /// No description provided for @registrationStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review details'**
+  String get registrationStepReview;
+
   /// No description provided for @fullName.
   ///
   /// In en, this message translates to:

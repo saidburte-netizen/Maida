@@ -93,7 +93,7 @@ void main() {
     );
   });
 
-  testWidgets('registration shows KYC fields and blocks unavailable liveness', (
+  testWidgets('registration guides members through personal details first', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -113,10 +113,14 @@ void main() {
     );
 
     expect(find.text('Date of birth'), findsOneWidget);
-    expect(find.text('ID front'), findsOneWidget);
-    expect(find.text('ID back'), findsOneWidget);
-    expect(find.text('Live identity check unavailable'), findsOneWidget);
-    expect(find.text('Save registration draft'), findsOneWidget);
+    expect(find.text('Personal details'), findsOneWidget);
+    expect(find.text('Town'), findsNothing);
+    expect(find.text('ID front'), findsNothing);
+    expect(find.text('Next'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Personal details'), findsOneWidget);
   });
 }
 

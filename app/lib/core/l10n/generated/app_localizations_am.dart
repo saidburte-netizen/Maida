@@ -147,6 +147,18 @@ class AppLocalizationsAm extends AppLocalizations {
   String get profileTitle => 'መገለጫዎን ያሟሉ';
 
   @override
+  String get registrationStepPersonal => 'የግል መረጃ';
+
+  @override
+  String get registrationStepAddress => 'አድራሻና ሥራ';
+
+  @override
+  String get registrationStepIdentity => 'የመታወቂያ ሰነዶች';
+
+  @override
+  String get registrationStepReview => 'መረጃዎን ይከልሱ';
+
+  @override
   String get fullName => 'ሙሉ ስም';
 
   @override

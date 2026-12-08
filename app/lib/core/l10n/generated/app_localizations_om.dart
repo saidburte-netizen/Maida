@@ -150,6 +150,18 @@ class AppLocalizationsOm extends AppLocalizations {
   String get profileTitle => 'Ibsa mataa kee guuti';
 
   @override
+  String get registrationStepPersonal => 'Odeeffannoo dhuunfaa';
+
+  @override
+  String get registrationStepAddress => 'Teessoo fi hojii';
+
+  @override
+  String get registrationStepIdentity => 'Ragaalee eenyummaa';
+
+  @override
+  String get registrationStepReview => 'Odeeffannoo gamaaggami';
+
+  @override
   String get fullName => 'Maqaa guutuu';
 
   @override

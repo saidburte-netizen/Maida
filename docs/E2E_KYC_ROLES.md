@@ -2,7 +2,7 @@
 
 | Journey | Steps | Expected | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| Register with all steps | Complete personal, address, ID, liveness, consent and submit | Draft resumes; three JPEGs upload; submission is idempotent and queued | NOT TESTED | Screen saves server draft and uploads ID front/back, but safely blocks submission until live liveness is implemented |
+| Register with all steps | Complete personal, address, ID, liveness, consent and submit | Draft resumes; three JPEGs upload; submission is idempotent and queued | NOT TESTED | Four-step personal/address/ID/review form and ID front/back upload are wired; submission remains blocked until live liveness is implemented |
 | Upload failure and resume | Drop network during each upload, reopen app and retry | Local file and progress survive; no duplicate document | NOT TESTED | Upload retry is not implemented |
 | Liveness fail, retry and pass | Run fake-camera challenge sequences | One centered face; five challenges complete within 30 seconds; fail can retry | NOT TESTED | Liveness provider/camera is not implemented |
 | Submit | Submit without consent, a verified phone, complete fields, or all documents | Server rejects invalid submission; replay returns same result | NOT TESTED | `supabase/tests/13_kyc_submissions.sql` added; not run |
