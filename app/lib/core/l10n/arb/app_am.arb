@@ -526,5 +526,9 @@
   "adminSettingSaved": "ቅንብሩ ተቀምጧል።",
   "adminSettingInvalid": "ትክክለኛ የቅንብር እሴት ያስገቡ።",
   "adminSettingAtLeastOneKyc": "ቢያንስ አንድ የመታወቂያ ዓይነት ይምረጡ።",
-  "adminSettingRetentionRange": "ከ1 እስከ 3650 ቀናት ያስገቡ።"
+  "adminSettingRetentionRange": "ከ1 እስከ 3650 ቀናት ያስገቡ።",
+  "needsChangesTitle": "ሰነዶችዎን ያስተካክሉ",
+  "needsChangesBody": "ምዝገባዎ ማስተካከያ ይፈልጋል። እባክዎ የሰራተኞችን አስተያየት ይመልከቱ እና የተጠየቁትን ሰነዶች እንደገና ያስገቡ።",
+  "fixDocumentsAction": "ይመልከቱ እና እንደገና ያስገቡ",
+  "statusNeedsChanges": "ማስተካከያ ያስፈልጋል"
 }

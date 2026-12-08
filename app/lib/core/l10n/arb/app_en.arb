@@ -666,5 +666,9 @@
   "adminSettingRetentionRange": "Enter 1 to 3650 days.",
   "@adminSettingRetentionRange": {
     "description": "Enter 1 to 3650 days."
-  }
+  },
+  "needsChangesTitle": "Fix your documents",
+  "needsChangesBody": "Your registration needs changes. Please review the staff feedback and resubmit the requested document(s).",
+  "fixDocumentsAction": "Review and resubmit",
+  "statusNeedsChanges": "Needs changes"
 }

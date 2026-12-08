@@ -62,6 +62,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           context.go('/home');
         case MemberStatus.pendingReview:
           context.go('/under-review');
+        case MemberStatus.needsChanges:
+          context.go('/needs-changes');
         case MemberStatus.rejected:
         case MemberStatus.suspended:
           context.go('/account-status');

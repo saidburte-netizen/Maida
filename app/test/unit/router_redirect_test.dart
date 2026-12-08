@@ -166,5 +166,17 @@ void main() {
       );
       expect(result, '/home');
     });
+
+    test('needs_changes member is sent to needs-changes screen', () {
+      final result = resolveRedirect(
+        location: '/home',
+        signedIn: true,
+        profile: _profile(status: MemberStatus.needsChanges),
+        profileLoading: false,
+        languageChosen: true,
+        onboardingSeen: true,
+      );
+      expect(result, '/needs-changes');
+    });
   });
 }

@@ -20,6 +20,7 @@ import 'package:maida_sacco/features/notifications/presentation/notifications_sc
 import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart';
 import 'package:maida_sacco/features/pools/presentation/admin_pools_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/account_status_screen.dart';
+import 'package:maida_sacco/features/registration/presentation/needs_changes_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/under_review_screen.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
@@ -79,6 +80,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/under-review',
         builder: (_, __) => const UnderReviewScreen(),
+      ),
+      GoRoute(
+        path: '/needs-changes',
+        builder: (_, __) => const NeedsChangesScreen(),
       ),
       GoRoute(
         path: '/account-status',
@@ -194,6 +199,7 @@ String? resolveRedirect({
   const login = '/login';
   const register = '/register';
   const underReview = '/under-review';
+  const needsChanges = '/needs-changes';
   const accountStatus = '/account-status';
   const home = '/home';
 
@@ -225,6 +231,7 @@ String? resolveRedirect({
       login,
       register,
       underReview,
+      needsChanges,
       accountStatus,
     };
     if (preAuthRoutes.contains(location)) return home;
@@ -241,6 +248,15 @@ String? resolveRedirect({
       return null;
     }
     return underReview;
+  }
+  if (status == MemberStatus.needsChanges) {
+    if (location == needsChanges ||
+        location == register ||
+        location == splash ||
+        location == '/kyc') {
+      return null;
+    }
+    return needsChanges;
   }
   if (status == MemberStatus.rejected) {
     if (location == accountStatus || location == splash || location == '/kyc') {
@@ -262,6 +278,7 @@ String? resolveRedirect({
       login,
       register,
       underReview,
+      needsChanges,
       accountStatus,
     };
     if (preAuthRoutes.contains(location)) return home;

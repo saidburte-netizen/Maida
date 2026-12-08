@@ -90,6 +90,7 @@ class UnderReviewScreen extends ConsumerWidget {
     return switch (status) {
       MemberStatus.draft => context.l10n.profileTitle,
       MemberStatus.pendingReview => context.l10n.underReviewTitle,
+      MemberStatus.needsChanges => context.l10n.statusNeedsChanges,
       MemberStatus.verified => context.l10n.approvedStatus,
       MemberStatus.rejected => context.l10n.rejectedStatus,
       MemberStatus.suspended => context.l10n.accountSuspended,

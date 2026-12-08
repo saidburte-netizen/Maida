@@ -1536,4 +1536,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminSettingRetentionRange => 'Enter 1 to 3650 days.';
+
+  @override
+  String get needsChangesTitle => 'Fix your documents';
+
+  @override
+  String get needsChangesBody =>
+      'Your registration needs changes. Please review the staff feedback and resubmit the requested document(s).';
+
+  @override
+  String get fixDocumentsAction => 'Review and resubmit';
+
+  @override
+  String get statusNeedsChanges => 'Needs changes';
 }

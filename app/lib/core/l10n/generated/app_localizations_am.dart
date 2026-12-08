@@ -1497,4 +1497,17 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get adminSettingRetentionRange => 'ከ1 እስከ 3650 ቀናት ያስገቡ።';
+
+  @override
+  String get needsChangesTitle => 'ሰነዶችዎን ያስተካክሉ';
+
+  @override
+  String get needsChangesBody =>
+      'ምዝገባዎ ማስተካከያ ይፈልጋል። እባክዎ የሰራተኞችን አስተያየት ይመልከቱ እና የተጠየቁትን ሰነዶች እንደገና ያስገቡ።';
+
+  @override
+  String get fixDocumentsAction => 'ይመልከቱ እና እንደገና ያስገቡ';
+
+  @override
+  String get statusNeedsChanges => 'ማስተካከያ ያስፈልጋል';
 }

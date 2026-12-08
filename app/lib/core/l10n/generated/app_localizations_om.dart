@@ -1542,4 +1542,17 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get adminSettingRetentionRange => 'Guyyaa 1 hanga 3650 galchi.';
+
+  @override
+  String get needsChangesTitle => 'Sanadoota kee sirreessi';
+
+  @override
+  String get needsChangesBody =>
+      'Galmeen kee sirreeffama barbaada. Maaloo yaada hojjettootaa ilaaliitii sanadoota gaafataman irra deebi\'ii galchi.';
+
+  @override
+  String get fixDocumentsAction => 'Ilaaliitii irra deebi\'i galchi';
+
+  @override
+  String get statusNeedsChanges => 'Sirreeffama barbaada';
 }

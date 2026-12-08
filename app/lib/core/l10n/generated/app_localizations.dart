@@ -2973,6 +2973,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter 1 to 3650 days.'**
   String get adminSettingRetentionRange;
+
+  /// No description provided for @needsChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix your documents'**
+  String get needsChangesTitle;
+
+  /// No description provided for @needsChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your registration needs changes. Please review the staff feedback and resubmit the requested document(s).'**
+  String get needsChangesBody;
+
+  /// No description provided for @fixDocumentsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and resubmit'**
+  String get fixDocumentsAction;
+
+  /// No description provided for @statusNeedsChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs changes'**
+  String get statusNeedsChanges;
 }
 
 class _AppLocalizationsDelegate
