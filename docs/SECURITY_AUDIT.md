@@ -2,7 +2,7 @@
 
 | Finding | Severity | How reproduced | Fix | Re-test result |
 | --- | --- | --- | --- | --- |
-| Mutable third-party release action runs with release-write permission while Android signing material is present in the workspace | HIGH | Static review of `.github/workflows/app-release.yml`; see `SECURITY-REVIEW.md` | Pin the action to a verified full commit SHA, isolate/remove signing material before publishing, and minimize token permissions | OPEN; no fix or re-test |
+| Mutable third-party release action ran with release-write permission while Android signing material was present in the workspace | HIGH | Static review of `.github/workflows/app-release.yml`; see `SECURITY-REVIEW.md` | Replaced the publisher with GitHub CLI in a separate least-privilege job; pinned third-party actions to full commit SHAs; signing files are removed before artifacts are uploaded | Fix committed locally; CI/release dry-run re-test pending |
 
 ## KYC/roles checks not tested
 
@@ -12,6 +12,9 @@
   Storage access: NOT TESTED.
 - Staff permission checks, self-review, append-only audit, idempotency replay
   and submission rate limits: NOT TESTED.
+- KYC RPC anonymous execution grants: revoked in the migration; database CI
+  previously found the default PUBLIC grants. The corrected migration and
+  updated pgTAP assertion are pushed; re-test is pending.
 - Liveness spoofing, camera/image cache cleanup, screen-capture prevention and
   PII handling in telemetry: NOT TESTED; client liveness is not implemented.
 - Production Supabase, production data and real member accounts were not used.

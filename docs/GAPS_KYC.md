@@ -10,8 +10,10 @@ authorized detail read and creates 60-second signed URLs. These changes have
 not yet been deployed or run against a database.
 
 The existing Flutter registration screen is still the legacy phone/OTP,
-profile and single-ID-photo flow. It does not call the new RPCs. The following
-launch requirements remain open:
+profile and single-ID-photo flow. The repository and controller now expose
+operations for saving server-side drafts, uploading JPEG documents with SHA-256
+metadata, and submitting with an idempotency key, but the screen does not call
+them. The following launch requirements remain open:
 
 - Guided five-step form, secure autosave/resume, review summary, consent and
   privacy-policy link.
