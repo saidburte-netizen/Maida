@@ -33,7 +33,7 @@ select throws_like(
         'Name', 'name@example.test', 'Town', 'Work', '1990-01-01',
         'female', 'fayida', 'ID-1', 'Region', 'Zone', 'Woreda', null, null
     )$$,
-    'forbidden: authentication required%',
+    'permission denied%',
     'anonymous callers cannot save a registration draft'
 );
 reset role;
