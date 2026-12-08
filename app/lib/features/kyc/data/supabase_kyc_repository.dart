@@ -217,6 +217,12 @@ class SupabaseKycRepository implements KycRepository {
   }
 
   @override
+  Future<Map<String, dynamic>> getMySubmission() async {
+    final res = await _client.rpc<dynamic>('get_my_kyc_submission');
+    return (res as Map).cast<String, dynamic>();
+  }
+
+  @override
   Future<String> createSignedDocumentUrl(String storagePath) async {
     // Staff document access must be audited before opening the file.
     // Call getSubmissionDetail(submissionId) first; this method only mints the URL.

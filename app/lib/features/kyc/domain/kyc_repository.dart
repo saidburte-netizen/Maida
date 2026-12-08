@@ -57,6 +57,7 @@ abstract class KycRepository {
   });
   Future<Map<String, dynamic>> getSubmissionDetail(String submissionId);
   Future<List<Map<String, dynamic>>> getReviewQueue({String? status});
+  Future<Map<String, dynamic>> getMySubmission();
 
   /// Creates a short-lived signed URL (60s) for a KYC document.
   /// Callers must fetch submission detail first so staff views are audited.
