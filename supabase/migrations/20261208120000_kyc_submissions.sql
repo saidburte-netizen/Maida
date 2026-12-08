@@ -803,6 +803,24 @@ before update of status on public.members
 for each row execute function public.guard_member_kyc_approval();
 
 revoke all on function public.guard_member_kyc_approval() from public, anon, authenticated;
+revoke all on function public.save_registration_draft(
+    text, text, text, text, date, text, text, text, text, text, text, text, text
+) from public, anon, authenticated;
+revoke all on function public.register_kyc_document(
+    uuid, text, text, text, bigint, jsonb
+) from public, anon, authenticated;
+revoke all on function public.submit_registration(uuid, uuid, boolean, text)
+    from public, anon, authenticated;
+revoke all on function public.review_document(uuid, text, text)
+    from public, anon, authenticated;
+revoke all on function public.decide_registration(uuid, text, text, uuid[])
+    from public, anon, authenticated;
+revoke all on function public.get_review_queue(text, integer)
+    from public, anon, authenticated;
+revoke all on function public.get_submission_detail(uuid)
+    from public, anon, authenticated;
+revoke all on function public.withdraw_submission(uuid)
+    from public, anon, authenticated;
 grant execute on function public.save_registration_draft(
     text, text, text, text, date, text, text, text, text, text, text, text, text
 ) to authenticated, service_role;
