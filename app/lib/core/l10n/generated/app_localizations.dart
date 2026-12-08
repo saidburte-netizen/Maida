@@ -628,6 +628,12 @@ abstract class AppLocalizations {
   /// **'No KYC submission status is available yet.'**
   String get kycStatusUnavailable;
 
+  /// No description provided for @kycDocumentUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously uploaded securely'**
+  String get kycDocumentUploaded;
+
   /// No description provided for @chooseCamera.
   ///
   /// In en, this message translates to:

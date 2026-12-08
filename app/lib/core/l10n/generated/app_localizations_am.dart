@@ -283,6 +283,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get kycStatusUnavailable => 'የKYC ማመልከቻ ሁኔታ እስካሁን አልተገኘም።';
 
   @override
+  String get kycDocumentUploaded => 'ከዚህ በፊት በደህና ተልኳል';
+
+  @override
   String get chooseCamera => 'ፎቶ አንሳ';
 
   @override

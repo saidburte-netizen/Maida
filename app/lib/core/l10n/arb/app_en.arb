@@ -87,6 +87,7 @@
   "saveKycDraft": "Save registration draft",
   "kycDraftSaved": "Registration draft and ID photos saved securely.",
   "kycStatusUnavailable": "No KYC submission status is available yet.",
+  "kycDocumentUploaded": "Previously uploaded securely",
   "chooseCamera": "Take photo",
   "chooseGallery": "Choose from gallery",
   "uploadId": "Upload ID photo",

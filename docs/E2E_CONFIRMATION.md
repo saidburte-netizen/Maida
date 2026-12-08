@@ -12,7 +12,7 @@ are not evidence of an end-to-end result. No real member data was used.
 | Sign in — OTP | Request and verify phone OTP | Authenticated session opens the correct profile route | NOT TESTED | Requires a local/test Auth service and test OTP |
 | Sign in — Google | Complete Google OAuth | Authenticated session opens the correct profile route | NOT TESTED | Requires provider credentials and an Android callback-capable device |
 | Forgot password | Request recovery and set a new password | Recovery completes without exposing account details | FAIL | No recovery screen or recovery route is implemented |
-| Registration with ID photo | Complete personal, address/work, ID and review steps; upload both sides, complete liveness, consent and submit | Private documents upload and a pending-review profile is created | NOT TESTED | Four-step member form and ID front/back upload are wired; submission remains blocked until live liveness is implemented. No live Storage/Auth journey |
+| Registration with ID photo | Complete personal, address/work, ID and review steps; upload both sides, complete liveness, consent and submit | Private documents upload and a pending-review profile is created | NOT TESTED | Four-step form, server-side step autosave/restore and ID front/back uploads are wired; submission remains blocked until live liveness is implemented. No live Storage/Auth journey |
 | Pending review | Sign in as a submitted applicant | Status timeline, per-document status/reason and refresh are shown | NOT TESTED | Member status screen now reads its own submission/documents under RLS; no live test account |
 | Staff approves/rejects KYC | Sign in as staff and decide each test member | Status changes once; maker cannot self-review | NOT TESTED | Review queue/detail UI uses role-checked RPCs and audited signed URLs; PR #25 CI and test accounts are pending |
 | Verified member home | Sign in as approved member | Share dashboard and member tabs load | NOT TESTED | Requires Auth, seeded database and device |
@@ -108,6 +108,20 @@ The history/resubmission flow and live account journeys remain unverified.
 | `flutter analyze` | NOT RUN — per project instruction |
 
 The form now validates personal, address/work and identity fields by step and
-shows a review summary with document previews. The review step still saves a
-draft only; liveness, consent submission, and durable local restoration are
-open.
+shows a review summary with document previews. Text fields autosave to the
+server after edits, and completed ID uploads are restored from server status.
+An upload that failed before completion does not have durable local-file
+recovery. Liveness and consent submission remain open.
+
+## Phase 9 — Server-backed draft autosave and resume
+
+| Command | Result |
+| --- | --- |
+| `cd app && /home/codespace/toolchains/flutter/bin/dart format lib test integration_test` | PASS — 102 files formatted |
+| `cd app && /home/codespace/toolchains/flutter/bin/flutter test test/unit/registration_controller_test.dart test/unit/arb_keys_test.dart` | PASS — 6 tests |
+| `flutter analyze` | NOT RUN — per project instruction |
+
+The client saves draft fields after edits with a debounce, reloads the member's
+own latest draft under RLS, and identifies completed ID uploads without
+retrieving storage paths. Crash/offline recovery for an upload that had not
+completed, real database behavior, and live journeys remain NOT TESTED.

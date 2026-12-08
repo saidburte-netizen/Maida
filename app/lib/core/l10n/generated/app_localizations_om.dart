@@ -290,6 +290,9 @@ class AppLocalizationsOm extends AppLocalizations {
       'Haalli galmee KYC hanga ammaatti hin argamne.';
 
   @override
+  String get kycDocumentUploaded => 'Duraan nageenyaan olkaa\'ameera';
+
+  @override
   String get chooseCamera => 'Suuraa fudhadhu';
 
   @override

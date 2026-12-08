@@ -5,6 +5,7 @@ import 'package:maida_sacco/features/registration/domain/registration_repository
 import 'package:maida_sacco/features/registration/domain/kyc_submission_status.dart';
 
 class FakeRegistrationRepository implements RegistrationRepository {
+  SavedKycDraft? savedKycDraft;
   KycSubmissionStatus? kycStatus;
   KycRegistrationDraft? lastKycDraft;
   String? lastSubmissionId;
@@ -13,6 +14,12 @@ class FakeRegistrationRepository implements RegistrationRepository {
   final uploadedKycDocuments = <KycDocumentType>[];
   final uploadedKycDocumentIds = <KycDocumentType, String>{};
   Object? kycError;
+
+  @override
+  Future<SavedKycDraft?> fetchLatestKycDraft() async {
+    if (kycError != null) throw kycError!;
+    return savedKycDraft;
+  }
 
   @override
   Future<KycSubmissionStatus?> fetchLatestKycStatus() async {

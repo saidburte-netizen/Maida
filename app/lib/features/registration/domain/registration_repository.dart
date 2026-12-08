@@ -4,6 +4,8 @@ import 'kyc_registration_draft.dart';
 import 'kyc_submission_status.dart';
 
 abstract class RegistrationRepository {
+  Future<SavedKycDraft?> fetchLatestKycDraft();
+
   Future<KycSubmissionStatus?> fetchLatestKycStatus();
 
   Future<String> saveKycDraft({required KycRegistrationDraft draft});
@@ -22,4 +24,16 @@ abstract class RegistrationRepository {
     required String idempotencyKey,
     required String consentVersion,
   });
+}
+
+class SavedKycDraft {
+  const SavedKycDraft({
+    required this.submissionId,
+    required this.draft,
+    required this.uploadedDocuments,
+  });
+
+  final String submissionId;
+  final KycRegistrationDraft draft;
+  final Set<KycDocumentType> uploadedDocuments;
 }

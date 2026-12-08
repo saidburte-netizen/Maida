@@ -88,6 +88,7 @@
   "saveKycDraft": "የምዝገባ ረቂቅ አስቀምጥ",
   "kycDraftSaved": "የምዝገባ ረቂቅና የመታወቂያ ፎቶዎች በደህና ተቀምጠዋል።",
   "kycStatusUnavailable": "የKYC ማመልከቻ ሁኔታ እስካሁን አልተገኘም።",
+  "kycDocumentUploaded": "ከዚህ በፊት በደህና ተልኳል",
   "chooseCamera": "ፎቶ አንሳ",
   "chooseGallery": "ከጋለሪ ይምረጡ",
   "uploadId": "የመታወቂያ ፎቶ ይስቀሉ",

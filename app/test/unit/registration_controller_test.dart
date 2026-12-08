@@ -10,6 +10,7 @@ import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/core/l10n/generated/app_localizations.dart';
 import 'package:maida_sacco/features/registration/data/fake_registration_repository.dart';
 import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
+import 'package:maida_sacco/features/registration/domain/registration_repository.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_controller.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_providers.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_screen.dart';
@@ -97,13 +98,8 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          authRepositoryProvider.overrideWithValue(authRepository),
-          registrationRepositoryProvider.overrideWithValue(
-            registrationRepository,
-          ),
-        ],
+      UncontrolledProviderScope(
+        container: container,
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -121,6 +117,60 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.text('Personal details'), findsOneWidget);
+  });
+
+  testWidgets('registration autosaves edited fields after a short pause', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const RegistrationScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField).at(1), 'Updated Name');
+    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pumpAndSettle();
+
+    expect(registrationRepository.lastKycDraft?.fullName, 'Updated Name');
+  });
+
+  testWidgets('registration restores the server draft after reopening', (
+    tester,
+  ) async {
+    registrationRepository.savedKycDraft = SavedKycDraft(
+      submissionId: 'draft-1',
+      draft: _draft,
+      uploadedDocuments: {KycDocumentType.idFront, KycDocumentType.idBack},
+    );
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const RegistrationScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Test Member'), findsOneWidget);
+    expect(find.text('1990-01-01'), findsOneWidget);
+    expect(
+      container.read(registrationControllerProvider).kycSubmissionId,
+      'draft-1',
+    );
+    expect(
+      container.read(registrationControllerProvider).uploadedKycDocuments,
+      {KycDocumentType.idFront, KycDocumentType.idBack},
+    );
   });
 }
 

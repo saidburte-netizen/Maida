@@ -18,9 +18,11 @@ launch requirements remain open:
 - Secure autosave/resume, liveness and consent steps, and the privacy-policy
   link remain incomplete. The current client now has navigable personal,
   address/work, identity-document, and review steps with a progress indicator.
-- Persisted draft restoration after app close; current save action is manual.
-- Framing guides, blur/darkness checks, upload progress, resumable retry/backoff,
-  and safe local cleanup/retention after network failure.
+- Registration text fields and already-uploaded ID document state are saved
+  server-side after edits and restored after reopening. Local image paths are
+  not durable before upload completes.
+- Framing guides, blur/darkness checks, per-file progress, resumable retry with
+  backoff, and safe local cleanup/retention after network failure.
 - `LivenessProvider`, live front-camera-only capture, on-device face detection,
   randomized challenges, 30-second timeout, permission rationale, fallback,
   challenge-result capture and license verification for ML Kit.

@@ -159,6 +159,18 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     );
   }
 
+  void restoreKycDraft({
+    required String submissionId,
+    required Set<KycDocumentType> uploadedDocuments,
+  }) {
+    state = state.copyWith(
+      kycSubmissionId: submissionId,
+      uploadedKycDocuments: uploadedDocuments,
+      kycSubmissionIdempotencyKey:
+          state.kycSubmissionIdempotencyKey ?? Idempotency.next(),
+    );
+  }
+
   Future<String?> saveKycDraft(KycRegistrationDraft draft) async {
     if (state.busy) return null;
     final user = ref.read(authRepositoryProvider).currentUser;

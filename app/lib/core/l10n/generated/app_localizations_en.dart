@@ -287,6 +287,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'No KYC submission status is available yet.';
 
   @override
+  String get kycDocumentUploaded => 'Previously uploaded securely';
+
+  @override
   String get chooseCamera => 'Take photo';
 
   @override
