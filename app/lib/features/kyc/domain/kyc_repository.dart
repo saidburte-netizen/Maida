@@ -1,22 +1,43 @@
-import 'dart:typed_data';
-
 import 'kyc_models.dart';
 
 abstract class KycRepository {
-  Future<List<KycDocument>> listMine();
-
-  Future<KycDocument> submit({
-    required String docType,
-    required Uint8List bytes,
+  Future<KycSubmission> saveDraft({
+    required String? submissionId,
+    required String fullName,
+    required String? email,
+    required String? phone,
+    required DateTime dateOfBirth,
+    required String? gender,
+    required String idType,
+    required String idNumber,
+    required String region,
+    required String zone,
+    required String woreda,
+    required String? kebele,
+    required String occupation,
+    required String? referrerMemberNo,
   });
 
-  Future<List<KycQueueItem>> queue({String status = 'pending'});
+  Future<KycDocument> registerDocument({
+    required String submissionId,
+    required String docType,
+    required String storagePath,
+    required String sha256,
+    required int sizeBytes,
+    Map<String, dynamic> livenessMeta = const {},
+  });
 
-  Future<void> review({
+  Future<KycSubmission> submit(String submissionId);
+  Future<void> reviewDocument({
     required String documentId,
     required String decision,
-    String? note,
+    required String? reason,
   });
-
-  Future<String> signedUrl(String documentId);
+  Future<void> decideRegistration({
+    required String submissionId,
+    required String decision,
+    required String? reason,
+  });
+  Future<Map<String, dynamic>> getSubmissionDetail(String submissionId);
+  Future<List<Map<String, dynamic>>> getReviewQueue({String? status});
 }
