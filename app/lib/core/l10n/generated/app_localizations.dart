@@ -454,6 +454,150 @@ abstract class AppLocalizations {
   /// **'Identity document'**
   String get idPhotoTitle;
 
+  /// No description provided for @dateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get dateOfBirth;
+
+  /// No description provided for @dateOfBirthRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your date of birth.'**
+  String get dateOfBirthRequired;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @genderOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get genderOther;
+
+  /// No description provided for @genderPreferNotToSay.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get genderPreferNotToSay;
+
+  /// No description provided for @region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get region;
+
+  /// No description provided for @zone.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone'**
+  String get zone;
+
+  /// No description provided for @woreda.
+  ///
+  /// In en, this message translates to:
+  /// **'Woreda'**
+  String get woreda;
+
+  /// No description provided for @kebeleOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Kebele (optional)'**
+  String get kebeleOptional;
+
+  /// No description provided for @idType.
+  ///
+  /// In en, this message translates to:
+  /// **'ID type'**
+  String get idType;
+
+  /// No description provided for @idTypeFayida.
+  ///
+  /// In en, this message translates to:
+  /// **'Fayida / National ID'**
+  String get idTypeFayida;
+
+  /// No description provided for @idTypeKebele.
+  ///
+  /// In en, this message translates to:
+  /// **'Kebele ID'**
+  String get idTypeKebele;
+
+  /// No description provided for @idTypePassport.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport'**
+  String get idTypePassport;
+
+  /// No description provided for @idTypeDriversLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'Driving licence'**
+  String get idTypeDriversLicense;
+
+  /// No description provided for @idNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'ID number'**
+  String get idNumber;
+
+  /// No description provided for @idFront.
+  ///
+  /// In en, this message translates to:
+  /// **'ID front'**
+  String get idFront;
+
+  /// No description provided for @idBack.
+  ///
+  /// In en, this message translates to:
+  /// **'ID back'**
+  String get idBack;
+
+  /// No description provided for @idPhotosRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos of both the front and back of your ID.'**
+  String get idPhotosRequired;
+
+  /// No description provided for @livenessUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live identity check unavailable'**
+  String get livenessUnavailableTitle;
+
+  /// No description provided for @livenessUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration cannot be submitted until live selfie verification is available. Your draft and ID photos can be saved securely.'**
+  String get livenessUnavailableBody;
+
+  /// No description provided for @saveKycDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save registration draft'**
+  String get saveKycDraft;
+
+  /// No description provided for @kycDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration draft and ID photos saved securely.'**
+  String get kycDraftSaved;
+
   /// No description provided for @chooseCamera.
   ///
   /// In en, this message translates to:

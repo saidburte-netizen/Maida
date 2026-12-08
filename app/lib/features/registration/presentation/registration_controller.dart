@@ -10,7 +10,6 @@ import 'package:maida_sacco/core/utils/image_compressor.dart';
 import 'package:maida_sacco/core/utils/idempotency.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
-import 'package:maida_sacco/features/registration/domain/registration_input.dart';
 import 'registration_providers.dart';
 
 enum RegistrationStep { phone, otp, profile, underReview }
@@ -24,8 +23,6 @@ class RegistrationState {
     this.otpExpired = false,
     this.busy = false,
     this.error,
-    this.idPhotoPath,
-    this.uploadedPhotoPath,
     this.kycSubmissionId,
     this.uploadedKycDocuments = const {},
     this.pendingKycDocumentIds = const {},
@@ -39,8 +36,6 @@ class RegistrationState {
   final bool otpExpired;
   final bool busy;
   final AppFailure? error;
-  final String? idPhotoPath;
-  final String? uploadedPhotoPath;
   final String? kycSubmissionId;
   final Set<KycDocumentType> uploadedKycDocuments;
   final Map<KycDocumentType, String> pendingKycDocumentIds;
@@ -55,8 +50,6 @@ class RegistrationState {
     bool? busy,
     AppFailure? error,
     bool clearError = false,
-    String? idPhotoPath,
-    String? uploadedPhotoPath,
     String? kycSubmissionId,
     Set<KycDocumentType>? uploadedKycDocuments,
     Map<KycDocumentType, String>? pendingKycDocumentIds,
@@ -70,8 +63,6 @@ class RegistrationState {
       otpExpired: otpExpired ?? this.otpExpired,
       busy: busy ?? this.busy,
       error: clearError ? null : error ?? this.error,
-      idPhotoPath: idPhotoPath ?? this.idPhotoPath,
-      uploadedPhotoPath: uploadedPhotoPath ?? this.uploadedPhotoPath,
       kycSubmissionId: kycSubmissionId ?? this.kycSubmissionId,
       uploadedKycDocuments: uploadedKycDocuments ?? this.uploadedKycDocuments,
       pendingKycDocumentIds:
@@ -157,8 +148,15 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     }
   }
 
-  void setPhotoPath(String? path) {
-    state = state.copyWith(idPhotoPath: path);
+  void replaceKycDocument(KycDocumentType documentType) {
+    state = state.copyWith(
+      uploadedKycDocuments: state.uploadedKycDocuments
+          .where((uploaded) => uploaded != documentType)
+          .toSet(),
+      pendingKycDocumentIds: Map<KycDocumentType, String>.of(
+        state.pendingKycDocumentIds,
+      )..remove(documentType),
+    );
   }
 
   Future<String?> saveKycDraft(KycRegistrationDraft draft) async {
@@ -176,9 +174,8 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
       state = state.copyWith(
         busy: false,
         kycSubmissionId: submissionId,
-        uploadedKycDocuments: const {},
-        pendingKycDocumentIds: const {},
-        kycSubmissionIdempotencyKey: Idempotency.next(),
+        kycSubmissionIdempotencyKey:
+            state.kycSubmissionIdempotencyKey ?? Idempotency.next(),
       );
       return submissionId;
     } catch (error) {
@@ -268,58 +265,6 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     }
   }
 
-  Future<bool> completeRegistration({
-    required String fullName,
-    required String? email,
-    required String town,
-    required String occupation,
-    required String? referrerMemberNo,
-    required String? idPhotoPath,
-    required bool consent,
-  }) async {
-    if (!consent) {
-      state = state.copyWith(error: const ValidationFailure());
-      return false;
-    }
-    if (idPhotoPath == null || idPhotoPath.isEmpty) {
-      state = state.copyWith(error: const ValidationFailure());
-      return false;
-    }
-    final user = ref.read(authRepositoryProvider).currentUser;
-    if (user == null) {
-      state = state.copyWith(error: const UnauthorizedFailure());
-      return false;
-    }
-    state = state.copyWith(busy: true, clearError: true);
-    try {
-      final bytes = await _readPhoto(idPhotoPath);
-      final repository = ref.read(registrationRepositoryProvider);
-      final uploadedPath =
-          state.uploadedPhotoPath ??
-          await repository.uploadIdPhoto(userId: user.id, bytes: bytes);
-      await repository.completeRegistration(
-        input: RegistrationInput(
-          fullName: fullName.trim(),
-          email: _emptyToNull(email),
-          town: town.trim(),
-          occupation: occupation.trim(),
-          referrerMemberNo: _emptyToNull(referrerMemberNo),
-        ),
-        idPhotoPath: uploadedPath,
-      );
-      ref.invalidate(profileProvider);
-      state = state.copyWith(
-        step: RegistrationStep.underReview,
-        busy: false,
-        uploadedPhotoPath: uploadedPath,
-      );
-      return true;
-    } catch (error) {
-      state = state.copyWith(busy: false, error: FailureMapper.from(error));
-      return false;
-    }
-  }
-
   Future<void> refreshProfile() async {
     ref.invalidate(profileProvider);
   }
@@ -337,11 +282,6 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
       );
       if (seconds <= 0 && expired) timer.cancel();
     });
-  }
-
-  static String? _emptyToNull(String? value) {
-    final trimmed = value?.trim();
-    return trimmed == null || trimmed.isEmpty ? null : trimmed;
   }
 
   static Future<Uint8List> _readPhoto(String path) async {

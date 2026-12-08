@@ -74,9 +74,11 @@ Secretary and admin roles can use `get_review_queue` and
 service role after the authenticated detail RPC succeeds. A restrictive
 Storage policy prevents reviewers from reading other members' files directly.
 Actual byte-level image sniffing remains to be implemented.
-The image-capture/liveness client flow, notifications, and end-to-end deploy
-verification are not yet implemented. Assisted liveness must not be described
-as certified biometric verification.
+The registration screen currently saves the structured KYC draft and ID front
+and back. It does not submit applications: the liveness selfie provider,
+document-review UI, notifications, and end-to-end deploy verification are not
+implemented. Assisted liveness must not be described as certified biometric
+verification.
 
 Financial changes append rows to the share/cash ledgers. Ledger, snapshots and
 audit rows have update/delete guards; corrections are linked reversal entries.

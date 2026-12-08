@@ -198,6 +198,82 @@ class AppLocalizationsOm extends AppLocalizations {
   String get idPhotoTitle => 'Ragaa eenyummaa';
 
   @override
+  String get dateOfBirth => 'Guyyaa dhalootaa';
+
+  @override
+  String get dateOfBirthRequired => 'Guyyaa dhalootaa galchi.';
+
+  @override
+  String get gender => 'Saala';
+
+  @override
+  String get genderFemale => 'Dubartii';
+
+  @override
+  String get genderMale => 'Dhiira';
+
+  @override
+  String get genderOther => 'Kan biraa';
+
+  @override
+  String get genderPreferNotToSay => 'Himuu hin barbaadu';
+
+  @override
+  String get region => 'Naannoo';
+
+  @override
+  String get zone => 'Godina';
+
+  @override
+  String get woreda => 'Aanaa';
+
+  @override
+  String get kebeleOptional => 'Ganda (dirqama miti)';
+
+  @override
+  String get idType => 'Gosa eenyummaa';
+
+  @override
+  String get idTypeFayida => 'Fayida / Eenyummaa biyyaalessaa';
+
+  @override
+  String get idTypeKebele => 'Eenyummaa gandaa';
+
+  @override
+  String get idTypePassport => 'Paaspoortii';
+
+  @override
+  String get idTypeDriversLicense => 'Eeyyama konkolaachisummaa';
+
+  @override
+  String get idNumber => 'Lakkoofsa eenyummaa';
+
+  @override
+  String get idFront => 'Fuula duraa eenyummaa';
+
+  @override
+  String get idBack => 'Fuula duubaa eenyummaa';
+
+  @override
+  String get idPhotosRequired =>
+      'Suuraa fuula duraa fi duubaa eenyummaa galchi.';
+
+  @override
+  String get livenessUnavailableTitle =>
+      'Mirkaneessi eenyummaa kallattii hin jiru';
+
+  @override
+  String get livenessUnavailableBody =>
+      'Galmee erguuf mirkaneessi suuraa kallattii barbaachisa. Galmee qopheessaa fi suuraawwan eenyummaa nageenyaan kuusuu dandeessa.';
+
+  @override
+  String get saveKycDraft => 'Galmee qopheessaa kuusi';
+
+  @override
+  String get kycDraftSaved =>
+      'Galmee qopheessaa fi suuraawwan eenyummaa nageenyaan kuufamaniiru.';
+
+  @override
   String get chooseCamera => 'Suuraa fudhadhu';
 
   @override

@@ -196,6 +196,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get idPhotoTitle => 'Identity document';
 
   @override
+  String get dateOfBirth => 'Date of birth';
+
+  @override
+  String get dateOfBirthRequired => 'Enter your date of birth.';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderOther => 'Other';
+
+  @override
+  String get genderPreferNotToSay => 'Prefer not to say';
+
+  @override
+  String get region => 'Region';
+
+  @override
+  String get zone => 'Zone';
+
+  @override
+  String get woreda => 'Woreda';
+
+  @override
+  String get kebeleOptional => 'Kebele (optional)';
+
+  @override
+  String get idType => 'ID type';
+
+  @override
+  String get idTypeFayida => 'Fayida / National ID';
+
+  @override
+  String get idTypeKebele => 'Kebele ID';
+
+  @override
+  String get idTypePassport => 'Passport';
+
+  @override
+  String get idTypeDriversLicense => 'Driving licence';
+
+  @override
+  String get idNumber => 'ID number';
+
+  @override
+  String get idFront => 'ID front';
+
+  @override
+  String get idBack => 'ID back';
+
+  @override
+  String get idPhotosRequired =>
+      'Add photos of both the front and back of your ID.';
+
+  @override
+  String get livenessUnavailableTitle => 'Live identity check unavailable';
+
+  @override
+  String get livenessUnavailableBody =>
+      'Registration cannot be submitted until live selfie verification is available. Your draft and ID photos can be saved securely.';
+
+  @override
+  String get saveKycDraft => 'Save registration draft';
+
+  @override
+  String get kycDraftSaved =>
+      'Registration draft and ID photos saved securely.';
+
+  @override
   String get chooseCamera => 'Take photo';
 
   @override
