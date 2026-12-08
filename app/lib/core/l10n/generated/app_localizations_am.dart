@@ -195,6 +195,79 @@ class AppLocalizationsAm extends AppLocalizations {
   String get idPhotoTitle => 'የመታወቂያ ሰነድ';
 
   @override
+  String get dateOfBirth => 'የትውልድ ቀን';
+
+  @override
+  String get dateOfBirthRequired => 'የትውልድ ቀንዎን ያስገቡ።';
+
+  @override
+  String get gender => 'ጾታ';
+
+  @override
+  String get genderFemale => 'ሴት';
+
+  @override
+  String get genderMale => 'ወንድ';
+
+  @override
+  String get genderOther => 'ሌላ';
+
+  @override
+  String get genderPreferNotToSay => 'መናገር አልመርጥም';
+
+  @override
+  String get region => 'ክልል';
+
+  @override
+  String get zone => 'ዞን';
+
+  @override
+  String get woreda => 'ወረዳ';
+
+  @override
+  String get kebeleOptional => 'ቀበሌ (አማራጭ)';
+
+  @override
+  String get idType => 'የመታወቂያ አይነት';
+
+  @override
+  String get idTypeFayida => 'ፋይዳ / ብሔራዊ መታወቂያ';
+
+  @override
+  String get idTypeKebele => 'የቀበሌ መታወቂያ';
+
+  @override
+  String get idTypePassport => 'ፓስፖርት';
+
+  @override
+  String get idTypeDriversLicense => 'የመንጃ ፈቃድ';
+
+  @override
+  String get idNumber => 'የመታወቂያ ቁጥር';
+
+  @override
+  String get idFront => 'የመታወቂያ ፊት';
+
+  @override
+  String get idBack => 'የመታወቂያ ጀርባ';
+
+  @override
+  String get idPhotosRequired => 'የመታወቂያዎን ፊትና ጀርባ ፎቶዎች ያክሉ።';
+
+  @override
+  String get livenessUnavailableTitle => 'የቀጥታ ማንነት ማረጋገጫ አይገኝም';
+
+  @override
+  String get livenessUnavailableBody =>
+      'የቀጥታ ሴልፊ ማረጋገጫ እስኪኖር ድረስ ምዝገባ መላክ አይቻልም። ረቂቅዎንና የመታወቂያ ፎቶዎችን በደህና ማስቀመጥ ይችላሉ።';
+
+  @override
+  String get saveKycDraft => 'የምዝገባ ረቂቅ አስቀምጥ';
+
+  @override
+  String get kycDraftSaved => 'የምዝገባ ረቂቅና የመታወቂያ ፎቶዎች በደህና ተቀምጠዋል።';
+
+  @override
   String get chooseCamera => 'ፎቶ አንሳ';
 
   @override

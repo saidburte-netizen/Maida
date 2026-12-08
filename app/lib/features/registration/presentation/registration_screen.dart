@@ -12,6 +12,7 @@ import 'package:maida_sacco/core/l10n/validation_l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/validators.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
+import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
 import 'registration_controller.dart';
 
 class RegistrationScreen extends ConsumerStatefulWidget {
@@ -31,10 +32,19 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   final _town = TextEditingController();
   final _occupation = TextEditingController();
   final _referrer = TextEditingController();
+  final _dateOfBirth = TextEditingController();
+  final _idNumber = TextEditingController();
+  final _region = TextEditingController();
+  final _zone = TextEditingController();
+  final _woreda = TextEditingController();
+  final _kebele = TextEditingController();
   final _picker = ImagePicker();
-  bool _consent = false;
   bool _picking = false;
-  String? _photoPath;
+  String? _frontPhotoPath;
+  String? _backPhotoPath;
+  DateTime? _dateOfBirthValue;
+  String _gender = 'prefer_not_to_say';
+  String _idType = 'fayida';
   String? _photoError;
 
   @override
@@ -46,10 +56,19 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     _town.dispose();
     _occupation.dispose();
     _referrer.dispose();
+    _dateOfBirth.dispose();
+    _idNumber.dispose();
+    _region.dispose();
+    _zone.dispose();
+    _woreda.dispose();
+    _kebele.dispose();
     super.dispose();
   }
 
-  Future<void> _pickPhoto(ImageSource source) async {
+  Future<void> _pickPhoto(
+    ImageSource source, {
+    required KycDocumentType documentType,
+  }) async {
     setState(() {
       _picking = true;
       _photoError = null;
@@ -68,10 +87,16 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         setState(() => _photoError = context.l10n.photoTooLarge);
         return;
       }
-      setState(() => _photoPath = picked.path);
+      setState(() {
+        if (documentType == KycDocumentType.idFront) {
+          _frontPhotoPath = picked.path;
+        } else {
+          _backPhotoPath = picked.path;
+        }
+      });
       ref
           .read(registrationControllerProvider.notifier)
-          .setPhotoPath(picked.path);
+          .replaceKycDocument(documentType);
     } catch (_) {
       if (mounted)
         setState(() => _photoError = context.l10n.photoCompressionFailed);
@@ -80,7 +105,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     }
   }
 
-  Future<void> _choosePhotoSource() async {
+  Future<void> _choosePhotoSource({
+    required KycDocumentType documentType,
+  }) async {
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
       showDragHandle: true,
@@ -102,31 +129,83 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         ),
       ),
     );
-    if (source != null) await _pickPhoto(source);
+    if (source != null) {
+      await _pickPhoto(source, documentType: documentType);
+    }
   }
 
   Future<void> _submitProfile() async {
     if (!(_profileFormKey.currentState?.validate() ?? false)) return;
-    if (!_consent) {
-      setState(() => _photoError = context.l10n.consentRequired);
+    final dateOfBirth = _dateOfBirthValue;
+    if (dateOfBirth == null) {
+      setState(() => _photoError = context.l10n.dateOfBirthRequired);
       return;
     }
-    if (_photoPath == null) {
-      setState(() => _photoError = context.l10n.idPhotoRequired);
+    if (_frontPhotoPath == null || _backPhotoPath == null) {
+      setState(() => _photoError = context.l10n.idPhotosRequired);
       return;
     }
-    final ok = await ref
-        .read(registrationControllerProvider.notifier)
-        .completeRegistration(
-          fullName: _fullName.text,
-          email: _email.text,
-          town: _town.text,
-          occupation: _occupation.text,
-          referrerMemberNo: _referrer.text,
-          idPhotoPath: _photoPath,
-          consent: _consent,
-        );
-    if (ok && mounted) context.go('/under-review');
+    final controller = ref.read(registrationControllerProvider.notifier);
+    final submissionId = await controller.saveKycDraft(
+      KycRegistrationDraft(
+        fullName: _fullName.text.trim(),
+        email: _email.text.trim().isEmpty ? null : _email.text.trim(),
+        town: _town.text.trim(),
+        occupation: _occupation.text.trim(),
+        dateOfBirth: dateOfBirth,
+        gender: _gender,
+        idType: _idType,
+        idNumber: _idNumber.text.trim(),
+        region: _region.text.trim(),
+        zone: _zone.text.trim(),
+        woreda: _woreda.text.trim(),
+        kebele: _kebele.text.trim().isEmpty ? null : _kebele.text.trim(),
+        referrerMemberNo: _referrer.text.trim().isEmpty
+            ? null
+            : _referrer.text.trim(),
+      ),
+    );
+    if (submissionId == null || !mounted) return;
+    for (final (type, path) in [
+      (KycDocumentType.idFront, _frontPhotoPath),
+      (KycDocumentType.idBack, _backPhotoPath),
+    ]) {
+      if (path == null ||
+          ref
+              .read(registrationControllerProvider)
+              .uploadedKycDocuments
+              .contains(type)) {
+        continue;
+      }
+      final uploaded = await controller.uploadKycDocument(
+        documentType: type,
+        localPath: path,
+      );
+      if (!uploaded || !mounted) return;
+    }
+    if (mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.kycDraftSaved)));
+    }
+  }
+
+  Future<void> _chooseDateOfBirth() async {
+    final today = DateTime.now();
+    final selected = await showDatePicker(
+      context: context,
+      initialDate: _dateOfBirthValue ?? DateTime(today.year - 18),
+      firstDate: DateTime(1900),
+      lastDate: DateTime(today.year - 18, today.month, today.day),
+    );
+    if (selected == null || !mounted) return;
+    setState(() {
+      _dateOfBirthValue = selected;
+      _dateOfBirth.text =
+          '${selected.year.toString().padLeft(4, '0')}-'
+          '${selected.month.toString().padLeft(2, '0')}-'
+          '${selected.day.toString().padLeft(2, '0')}';
+    });
   }
 
   @override
@@ -367,11 +446,55 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             controller: _email,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
-              labelText: context.l10n.emailOptional,
+              labelText: context.l10n.emailLabel,
               prefixIcon: const Icon(Icons.mail_outline),
             ),
-            validator: (value) =>
-                validationMessage(context, Validators.email(value)),
+            validator: (value) => validationMessage(
+              context,
+              Validators.required(value) ?? Validators.email(value),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _dateOfBirth,
+            readOnly: true,
+            onTap: _chooseDateOfBirth,
+            decoration: InputDecoration(
+              labelText: context.l10n.dateOfBirth,
+              prefixIcon: const Icon(Icons.calendar_today_outlined),
+            ),
+            validator: (value) => value == null || value.isEmpty
+                ? context.l10n.dateOfBirthRequired
+                : null,
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            value: _gender,
+            decoration: InputDecoration(
+              labelText: context.l10n.gender,
+              prefixIcon: const Icon(Icons.person_outline),
+            ),
+            items: [
+              DropdownMenuItem(
+                value: 'female',
+                child: Text(context.l10n.genderFemale),
+              ),
+              DropdownMenuItem(
+                value: 'male',
+                child: Text(context.l10n.genderMale),
+              ),
+              DropdownMenuItem(
+                value: 'other',
+                child: Text(context.l10n.genderOther),
+              ),
+              DropdownMenuItem(
+                value: 'prefer_not_to_say',
+                child: Text(context.l10n.genderPreferNotToSay),
+              ),
+            ],
+            onChanged: (value) {
+              if (value != null) setState(() => _gender = value);
+            },
           ),
           const SizedBox(height: 12),
           TextFormField(
@@ -386,11 +509,88 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           ),
           const SizedBox(height: 12),
           TextFormField(
+            controller: _region,
+            decoration: InputDecoration(
+              labelText: context.l10n.region,
+              prefixIcon: const Icon(Icons.map_outlined),
+            ),
+            validator: (value) =>
+                validationMessage(context, Validators.required(value)),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _zone,
+            decoration: InputDecoration(
+              labelText: context.l10n.zone,
+              prefixIcon: const Icon(Icons.location_city_outlined),
+            ),
+            validator: (value) =>
+                validationMessage(context, Validators.required(value)),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _woreda,
+            decoration: InputDecoration(
+              labelText: context.l10n.woreda,
+              prefixIcon: const Icon(Icons.location_on_outlined),
+            ),
+            validator: (value) =>
+                validationMessage(context, Validators.required(value)),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _kebele,
+            decoration: InputDecoration(
+              labelText: context.l10n.kebeleOptional,
+              prefixIcon: const Icon(Icons.home_outlined),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
             controller: _occupation,
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(
               labelText: context.l10n.occupation,
               prefixIcon: const Icon(Icons.work_outline),
+            ),
+            validator: (value) =>
+                validationMessage(context, Validators.required(value)),
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String>(
+            value: _idType,
+            decoration: InputDecoration(
+              labelText: context.l10n.idType,
+              prefixIcon: const Icon(Icons.badge_outlined),
+            ),
+            items: [
+              DropdownMenuItem(
+                value: 'fayida',
+                child: Text(context.l10n.idTypeFayida),
+              ),
+              DropdownMenuItem(
+                value: 'kebele',
+                child: Text(context.l10n.idTypeKebele),
+              ),
+              DropdownMenuItem(
+                value: 'passport',
+                child: Text(context.l10n.idTypePassport),
+              ),
+              DropdownMenuItem(
+                value: 'drivers_license',
+                child: Text(context.l10n.idTypeDriversLicense),
+              ),
+            ],
+            onChanged: (value) {
+              if (value != null) setState(() => _idType = value);
+            },
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _idNumber,
+            decoration: InputDecoration(
+              labelText: context.l10n.idNumber,
+              prefixIcon: const Icon(Icons.numbers_outlined),
             ),
             validator: (value) =>
                 validationMessage(context, Validators.required(value)),
@@ -408,74 +608,37 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                 validationMessage(context, Validators.optionalMemberNo(value)),
           ),
           const SizedBox(height: 20),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.badge_outlined, color: AppColors.navy),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          context.l10n.idPhotoTitle,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    context.l10n.idPhotoRequired,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall?.copyWith(color: AppColors.slate),
-                  ),
-                  const SizedBox(height: 12),
-                  if (_photoPath != null)
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.file(
-                        File(_photoPath!),
-                        height: 160,
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  if (_photoError != null) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      _photoError!,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
-                    ),
-                  ],
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    onPressed: _picking ? null : _choosePhotoSource,
-                    icon: const Icon(Icons.photo_camera_outlined),
-                    label: Text(
-                      _picking
-                          ? context.l10n.loading
-                          : _photoPath == null
-                          ? context.l10n.uploadId
-                          : context.l10n.chooseGallery,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          _documentCard(
+            context,
+            title: context.l10n.idFront,
+            photoPath: _frontPhotoPath,
+            documentType: KycDocumentType.idFront,
           ),
           const SizedBox(height: 12),
-          CheckboxListTile(
-            value: _consent,
-            onChanged: (value) => setState(() => _consent = value ?? false),
-            contentPadding: EdgeInsets.zero,
-            controlAffinity: ListTileControlAffinity.leading,
-            title: Text(context.l10n.consent),
+          _documentCard(
+            context,
+            title: context.l10n.idBack,
+            photoPath: _backPhotoPath,
+            documentType: KycDocumentType.idBack,
           ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: const Icon(
+                Icons.face_retouching_off,
+                color: AppColors.alert,
+              ),
+              title: Text(context.l10n.livenessUnavailableTitle),
+              subtitle: Text(context.l10n.livenessUnavailableBody),
+            ),
+          ),
+          if (_photoError != null)
+            Text(
+              _photoError!,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
+            ),
           if (state.error != null)
             Text(
               failureMessage(context, state.error!),
@@ -492,7 +655,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     height: 22,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Text(context.l10n.submit),
+                : Text(context.l10n.saveKycDraft),
           ),
           const SizedBox(height: 8),
           TextButton(
@@ -505,6 +668,49 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             child: Text(context.l10n.back),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _documentCard(
+    BuildContext context, {
+    required String title,
+    required String? photoPath,
+    required KycDocumentType documentType,
+  }) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            if (photoPath != null)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.file(
+                  File(photoPath),
+                  height: 160,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _picking
+                  ? null
+                  : () => _choosePhotoSource(documentType: documentType),
+              icon: const Icon(Icons.photo_camera_outlined),
+              label: Text(
+                _picking
+                    ? context.l10n.loading
+                    : photoPath == null
+                    ? context.l10n.uploadId
+                    : context.l10n.chooseGallery,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

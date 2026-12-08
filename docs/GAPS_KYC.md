@@ -9,19 +9,17 @@ member-review RPC. The `kyc-submission-detail` Edge Function audits the
 authorized detail read and creates 60-second signed URLs. These changes have
 not yet been deployed or run against a database.
 
-The existing Flutter registration screen is still the legacy phone/OTP,
-profile and single-ID-photo flow. The repository and controller now expose
-operations for saving server-side drafts, uploading JPEG documents with SHA-256
-metadata, and submitting with an idempotency key, but the screen does not call
-them. The following launch requirements remain open:
+The Flutter registration screen now collects personal/address/ID details,
+allows front/back ID image selection, and calls the versioned draft and upload
+RPCs. It deliberately does not submit a registration because no verified
+liveness capture is available; the screen tells the member this. The following
+launch requirements remain open:
 
-- Guided five-step form, secure autosave/resume, review summary, consent and
-  privacy-policy link.
-- Date-of-birth/gender/address/ID fields and configurable ID type UI.
-- Front/back camera or gallery capture, framing, blur/darkness checks,
-  1600px/1.5MB JPEG compression, EXIF removal and safe local cleanup.
-- Resumable uploads with progress, backoff, SHA-256 verification and local
-  retention after network failure.
+- Guided five-step flow, automatic secure autosave/resume, review summary,
+  submission consent and privacy-policy link.
+- Persisted draft restoration after app close; current save action is manual.
+- Framing guides, blur/darkness checks, upload progress, resumable retry/backoff,
+  and safe local cleanup/retention after network failure.
 - `LivenessProvider`, live front-camera-only capture, on-device face detection,
   randomized challenges, 30-second timeout, permission rationale, fallback,
   challenge-result capture and license verification for ML Kit.
@@ -45,7 +43,7 @@ them. The following launch requirements remain open:
   are not implemented.
 - Courses, announcements, audit export and account-deletion integration into
   the unified inbox remain incomplete.
-- No KYC integration tests, SQL policy matrix, upload integration tests or
-  screenshot tests exist yet. Only the initial pgTAP file has been added; it
-  has not been run.
+- No KYC screen integration, upload integration, or screenshot tests exist yet.
+  The initial pgTAP suite passed hosted Database CI run
+  48071885683; a complete policy/permission matrix is still missing.
 - No deployment/migration has been applied to a Supabase project.

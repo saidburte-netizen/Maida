@@ -1,15 +1,18 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image/image.dart' as image;
 import 'package:maida_sacco/features/auth/data/fake_auth_repository.dart';
 import 'package:maida_sacco/features/auth/domain/app_user.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/core/l10n/generated/app_localizations.dart';
 import 'package:maida_sacco/features/registration/data/fake_registration_repository.dart';
 import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_controller.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_providers.dart';
+import 'package:maida_sacco/features/registration/presentation/registration_screen.dart';
 
 void main() {
   late FakeAuthRepository authRepository;
@@ -80,6 +83,40 @@ void main() {
       registrationRepository.uploadedKycDocumentIds[KycDocumentType.idFront],
       failedDocumentId,
     );
+    controller.replaceKycDocument(KycDocumentType.idFront);
+    expect(
+      container
+          .read(registrationControllerProvider)
+          .uploadedKycDocuments
+          .contains(KycDocumentType.idFront),
+      isFalse,
+    );
+  });
+
+  testWidgets('registration shows KYC fields and blocks unavailable liveness', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(authRepository),
+          registrationRepositoryProvider.overrideWithValue(
+            registrationRepository,
+          ),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const RegistrationScreen(),
+        ),
+      ),
+    );
+
+    expect(find.text('Date of birth'), findsOneWidget);
+    expect(find.text('ID front'), findsOneWidget);
+    expect(find.text('ID back'), findsOneWidget);
+    expect(find.text('Live identity check unavailable'), findsOneWidget);
+    expect(find.text('Save registration draft'), findsOneWidget);
   });
 }
 
