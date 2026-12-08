@@ -11,6 +11,7 @@ import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/l10n/validation_l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/validators.dart';
+import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'registration_controller.dart';
 
 class RegistrationScreen extends ConsumerStatefulWidget {
@@ -176,23 +177,25 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           ),
         ),
       ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: switch (state.step) {
-                RegistrationStep.phone => _phoneStep(context, state),
-                RegistrationStep.otp => _otpStep(context, state),
-                RegistrationStep.profile => _profileStep(context, state),
-                RegistrationStep.underReview => const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: CircularProgressIndicator(),
+      body: BrandedPageBackground(
+        child: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: switch (state.step) {
+                  RegistrationStep.phone => _phoneStep(context, state),
+                  RegistrationStep.otp => _otpStep(context, state),
+                  RegistrationStep.profile => _profileStep(context, state),
+                  RegistrationStep.underReview => const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(24),
+                      child: CircularProgressIndicator(),
+                    ),
                   ),
-                ),
-              },
+                },
+              ),
             ),
           ),
         ),

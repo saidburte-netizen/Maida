@@ -12,9 +12,9 @@ are not evidence of an end-to-end result. No real member data was used.
 | Sign in — OTP | Request and verify phone OTP | Authenticated session opens the correct profile route | NOT TESTED | Requires a local/test Auth service and test OTP |
 | Sign in — Google | Complete Google OAuth | Authenticated session opens the correct profile route | NOT TESTED | Requires provider credentials and an Android callback-capable device |
 | Forgot password | Request recovery and set a new password | Recovery completes without exposing account details | FAIL | No recovery screen or recovery route is implemented |
-| Registration with ID photo | Complete profile, choose photo, submit | Private ID upload and pending-review profile | NOT TESTED | Requires local Storage/Auth and test data |
+| Registration with ID photo | Complete the KYC profile, upload ID front/back and liveness selfie, consent, submit | Private documents upload and a pending-review profile is created | NOT TESTED | Screen remains on the legacy single-photo flow; KYC draft/upload/submit controller operations have focused unit tests, but no live Storage/Auth test |
 | Pending review | Sign in as a submitted applicant | Under-review status and refresh are shown | NOT TESTED | Requires database state fixture |
-| Staff approves/rejects KYC | Sign in as staff and decide each test member | Status changes once; maker cannot self-review | NOT TESTED | UI/RPC exist; no local database service available |
+| Staff approves/rejects KYC | Sign in as staff and decide each test member | Status changes once; maker cannot self-review | NOT TESTED | KYC review RPCs exist in the additive migration; review queue/detail UI is not implemented and database CI is still running |
 | Verified member home | Sign in as approved member | Share dashboard and member tabs load | NOT TESTED | Requires Auth, seeded database and device |
 | Request to buy shares | Submit a positive share quantity | One pending idempotent request is shown | NOT TESTED | Requires database-backed verified member |
 | Approve purchase and post ledger | Staff confirms a request | Approval and ledger entries are consistent and unique | NOT TESTED | Requires database and two test staff identities |
@@ -70,5 +70,5 @@ confirmed.
 | --- | --- |
 | `flutter test` (from `app/`) | PASS — 37 tests, including five screen goldens |
 | `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` with the installed Java 21 and Android SDK environment | PASS — debug APK compiled |
-| App CI workflow on GitHub | NOT TESTED — no hosted workflow run has been observed |
+| App CI workflow on GitHub | NOT TESTED — run 48067645315 for PR #22 is in progress; no final result yet |
 | Signed AAB / GitHub Release | NOT TESTED — no release tag or verified signing secrets |

@@ -8,6 +8,7 @@ import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/core/widgets/offline_banner.dart';
 import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
@@ -43,124 +44,127 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            const OfflineBanner(),
-            Expanded(
-              child: share.when(
-                data: (data) => RefreshIndicator(
-                  onRefresh: () async {
-                    await ref
-                        .read(shareStateControllerProvider.notifier)
-                        .refresh();
-                    ref
-                      ..invalidate(shareHistoryProvider)
-                      ..invalidate(holdingsProvider);
-                  },
-                  child: ListView(
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      ShareValueHeroCard(
-                        state: data.state,
-                        isStale: data.isStale,
-                        isOffline: offline,
-                        onRefresh: () => ref
-                            .read(shareStateControllerProvider.notifier)
-                            .refresh(),
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _MetricCard(
-                              label: context.l10n.soldShares,
-                              value: '${data.state.soldShares}',
-                              icon: Icons.pie_chart_outline,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: _MetricCard(
-                              label: context.l10n.remainingShares,
-                              value: '${data.state.remainingShares}',
-                              icon: Icons.inventory_2_outlined,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      _MetricCard(
-                        label: context.l10n.pooledCash,
-                        value: Money.formatEtb(data.state.pooledCash),
-                        icon: Icons.account_balance_wallet_outlined,
-                      ),
-                      const SizedBox(height: 12),
-                      _MetricCard(
-                        label: context.l10n.offerPrice,
-                        value: Money.formatEtb(data.state.offerPrice),
-                        icon: Icons.sell_outlined,
-                      ),
-                      if (verified) ...[
+      body: BrandedPageBackground(
+        child: SafeArea(
+          child: Column(
+            children: [
+              const OfflineBanner(),
+              Expanded(
+                child: share.when(
+                  data: (data) => RefreshIndicator(
+                    onRefresh: () async {
+                      await ref
+                          .read(shareStateControllerProvider.notifier)
+                          .refresh();
+                      ref
+                        ..invalidate(shareHistoryProvider)
+                        ..invalidate(holdingsProvider);
+                    },
+                    child: ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        ShareValueHeroCard(
+                          state: data.state,
+                          isStale: data.isStale,
+                          isOffline: offline,
+                          onRefresh: () => ref
+                              .read(shareStateControllerProvider.notifier)
+                              .refresh(),
+                        ),
                         const SizedBox(height: 16),
-                        _MySharesCard(holdings: holdings, share: data),
-                      ],
-                      const SizedBox(height: 16),
-                      Text(
-                        context.l10n.shareHistory,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 8),
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(8, 20, 16, 8),
-                          child: SizedBox(
-                            height: 220,
-                            child: history.when(
-                              data: (points) => points.isEmpty
-                                  ? Center(child: Text(context.l10n.noData))
-                                  : _HistoryChart(points: points),
-                              loading: () => const ShimmerBox(height: 220),
-                              error: (error, _) =>
-                                  Center(child: Text(context.l10n.loadFailed)),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _MetricCard(
+                                label: context.l10n.soldShares,
+                                value: '${data.state.soldShares}',
+                                icon: Icons.pie_chart_outline,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _MetricCard(
+                                label: context.l10n.remainingShares,
+                                value: '${data.state.remainingShares}',
+                                icon: Icons.inventory_2_outlined,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        _MetricCard(
+                          label: context.l10n.pooledCash,
+                          value: Money.formatEtb(data.state.pooledCash),
+                          icon: Icons.account_balance_wallet_outlined,
+                        ),
+                        const SizedBox(height: 12),
+                        _MetricCard(
+                          label: context.l10n.offerPrice,
+                          value: Money.formatEtb(data.state.offerPrice),
+                          icon: Icons.sell_outlined,
+                        ),
+                        if (verified) ...[
+                          const SizedBox(height: 16),
+                          _MySharesCard(holdings: holdings, share: data),
+                        ],
+                        const SizedBox(height: 16),
+                        Text(
+                          context.l10n.shareHistory,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(8, 20, 16, 8),
+                            child: SizedBox(
+                              height: 220,
+                              child: history.when(
+                                data: (points) => points.isEmpty
+                                    ? Center(child: Text(context.l10n.noData))
+                                    : _HistoryChart(points: points),
+                                loading: () => const ShimmerBox(height: 220),
+                                error: (error, _) => Center(
+                                  child: Text(context.l10n.loadFailed),
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-                      TextButton.icon(
-                        onPressed: () => _showHelp(context),
-                        icon: const Icon(Icons.info_outline),
-                        label: Text(context.l10n.shareValueHelpTitle),
-                      ),
-                    ],
-                  ),
-                ),
-                loading: () => ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    const ShimmerBox(height: 176),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        const Expanded(child: ShimmerBox(height: 92)),
-                        const SizedBox(width: 12),
-                        const Expanded(child: ShimmerBox(height: 92)),
+                        const SizedBox(height: 12),
+                        TextButton.icon(
+                          onPressed: () => _showHelp(context),
+                          icon: const Icon(Icons.info_outline),
+                          label: Text(context.l10n.shareValueHelpTitle),
+                        ),
                       ],
                     ),
-                    const SizedBox(height: 12),
-                    const ShimmerBox(height: 96),
-                    const SizedBox(height: 12),
-                    const ShimmerBox(height: 96),
-                  ],
-                ),
-                error: (error, _) => AppErrorView(
-                  error: error,
-                  onRetry: () => ref.invalidate(shareStateControllerProvider),
+                  ),
+                  loading: () => ListView(
+                    padding: const EdgeInsets.all(16),
+                    children: [
+                      const ShimmerBox(height: 176),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          const Expanded(child: ShimmerBox(height: 92)),
+                          const SizedBox(width: 12),
+                          const Expanded(child: ShimmerBox(height: 92)),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      const ShimmerBox(height: 96),
+                      const SizedBox(height: 12),
+                      const ShimmerBox(height: 96),
+                    ],
+                  ),
+                  error: (error, _) => AppErrorView(
+                    error: error,
+                    onRetry: () => ref.invalidate(shareStateControllerProvider),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -12,6 +12,7 @@ import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/l10n/supported_locales.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
@@ -77,162 +78,166 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
         title: Text(context.l10n.settings),
       ),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Card(
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.person_outline),
-                    title: Text(profile?.fullName ?? context.l10n.profile),
-                    subtitle: Text(
-                      [
-                        if (profile != null) profile.memberNo,
-                        if (profile != null) profile.phone ?? '',
-                      ].where((value) => value.isNotEmpty).join(' · '),
+      body: BrandedPageBackground(
+        child: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.person_outline),
+                      title: Text(profile?.fullName ?? context.l10n.profile),
+                      subtitle: Text(
+                        [
+                          if (profile != null) profile.memberNo,
+                          if (profile != null) profile.phone ?? '',
+                        ].where((value) => value.isNotEmpty).join(' · '),
+                      ),
+                      trailing: const Icon(Icons.edit_outlined),
+                      onTap: profile == null
+                          ? null
+                          : () => _editProfile(profile),
                     ),
-                    trailing: const Icon(Icons.edit_outlined),
-                    onTap: profile == null ? null : () => _editProfile(profile),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.translate),
-                    title: Text(context.l10n.language),
-                    subtitle: Text(
-                      localeName(settings?.locale ?? const Locale('en')),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.translate),
+                      title: Text(context.l10n.language),
+                      subtitle: Text(
+                        localeName(settings?.locale ?? const Locale('en')),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => showLanguageDialog(context, ref),
                     ),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => showLanguageDialog(context, ref),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Card(
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(
-                      Icons.delete_outline,
-                      color: AppColors.alert,
+              const SizedBox(height: 16),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(
+                        Icons.delete_outline,
+                        color: AppColors.alert,
+                      ),
+                      title: Text(context.l10n.requestDataDeletion),
+                      onTap: _deletionBusy ? null : _showDataDeletion,
                     ),
-                    title: Text(context.l10n.requestDataDeletion),
-                    onTap: _deletionBusy ? null : _showDataDeletion,
-                  ),
-                  deletionRequests.when(
-                    data: (items) => items.isEmpty
-                        ? const SizedBox.shrink()
-                        : Column(
-                            children: [
-                              const Divider(height: 1),
-                              for (final request in items)
-                                ListTile(
-                                  leading: const Icon(Icons.pending_actions),
-                                  title: Text(
-                                    context.l10n.accountDeletionStatus,
-                                  ),
-                                  subtitle: Text(
-                                    accountDeletionStatusText(
-                                      context,
-                                      request.status,
+                    deletionRequests.when(
+                      data: (items) => items.isEmpty
+                          ? const SizedBox.shrink()
+                          : Column(
+                              children: [
+                                const Divider(height: 1),
+                                for (final request in items)
+                                  ListTile(
+                                    leading: const Icon(Icons.pending_actions),
+                                    title: Text(
+                                      context.l10n.accountDeletionStatus,
+                                    ),
+                                    subtitle: Text(
+                                      accountDeletionStatusText(
+                                        context,
+                                        request.status,
+                                      ),
                                     ),
                                   ),
-                                ),
-                            ],
-                          ),
-                    loading: () => const Padding(
-                      padding: EdgeInsets.all(16),
-                      child: ShimmerBox(height: 48),
+                              ],
+                            ),
+                      loading: () => const Padding(
+                        padding: EdgeInsets.all(16),
+                        child: ShimmerBox(height: 48),
+                      ),
+                      error: (error, _) => AppErrorView(
+                        error: error,
+                        onRetry: () =>
+                            ref.invalidate(myAccountDeletionRequestsProvider),
+                      ),
                     ),
-                    error: (error, _) => AppErrorView(
-                      error: error,
-                      onRetry: () =>
-                          ref.invalidate(myAccountDeletionRequestsProvider),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Card(
-              child: Column(
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.privacy_tip_outlined),
-                    title: Text(context.l10n.privacyPolicy),
-                    trailing: const Icon(Icons.open_in_new),
-                    onTap: () => _openWebLink(
-                      config.privacyUrl,
-                      context.l10n.policyLinkUnavailable,
+              const SizedBox(height: 16),
+              Card(
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: const Icon(Icons.privacy_tip_outlined),
+                      title: Text(context.l10n.privacyPolicy),
+                      trailing: const Icon(Icons.open_in_new),
+                      onTap: () => _openWebLink(
+                        config.privacyUrl,
+                        context.l10n.policyLinkUnavailable,
+                      ),
                     ),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.delete_outline),
-                    title: Text(context.l10n.accountDeletionPage),
-                    trailing: const Icon(Icons.open_in_new),
-                    onTap: () => _openWebLink(
-                      config.deleteUrl,
-                      context.l10n.policyLinkUnavailable,
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.delete_outline),
+                      title: Text(context.l10n.accountDeletionPage),
+                      trailing: const Icon(Icons.open_in_new),
+                      onTap: () => _openWebLink(
+                        config.deleteUrl,
+                        context.l10n.policyLinkUnavailable,
+                      ),
                     ),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.support_agent_outlined),
-                    title: Text(context.l10n.contactSupport),
-                    onTap: () => _contactSupport(config.supportEmail),
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.lock_outline),
-                    title: Text(context.l10n.changePassword),
-                    onTap: _changePassword,
-                  ),
-                  const Divider(height: 1),
-                  ListTile(
-                    leading: const Icon(Icons.info_outline),
-                    title: Text(context.l10n.aboutApp),
-                    subtitle: FutureBuilder<PackageInfo>(
-                      future: _packageInfo,
-                      builder: (context, snapshot) {
-                        if (snapshot.hasError) {
-                          return Text(context.l10n.appInfoUnavailable);
-                        }
-                        if (!snapshot.hasData) {
-                          return Text(context.l10n.loading);
-                        }
-                        final info = snapshot.data!;
-                        return Text(
-                          context.l10n.appVersion(
-                            '${info.version}+${info.buildNumber}',
-                          ),
-                        );
-                      },
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.support_agent_outlined),
+                      title: Text(context.l10n.contactSupport),
+                      onTap: () => _contactSupport(config.supportEmail),
                     ),
-                  ),
-                ],
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.lock_outline),
+                      title: Text(context.l10n.changePassword),
+                      onTap: _changePassword,
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const Icon(Icons.info_outline),
+                      title: Text(context.l10n.aboutApp),
+                      subtitle: FutureBuilder<PackageInfo>(
+                        future: _packageInfo,
+                        builder: (context, snapshot) {
+                          if (snapshot.hasError) {
+                            return Text(context.l10n.appInfoUnavailable);
+                          }
+                          if (!snapshot.hasData) {
+                            return Text(context.l10n.loading);
+                          }
+                          final info = snapshot.data!;
+                          return Text(
+                            context.l10n.appVersion(
+                              '${info.version}+${info.buildNumber}',
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.logout, color: AppColors.alert),
-                title: Text(context.l10n.logout),
-                onTap: () => _confirmLogout(context, ref),
+              const SizedBox(height: 16),
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.logout, color: AppColors.alert),
+                  title: Text(context.l10n.logout),
+                  onTap: () => _confirmLogout(context, ref),
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-            Center(
-              child: Text(
-                context.l10n.slogan,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: AppColors.darkGold),
+              const SizedBox(height: 24),
+              Center(
+                child: Text(
+                  context.l10n.slogan,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: AppColors.darkGold),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
