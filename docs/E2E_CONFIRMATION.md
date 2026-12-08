@@ -12,9 +12,10 @@ are not evidence of an end-to-end result. No real member data was used.
 | Sign in — OTP | Request and verify phone OTP | Authenticated session opens the correct profile route | NOT TESTED | Requires a local/test Auth service and test OTP |
 | Sign in — Google | Complete Google OAuth | Authenticated session opens the correct profile route | NOT TESTED | Requires provider credentials and an Android callback-capable device |
 | Forgot password | Request recovery and set a new password | Recovery completes without exposing account details | FAIL | No recovery screen or recovery route is implemented |
-| Registration with ID photo | Complete the KYC profile, upload ID front/back and liveness selfie, consent, submit | Private documents upload and a pending-review profile is created | NOT TESTED | Screen remains on the legacy single-photo flow; KYC draft/upload/submit controller operations have focused unit tests, but no live Storage/Auth test |
-| Pending review | Sign in as a submitted applicant | Under-review status and refresh are shown | NOT TESTED | Requires database state fixture |
-| Staff approves/rejects KYC | Sign in as staff and decide each test member | Status changes once; maker cannot self-review | NOT TESTED | KYC review RPCs exist in the additive migration; review queue/detail UI is not implemented and database CI is still running |
+| Registration with ID photo | Complete personal, address/work, ID and review steps; upload both sides, complete liveness, consent and submit | Private documents upload and a pending-review profile is created | NOT TESTED | Four-step form, server-side step autosave/restore and ID front/back uploads are wired; submission remains blocked until live liveness is implemented. No live Storage/Auth journey |
+| Pending review | Sign in as a submitted applicant | Status timeline, per-document status/reason and refresh are shown | NOT TESTED | Member status screen now reads its own submission/documents under RLS; no live test account |
+| Staff approves/rejects KYC | Sign in as staff and decide each test member | Status changes once; maker cannot self-review | NOT TESTED | Review queue/detail UI uses role-checked RPCs and audited signed URLs; hosted PR checks pass, but no live test accounts were used |
+| Resubmit one rejected document | Secretary rejects one document; member starts a new version and uploads only that document | Approved/pending documents carry forward; rejected document alone is replaced | NOT TESTED | Database carry-forward migration and pgTAP regression test pass in [Database CI run 48095333161](https://github.com/saidburte-netizen/Maida/actions/runs/48095333161); member resubmit action is not wired |
 | Verified member home | Sign in as approved member | Share dashboard and member tabs load | NOT TESTED | Requires Auth, seeded database and device |
 | Request to buy shares | Submit a positive share quantity | One pending idempotent request is shown | NOT TESTED | Requires database-backed verified member |
 | Approve purchase and post ledger | Staff confirms a request | Approval and ledger entries are consistent and unique | NOT TESTED | Requires database and two test staff identities |
@@ -84,3 +85,52 @@ confirmed.
 
 These are migration, test-suite, and compile/test results; they do not
 constitute a live member journey or production deployment.
+
+## Phase 7 — KYC member status and staff review UI
+
+| Command | Result |
+| --- | --- |
+| `cd app && /home/codespace/toolchains/flutter/bin/dart format lib test integration_test` | PASS — 102 files formatted |
+| `cd app && /home/codespace/toolchains/flutter/bin/flutter test test/goldens/screen_goldens_test.dart test/unit/kyc_review_models_test.dart test/unit/kyc_submission_status_test.dart test/unit/under_review_screen_test.dart test/unit/registration_controller_test.dart test/unit/arb_keys_test.dart` | PASS — 12 targeted tests; live KYC journeys not covered |
+| `flutter analyze` | NOT RUN — per project instruction |
+| GitHub PR #25 App CI, SQL lint, Edge Functions, Database tests | PASS — [App CI run 48095333205](https://github.com/saidburte-netizen/Maida/actions/runs/48095333205) and [DB CI run 48095333161](https://github.com/saidburte-netizen/Maida/actions/runs/48095333161) |
+| Android signed AAB / release workflow | NOT TESTED |
+
+The member status UI reads only the authenticated member's own submission and
+document status rows. It does not expose storage paths or signed document URLs.
+The history/resubmission flow and live account journeys remain unverified.
+
+## Phase 8 — Guided registration form
+
+| Command | Result |
+| --- | --- |
+| `cd app && /home/codespace/toolchains/flutter/bin/dart format lib test integration_test` | PASS — 102 files formatted |
+| `cd app && /home/codespace/toolchains/flutter/bin/flutter test test/unit/registration_controller_test.dart test/unit/arb_keys_test.dart` | PASS — 4 tests |
+| `flutter analyze` | NOT RUN — per project instruction |
+
+The form now validates personal, address/work and identity fields by step and
+shows a review summary with document previews. Text fields autosave to the
+server after edits, and completed ID uploads are restored from server status.
+An upload that failed before completion does not have durable local-file
+recovery. Liveness and consent submission remain open.
+
+## Phase 9 — Server-backed draft autosave and resume
+
+| Command | Result |
+| --- | --- |
+| `cd app && /home/codespace/toolchains/flutter/bin/dart format lib test integration_test` | PASS — 102 files formatted |
+| `cd app && /home/codespace/toolchains/flutter/bin/flutter test test/unit/registration_controller_test.dart test/unit/arb_keys_test.dart` | PASS — 6 tests |
+| `flutter analyze` | NOT RUN — per project instruction |
+
+The client saves draft fields after edits with a debounce, reloads the member's
+own latest draft under RLS, and identifies completed ID uploads without
+retrieving storage paths. Crash/offline recovery for an upload that had not
+completed, real database behavior, and live journeys remain NOT TESTED.
+
+## Version 0.3.0+2 handoff
+
+The version was bumped at the user's request before the remaining live
+registration, liveness, roles, share/liquidity, and end-to-end journeys were
+tested. Those journeys remain NOT TESTED or incomplete above. The hosted checks
+listed under Phase 7 passed on commit `4470059`; no signed AAB, release tag, or
+live E2E run was produced.

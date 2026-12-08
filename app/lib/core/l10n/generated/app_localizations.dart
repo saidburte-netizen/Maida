@@ -358,6 +358,30 @@ abstract class AppLocalizations {
   /// **'Complete your profile'**
   String get profileTitle;
 
+  /// No description provided for @registrationStepPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get registrationStepPersonal;
+
+  /// No description provided for @registrationStepAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address and work'**
+  String get registrationStepAddress;
+
+  /// No description provided for @registrationStepIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity documents'**
+  String get registrationStepIdentity;
+
+  /// No description provided for @registrationStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review details'**
+  String get registrationStepReview;
+
   /// No description provided for @fullName.
   ///
   /// In en, this message translates to:
@@ -597,6 +621,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Registration draft and ID photos saved securely.'**
   String get kycDraftSaved;
+
+  /// No description provided for @kycStatusUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No KYC submission status is available yet.'**
+  String get kycStatusUnavailable;
+
+  /// No description provided for @kycDocumentUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously uploaded securely'**
+  String get kycDocumentUploaded;
 
   /// No description provided for @chooseCamera.
   ///
@@ -1305,6 +1341,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Member review queue'**
   String get memberQueue;
+
+  /// No description provided for @kycReviewQueueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'KYC review queue'**
+  String get kycReviewQueueTitle;
+
+  /// No description provided for @kycQueueEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No KYC submissions need review.'**
+  String get kycQueueEmpty;
+
+  /// No description provided for @kycReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review registration'**
+  String get kycReviewTitle;
+
+  /// No description provided for @kycAgeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} hours waiting'**
+  String kycAgeHours(Object hours);
+
+  /// No description provided for @kycSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get kycSubmitted;
+
+  /// No description provided for @kycInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get kycInReview;
+
+  /// No description provided for @kycNeedsChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes requested'**
+  String get kycNeedsChanges;
+
+  /// No description provided for @kycApproveDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve document'**
+  String get kycApproveDocument;
+
+  /// No description provided for @kycRejectDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject document'**
+  String get kycRejectDocument;
+
+  /// No description provided for @kycApproveRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve registration'**
+  String get kycApproveRegistration;
+
+  /// No description provided for @kycRejectRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject registration'**
+  String get kycRejectRegistration;
+
+  /// No description provided for @pendingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pendingStatus;
+
+  /// No description provided for @livenessSelfie.
+  ///
+  /// In en, this message translates to:
+  /// **'Liveness selfie'**
+  String get livenessSelfie;
 
   /// No description provided for @verifyMember.
   ///

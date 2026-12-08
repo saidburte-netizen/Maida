@@ -148,6 +148,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileTitle => 'Complete your profile';
 
   @override
+  String get registrationStepPersonal => 'Personal details';
+
+  @override
+  String get registrationStepAddress => 'Address and work';
+
+  @override
+  String get registrationStepIdentity => 'Identity documents';
+
+  @override
+  String get registrationStepReview => 'Review details';
+
+  @override
   String get fullName => 'Full name';
 
   @override
@@ -269,6 +281,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get kycDraftSaved =>
       'Registration draft and ID photos saved securely.';
+
+  @override
+  String get kycStatusUnavailable =>
+      'No KYC submission status is available yet.';
+
+  @override
+  String get kycDocumentUploaded => 'Previously uploaded securely';
 
   @override
   String get chooseCamera => 'Take photo';
@@ -646,6 +665,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberQueue => 'Member review queue';
+
+  @override
+  String get kycReviewQueueTitle => 'KYC review queue';
+
+  @override
+  String get kycQueueEmpty => 'No KYC submissions need review.';
+
+  @override
+  String get kycReviewTitle => 'Review registration';
+
+  @override
+  String kycAgeHours(Object hours) {
+    return '$hours hours waiting';
+  }
+
+  @override
+  String get kycSubmitted => 'Submitted';
+
+  @override
+  String get kycInReview => 'In review';
+
+  @override
+  String get kycNeedsChanges => 'Changes requested';
+
+  @override
+  String get kycApproveDocument => 'Approve document';
+
+  @override
+  String get kycRejectDocument => 'Reject document';
+
+  @override
+  String get kycApproveRegistration => 'Approve registration';
+
+  @override
+  String get kycRejectRegistration => 'Reject registration';
+
+  @override
+  String get pendingStatus => 'Pending';
+
+  @override
+  String get livenessSelfie => 'Liveness selfie';
 
   @override
   String get verifyMember => 'Verify member';

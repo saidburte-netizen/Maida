@@ -47,4 +47,19 @@ abstract class StaffRepository {
   Future<List<BalanceCheckFailure>> checkBalances();
   Future<List<AuditEntry>> listAuditLog({required int limit, String? beforeId});
   Future<String?> createIdPhotoSignedUrl(String path);
+  Future<List<KycReviewItem>> listKycReviewQueue({
+    String filter = 'all',
+    int page = 0,
+  });
+  Future<KycReviewDetail> getKycSubmissionDetail(String submissionId);
+  Future<void> reviewKycDocument({
+    required String documentId,
+    required String decision,
+    String? reason,
+  });
+  Future<void> decideKycRegistration({
+    required String submissionId,
+    required String decision,
+    String? reason,
+  });
 }

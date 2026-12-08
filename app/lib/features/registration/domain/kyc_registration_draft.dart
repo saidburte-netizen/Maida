@@ -3,7 +3,7 @@ class KycRegistrationDraft {
     required this.fullName,
     required this.town,
     required this.occupation,
-    required this.dateOfBirth,
+    this.dateOfBirth,
     required this.gender,
     required this.idType,
     required this.idNumber,
@@ -18,7 +18,7 @@ class KycRegistrationDraft {
   final String fullName;
   final String town;
   final String occupation;
-  final DateTime dateOfBirth;
+  final DateTime? dateOfBirth;
   final String gender;
   final String idType;
   final String idNumber;
@@ -34,7 +34,7 @@ class KycRegistrationDraft {
     'p_email': email,
     'p_town': town,
     'p_occupation': occupation,
-    'p_date_of_birth': dateOfBirth.toIso8601String().split('T').first,
+    'p_date_of_birth': dateOfBirth?.toIso8601String().split('T').first,
     'p_gender': gender,
     'p_id_type': idType,
     'p_id_number': idNumber,

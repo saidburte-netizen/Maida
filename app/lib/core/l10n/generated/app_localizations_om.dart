@@ -150,6 +150,18 @@ class AppLocalizationsOm extends AppLocalizations {
   String get profileTitle => 'Ibsa mataa kee guuti';
 
   @override
+  String get registrationStepPersonal => 'Odeeffannoo dhuunfaa';
+
+  @override
+  String get registrationStepAddress => 'Teessoo fi hojii';
+
+  @override
+  String get registrationStepIdentity => 'Ragaalee eenyummaa';
+
+  @override
+  String get registrationStepReview => 'Odeeffannoo gamaaggami';
+
+  @override
   String get fullName => 'Maqaa guutuu';
 
   @override
@@ -272,6 +284,13 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get kycDraftSaved =>
       'Galmee qopheessaa fi suuraawwan eenyummaa nageenyaan kuufamaniiru.';
+
+  @override
+  String get kycStatusUnavailable =>
+      'Haalli galmee KYC hanga ammaatti hin argamne.';
+
+  @override
+  String get kycDocumentUploaded => 'Duraan nageenyaan olkaa\'ameera';
 
   @override
   String get chooseCamera => 'Suuraa fudhadhu';
@@ -650,6 +669,47 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get memberQueue => 'Tarree gamaaggama miseensaa';
+
+  @override
+  String get kycReviewQueueTitle => 'Tarree gamaaggama KYC';
+
+  @override
+  String get kycQueueEmpty => 'Galmeen KYC gamaaggama barbaadu hin jiru.';
+
+  @override
+  String get kycReviewTitle => 'Galmee gamaaggami';
+
+  @override
+  String kycAgeHours(Object hours) {
+    return 'Sa\'aatii $hours eegaa jira';
+  }
+
+  @override
+  String get kycSubmitted => 'Ergameera';
+
+  @override
+  String get kycInReview => 'Gamaaggama keessa';
+
+  @override
+  String get kycNeedsChanges => 'Jijjiirama barbaada';
+
+  @override
+  String get kycApproveDocument => 'Ragaa mirkaneessi';
+
+  @override
+  String get kycRejectDocument => 'Ragaa didi';
+
+  @override
+  String get kycApproveRegistration => 'Galmee mirkaneessi';
+
+  @override
+  String get kycRejectRegistration => 'Galmee didi';
+
+  @override
+  String get pendingStatus => 'Eegaa jira';
+
+  @override
+  String get livenessSelfie => 'Suuraa kallattii';
 
   @override
   String get verifyMember => 'Miseensa mirkaneessi';

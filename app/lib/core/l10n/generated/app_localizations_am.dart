@@ -147,6 +147,18 @@ class AppLocalizationsAm extends AppLocalizations {
   String get profileTitle => 'መገለጫዎን ያሟሉ';
 
   @override
+  String get registrationStepPersonal => 'የግል መረጃ';
+
+  @override
+  String get registrationStepAddress => 'አድራሻና ሥራ';
+
+  @override
+  String get registrationStepIdentity => 'የመታወቂያ ሰነዶች';
+
+  @override
+  String get registrationStepReview => 'መረጃዎን ይከልሱ';
+
+  @override
   String get fullName => 'ሙሉ ስም';
 
   @override
@@ -266,6 +278,12 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get kycDraftSaved => 'የምዝገባ ረቂቅና የመታወቂያ ፎቶዎች በደህና ተቀምጠዋል።';
+
+  @override
+  String get kycStatusUnavailable => 'የKYC ማመልከቻ ሁኔታ እስካሁን አልተገኘም።';
+
+  @override
+  String get kycDocumentUploaded => 'ከዚህ በፊት በደህና ተልኳል';
 
   @override
   String get chooseCamera => 'ፎቶ አንሳ';
@@ -634,6 +652,47 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get memberQueue => 'የአባል ግምገማ ወረፋ';
+
+  @override
+  String get kycReviewQueueTitle => 'የKYC ግምገማ ዝርዝር';
+
+  @override
+  String get kycQueueEmpty => 'ለግምገማ የሚጠብቅ የKYC ማመልከቻ የለም።';
+
+  @override
+  String get kycReviewTitle => 'ምዝገባን ይገምግሙ';
+
+  @override
+  String kycAgeHours(Object hours) {
+    return '$hours ሰዓታት እየጠበቀ ነው';
+  }
+
+  @override
+  String get kycSubmitted => 'ተልኳል';
+
+  @override
+  String get kycInReview => 'በግምገማ ላይ';
+
+  @override
+  String get kycNeedsChanges => 'ለውጦች ተጠይቀዋል';
+
+  @override
+  String get kycApproveDocument => 'ሰነዱን አጽድቅ';
+
+  @override
+  String get kycRejectDocument => 'ሰነዱን ውድቅ አድርግ';
+
+  @override
+  String get kycApproveRegistration => 'ምዝገባን አጽድቅ';
+
+  @override
+  String get kycRejectRegistration => 'ምዝገባን ውድቅ አድርግ';
+
+  @override
+  String get pendingStatus => 'በመጠባበቅ ላይ';
+
+  @override
+  String get livenessSelfie => 'የቀጥታ ሴልፊ';
 
   @override
   String get verifyMember => 'አባል አረጋግጥ';
