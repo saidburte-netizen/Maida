@@ -39,7 +39,7 @@ are not evidence of an end-to-end result. No real member data was used.
 | `dart format lib test integration_test` (from `app/`) | PASS — 87 files formatted, no changes |
 | `flutter test` (from `app/`) | PASS — 28 unit tests |
 | `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` (from `app/`) | PASS — debug APK compiled with non-secret test values |
-| `supabase test db` | NOT RUN — Supabase CLI is unavailable in this environment |
+| `supabase test db` | NOT RUN locally — hosted Database tests PASS in [db-ci run 48071885683](https://github.com/saidburte-netizen/Maida/actions/runs/48071885683) |
 | Flutter integration tests | NOT RUN — no emulator/device is connected |
 
 The listed FAIL journeys are launch gaps and must remain open until their
@@ -70,5 +70,17 @@ confirmed.
 | --- | --- |
 | `flutter test` (from `app/`) | PASS — 37 tests, including five screen goldens |
 | `flutter build apk --debug --dart-define=SUPABASE_URL=https://example.supabase.co --dart-define=SUPABASE_ANON_KEY=local-test-placeholder` with the installed Java 21 and Android SDK environment | PASS — debug APK compiled |
-| App CI workflow on GitHub | NOT TESTED — run 48067645315 for PR #22 is in progress; no final result yet |
+| App CI workflow on GitHub | PASS — [run 48071885600](https://github.com/saidburte-netizen/Maida/actions/runs/48071885600), build-test succeeded |
 | Signed AAB / GitHub Release | NOT TESTED — no release tag or verified signing secrets |
+
+## Merged KYC foundation CI evidence
+
+| Workflow | Result | Evidence |
+| --- | --- | --- |
+| App CI | PASS | [run 48071885600](https://github.com/saidburte-netizen/Maida/actions/runs/48071885600) |
+| SQL lint | PASS | [run 48071885683](https://github.com/saidburte-netizen/Maida/actions/runs/48071885683) |
+| Edge Functions (Deno) | PASS | [run 48071885683](https://github.com/saidburte-netizen/Maida/actions/runs/48071885683) |
+| Database tests, including KYC pgTAP | PASS | [run 48071885683](https://github.com/saidburte-netizen/Maida/actions/runs/48071885683) |
+
+These are migration, test-suite, and compile/test results; they do not
+constitute a live member journey or production deployment.
