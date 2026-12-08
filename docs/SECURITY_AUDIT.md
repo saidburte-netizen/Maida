@@ -2,7 +2,7 @@
 
 | Finding | Severity | How reproduced | Fix | Re-test result |
 | --- | --- | --- | --- | --- |
-| Mutable third-party release action ran with release-write permission while Android signing material was present in the workspace | HIGH | Static review of `.github/workflows/app-release.yml`; see `SECURITY-REVIEW.md` | Replaced the publisher with GitHub CLI in a separate least-privilege job; pinned third-party actions to full commit SHAs; signing files are removed before artifacts are uploaded | Fix committed locally; CI/release dry-run re-test pending |
+| Mutable third-party release action ran with release-write permission while Android signing material was present in the workspace | HIGH (mitigated) | Static review of `.github/workflows/app-release.yml`; see `SECURITY-REVIEW.md` | Replaced the publisher with GitHub CLI in a separate `contents: write` job; build job is read-only, third-party actions are pinned to full commit SHAs, and signing files are removed before artifact upload | App CI and DB CI passed on merged PR #22; static mitigation verified. Signed release workflow remains NOT TESTED because no release tag or verified signing secrets were used. |
 
 ## KYC/roles checks not tested
 
@@ -14,7 +14,8 @@
   and submission rate limits: NOT TESTED.
 - KYC RPC anonymous execution grants: revoked in the migration; database CI
   previously found the default PUBLIC grants. The corrected migration and
-  updated pgTAP assertion are pushed; re-test is pending.
+  updated pgTAP assertion passed hosted database CI run
+  [48071885683](https://github.com/saidburte-netizen/Maida/actions/runs/48071885683).
 - Liveness spoofing, camera/image cache cleanup, screen-capture prevention and
   PII handling in telemetry: NOT TESTED; client liveness is not implemented.
 - Production Supabase, production data and real member accounts were not used.
