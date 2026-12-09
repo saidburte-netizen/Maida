@@ -83,21 +83,24 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     );
   }
 
-  Future<void> beginSignUp(String phone, String password) async {
+  Future<void> beginSignUp({
+    required String email,
+    required String phone,
+    required String password,
+  }) async {
     state = state.copyWith(busy: true, clearError: true, phone: phone);
     try {
       await ref
           .read(authRepositoryProvider)
-          .signUpWithPassword(phone: phone, password: password);
-      _otpSentAt = DateTime.now();
+          .signUpWithPassword(email: email, password: password);
+      // No OTP for account creation: account goes to profile completion then admin review.
       state = state.copyWith(
-        step: RegistrationStep.otp,
+        step: RegistrationStep.profile,
         busy: false,
         attemptsLeft: 5,
-        resendSeconds: 60,
+        resendSeconds: 0,
         otpExpired: false,
       );
-      _startTimer();
     } catch (error) {
       state = state.copyWith(busy: false, error: FailureMapper.from(error));
     }
@@ -165,6 +168,7 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
   Future<bool> completeRegistration({
     required String fullName,
     required String? email,
+    required String? phone,
     required String town,
     required String occupation,
     required String? referrerMemberNo,
@@ -195,6 +199,7 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
         input: RegistrationInput(
           fullName: fullName.trim(),
           email: _emptyToNull(email),
+          phone: _emptyToNull(phone ?? state.phone),
           town: town.trim(),
           occupation: occupation.trim(),
           referrerMemberNo: _emptyToNull(referrerMemberNo),

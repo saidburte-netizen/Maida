@@ -44,6 +44,7 @@ class Course {
     this.titleOm,
     this.summary,
     this.description,
+    this.status,
     this.offerings = const [],
   });
 
@@ -58,6 +59,7 @@ class Course {
       summary: json['summary'] as String?,
       description: json['description'] as String?,
       category: json['category'] as String? ?? 'general',
+      status: json['status'] as String?,
       offerings: raw is List
           ? raw
                 .whereType<Map>()
@@ -78,6 +80,7 @@ class Course {
   final String? summary;
   final String? description;
   final String category;
+  final String? status;
   final List<CourseOffering> offerings;
 }
 

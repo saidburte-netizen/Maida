@@ -51,10 +51,11 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> signUpWithPassword({
-    required String phone,
+    required String email,
     required String password,
   }) async {
     if (password.length < 8) throw const FormatException('weak');
+    emit(AppUser(id: 'fake-user', phone: email));
   }
 
   @override

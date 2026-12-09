@@ -123,6 +123,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         .completeRegistration(
           fullName: _fullName.text,
           email: _email.text,
+          phone: _phone.text,
           town: _town.text,
           occupation: _occupation.text,
           referrerMemberNo: _referrer.text,
@@ -154,7 +155,10 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           padding: const EdgeInsets.all(24),
           child: switch (state.step) {
             RegistrationStep.phone => _phoneStep(context, state),
-            RegistrationStep.otp => _otpStep(context, state),
+            RegistrationStep.otp => _profileStep(
+              context,
+              state,
+            ), // OTP removed: go to profile
             RegistrationStep.profile => _profileStep(context, state),
             RegistrationStep.underReview => const Center(
               child: Padding(
@@ -181,12 +185,24 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            context.l10n.slogan,
+            'Create your account. After you submit your details, our team will review your documents and approve your account.',
             style: Theme.of(
               context,
             ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
           ),
           const SizedBox(height: 24),
+          TextFormField(
+            controller: _email,
+            keyboardType: TextInputType.emailAddress,
+            autofillHints: const [AutofillHints.email],
+            decoration: InputDecoration(
+              labelText: context.l10n.email,
+              prefixIcon: const Icon(Icons.email_outlined),
+            ),
+            validator: (value) =>
+                validationMessage(context, Validators.email(value)),
+          ),
+          const SizedBox(height: 12),
           TextFormField(
             controller: _phone,
             keyboardType: TextInputType.phone,
@@ -242,7 +258,11 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     if (_phoneFormKey.currentState?.validate() ?? false) {
                       ref
                           .read(registrationControllerProvider.notifier)
-                          .beginSignUp(_phone.text.trim(), _password.text);
+                          .beginSignUp(
+                            email: _email.text.trim(),
+                            phone: _phone.text.trim(),
+                            password: _password.text,
+                          );
                     }
                   },
             child: state.busy
@@ -251,7 +271,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     height: 22,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Text(context.l10n.sendOtp),
+                : Text(context.l10n.createAccount),
           ),
           const SizedBox(height: 8),
           TextButton(

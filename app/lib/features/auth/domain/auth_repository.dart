@@ -7,7 +7,7 @@ abstract class AuthRepository {
   Future<void> sendOtp(String phone);
   Future<void> verifyOtp(String phone, String token);
   Future<void> signUpWithPassword({
-    required String phone,
+    required String email,
     required String password,
   });
   Future<void> signInWithPassword({

@@ -48,6 +48,7 @@ class SupabaseRegistrationRepository implements RegistrationRepository {
         'p_occupation': input.occupation,
         'p_referrer_member_no': input.referrerMemberNo,
         'p_id_photo_path': idPhotoPath,
+        'p_phone': input.phone,
       },
     );
     if (response is Map<String, dynamic>)

@@ -72,6 +72,7 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
                       busyId: _busyId,
                       onAddOffering: _addOffering,
                       onArchive: (course) => _setStatus(course, 'archived'),
+                      onPublish: (course) => _setStatus(course, 'published'),
                     ),
                     _EnrollmentQueue(
                       busyId: _busyId,
@@ -116,12 +117,27 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
             .read(courseRepositoryProvider)
             .setCourseStatus(course.id, 'published');
       }
+      if (result.offeringTitle != null && result.offeringTitle!.isNotEmpty) {
+        await ref
+            .read(courseRepositoryProvider)
+            .saveOffering(
+              courseId: course.id,
+              title: result.offeringTitle!,
+              capacity: result.offeringCapacity,
+            );
+      }
       ref.invalidate(allCoursesProvider);
       ref.invalidate(coursesProvider);
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(context.l10n.courseSaved)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              result.publish
+                  ? '${context.l10n.courseSaved} (visible to users)'
+                  : context.l10n.courseSaved,
+            ),
+          ),
+        );
       }
     } catch (error) {
       if (mounted) {
@@ -272,11 +288,13 @@ class _CourseCatalog extends ConsumerWidget {
     required this.busyId,
     required this.onAddOffering,
     required this.onArchive,
+    required this.onPublish,
   });
 
   final String? busyId;
   final Future<void> Function(Course) onAddOffering;
   final Future<void> Function(Course) onArchive;
+  final Future<void> Function(Course) onPublish;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -304,7 +322,7 @@ class _CourseCatalog extends ConsumerWidget {
                     child: ExpansionTile(
                       title: Text(course.title),
                       subtitle: Text(
-                        '${course.code} · ${courseCategoryLabel(context, course.category)}',
+                        '${course.code} · ${courseCategoryLabel(context, course.category)}${course.status != null ? ' · ${course.status}' : ''}',
                       ),
                       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                       expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
@@ -338,6 +356,14 @@ class _CourseCatalog extends ConsumerWidget {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
+                            if (course.status != 'published')
+                              FilledButton.tonalIcon(
+                                onPressed: busyId == null
+                                    ? () => onPublish(course)
+                                    : null,
+                                icon: const Icon(Icons.publish_outlined),
+                                label: Text(context.l10n.publishCourse),
+                              ),
                             OutlinedButton.icon(
                               onPressed: busyId == null
                                   ? () => onAddOffering(course)
@@ -516,6 +542,8 @@ class _CourseFormResult {
     this.titleOm,
     this.summary,
     this.description,
+    this.offeringTitle,
+    this.offeringCapacity,
   });
 
   final String code;
@@ -526,6 +554,8 @@ class _CourseFormResult {
   final String? titleOm;
   final String? summary;
   final String? description;
+  final String? offeringTitle;
+  final int? offeringCapacity;
 }
 
 class _CourseFormDialog extends StatefulWidget {
@@ -543,6 +573,8 @@ class _CourseFormDialogState extends State<_CourseFormDialog> {
   final _titleOm = TextEditingController();
   final _summary = TextEditingController();
   final _description = TextEditingController();
+  final _offeringTitle = TextEditingController(text: 'Main session');
+  final _offeringCapacity = TextEditingController();
   String _category = 'general';
   bool _publish = true;
 
@@ -554,6 +586,8 @@ class _CourseFormDialogState extends State<_CourseFormDialog> {
     _titleOm.dispose();
     _summary.dispose();
     _description.dispose();
+    _offeringTitle.dispose();
+    _offeringCapacity.dispose();
     super.dispose();
   }
 
@@ -650,6 +684,27 @@ class _CourseFormDialogState extends State<_CourseFormDialog> {
                   onChanged: (value) => setState(() => _publish = value),
                   title: Text(context.l10n.publishCourse),
                 ),
+                const Divider(height: 24),
+                Text(
+                  'First offering (makes course visible to members)',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _offeringTitle,
+                  decoration: const InputDecoration(
+                    labelText: 'Offering title',
+                    hintText: 'Main session',
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  controller: _offeringCapacity,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'Capacity (optional)',
+                  ),
+                ),
               ],
             ),
           ),
@@ -663,6 +718,7 @@ class _CourseFormDialogState extends State<_CourseFormDialog> {
         FilledButton(
           onPressed: () {
             if (!(_formKey.currentState?.validate() ?? false)) return;
+            final cap = int.tryParse(_offeringCapacity.text.trim());
             Navigator.of(context).pop(
               _CourseFormResult(
                 code: _code.text.trim(),
@@ -673,6 +729,8 @@ class _CourseFormDialogState extends State<_CourseFormDialog> {
                 description: _blankToNull(_description.text),
                 category: _category,
                 publish: _publish,
+                offeringTitle: _blankToNull(_offeringTitle.text),
+                offeringCapacity: cap,
               ),
             );
           },
