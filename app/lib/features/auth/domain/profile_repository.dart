@@ -9,10 +9,4 @@ abstract class ProfileRepository {
     required String occupation,
   });
   Future<String?> createIdPhotoSignedUrl(String path);
-  Future<void> updateMyProfile({
-    required String fullName,
-    String? email,
-    String? town,
-    String? occupation,
-  });
 }

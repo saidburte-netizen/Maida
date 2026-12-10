@@ -50,22 +50,4 @@ class SupabaseProfileRepository implements ProfileRepository {
     if (path.isEmpty) return null;
     return _client.storage.from('member-ids').createSignedUrl(path, 120);
   }
-
-  @override
-  Future<void> updateMyProfile({
-    required String fullName,
-    String? email,
-    String? town,
-    String? occupation,
-  }) async {
-    await _client.rpc<dynamic>(
-      'update_my_profile',
-      params: {
-        'p_full_name': fullName,
-        'p_email': email,
-        'p_town': town,
-        'p_occupation': occupation,
-      },
-    );
-  }
 }

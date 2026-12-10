@@ -74,18 +74,8 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> changePassword({
-    required String phone,
-    required String currentPassword,
-    required String newPassword,
-  }) async {
-    // Re-authenticate before changing the password so a borrowed session can
-    // never be used to take over the account.
-    await _client.auth.signInWithPassword(
-      phone: phone,
-      password: currentPassword,
-    );
-    await _client.auth.updateUser(UserAttributes(password: newPassword));
+  Future<void> changePassword(String password) async {
+    await _client.auth.updateUser(UserAttributes(password: password));
   }
 
   @override

@@ -31,6 +31,13 @@ class AdminConsoleScreen extends ConsumerWidget {
         subtitle: context.l10n.shareOperationsSubtitle,
         route: '/staff/shares',
       ),
+      if (profile.canTreasurer || profile.canBoardChair)
+        _AdminModule(
+          icon: Icons.account_balance_wallet_outlined,
+          title: 'Cash & Shares',
+          subtitle: 'Pooled cash, add shares, and share price',
+          route: '/staff',
+        ),
       if (profile.canSecretary)
         _AdminModule(
           icon: Icons.verified_user_outlined,

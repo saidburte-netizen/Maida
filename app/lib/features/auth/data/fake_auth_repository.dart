@@ -83,13 +83,8 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> changePassword({
-    required String phone,
-    required String currentPassword,
-    required String newPassword,
-  }) async {
-    if (currentPassword.length < 8) throw const FormatException('invalid');
-    if (newPassword.length < 8) throw const FormatException('weak');
+  Future<void> changePassword(String password) async {
+    if (password.length < 8) throw const FormatException('weak');
   }
 
   @override

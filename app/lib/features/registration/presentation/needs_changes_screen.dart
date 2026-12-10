@@ -11,7 +11,7 @@ class NeedsChangesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.needsChangesTitle)),
+      appBar: AppBar(title: Text('Changes needed')),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -21,7 +21,7 @@ class NeedsChangesScreen extends ConsumerWidget {
               const Icon(Icons.fact_check_outlined, size: 48),
               const SizedBox(height: 16),
               Text(
-                context.l10n.needsChangesBody,
+                'Your registration needs changes. Please review and resubmit your details.',
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               const Spacer(),
@@ -29,7 +29,7 @@ class NeedsChangesScreen extends ConsumerWidget {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: () => context.go('/register'),
-                  child: Text(context.l10n.fixDocumentsAction),
+                  child: Text('Review details'),
                 ),
               ),
               const SizedBox(height: 12),

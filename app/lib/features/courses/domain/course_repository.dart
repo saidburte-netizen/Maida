@@ -46,4 +46,20 @@ abstract class CourseRepository {
   });
 
   Future<void> completeEnrollment({required String enrollmentId, String? note});
+
+  Future<List<CourseMaterial>> listCourseMaterials(String courseId);
+  Future<void> addCourseMaterial({
+    required String courseId,
+    required String title,
+    required String filePath,
+    String? mimeType,
+    required int sizeBytes,
+  });
+  Future<void> removeCourseMaterial(String id);
+  Future<String> uploadCourseFile({
+    required String courseId,
+    required String fileName,
+    required List<int> bytes,
+    String? mimeType,
+  });
 }

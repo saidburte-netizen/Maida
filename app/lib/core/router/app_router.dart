@@ -13,6 +13,7 @@ import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart'
 import 'package:maida_sacco/features/registration/presentation/account_status_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/under_review_screen.dart';
+import 'package:maida_sacco/features/registration/presentation/needs_changes_screen.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
@@ -75,6 +76,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/under-review',
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const UnderReviewScreen()),
+      ),
+      GoRoute(
+        path: '/needs-changes',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const NeedsChangesScreen()),
       ),
       GoRoute(
         path: '/account-status',
@@ -167,6 +173,7 @@ String? resolveRedirect({
   const login = '/login';
   const register = '/register';
   const underReview = '/under-review';
+  const needsChanges = '/needs-changes';
   const accountStatus = '/account-status';
   const home = '/home';
 
@@ -212,6 +219,10 @@ String? resolveRedirect({
     if (location == underReview || location == splash) return null;
     return underReview;
   }
+  if (status == MemberStatus.needsChanges) {
+    if (location == needsChanges || location == splash) return null;
+    return needsChanges;
+  }
   if (status == MemberStatus.rejected || status == MemberStatus.suspended) {
     if (location == accountStatus || location == splash) return null;
     return accountStatus;
@@ -225,6 +236,7 @@ String? resolveRedirect({
       login,
       register,
       underReview,
+      needsChanges,
       accountStatus,
     };
     if (preAuthRoutes.contains(location)) return home;

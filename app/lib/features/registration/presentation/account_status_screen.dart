@@ -17,7 +17,7 @@ class AccountStatusScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileProvider).valueOrNull;
     final message = switch (profile?.status) {
-      MemberStatus.needsChanges => context.l10n.needsChangesBody,
+      MemberStatus.needsChanges => 'Your registration needs changes. Please review and resubmit.',
       MemberStatus.rejected => context.l10n.accountRejected,
       MemberStatus.suspended => context.l10n.accountSuspended,
       _ => context.l10n.statusUnknown,

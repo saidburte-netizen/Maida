@@ -170,3 +170,31 @@ class AdminEnrollment {
   final String? phone;
   final DateTime? createdAt;
 }
+
+class CourseMaterial {
+  const CourseMaterial({
+    required this.id,
+    required this.courseId,
+    required this.title,
+    required this.filePath,
+    this.mimeType,
+    this.sizeBytes,
+    this.createdAt,
+  });
+  factory CourseMaterial.fromJson(Map<String, dynamic> json) => CourseMaterial(
+    id: json['id'] as String? ?? '',
+    courseId: json['course_id'] as String? ?? '',
+    title: json['title'] as String? ?? '',
+    filePath: json['file_path'] as String? ?? '',
+    mimeType: json['mime_type'] as String?,
+    sizeBytes: (json['size_bytes'] as num?)?.toInt(),
+    createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+  );
+  final String id;
+  final String courseId;
+  final String title;
+  final String filePath;
+  final String? mimeType;
+  final int? sizeBytes;
+  final DateTime? createdAt;
+}

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:maida_sacco/core/errors/app_failure.dart';
@@ -158,6 +160,59 @@ class SupabaseCourseRepository implements CourseRepository {
       'complete_enrollment',
       params: {'p_enrollment_id': enrollmentId, 'p_note': note},
     );
+  }
+
+  @override
+  Future<List<CourseMaterial>> listCourseMaterials(String courseId) async {
+    final res = await _client.rpc<dynamic>(
+      'list_course_materials',
+      params: {'p_course_id': courseId},
+    );
+    return _list(res, CourseMaterial.fromJson);
+  }
+
+  @override
+  Future<void> addCourseMaterial({
+    required String courseId,
+    required String title,
+    required String filePath,
+    String? mimeType,
+    required int sizeBytes,
+  }) async {
+    await _client.rpc<dynamic>(
+      'add_course_material',
+      params: {
+        'p_course_id': courseId,
+        'p_title': title,
+        'p_file_path': filePath,
+        'p_mime_type': mimeType,
+        'p_size_bytes': sizeBytes,
+      },
+    );
+  }
+
+  @override
+  Future<void> removeCourseMaterial(String id) async {
+    await _client.rpc<dynamic>('remove_course_material', params: {'p_id': id});
+  }
+
+  @override
+  Future<String> uploadCourseFile({
+    required String courseId,
+    required String fileName,
+    required List<int> bytes,
+    String? mimeType,
+  }) async {
+    final safe = fileName.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
+    final path = '$courseId/${DateTime.now().millisecondsSinceEpoch}_$safe';
+    await _client.storage
+        .from('course-files')
+        .uploadBinary(
+          path,
+          Uint8List.fromList(bytes),
+          fileOptions: FileOptions(contentType: mimeType, upsert: false),
+        );
+    return path;
   }
 
   static List<T> _list<T>(

@@ -20,11 +20,7 @@ abstract class AuthRepository {
     required String token,
     required String newPassword,
   });
-  Future<void> changePassword({
-    required String phone,
-    required String currentPassword,
-    required String newPassword,
-  });
+  Future<void> changePassword(String password);
   Future<void> signOut();
   Future<void> signOutEverywhere();
 }
