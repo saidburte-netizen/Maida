@@ -38,6 +38,13 @@ class AdminConsoleScreen extends ConsumerWidget {
           subtitle: 'Pooled cash, add shares, and share price',
           route: '/staff',
         ),
+      if (profile.canBoardChair || profile.canTreasurer)
+        _AdminModule(
+          icon: Icons.pie_chart_outline,
+          title: 'Profit Distribution',
+          subtitle: 'Record shares, distribute annual profit, export report',
+          route: '/admin/profit-distribution',
+        ),
       if (profile.canSecretary)
         _AdminModule(
           icon: Icons.verified_user_outlined,

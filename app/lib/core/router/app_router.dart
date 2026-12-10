@@ -18,6 +18,7 @@ import 'package:maida_sacco/features/settings/presentation/settings_controller.d
 import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/profit_distribution_screen.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 
@@ -87,6 +88,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const AccountStatusScreen()),
       ),
+      GoRoute(
+        path: '/admin/profit-distribution',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const ProfitDistributionScreen()),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             MemberShell(navigationShell: navigationShell, showStaff: isStaff),
@@ -117,18 +123,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/settings',
+                path: '/staff',
                 pageBuilder: (context, state) =>
-                    _fadeSlidePage(state, const SettingsScreen()),
+                    _fadeSlidePage(state, const StaffScreen()),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/staff',
+                path: '/settings',
                 pageBuilder: (context, state) =>
-                    _fadeSlidePage(state, const StaffScreen()),
+                    _fadeSlidePage(state, const SettingsScreen()),
               ),
             ],
           ),
@@ -268,19 +274,21 @@ class MemberShell extends StatelessWidget {
         activeIcon: _selectedTabIcon(Icons.savings),
         label: context.l10n.myShares,
       ),
-      BottomNavigationBarItem(
-        icon: const Icon(Icons.settings_outlined),
-        activeIcon: _selectedTabIcon(Icons.settings),
-        label: context.l10n.settings,
-      ),
       if (showStaff)
         BottomNavigationBarItem(
           icon: const Icon(Icons.admin_panel_settings_outlined),
           activeIcon: _selectedTabIcon(Icons.admin_panel_settings),
           label: context.l10n.staffDashboard,
         ),
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.settings_outlined),
+        activeIcon: _selectedTabIcon(Icons.settings),
+        label: context.l10n.settings,
+      ),
     ];
-    final safeIndex = index >= items.length ? 0 : index;
+    final branchForItem = showStaff ? const [0, 1, 2, 3] : const [0, 1, 3];
+    final selectedItem = branchForItem.indexOf(index);
+    final safeIndex = selectedItem == -1 ? 0 : selectedItem;
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: PhysicalModel(
@@ -293,10 +301,13 @@ class MemberShell extends StatelessWidget {
           selectedIndex: safeIndex,
           surfaceTintColor: AppColors.white,
           indicatorShape: const StadiumBorder(),
-          onDestinationSelected: (next) => navigationShell.goBranch(
-            next,
-            initialLocation: next == navigationShell.currentIndex,
-          ),
+          onDestinationSelected: (next) {
+            final branch = branchForItem[next];
+            navigationShell.goBranch(
+              branch,
+              initialLocation: branch == navigationShell.currentIndex,
+            );
+          },
           destinations: items
               .map(
                 (item) => NavigationDestination(

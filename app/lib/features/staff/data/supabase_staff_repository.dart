@@ -241,6 +241,34 @@ class SupabaseStaffRepository implements StaffRepository {
     );
   }
 
+  @override
+  Future<List<ProfitDistribution>> listProfitDistributions() async {
+    final res = await _client.rpc<dynamic>('list_profit_distributions');
+    return _list(res, ProfitDistribution.fromJson);
+  }
+
+  @override
+  Future<ProfitDistributionReport> getProfitDistribution(String id) async {
+    final res = await _client.rpc<dynamic>(
+      'get_profit_distribution',
+      params: {'p_id': id},
+    );
+    final map = (res as Map).cast<String, dynamic>();
+    return ProfitDistributionReport.fromJson(map);
+  }
+
+  @override
+  Future<void> createProfitDistribution({
+    required String label,
+    required String totalProfit,
+    String? note,
+  }) async {
+    await _client.rpc<dynamic>(
+      'create_profit_distribution',
+      params: {'p_label': label, 'p_total_profit': totalProfit, 'p_note': note},
+    );
+  }
+
   static List<T> _list<T>(
     Object? value,
     T Function(Map<String, dynamic>) parse,

@@ -363,3 +363,83 @@ class AuditEntry {
   final String? actor;
   final DateTime? createdAt;
 }
+
+class ProfitDistribution {
+  const ProfitDistribution({
+    required this.id,
+    required this.label,
+    required this.totalProfit,
+    required this.totalShares,
+    required this.memberCount,
+    required this.distributedAmount,
+    this.note,
+    this.createdAt,
+  });
+  factory ProfitDistribution.fromJson(Map<String, dynamic> json) =>
+      ProfitDistribution(
+        id: json['id'] as String? ?? '',
+        label: json['label'] as String? ?? '',
+        totalProfit: (json['total_profit'] ?? '0').toString(),
+        totalShares: (json['total_shares'] as num?)?.toInt() ?? 0,
+        memberCount: (json['member_count'] as num?)?.toInt() ?? 0,
+        distributedAmount: (json['distributed_amount'] ?? '0').toString(),
+        note: json['note'] as String?,
+        createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+      );
+  final String id;
+  final String label;
+  final String totalProfit;
+  final int totalShares;
+  final int memberCount;
+  final String distributedAmount;
+  final String? note;
+  final DateTime? createdAt;
+}
+
+class ProfitDistributionLine {
+  const ProfitDistributionLine({
+    required this.memberId,
+    required this.fullName,
+    required this.phone,
+    required this.shares,
+    required this.sharePercent,
+    required this.profitAmount,
+  });
+  factory ProfitDistributionLine.fromJson(Map<String, dynamic> json) =>
+      ProfitDistributionLine(
+        memberId: json['member_id'] as String? ?? '',
+        fullName: json['full_name'] as String? ?? '',
+        phone: json['phone'] as String? ?? '',
+        shares: (json['shares'] as num?)?.toInt() ?? 0,
+        sharePercent: (json['share_percent'] ?? '0').toString(),
+        profitAmount: (json['profit_amount'] ?? '0').toString(),
+      );
+  final String memberId;
+  final String fullName;
+  final String phone;
+  final int shares;
+  final String sharePercent;
+  final String profitAmount;
+}
+
+class ProfitDistributionReport {
+  const ProfitDistributionReport({
+    required this.distribution,
+    required this.lines,
+  });
+  factory ProfitDistributionReport.fromJson(Map<String, dynamic> json) =>
+      ProfitDistributionReport(
+        distribution: ProfitDistribution.fromJson(
+          (json['distribution'] as Map).cast<String, dynamic>(),
+        ),
+        lines: ((json['lines'] as List?) ?? const [])
+            .map(
+              (e) => ProfitDistributionLine.fromJson(
+                (e as Map).cast<String, dynamic>(),
+              ),
+            )
+            .toList(),
+      );
+  final ProfitDistribution distribution;
+  final List<ProfitDistributionLine> lines;
+}

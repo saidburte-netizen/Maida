@@ -62,4 +62,12 @@ abstract class StaffRepository {
     required String decision,
     String? reason,
   });
+
+  Future<List<ProfitDistribution>> listProfitDistributions();
+  Future<ProfitDistributionReport> getProfitDistribution(String id);
+  Future<void> createProfitDistribution({
+    required String label,
+    required String totalProfit,
+    String? note,
+  });
 }
