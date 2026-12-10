@@ -14,6 +14,9 @@ String failureMessage(BuildContext context, AppFailure failure) {
     UnauthorizedFailure(code: 'email_not_confirmed') =>
       l10n.emailNotConfirmedError,
     UnauthorizedFailure() => l10n.unauthorizedError,
+    InvalidCredentialsFailure() => l10n.invalidCredentialsError,
+    EmailNotConfirmedFailure() => l10n.emailNotConfirmedError,
+    CaptchaFailure() => l10n.captchaError,
     ForbiddenFailure(code: 'not_verified') => l10n.notVerifiedError,
     ForbiddenFailure() => l10n.forbiddenError,
     NotVerifiedFailure() => l10n.notVerifiedError,

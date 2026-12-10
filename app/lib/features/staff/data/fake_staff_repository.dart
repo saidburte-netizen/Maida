@@ -63,6 +63,22 @@ class FakeStaffRepository implements StaffRepository {
       'https://example.test/$path';
 
   @override
+  Future<void> decideKycRegistration({
+    required String submissionId,
+    required String decision,
+    String? reason,
+  }) async {}
+
+  @override
+  Future<KycReviewDetail> getKycSubmissionDetail(String submissionId) async =>
+      const KycReviewDetail(
+        memberName: '',
+        memberNo: '',
+        status: '',
+        documents: [],
+      );
+
+  @override
   Future<void> increaseAuthorizedShares({
     required int additional,
     required String reason,
@@ -70,6 +86,12 @@ class FakeStaffRepository implements StaffRepository {
 
   @override
   Future<List<MemberQueueItem>> listMemberQueue() async => queue;
+
+  @override
+  Future<List<KycReviewItem>> listKycReviewQueue({
+    String filter = 'all',
+    int page = 0,
+  }) async => const [];
 
   @override
   Future<List<PendingPurchaseRequest>> listPendingRequests() async => pending;
@@ -107,6 +129,13 @@ class FakeStaffRepository implements StaffRepository {
     required String memberId,
     required String decision,
     required String note,
+  }) async {}
+
+  @override
+  Future<void> reviewKycDocument({
+    required String documentId,
+    required String decision,
+    String? reason,
   }) async {}
 
   @override

@@ -2,5 +2,8 @@
   "SUPABASE_URL": "https://your-project.supabase.co",
   "SUPABASE_ANON_KEY": "your-anon-key",
   "SENTRY_DSN": "",
-  "APP_ENV": "dev"
+  "APP_ENV": "dev",
+  "PRIVACY_URL": "https://example.org/privacy",
+  "DELETE_URL": "https://example.org/account-deletion",
+  "SUPPORT_EMAIL": ""
 }

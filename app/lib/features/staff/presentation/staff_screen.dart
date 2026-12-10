@@ -9,11 +9,17 @@ import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/idempotency.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/widgets/branded_page_background.dart';
+import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/settings/domain/account_deletion_request.dart';
+import 'package:maida_sacco/features/settings/presentation/account_deletion_providers.dart';
+import 'package:maida_sacco/features/settings/presentation/account_deletion_status_text.dart';
 import 'package:maida_sacco/features/staff/domain/staff_models.dart';
+import 'package:maida_sacco/features/staff/presentation/kyc_submission_review_dialog.dart';
 import 'staff_providers.dart';
 import 'widgets/confirmation_sheet.dart';
 
@@ -414,6 +420,47 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     );
   }
 
+  Future<void> _reviewDeletionRequest(
+    AccountDeletionRequest request,
+    String decision,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.accountDeletionQueue),
+        content: Text(
+          decision == 'completed'
+              ? context.l10n.accountDeletionStaffInfo
+              : context.l10n.confirmDeletionReview,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(switch (decision) {
+              'processing' => context.l10n.processDeletionRequest,
+              'completed' => context.l10n.completeDeletionRequest,
+              _ => context.l10n.reject,
+            }),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    await _run(
+      'deletion-${request.id}',
+      () => ref
+          .read(accountDeletionRepositoryProvider)
+          .reviewRequest(requestId: request.id, decision: decision),
+      success: context.l10n.deletionUpdated,
+      refresh: () => ref.invalidate(staffAccountDeletionRequestsProvider),
+    );
+  }
+
   Future<void> _viewPhoto(MemberQueueItem member) async {
     final path = member.idPhotoPath;
     if (path == null || path.isEmpty) {
@@ -460,6 +507,18 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     }
   }
 
+  Future<void> _openKycReview(KycReviewItem submission) async {
+    await showDialog<void>(
+      context: context,
+      builder: (context) => KycSubmissionReviewDialog(
+        repository: ref.read(staffRepositoryProvider),
+        submissionId: submission.id,
+        onChanged: () => ref.invalidate(kycReviewQueueProvider),
+      ),
+    );
+    if (mounted) ref.invalidate(kycReviewQueueProvider);
+  }
+
   @override
   Widget build(BuildContext context) {
     final profileAsync = ref.watch(profileProvider);
@@ -467,16 +526,26 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     if (profile == null) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.staffDashboard)),
-        body: const Center(child: CircularProgressIndicator()),
+        body: BrandedPageBackground(
+          child: const Padding(
+            padding: EdgeInsets.all(16),
+            child: ShimmerBox(height: 104),
+          ),
+        ),
       );
     }
     if (!profile.isStaff) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.staffDashboard)),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(context.l10n.accessDenied, textAlign: TextAlign.center),
+        body: BrandedPageBackground(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                context.l10n.accessDenied,
+                textAlign: TextAlign.center,
+              ),
+            ),
           ),
         ),
       );
@@ -496,13 +565,52 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       length: tabs.length,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(context.l10n.staffDashboard),
+          flexibleSpace: const DecoratedBox(
+            decoration: BoxDecoration(gradient: AppColors.headerGradient),
+          ),
+          title: Semantics(
+            label: '${profile.fullName}, ${context.l10n.staffOnly}',
+            child: Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: AppColors.gold,
+                  foregroundColor: AppColors.navyDeep,
+                  child: Text(
+                    profile.fullName.trim().isEmpty
+                        ? '?'
+                        : profile.fullName.trim().substring(0, 1).toUpperCase(),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    profile.fullName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Chip(
+                  label: Text(context.l10n.staffOnly),
+                  backgroundColor: AppColors.gold,
+                  labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: AppColors.navyDeep,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  visualDensity: VisualDensity.compact,
+                  side: BorderSide.none,
+                ),
+              ],
+            ),
+          ),
           bottom: TabBar(
             isScrollable: true,
             tabs: [for (final tab in tabs) Tab(text: tab.label)],
           ),
         ),
-        body: TabBarView(children: [for (final tab in tabs) tab.view]),
+        body: BrandedPageBackground(
+          child: TabBarView(children: [for (final tab in tabs) tab.view]),
+        ),
       ),
     );
   }
@@ -535,12 +643,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                 ),
               ),
             ),
-            loading: () => const Card(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: LinearProgressIndicator(),
-              ),
-            ),
+            loading: () => const ShimmerBox(height: 72),
             error: (error, _) => AppErrorView(error: error),
           ),
           const SizedBox(height: 16),
@@ -580,7 +683,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                       ],
                     ),
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 96),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(balanceCheckProvider),
@@ -705,7 +808,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                     ],
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 120),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(pendingRequestsProvider),
@@ -811,7 +914,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                     ],
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 120),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(approvalsProvider),
@@ -824,8 +927,14 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
 
   Widget _secretaryTab() {
     final queue = ref.watch(memberQueueProvider);
+    final kycQueue = ref.watch(kycReviewQueueProvider);
+    final deletionRequests = ref.watch(staffAccountDeletionRequestsProvider);
     return RefreshIndicator(
-      onRefresh: () async => ref.invalidate(memberQueueProvider),
+      onRefresh: () async {
+        ref
+          ..invalidate(memberQueueProvider)
+          ..invalidate(staffAccountDeletionRequestsProvider);
+      },
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -900,16 +1009,176 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                     ],
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 120),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(memberQueueProvider),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            context.l10n.kycReviewQueueTitle,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 8),
+          kycQueue.when(
+            data: (items) => items.isEmpty
+                ? Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Center(child: Text(context.l10n.kycQueueEmpty)),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final submission in items)
+                        Card(
+                          child: ListTile(
+                            title: Text(submission.fullName),
+                            subtitle: Text(
+                              '${submission.memberNo} · '
+                              '${_kycStatusLabel(submission.status)} · '
+                              '${context.l10n.kycAgeHours(submission.ageHours)}',
+                            ),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => _openKycReview(submission),
+                          ),
+                        ),
+                    ],
+                  ),
+            loading: () => const ShimmerBox(height: 120),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(kycReviewQueueProvider),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            context.l10n.accountDeletionQueue,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 8),
+          Card(
+            color: AppColors.tint,
+            child: ListTile(
+              leading: const Icon(Icons.info_outline, color: AppColors.navy),
+              title: Text(context.l10n.accountDeletionStaffInfo),
+            ),
+          ),
+          const SizedBox(height: 8),
+          deletionRequests.when(
+            data: (items) => items.isEmpty
+                ? Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Center(child: Text(context.l10n.noData)),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final request in items)
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  request.memberNo ??
+                                      context.l10n.accountDeletionStatus,
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.titleMedium,
+                                ),
+                                Text(
+                                  accountDeletionStatusText(
+                                    context,
+                                    request.status,
+                                  ),
+                                ),
+                                if (request.requestedAt != null)
+                                  Text(
+                                    AddisTime.format(request.requestedAt!),
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodySmall,
+                                  ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    if (request.status ==
+                                        AccountDeletionStatus.pending) ...[
+                                      ElevatedButton(
+                                        onPressed:
+                                            _busy.contains(
+                                              'deletion-${request.id}',
+                                            )
+                                            ? null
+                                            : () => _reviewDeletionRequest(
+                                                request,
+                                                'processing',
+                                              ),
+                                        child: Text(
+                                          context.l10n.processDeletionRequest,
+                                        ),
+                                      ),
+                                      OutlinedButton(
+                                        onPressed:
+                                            _busy.contains(
+                                              'deletion-${request.id}',
+                                            )
+                                            ? null
+                                            : () => _reviewDeletionRequest(
+                                                request,
+                                                'rejected',
+                                              ),
+                                        child: Text(context.l10n.reject),
+                                      ),
+                                    ],
+                                    if (request.status ==
+                                        AccountDeletionStatus.processing)
+                                      ElevatedButton(
+                                        onPressed:
+                                            _busy.contains(
+                                              'deletion-${request.id}',
+                                            )
+                                            ? null
+                                            : () => _reviewDeletionRequest(
+                                                request,
+                                                'completed',
+                                              ),
+                                        child: Text(
+                                          context.l10n.completeDeletionRequest,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+            loading: () => const ShimmerBox(height: 120),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () =>
+                  ref.invalidate(staffAccountDeletionRequestsProvider),
             ),
           ),
         ],
       ),
     );
   }
+
+  String _kycStatusLabel(String status) => switch (status) {
+    'submitted' => context.l10n.kycSubmitted,
+    'in_review' => context.l10n.kycInReview,
+    'needs_changes' => context.l10n.kycNeedsChanges,
+    _ => status,
+  };
 
   Widget _controlTab() {
     final audit = ref.watch(auditLogProvider);
@@ -960,7 +1229,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                           ],
                         ),
                       ),
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const ShimmerBox(height: 96),
                 error: (error, _) => AppErrorView(error: error),
               ),
           const SizedBox(height: 16),
@@ -994,7 +1263,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                         ),
                     ],
                   ),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const ShimmerBox(height: 96),
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(auditLogProvider),

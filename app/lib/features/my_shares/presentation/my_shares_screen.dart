@@ -8,6 +8,8 @@ import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
+import 'package:maida_sacco/core/widgets/branded_page_background.dart';
+import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'my_shares_providers.dart';
 
 class MySharesScreen extends ConsumerStatefulWidget {
@@ -27,6 +29,9 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
     final transactions = ref.watch(myTransactionsProvider(_transactionLimit));
     return Scaffold(
       appBar: AppBar(
+        flexibleSpace: const DecoratedBox(
+          decoration: BoxDecoration(gradient: AppColors.headerGradient),
+        ),
         title: Text(context.l10n.myShares),
         actions: [
           IconButton(
@@ -40,157 +45,152 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
           ),
         ],
       ),
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () async {
-            ref.invalidate(holdingsProvider);
-            ref.invalidate(myRequestsProvider);
-            ref.invalidate(myTransactionsProvider);
-          },
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              holdings.when(
-                data: (value) => Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.savings,
-                          size: 40,
-                          color: AppColors.gold,
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                context.l10n.sharesHeld,
-                                style: Theme.of(context).textTheme.bodyMedium,
+      body: BrandedPageBackground(
+        child: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: () async {
+              ref.invalidate(holdingsProvider);
+              ref.invalidate(myRequestsProvider);
+              ref.invalidate(myTransactionsProvider);
+            },
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                holdings.when(
+                  data: (value) => Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: DecoratedBox(
+                      decoration: const BoxDecoration(
+                        gradient: AppColors.headerGradient,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              context.l10n.sharesHeld,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(color: AppColors.white),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${value.shares}',
+                              style: Theme.of(context).textTheme.headlineLarge
+                                  ?.copyWith(color: AppColors.white),
+                            ),
+                            const SizedBox(height: 16),
+                            ElevatedButton.icon(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.gold,
+                                foregroundColor: AppColors.navyDeep,
                               ),
-                              Text(
-                                '${value.shares}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineMedium
-                                    ?.copyWith(color: AppColors.navy),
-                              ),
-                            ],
-                          ),
+                              onPressed: () => context.go('/my-shares/request'),
+                              icon: const Icon(Icons.add_shopping_cart),
+                              label: Text(context.l10n.requestBuyShares),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
+                  loading: () => const ShimmerBox(height: 160),
+                  error: (error, _) => AppErrorView(error: error),
                 ),
-                loading: () => const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(24),
-                    child: CircularProgressIndicator(),
-                  ),
+                const SizedBox(height: 24),
+                Text(
+                  context.l10n.myRequests,
+                  style: Theme.of(context).textTheme.titleLarge,
                 ),
-                error: (error, _) => AppErrorView(error: error),
-              ),
-              const SizedBox(height: 12),
-              ElevatedButton.icon(
-                onPressed: () => context.go('/my-shares/request'),
-                icon: const Icon(Icons.add_shopping_cart),
-                label: Text(context.l10n.requestBuyShares),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                context.l10n.myRequests,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              requests.when(
-                data: (items) => items.isEmpty
-                    ? Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Center(child: Text(context.l10n.noRequests)),
-                        ),
-                      )
-                    : Column(
-                        children: [
-                          for (final request in items)
-                            Card(
-                              child: ListTile(
-                                leading: const Icon(
-                                  Icons.receipt_long_outlined,
+                const SizedBox(height: 8),
+                requests.when(
+                  data: (items) => items.isEmpty
+                      ? Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Center(child: Text(context.l10n.noRequests)),
+                          ),
+                        )
+                      : Column(
+                          children: [
+                            for (final request in items)
+                              Card(
+                                child: ListTile(
+                                  leading: const Icon(
+                                    Icons.receipt_long_outlined,
+                                  ),
+                                  title: Text(
+                                    context.l10n.shareCount(request.shares),
+                                  ),
+                                  subtitle: request.createdAt == null
+                                      ? null
+                                      : Text(
+                                          AddisTime.format(request.createdAt!),
+                                        ),
+                                  trailing: _StatusChip(status: request.status),
                                 ),
-                                title: Text(
-                                  context.l10n.shareCount(request.shares),
-                                ),
-                                subtitle: request.createdAt == null
-                                    ? null
-                                    : Text(
-                                        AddisTime.format(request.createdAt!),
-                                      ),
-                                trailing: _StatusChip(status: request.status),
                               ),
-                            ),
-                        ],
-                      ),
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, _) => AppErrorView(error: error),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                context.l10n.transactions,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              transactions.when(
-                data: (items) => Column(
-                  children: [
-                    if (items.isEmpty)
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(20),
-                          child: Center(
-                            child: Text(context.l10n.noTransactions),
-                          ),
+                          ],
                         ),
-                      ),
-                    for (final item in items)
-                      Card(
-                        child: ListTile(
-                          leading: const Icon(Icons.swap_horiz),
-                          title: Text(_transactionLabel(context, item.kind)),
-                          subtitle: Text(
-                            [
-                              if (item.createdAt != null)
-                                AddisTime.format(item.createdAt!),
-                              if (item.memo != null && item.memo!.isNotEmpty)
-                                item.memo!,
-                            ].join(' · '),
-                          ),
-                          trailing: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              if (item.shares != null)
-                                Text(context.l10n.shareCount(item.shares!)),
-                              if (item.amount != null)
-                                Text(Money.formatEtb(item.amount!)),
-                            ],
-                          ),
-                        ),
-                      ),
-                    if (items.length >= _transactionLimit)
-                      TextButton(
-                        onPressed: () =>
-                            setState(() => _transactionLimit += 20),
-                        child: Text(context.l10n.loadMore),
-                      ),
-                  ],
+                  loading: () => const ShimmerBox(height: 88),
+                  error: (error, _) => AppErrorView(error: error),
                 ),
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (error, _) => AppErrorView(error: error),
-              ),
-            ],
+                const SizedBox(height: 24),
+                Text(
+                  context.l10n.transactions,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 8),
+                transactions.when(
+                  data: (items) => Column(
+                    children: [
+                      if (items.isEmpty)
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Center(
+                              child: Text(context.l10n.noTransactions),
+                            ),
+                          ),
+                        ),
+                      for (final item in items)
+                        Card(
+                          child: ListTile(
+                            leading: const Icon(Icons.swap_horiz),
+                            title: Text(_transactionLabel(context, item.kind)),
+                            subtitle: Text(
+                              [
+                                if (item.createdAt != null)
+                                  AddisTime.format(item.createdAt!),
+                                if (item.memo != null && item.memo!.isNotEmpty)
+                                  item.memo!,
+                              ].join(' · '),
+                            ),
+                            trailing: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                if (item.shares != null)
+                                  Text(context.l10n.shareCount(item.shares!)),
+                                if (item.amount != null)
+                                  Text(Money.formatEtb(item.amount!)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      if (items.length >= _transactionLimit)
+                        TextButton(
+                          onPressed: () =>
+                              setState(() => _transactionLimit += 20),
+                          child: Text(context.l10n.loadMore),
+                        ),
+                    ],
+                  ),
+                  loading: () => const ShimmerBox(height: 132),
+                  error: (error, _) => AppErrorView(error: error),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -248,7 +248,10 @@ class _StatusChip extends StatelessWidget {
       label: Text(label),
       backgroundColor: color.withValues(alpha: 0.12),
       side: BorderSide.none,
-      labelStyle: TextStyle(color: color, fontWeight: FontWeight.w600),
+      labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+        color: color,
+        fontWeight: FontWeight.w600,
+      ),
     );
   }
 }

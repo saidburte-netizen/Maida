@@ -1,16 +1,39 @@
 import 'dart:typed_data';
 
-import 'package:maida_sacco/features/auth/domain/member_profile.dart';
-import 'registration_input.dart';
+import 'kyc_registration_draft.dart';
+import 'kyc_submission_status.dart';
 
 abstract class RegistrationRepository {
-  Future<String> uploadIdPhoto({
+  Future<SavedKycDraft?> fetchLatestKycDraft();
+
+  Future<KycSubmissionStatus?> fetchLatestKycStatus();
+
+  Future<String> saveKycDraft({required KycRegistrationDraft draft});
+
+  Future<void> uploadKycDocument({
     required String userId,
+    required String submissionId,
+    required KycDocumentType documentType,
+    required String documentId,
     required Uint8List bytes,
+    Map<String, dynamic>? livenessMetadata,
   });
 
-  Future<MemberProfile> completeRegistration({
-    required RegistrationInput input,
-    required String idPhotoPath,
+  Future<void> submitKycRegistration({
+    required String submissionId,
+    required String idempotencyKey,
+    required String consentVersion,
   });
+}
+
+class SavedKycDraft {
+  const SavedKycDraft({
+    required this.submissionId,
+    required this.draft,
+    required this.uploadedDocuments,
+  });
+
+  final String submissionId;
+  final KycRegistrationDraft draft;
+  final Set<KycDocumentType> uploadedDocuments;
 }

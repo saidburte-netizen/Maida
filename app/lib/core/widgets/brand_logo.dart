@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+
+import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 
 class BrandLogo extends StatelessWidget {
-  const BrandLogo({this.size = 96, super.key});
+  const BrandLogo({required this.size, super.key});
 
   final double size;
 
@@ -15,16 +17,12 @@ class BrandLogo extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         shape: BoxShape.circle,
-        border: Border.all(color: AppColors.gold, width: size * 0.045),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.18),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        border: Border.all(color: AppColors.gold, width: 3),
       ),
-      child: Image.asset('assets/branding/maida_logo.png', fit: BoxFit.contain),
+      child: Image.asset(
+        'assets/branding/maida_logo.png',
+        semanticLabel: context.l10n.appTitle,
+      ),
     );
   }
 }

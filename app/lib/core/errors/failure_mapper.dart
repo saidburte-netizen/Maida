@@ -11,116 +11,96 @@ class FailureMapper {
     if (error is AppFailure) return error;
     if (error is AuthException) return _fromAuth(error);
     if (error is PostgrestException) return _fromPostgrest(error);
-    if (error is SocketException)
-      return NetworkFailure('network', error.message);
-    if (error is TimeoutException)
-      return TimeoutFailure('timeout', error.message);
-    if (error is FormatException)
-      return ValidationFailure('validation_failed', error.message);
+    if (error is SocketException) return const NetworkFailure();
+    if (error is TimeoutException) return const TimeoutFailure();
+    if (error is FormatException) return const ValidationFailure();
     final message = error.toString().toLowerCase();
     if (message.contains('socketexception') ||
-        message.contains('failed host lookup') ||
-        message.contains('network request failed')) {
-      return NetworkFailure('network', error.toString());
+        message.contains('failed host lookup')) {
+      return const NetworkFailure();
     }
-    if (message.contains('timeout'))
-      return TimeoutFailure('timeout', error.toString());
-    if (message.contains('jwt expired') ||
-        (message.contains('jwt') && message.contains('expired'))) {
-      return UnauthorizedFailure('unauthorized', error.toString());
+    if (message.contains('timeout')) return const TimeoutFailure();
+    if (message.contains('jwt') || message.contains('not authenticated')) {
+      return const UnauthorizedFailure();
     }
-    return UnknownFailure('unknown', error.toString());
+    return const UnknownFailure();
   }
 
   static AppFailure _fromAuth(AuthException error) {
-    final message = error.message.toLowerCase();
-    final code = (error.code ?? '').toLowerCase();
-    if (kDebugMode) {
-      debugPrint(
-        '[auth-error] code=$code status=${error.statusCode} message=${error.message}',
-      );
+    if (kDebugMode && error.code != null) {
+      debugPrint('Supabase auth error code: ${error.code}');
     }
 
-    if (message.contains('failed host lookup') ||
-        message.contains('socketexception') ||
-        message.contains('network request failed')) {
-      return const NetworkFailure();
+    if (error is AuthRetryableFetchException) return const NetworkFailure();
+
+    final code = error.code?.toLowerCase();
+    final message = error.message.toLowerCase();
+    if (code == 'invalid_credentials') {
+      return const InvalidCredentialsFailure();
+    }
+    if (code == 'email_not_confirmed') {
+      return const EmailNotConfirmedFailure();
+    }
+    if (code?.contains('captcha') == true || message.contains('captcha')) {
+      return const CaptchaFailure();
     }
     if (code == 'over_request_rate_limit' ||
+        code == 'over_email_send_rate_limit' ||
+        code == 'over_sms_send_rate_limit' ||
         message.contains('rate limit') ||
         message.contains('too many')) {
       return const RateLimitedFailure();
     }
-    if (code == 'captcha_failed' || message.contains('captcha')) {
-      return ValidationFailure('captcha_failed', error.message);
-    }
-    if (code == 'invalid_credentials' ||
-        message.contains('invalid login credentials')) {
-      return UnauthorizedFailure('invalid_credentials', error.message);
-    }
-    if (code == 'email_not_confirmed' ||
-        message.contains('email not confirmed')) {
-      return UnauthorizedFailure('email_not_confirmed', error.message);
-    }
-    if (code == 'otp_expired' ||
-        code == 'otp_disabled' ||
-        ((message.contains('otp') || message.contains('token')) &&
-            (message.contains('expired') || message.contains('invalid')))) {
-      return ValidationFailure('invalid_otp', error.message);
-    }
-    if (message.contains('jwt expired') ||
-        message.contains('session expired') ||
-        message.contains('refresh_token_not_found')) {
+    if (code == 'session_expired' ||
+        code == 'token_expired' ||
+        message.contains('jwt expired') ||
+        message.contains('token expired')) {
       return const UnauthorizedFailure();
     }
-    if (message.contains('jwt') ||
-        message.contains('not authenticated') ||
-        message.contains('unauthorized')) {
-      return const UnauthorizedFailure();
+    if (code == 'weak_password' ||
+        code == 'validation_failed' ||
+        message.contains('otp') ||
+        message.contains('invalid')) {
+      return const ValidationFailure();
     }
-    return ServerFailure('auth_error', error.message);
+    return const UnknownFailure();
   }
 
   static AppFailure _fromPostgrest(PostgrestException error) {
     final raw = '${error.message} ${error.details ?? ''} ${error.hint ?? ''}'
         .toLowerCase();
-    final detail = [
-      error.message,
-      if (error.details != null) error.details.toString(),
-      if (error.hint != null) error.hint.toString(),
-      if (error.code != null) 'code=${error.code}',
-    ].join(' | ');
     const codes = <String>[
       'insufficient_remaining_shares',
       'insufficient_cash',
       'version_conflict',
+      'conflict',
       'forbidden',
       'validation_failed',
       'approval_required',
       'not_verified',
     ];
     for (final code in codes) {
-      if (raw.contains(code)) return _forCode(code, detail);
+      if (raw.contains(code)) return _forCode(code);
     }
-    if (error.code == '42501') return ForbiddenFailure('forbidden', detail);
+    if (error.code == '42501') return const ForbiddenFailure();
     if (error.code == 'PGRST301' || raw.contains('jwt')) {
-      return UnauthorizedFailure('unauthorized', detail);
+      return const UnauthorizedFailure();
     }
-    if (error.code == '23505')
-      return ConflictFailure('version_conflict', detail);
-    return ServerFailure('server', detail);
+    if (error.code == '23505') return const ConflictFailure();
+    return const ServerFailure();
   }
 
-  static AppFailure _forCode(String code, [String? debug]) {
+  static AppFailure _forCode(String code) {
     return switch (code) {
-      'insufficient_remaining_shares' => InsufficientSharesFailure(code, debug),
-      'insufficient_cash' => InsufficientCashFailure(code, debug),
-      'version_conflict' => ConflictFailure(code, debug),
-      'forbidden' => ForbiddenFailure(code, debug),
-      'validation_failed' => ValidationFailure(code, debug),
-      'approval_required' => ApprovalRequiredFailure(code, debug),
-      'not_verified' => NotVerifiedFailure(code, debug),
-      _ => UnknownFailure(code, debug),
+      'insufficient_remaining_shares' => const InsufficientSharesFailure(),
+      'insufficient_cash' => const InsufficientCashFailure(),
+      'version_conflict' => const ConflictFailure(),
+      'conflict' => const ConflictFailure(),
+      'forbidden' => const ForbiddenFailure(),
+      'validation_failed' => const ValidationFailure(),
+      'approval_required' => const ApprovalRequiredFailure(),
+      'not_verified' => const NotVerifiedFailure(),
+      _ => const UnknownFailure(),
     };
   }
 }

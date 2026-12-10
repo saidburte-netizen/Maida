@@ -8,81 +8,35 @@ class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       fontFamily: 'Carlito',
-      colorScheme: const ColorScheme.light(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.navy,
         primary: AppColors.navy,
-        onPrimary: AppColors.white,
         secondary: AppColors.gold,
-        onSecondary: AppColors.ink,
         surface: AppColors.white,
-        onSurface: AppColors.ink,
         error: AppColors.alert,
-        onError: AppColors.white,
-      ),
-    );
-
-    final textTheme = base.textTheme.copyWith(
-      headlineLarge: base.textTheme.headlineLarge?.copyWith(
-        fontWeight: FontWeight.w800,
-        color: AppColors.ink,
-        letterSpacing: -0.5,
-      ),
-      headlineMedium: base.textTheme.headlineMedium?.copyWith(
-        fontWeight: FontWeight.w800,
-        color: AppColors.ink,
-        letterSpacing: -0.3,
-      ),
-      headlineSmall: base.textTheme.headlineSmall?.copyWith(
-        fontWeight: FontWeight.w800,
-        color: AppColors.ink,
-      ),
-      titleLarge: base.textTheme.titleLarge?.copyWith(
-        fontWeight: FontWeight.w700,
-        color: AppColors.ink,
-      ),
-      titleMedium: base.textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.w700,
-        color: AppColors.ink,
-      ),
-      titleSmall: base.textTheme.titleSmall?.copyWith(
-        fontWeight: FontWeight.w700,
-        color: AppColors.ink,
-      ),
-      bodyLarge: base.textTheme.bodyLarge?.copyWith(
-        color: AppColors.ink,
-        fontWeight: FontWeight.w500,
-      ),
-      bodyMedium: base.textTheme.bodyMedium?.copyWith(color: AppColors.ink),
-      bodySmall: base.textTheme.bodySmall?.copyWith(color: AppColors.slate),
-      labelLarge: base.textTheme.labelLarge?.copyWith(
-        fontWeight: FontWeight.w700,
+        brightness: Brightness.light,
       ),
     );
 
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.tint,
-      textTheme: textTheme,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.navy,
         foregroundColor: AppColors.white,
         elevation: 0,
-        scrolledUnderElevation: 0,
         centerTitle: false,
-        systemOverlayStyle: SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
-        ),
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        iconTheme: IconThemeData(color: AppColors.white),
         titleTextStyle: TextStyle(
-          fontFamily: 'Carlito',
+          color: AppColors.white,
           fontSize: 20,
           fontWeight: FontWeight.w700,
-          color: AppColors.white,
+          fontFamily: 'Carlito',
         ),
-        iconTheme: IconThemeData(color: AppColors.white),
       ),
       cardTheme: CardThemeData(
         color: AppColors.white,
-        elevation: 0,
+        elevation: 3,
         shadowColor: AppColors.navy.withValues(alpha: 0.12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         margin: EdgeInsets.zero,
@@ -90,36 +44,21 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.white,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFD4DEEE)),
+          borderSide: BorderSide.none,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xFFD4DEEE)),
+          borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: AppColors.navy, width: 2),
         ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.alert),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: AppColors.alert, width: 2),
-        ),
-        labelStyle: const TextStyle(color: AppColors.slate),
-        hintStyle: const TextStyle(color: AppColors.slate),
       ),
       textSelectionTheme: const TextSelectionThemeData(
         cursorColor: AppColors.gold,
-        selectionColor: Color(0x55F4A800),
         selectionHandleColor: AppColors.gold,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -127,14 +66,12 @@ class AppTheme {
           minimumSize: const Size.fromHeight(54),
           backgroundColor: AppColors.navy,
           foregroundColor: AppColors.white,
-          elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
           textStyle: const TextStyle(
             fontFamily: 'Carlito',
             fontWeight: FontWeight.w700,
-            fontSize: 16,
           ),
         ),
       ),
@@ -142,59 +79,68 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(54),
           foregroundColor: AppColors.navy,
+          backgroundColor: AppColors.white,
           side: const BorderSide(color: AppColors.navy),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          textStyle: const TextStyle(
-            fontFamily: 'Carlito',
-            fontWeight: FontWeight.w700,
-            fontSize: 16,
-          ),
         ),
       ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          foregroundColor: AppColors.navy,
-          textStyle: const TextStyle(
-            fontFamily: 'Carlito',
-            fontWeight: FontWeight.w700,
-          ),
+      textTheme: base.textTheme.copyWith(
+        headlineLarge: base.textTheme.headlineLarge?.copyWith(
+          fontFamily: 'Carlito',
+          fontWeight: FontWeight.w800,
+          color: AppColors.ink,
         ),
-      ),
-      chipTheme: base.chipTheme.copyWith(
-        shape: const StadiumBorder(),
-        side: BorderSide.none,
-        labelStyle: const TextStyle(
+        headlineMedium: base.textTheme.headlineMedium?.copyWith(
+          fontFamily: 'Carlito',
+          fontWeight: FontWeight.w800,
+          color: AppColors.ink,
+        ),
+        headlineSmall: base.textTheme.headlineSmall?.copyWith(
+          fontFamily: 'Carlito',
+          fontWeight: FontWeight.w800,
+          color: AppColors.ink,
+        ),
+        titleLarge: base.textTheme.titleLarge?.copyWith(
           fontFamily: 'Carlito',
           fontWeight: FontWeight.w700,
-          fontSize: 12,
+          color: AppColors.ink,
         ),
+        titleMedium: base.textTheme.titleMedium?.copyWith(
+          fontFamily: 'Carlito',
+          fontWeight: FontWeight.w700,
+          color: AppColors.ink,
+        ),
+        bodyLarge: base.textTheme.bodyLarge?.copyWith(
+          fontFamily: 'Carlito',
+          fontWeight: FontWeight.w500,
+          color: AppColors.ink,
+        ),
+        bodyMedium: base.textTheme.bodyMedium?.copyWith(
+          fontFamily: 'Carlito',
+          fontWeight: FontWeight.w500,
+          color: AppColors.ink,
+        ),
+        bodySmall: base.textTheme.bodySmall?.copyWith(color: AppColors.slate),
       ),
       navigationBarTheme: NavigationBarThemeData(
+        height: 76,
         backgroundColor: AppColors.white,
-        elevation: 0,
-        height: 72,
         indicatorColor: AppColors.navy,
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return IconThemeData(
-            color: selected ? AppColors.white : AppColors.slate,
-          );
-        }),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          final selected = states.contains(WidgetState.selected);
-          return TextStyle(
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => TextStyle(
+            color: states.contains(WidgetState.selected)
+                ? AppColors.navy
+                : AppColors.slate,
             fontFamily: 'Carlito',
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w500,
             fontSize: 12,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-            color: selected ? AppColors.navy : AppColors.slate,
-          );
-        }),
-      ),
-      dividerTheme: const DividerThemeData(
-        color: Color(0xFFDDE5F2),
-        thickness: 1,
+          ),
+        ),
       ),
     );
   }

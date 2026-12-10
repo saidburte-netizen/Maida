@@ -23,116 +23,94 @@ class ShareValueHeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final asOf = AddisTime.format(state.asOf);
+    final targetCents = int.parse(
+      Money.parse(
+        state.currentShareValue,
+      ).toStringAsFixed(2).replaceAll('.', ''),
+    );
     final badgeText = isOffline
         ? context.l10n.offlineStale(asOf)
         : isStale
         ? context.l10n.staleBadge(asOf)
         : context.l10n.updatedJustNow;
-    final badgeColor = isOffline || isStale ? AppColors.gold : AppColors.gold;
-    final value = Money.parse(state.currentShareValue).toDouble();
-
-    return Container(
-      decoration: BoxDecoration(
-        gradient: AppColors.heroGradient,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.navy.withValues(alpha: 0.22),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    context.l10n.currentShareValue,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: AppColors.white.withValues(alpha: 0.88),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  onPressed: onRefresh,
-                  tooltip: context.l10n.refresh,
-                  icon: const Icon(Icons.refresh, color: AppColors.white),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            TweenAnimationBuilder<double>(
-              tween: Tween<double>(begin: 0, end: value),
-              duration: const Duration(milliseconds: 700),
-              curve: Curves.easeOutCubic,
-              builder: (context, animated, _) {
-                final text = Money.formatEtb(animated.toStringAsFixed(2));
-                return FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    text,
-                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      color: AppColors.white,
-                      fontSize: 40,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                );
-              },
-            ),
-            const SizedBox(height: 10),
-            Text(
-              context.l10n.asOf(asOf),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.white.withValues(alpha: 0.78),
-              ),
-            ),
-            const SizedBox(height: 14),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-              decoration: BoxDecoration(
-                color: AppColors.gold.withValues(alpha: 0.18),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: AppColors.gold.withValues(alpha: 0.35),
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(gradient: AppColors.headerGradient),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Container(
-                    width: 7,
-                    height: 7,
-                    decoration: const BoxDecoration(
-                      color: AppColors.gold,
-                      shape: BoxShape.circle,
+                  Expanded(
+                    child: Text(
+                      context.l10n.currentShareValue,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleLarge?.copyWith(color: AppColors.white),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      badgeText,
-                      style: TextStyle(
-                        color: badgeColor,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 12,
-                      ),
-                    ),
+                  IconButton(
+                    onPressed: onRefresh,
+                    tooltip: context.l10n.refresh,
+                    color: AppColors.white,
+                    icon: const Icon(Icons.refresh),
                   ),
                 ],
               ),
-            ),
-          ],
+              const SizedBox(height: 4),
+              TweenAnimationBuilder<int>(
+                tween: IntTween(begin: 0, end: targetCents),
+                duration: const Duration(milliseconds: 700),
+                builder: (context, cents, child) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    Money.formatEtb(_amountFromCents(cents)),
+                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
+                      color: AppColors.white,
+                      fontSize: 40,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                context.l10n.asOf(asOf),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: AppColors.white),
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.gold,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  badgeText,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: AppColors.navyDeep,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  static String _amountFromCents(int cents) {
+    final amount = cents.abs();
+    final sign = cents < 0 ? '-' : '';
+    return '$sign${amount ~/ 100}.${(amount % 100).toString().padLeft(2, '0')}';
   }
 }

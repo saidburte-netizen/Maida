@@ -37,7 +37,7 @@ jobs:
           sqlfluff lint supabase/migrations 2>&1 | tee /tmp/maida-ci/sqlfluff.log
       - name: Upload lint report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sqlfluff-report
           path: /tmp/maida-ci/sqlfluff.log
@@ -64,10 +64,11 @@ jobs:
           deno check \
             supabase/functions/api-v1/index.ts \
             supabase/functions/outbox-dispatcher/index.ts \
+            supabase/functions/kyc-submission-detail/index.ts \
             2>&1 | tee /tmp/maida-ci/deno-check.log
       - name: Upload function reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deno-report
           path: /tmp/maida-ci/deno-*.log
@@ -87,7 +88,7 @@ jobs:
         with:
           version: 3.5.0
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -177,7 +178,7 @@ jobs:
 
       - name: Upload database reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: database-report
           path: /tmp/maida-ci/*.log

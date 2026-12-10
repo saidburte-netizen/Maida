@@ -26,6 +26,12 @@ final memberQueueProvider = FutureProvider.autoDispose<List<MemberQueueItem>>((
   return ref.watch(staffRepositoryProvider).listMemberQueue();
 });
 
+final kycReviewQueueProvider = FutureProvider.autoDispose<List<KycReviewItem>>((
+  ref,
+) {
+  return ref.watch(staffRepositoryProvider).listKycReviewQueue();
+});
+
 final balanceCheckProvider =
     FutureProvider.autoDispose<List<BalanceCheckFailure>>((ref) {
       return ref.watch(staffRepositoryProvider).checkBalances();

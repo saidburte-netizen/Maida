@@ -51,6 +51,7 @@ Future<void> main() async {
       options
         ..dsn = config.sentryDsn
         ..environment = config.appEnv
+        ..sendDefaultPii = false
         ..tracesSampleRate = 0.1;
     }, appRunner: runAppInZone);
   } else {

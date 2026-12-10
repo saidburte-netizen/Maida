@@ -20,7 +20,7 @@ class ErrorReporter {
       stackTrace: stack,
     );
     if (!sentryEnabled) return;
-    await Sentry.captureException(error, stackTrace: stack);
+    await Sentry.captureException(failure, stackTrace: stack);
   }
 
   Future<void> reportFlutterError(FlutterErrorDetails details) {
