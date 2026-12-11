@@ -70,4 +70,8 @@ abstract class StaffRepository {
     required String totalProfit,
     String? note,
   });
+
+  Future<void> publishSharePrice({String reason = 'manual'});
+  Future<void> updateSetting({required String key, required Object value});
+  Future<List<CashLedgerEntry>> listCashLedger({int limit = 50});
 }

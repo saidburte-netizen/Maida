@@ -9,6 +9,11 @@ class SharePricing {
     required this.computedPrice,
     required this.priceBasis,
     required this.asOf,
+    this.lastPublishedAt,
+    this.nextUpdateAt,
+    this.priceUpdateHours = 24,
+    this.livePreviewPrice,
+    this.livePreviewBasis,
   });
 
   factory SharePricing.fromJson(Map<String, dynamic> json) {
@@ -24,6 +29,13 @@ class SharePricing {
       asOf:
           DateTime.tryParse(json['as_of'] as String? ?? '') ??
           DateTime.now().toUtc(),
+      lastPublishedAt: DateTime.tryParse(
+        json['last_published_at'] as String? ?? '',
+      ),
+      nextUpdateAt: DateTime.tryParse(json['next_update_at'] as String? ?? ''),
+      priceUpdateHours: (json['price_update_hours'] as num?)?.toInt() ?? 24,
+      livePreviewPrice: json['live_preview_price'] as String?,
+      livePreviewBasis: json['live_preview_basis'] as String?,
     );
   }
 
@@ -36,6 +48,11 @@ class SharePricing {
   final String computedPrice;
   final String priceBasis; // 'offer' | 'computed'
   final DateTime asOf;
+  final DateTime? lastPublishedAt;
+  final DateTime? nextUpdateAt;
+  final int priceUpdateHours;
+  final String? livePreviewPrice;
+  final String? livePreviewBasis;
 
   String get displayPrice => computedPrice;
 }

@@ -443,3 +443,32 @@ class ProfitDistributionReport {
   final ProfitDistribution distribution;
   final List<ProfitDistributionLine> lines;
 }
+
+class CashLedgerEntry {
+  const CashLedgerEntry({
+    required this.id,
+    required this.direction,
+    required this.category,
+    required this.amount,
+    this.memo,
+    this.paymentRef,
+    this.createdAt,
+  });
+  factory CashLedgerEntry.fromJson(Map<String, dynamic> json) =>
+      CashLedgerEntry(
+        id: (json['id'] ?? '').toString(),
+        direction: json['direction'] as String? ?? '',
+        category: json['category'] as String? ?? '',
+        amount: (json['amount'] ?? '0').toString(),
+        memo: json['memo'] as String?,
+        paymentRef: json['payment_ref'] as String?,
+        createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+      );
+  final String id;
+  final String direction;
+  final String category;
+  final String amount;
+  final String? memo;
+  final String? paymentRef;
+  final DateTime? createdAt;
+}

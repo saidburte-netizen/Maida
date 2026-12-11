@@ -19,6 +19,10 @@ import 'package:maida_sacco/features/settings/presentation/settings_screen.dart'
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/profit_distribution_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_share_price_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_shares_manage_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_cash_pooling_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_console_screen.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 
@@ -87,6 +91,26 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/account-status',
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const AccountStatusScreen()),
+      ),
+      GoRoute(
+        path: '/admin',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AdminConsoleScreen()),
+      ),
+      GoRoute(
+        path: '/admin/cash-pooling',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AdminCashPoolingScreen()),
+      ),
+      GoRoute(
+        path: '/admin/shares-manage',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AdminSharesManageScreen()),
+      ),
+      GoRoute(
+        path: '/admin/share-price',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AdminSharePriceScreen()),
       ),
       GoRoute(
         path: '/admin/profit-distribution',

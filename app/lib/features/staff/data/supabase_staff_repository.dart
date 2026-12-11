@@ -269,6 +269,34 @@ class SupabaseStaffRepository implements StaffRepository {
     );
   }
 
+  @override
+  Future<void> publishSharePrice({String reason = 'manual'}) async {
+    await _client.rpc<dynamic>(
+      'publish_share_price',
+      params: {'p_reason': reason},
+    );
+  }
+
+  @override
+  Future<void> updateSetting({
+    required String key,
+    required Object value,
+  }) async {
+    await _client.rpc<dynamic>(
+      'update_setting',
+      params: {'p_key': key, 'p_value': value},
+    );
+  }
+
+  @override
+  Future<List<CashLedgerEntry>> listCashLedger({int limit = 50}) async {
+    final res = await _client.rpc<dynamic>(
+      'list_cash_ledger',
+      params: {'p_limit': limit},
+    );
+    return _list(res, CashLedgerEntry.fromJson);
+  }
+
   static List<T> _list<T>(
     Object? value,
     T Function(Map<String, dynamic>) parse,
