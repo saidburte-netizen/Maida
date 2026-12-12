@@ -4,40 +4,40 @@
 
 create table if not exists public.kyc_submissions (
   id uuid primary key default gen_random_uuid(),
-  member_id uuid not null references public.members(id) on delete cascade,
+  member_id uuid not null references public.members (id) on delete cascade,
   version integer not null default 1,
   status public.kyc_submission_status not null default 'draft',
   submitted_at timestamptz,
-  decided_by uuid references public.members(id),
+  decided_by uuid references public.members (id),
   decided_at timestamptz,
   decision_reason text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint kyc_submissions_version_positive check (version > 0)
 );
-create index if not exists kyc_submissions_member_id_idx on public.kyc_submissions(member_id, created_at desc);
-create index if not exists kyc_submissions_status_idx on public.kyc_submissions(status, created_at desc);
+create index if not exists kyc_submissions_member_id_idx on public.kyc_submissions (member_id, created_at desc);
+create index if not exists kyc_submissions_status_idx on public.kyc_submissions (status, created_at desc);
 
 create table if not exists public.kyc_submission_documents (
   id uuid primary key default gen_random_uuid(),
-  submission_id uuid not null references public.kyc_submissions(id) on delete cascade,
-  member_id uuid not null references public.members(id) on delete cascade,
+  submission_id uuid not null references public.kyc_submissions (id) on delete cascade,
+  member_id uuid not null references public.members (id) on delete cascade,
   doc_type public.kyc_document_type not null,
   storage_path text not null,
   sha256 text,
   size_bytes bigint,
   status public.kyc_document_status not null default 'pending',
   reject_reason text,
-  reviewed_by uuid references public.members(id),
+  reviewed_by uuid references public.members (id),
   reviewed_at timestamptz,
   liveness_meta jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
   constraint kyc_submission_documents_storage_path_chk check (storage_path like member_id::text || '/%'),
   constraint kyc_submission_documents_size_chk check (size_bytes is null or (size_bytes > 0 and size_bytes <= 5242880))
 );
-create index if not exists kyc_submission_documents_submission_idx on public.kyc_submission_documents(submission_id, created_at desc);
-create index if not exists kyc_submission_documents_member_idx on public.kyc_submission_documents(member_id, created_at desc);
-create index if not exists kyc_submission_documents_status_idx on public.kyc_submission_documents(status, created_at desc);
+create index if not exists kyc_submission_documents_submission_idx on public.kyc_submission_documents (submission_id, created_at desc);
+create index if not exists kyc_submission_documents_member_idx on public.kyc_submission_documents (member_id, created_at desc);
+create index if not exists kyc_submission_documents_status_idx on public.kyc_submission_documents (status, created_at desc);
 
 alter table public.kyc_submissions enable row level security;
 alter table public.kyc_submission_documents enable row level security;
@@ -487,12 +487,12 @@ $$;
 -- Grants
 grant execute on function public.has_permission(text) to authenticated, service_role;
 grant execute on function public.require_permission(text) to authenticated, service_role;
-grant execute on function public.save_registration_draft(uuid,text,text,text,date,text,text,text,text,text,text,text,text,text) to authenticated, service_role;
-grant execute on function public.register_kyc_document(uuid,public.kyc_document_type,text,text,bigint,jsonb) to authenticated, service_role;
+grant execute on function public.save_registration_draft(uuid, text, text, text, date, text, text, text, text, text, text, text, text, text) to authenticated, service_role;
+grant execute on function public.register_kyc_document(uuid, public.kyc_document_type, text, text, bigint, jsonb) to authenticated, service_role;
 grant execute on function public.submit_registration(uuid) to authenticated, service_role;
-grant execute on function public.review_document(uuid,text,text) to authenticated, service_role;
-grant execute on function public.decide_registration(uuid,text,text) to authenticated, service_role;
-grant execute on function public.get_review_queue(text,integer,integer) to authenticated, service_role;
+grant execute on function public.review_document(uuid, text, text) to authenticated, service_role;
+grant execute on function public.decide_registration(uuid, text, text) to authenticated, service_role;
+grant execute on function public.get_review_queue(text, integer, integer) to authenticated, service_role;
 grant execute on function public.get_submission_detail(uuid) to authenticated, service_role;
 grant execute on function public.withdraw_submission(uuid) to authenticated, service_role;
 
@@ -1150,6 +1150,6 @@ begin
 end;
 $$;
 
-grant execute on function public.complete_registration(text,text,text,text,text,text) to authenticated, service_role;
-grant execute on function public.review_member(uuid,text,text) to authenticated, service_role;
+grant execute on function public.complete_registration(text, text, text, text, text, text) to authenticated, service_role;
+grant execute on function public.review_member(uuid, text, text) to authenticated, service_role;
 grant execute on function public.get_my_kyc_submission() to authenticated, service_role;

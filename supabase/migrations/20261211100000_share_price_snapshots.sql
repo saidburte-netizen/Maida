@@ -1,13 +1,13 @@
 -- Share price snapshots (append-only). No begin/commit.
 create table if not exists public.share_price_snapshots (
   id uuid primary key default gen_random_uuid(),
-  price numeric(14,2) not null check (price > 0),
-  basis text not null check (basis in ('offer','computed')),
-  pooled_cash numeric(18,2) not null,
-  net_other_assets numeric(18,2) not null default 0,
+  price numeric(14, 2) not null check (price > 0),
+  basis text not null check (basis in ('offer', 'computed')),
+  pooled_cash numeric(18, 2) not null,
+  net_other_assets numeric(18, 2) not null default 0,
   sold_shares bigint not null default 0,
   published_at timestamptz not null default now(),
-  published_by uuid references auth.users(id),
+  published_by uuid references auth.users (id),
   reason text
 );
 
@@ -23,7 +23,8 @@ create policy share_price_snapshots_select on public.share_price_snapshots
 for select to authenticated
 using (
   public.is_staff() or exists (
-    select 1 from public.members m where m.id = auth.uid() and m.status = 'verified'
+    select 1 from public.members as m
+where m.id = auth.uid() and m.status = 'verified'
   )
 );
 

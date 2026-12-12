@@ -115,6 +115,6 @@ begin
 end;
 $$;
 
-grant execute on function public.complete_registration(text,text,text,text,text,text,text) to authenticated, service_role;
+grant execute on function public.complete_registration(text, text, text, text, text, text, text) to authenticated, service_role;
 -- Keep old 6-arg signature working.
-grant execute on function public.complete_registration(text,text,text,text,text,text) to authenticated, service_role;
+grant execute on function public.complete_registration(text, text, text, text, text, text) to authenticated, service_role;

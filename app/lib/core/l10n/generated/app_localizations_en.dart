@@ -1171,7 +1171,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auditedNetProfit => 'Audited Net Profit';
 
   @override
-  String get auditedShareValue => 'Audited Share Value';
+  String get auditedShareValue => 'Audited share value';
 
   @override
   String get auditedVps => 'Audited Vps';
@@ -1619,10 +1619,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unallocated => 'Unallocated';
 
   @override
-  String get valuationNotPublished => 'Valuation Not Published';
+  String get valuationNotPublished => 'Audited valuation not published yet';
 
   @override
-  String get valuationNotPublishedBody => 'Valuation Not Published Body';
+  String get valuationNotPublishedBody =>
+      'The board has not approved annual results for the share value card.';
 
   @override
   String get valuationOffline => 'Valuation Offline';
@@ -1647,7 +1648,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String auditedAsOf(String date) {
-    return 'As of $date';
+    return 'Audited, as of $date';
   }
 
   @override

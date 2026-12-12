@@ -2287,7 +2287,7 @@ abstract class AppLocalizations {
   /// No description provided for @auditedShareValue.
   ///
   /// In en, this message translates to:
-  /// **'Audited Share Value'**
+  /// **'Audited share value'**
   String get auditedShareValue;
 
   /// No description provided for @auditedVps.
@@ -3181,13 +3181,13 @@ abstract class AppLocalizations {
   /// No description provided for @valuationNotPublished.
   ///
   /// In en, this message translates to:
-  /// **'Valuation Not Published'**
+  /// **'Audited valuation not published yet'**
   String get valuationNotPublished;
 
   /// No description provided for @valuationNotPublishedBody.
   ///
   /// In en, this message translates to:
-  /// **'Valuation Not Published Body'**
+  /// **'The board has not approved annual results for the share value card.'**
   String get valuationNotPublishedBody;
 
   /// No description provided for @valuationOffline.
@@ -3223,7 +3223,7 @@ abstract class AppLocalizations {
   /// No description provided for @auditedAsOf.
   ///
   /// In en, this message translates to:
-  /// **'As of {date}'**
+  /// **'Audited, as of {date}'**
   String auditedAsOf(String date);
 
   /// No description provided for @courseCertificate.

@@ -306,12 +306,12 @@ $$;
 -- Grants
 grant execute on function public.has_permission(text) to authenticated, service_role;
 grant execute on function public.require_permission(text) to authenticated, service_role;
-grant execute on function public.save_registration_draft(uuid,text,text,text,date,text,text,text,text,text,text,text,text,text) to authenticated, service_role;
-grant execute on function public.register_kyc_document(uuid,public.kyc_document_type,text,text,bigint,jsonb) to authenticated, service_role;
+grant execute on function public.save_registration_draft(uuid, text, text, text, date, text, text, text, text, text, text, text, text, text) to authenticated, service_role;
+grant execute on function public.register_kyc_document(uuid, public.kyc_document_type, text, text, bigint, jsonb) to authenticated, service_role;
 grant execute on function public.submit_registration(uuid) to authenticated, service_role;
-grant execute on function public.review_document(uuid,text,text) to authenticated, service_role;
-grant execute on function public.decide_registration(uuid,text,text) to authenticated, service_role;
-grant execute on function public.get_review_queue(text,integer,integer) to authenticated, service_role;
+grant execute on function public.review_document(uuid, text, text) to authenticated, service_role;
+grant execute on function public.decide_registration(uuid, text, text) to authenticated, service_role;
+grant execute on function public.get_review_queue(text, integer, integer) to authenticated, service_role;
 grant execute on function public.get_submission_detail(uuid) to authenticated, service_role;
 grant execute on function public.withdraw_submission(uuid) to authenticated, service_role;
 

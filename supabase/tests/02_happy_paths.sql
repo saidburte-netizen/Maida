@@ -127,15 +127,15 @@ select is(
 );
 
 -- ---------------------------------------------------------------------------
--- Offer price and authorized shares require a second approver
+-- Offer price and authorized shares are admin-direct (audited)
 -- ---------------------------------------------------------------------------
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '44444444-4444-4444-4444-444444444444', true);
 
 select is(
     public.set_offer_price(110.00, 'Annual board review') ->> 'status',
-    'pending',
-    'price change is queued for approval'
+    'approved',
+    'price change is applied immediately (admin-direct)'
 );
 
 reset role;
@@ -144,36 +144,9 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub', '66666666-6666-6666-6666-666666666666', true);
 
 select is(
-    public.approve_pending(
-        (
-            select id from public.approvals
-            where kind = 'offer_price' and status = 'pending'
-        )
-    ) ->> 'status',
-    'approved',
-    'admin can approve a price change made by the chair'
-);
-
-select is(
     public.increase_authorized_shares(5000, 'Member growth') ->> 'status',
-    'pending',
-    'authorized share increase is queued for approval'
-);
-
-reset role;
-
-set local role authenticated;
-select set_config('request.jwt.claim.sub', '44444444-4444-4444-4444-444444444444', true);
-
-select is(
-    public.approve_pending(
-        (
-            select id from public.approvals
-            where kind = 'authorized_shares' and status = 'pending'
-        )
-    ) ->> 'status',
     'approved',
-    'chair can approve an increase requested by admin'
+    'authorized share increase is applied immediately (admin-direct)'
 );
 
 reset role;

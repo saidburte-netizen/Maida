@@ -453,7 +453,7 @@
   "auditedEps": "Audited Eps",
   "auditedNetAssets": "Audited Net Assets",
   "auditedNetProfit": "Audited Net Profit",
-  "auditedShareValue": "Audited Share Value",
+  "auditedShareValue": "Audited share value",
   "auditedVps": "Audited Vps",
   "bodyLabel": "Body Label",
   "cannotApproveOwnResult": "Cannot Approve Own Result",
@@ -602,8 +602,8 @@
   "totalSharesAtYearEnd": "Total Shares At Year End",
   "transferBetweenPools": "Transfer Between Pools",
   "unallocated": "Unallocated",
-  "valuationNotPublished": "Valuation Not Published",
-  "valuationNotPublishedBody": "Valuation Not Published Body",
+  "valuationNotPublished": "Audited valuation not published yet",
+  "valuationNotPublishedBody": "The board has not approved annual results for the share value card.",
   "valuationOffline": "Valuation Offline",
   "viewDocument": "View Document",
   "allowedRange": "Allowed: {min} - {max}",
@@ -633,7 +633,7 @@
       }
     }
   },
-  "auditedAsOf": "As of {date}",
+  "auditedAsOf": "Audited, as of {date}",
   "@auditedAsOf": {
     "placeholders": {
       "date": {

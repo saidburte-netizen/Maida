@@ -5,8 +5,8 @@ for select to authenticated
 using (
   public.is_staff()
   or exists (
-    select 1 from public.courses c
-    where c.id = course_id and c.status = 'published'
+    select 1 from public.courses as c
+    where c.id = c.course_id and c.status = 'published'
   )
 );
 
@@ -19,9 +19,9 @@ using (
     public.is_staff()
     or exists (
       select 1
-      from public.course_materials cm
-      join public.courses c on c.id = cm.course_id
-      where cm.file_path = name and c.status = 'published'
+      from public.course_materials as cm
+      inner join public.courses as c on cm.course_id = c.id
+      where cm.file_path = storage.objects.name and c.status = 'published'
     )
   )
 );

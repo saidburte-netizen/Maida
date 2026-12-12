@@ -83,8 +83,8 @@ void main() {
   ) async {
     await pumpScreen(tester, role: StaffRole.treasurer);
 
-    expect(find.text('Request disbursement'), findsOneWidget);
-    await tester.tap(find.text('Request disbursement'));
+    expect(find.text('Disburse'), findsOneWidget);
+    await tester.tap(find.text('Disburse'));
     await tester.pumpAndSettle();
 
     expect(find.byType(AlertDialog), findsOneWidget);
@@ -96,7 +96,7 @@ void main() {
 
     expect(find.text('Allocate to pool'), findsNothing);
     expect(find.text('Transfer between pools'), findsNothing);
-    expect(find.text('Request disbursement'), findsNothing);
+    expect(find.text('Disburse'), findsNothing);
     expect(find.text('Refresh'), findsOneWidget);
   });
 

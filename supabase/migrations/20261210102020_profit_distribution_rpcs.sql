@@ -108,6 +108,6 @@ begin
 end;
 $$;
 
-grant execute on function public.create_profit_distribution(text,numeric,text) to authenticated, service_role;
+grant execute on function public.create_profit_distribution(text, numeric, text) to authenticated, service_role;
 grant execute on function public.list_profit_distributions() to authenticated, service_role;
 grant execute on function public.get_profit_distribution(uuid) to authenticated, service_role;

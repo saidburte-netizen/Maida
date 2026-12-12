@@ -278,6 +278,6 @@ begin
 end;
 $$;
 
-grant execute on function public.complete_registration(text,text,text,text,text,text) to authenticated, service_role;
-grant execute on function public.review_member(uuid,text,text) to authenticated, service_role;
+grant execute on function public.complete_registration(text, text, text, text, text, text) to authenticated, service_role;
+grant execute on function public.review_member(uuid, text, text) to authenticated, service_role;
 grant execute on function public.get_my_kyc_submission() to authenticated, service_role;
