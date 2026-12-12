@@ -58,15 +58,28 @@ android {
 
     buildTypes {
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                throw GradleException(
-                    "Missing android/key.properties for release signing. " +
-                        "Create it from key.properties.example (do not commit secrets).",
-                )
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
             }
+            // No debug-signing fallback: release tasks fail below when key.properties is missing.
         }
+    }
+}
+
+gradle.taskGraph.whenReady {
+    val wantsRelease = allTasks.any { task ->
+        task.name.contains("Release") &&
+            (task.name.startsWith("assemble") ||
+                task.name.startsWith("bundle") ||
+                task.name.startsWith("package") ||
+                task.name.startsWith("sign") ||
+                task.name.startsWith("lintVital"))
+    }
+    if (wantsRelease && !keystorePropertiesFile.exists()) {
+        throw GradleException(
+            "Missing android/key.properties for release signing. " +
+                "Create it from key.properties.example (do not commit secrets).",
+        )
     }
 }
 
