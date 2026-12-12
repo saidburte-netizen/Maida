@@ -19,6 +19,7 @@ import 'package:maida_sacco/features/settings/presentation/settings_screen.dart'
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/profit_distribution_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_simple_hub_screens.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_share_price_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_shares_manage_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_cash_pooling_screen.dart';
