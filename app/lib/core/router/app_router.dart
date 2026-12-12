@@ -136,6 +136,50 @@ final routerProvider = Provider<GoRouter>((ref) {
                 _fadeSlidePage(state, const AdminSharePriceScreen()),
           ),
           GoRoute(
+            path: 'certificates',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminCertificatesScreen()),
+          ),
+          GoRoute(
+            path: 'course-files',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminCourseFilesScreen()),
+          ),
+          GoRoute(
+            path: 'approvals',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminApprovalsKycScreen()),
+          ),
+          GoRoute(
+            path: 'staff-roles',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminStaffRolesScreen()),
+          ),
+          GoRoute(
             path: 'profit-distribution',
             redirect: (context, state) {
               final p = ref.read(profileProvider).valueOrNull;
