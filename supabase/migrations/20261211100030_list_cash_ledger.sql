@@ -7,7 +7,7 @@ security definer
 set search_path = public, pg_temp
 as $$
 declare
-  v_uid uuid := public.require_staff(array['admin','treasurer','finance_manager','board_chair']::public.app_role[]);
+  v_uid uuid := public.require_staff(array['admin','treasurer','board_chair']::public.app_role[]);
 begin
   return coalesce((
     select jsonb_agg(jsonb_build_object(
