@@ -6,7 +6,7 @@ using (
   public.is_staff()
   or exists (
     select 1 from public.courses as c
-    where c.id = c.course_id and c.status = 'published'
+    where c.id = course_materials.course_id and c.status = 'published'
   )
 );
 

@@ -2113,7 +2113,7 @@ abstract class AppLocalizations {
   /// No description provided for @annualResultAwaitingApproval.
   ///
   /// In en, this message translates to:
-  /// **'Annual Result Awaiting Approval'**
+  /// **'Awaiting approval'**
   String get annualResultAwaitingApproval;
 
   /// No description provided for @annualResultStatusApproved.
@@ -2155,13 +2155,13 @@ abstract class AppLocalizations {
   /// No description provided for @annualResultsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Annual Results Empty'**
+  /// **'No annual results yet'**
   String get annualResultsEmpty;
 
   /// No description provided for @annualResultsEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Annual Results Empty Body'**
+  /// **'Record the first audited annual result to publish VPS and EPS.'**
   String get annualResultsEmptyBody;
 
   /// No description provided for @annualResultsSubmitted.
@@ -2191,13 +2191,13 @@ abstract class AppLocalizations {
   /// No description provided for @approveAnnualResults.
   ///
   /// In en, this message translates to:
-  /// **'Approve Annual Results'**
+  /// **'Approve annual results'**
   String get approveAnnualResults;
 
   /// No description provided for @approveAnnualResultsConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Approve Annual Results Confirm'**
+  /// **'Approve these annual results?'**
   String get approveAnnualResultsConfirm;
 
   /// No description provided for @approvePolicy.
@@ -2305,7 +2305,7 @@ abstract class AppLocalizations {
   /// No description provided for @cannotApproveOwnResult.
   ///
   /// In en, this message translates to:
-  /// **'Cannot Approve Own Result'**
+  /// **'Another board or control committee member must approve this result.'**
   String get cannotApproveOwnResult;
 
   /// No description provided for @capacity.
@@ -2983,7 +2983,7 @@ abstract class AppLocalizations {
   /// No description provided for @recordAnnualResults.
   ///
   /// In en, this message translates to:
-  /// **'Record Annual Results'**
+  /// **'Record audited results'**
   String get recordAnnualResults;
 
   /// No description provided for @rejectDocument.
@@ -3217,7 +3217,7 @@ abstract class AppLocalizations {
   /// No description provided for @approveAnnualResultsBody.
   ///
   /// In en, this message translates to:
-  /// **'Approve annual results for {year}?'**
+  /// **'Approve annual results for {year}? If VPS is positive, share value will be updated.'**
   String approveAnnualResultsBody(int year);
 
   /// No description provided for @auditedAsOf.

@@ -1084,7 +1084,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get announcementsTitle => 'Announcements Title';
 
   @override
-  String get annualResultAwaitingApproval => 'Annual Result Awaiting Approval';
+  String get annualResultAwaitingApproval => 'Awaiting approval';
 
   @override
   String get annualResultStatusApproved => 'Annual Result Status Approved';
@@ -1105,10 +1105,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get annualResultsApproved => 'Annual Results Approved';
 
   @override
-  String get annualResultsEmpty => 'Annual Results Empty';
+  String get annualResultsEmpty => 'No annual results yet';
 
   @override
-  String get annualResultsEmptyBody => 'Annual Results Empty Body';
+  String get annualResultsEmptyBody =>
+      'Record the first audited annual result to publish VPS and EPS.';
 
   @override
   String get annualResultsSubmitted => 'Annual Results Submitted';
@@ -1123,10 +1124,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get approve => 'Approve';
 
   @override
-  String get approveAnnualResults => 'Approve Annual Results';
+  String get approveAnnualResults => 'Approve annual results';
 
   @override
-  String get approveAnnualResultsConfirm => 'Approve Annual Results Confirm';
+  String get approveAnnualResultsConfirm => 'Approve these annual results?';
 
   @override
   String get approvePolicy => 'Approve Policy';
@@ -1180,7 +1181,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bodyLabel => 'Body Label';
 
   @override
-  String get cannotApproveOwnResult => 'Cannot Approve Own Result';
+  String get cannotApproveOwnResult =>
+      'Another board or control committee member must approve this result.';
 
   @override
   String get capacity => 'Capacity';
@@ -1520,7 +1522,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get publishCourse => 'Publish Course';
 
   @override
-  String get recordAnnualResults => 'Record Annual Results';
+  String get recordAnnualResults => 'Record audited results';
 
   @override
   String get rejectDocument => 'Reject Document';
@@ -1643,7 +1645,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String approveAnnualResultsBody(int year) {
-    return 'Approve annual results for $year?';
+    return 'Approve annual results for $year? If VPS is positive, share value will be updated.';
   }
 
   @override

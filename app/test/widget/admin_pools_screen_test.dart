@@ -104,8 +104,8 @@ void main() {
     await pumpScreen(tester, role: StaffRole.secretary);
 
     expect(find.text('You do not have access to this area.'), findsNothing);
-    expect(find.text('Liquidity pools'), findsOneWidget);
     expect(find.text('ETB 1000.00'), findsOneWidget);
+    expect(find.text('Operations'), findsOneWidget);
   });
 }
 
@@ -143,7 +143,25 @@ class _FakePoolRepository implements PoolRepository {
   }) async {}
 
   @override
-  Future<PoolOverview> overview() async => throw UnimplementedError();
+  Future<PoolOverview> overview() async => const PoolOverview(
+    pooledCash: '1000.00',
+    allocated: '1000.00',
+    unallocated: '0.00',
+    policyVersion: 1,
+    minReservePct: 10,
+    reserveOk: true,
+    pools: [
+      LiquidityPool(
+        code: 'OPS',
+        name: 'Operations',
+        balance: '1000.00',
+        targetPct: 100,
+        minPct: 0,
+        maxPct: 100,
+        actualPct: 100,
+      ),
+    ],
+  );
 
   @override
   Future<List<PoolPolicy>> policies() async => const [];
