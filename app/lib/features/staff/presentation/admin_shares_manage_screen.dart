@@ -147,7 +147,14 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
                   Text(failureMessage(context, FailureMapper.from(e))),
             ),
             const SizedBox(height: 12),
-            const Card(child: Padding(padding: EdgeInsets.all(16), child: Text('Admin has full authority. Share changes are applied directly by admin.'))),
+            const Card(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Admin has full authority. Share changes are applied directly by admin.',
+                ),
+              ),
+            ),
             const SizedBox(height: 80),
           ],
         ),

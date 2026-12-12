@@ -18,12 +18,20 @@ MemberProfile _profile(Set<StaffRole> roles) => MemberProfile(
 
 void main() {
   testWidgets('treasurer sees add cash but not add shares', (tester) async {
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        profileProvider.overrideWith((ref) async => _profile({StaffRole.treasurer})),
-      ],
-      child: const MaterialApp(localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: AdminConsoleScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          profileProvider.overrideWith(
+            (ref) async => _profile({StaffRole.treasurer}),
+          ),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AdminConsoleScreen(),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Add cash'), findsOneWidget);
