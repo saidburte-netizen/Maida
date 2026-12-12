@@ -241,6 +241,62 @@ class SupabaseStaffRepository implements StaffRepository {
     );
   }
 
+  @override
+  Future<List<ProfitDistribution>> listProfitDistributions() async {
+    final res = await _client.rpc<dynamic>('list_profit_distributions');
+    return _list(res, ProfitDistribution.fromJson);
+  }
+
+  @override
+  Future<ProfitDistributionReport> getProfitDistribution(String id) async {
+    final res = await _client.rpc<dynamic>(
+      'get_profit_distribution',
+      params: {'p_id': id},
+    );
+    final map = (res as Map).cast<String, dynamic>();
+    return ProfitDistributionReport.fromJson(map);
+  }
+
+  @override
+  Future<void> createProfitDistribution({
+    required String label,
+    required String totalProfit,
+    String? note,
+  }) async {
+    await _client.rpc<dynamic>(
+      'create_profit_distribution',
+      params: {'p_label': label, 'p_total_profit': totalProfit, 'p_note': note},
+    );
+  }
+
+  @override
+  Future<void> publishSharePrice({String reason = 'manual'}) async {
+    await _client.rpc<dynamic>(
+      'publish_share_price',
+      params: {'p_reason': reason},
+    );
+  }
+
+  @override
+  Future<void> updateSetting({
+    required String key,
+    required Object value,
+  }) async {
+    await _client.rpc<dynamic>(
+      'update_setting',
+      params: {'p_key': key, 'p_value': value},
+    );
+  }
+
+  @override
+  Future<List<CashLedgerEntry>> listCashLedger({int limit = 50}) async {
+    final res = await _client.rpc<dynamic>(
+      'list_cash_ledger',
+      params: {'p_limit': limit},
+    );
+    return _list(res, CashLedgerEntry.fromJson);
+  }
+
   static List<T> _list<T>(
     Object? value,
     T Function(Map<String, dynamic>) parse,

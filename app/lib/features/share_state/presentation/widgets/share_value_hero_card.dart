@@ -4,6 +4,7 @@ import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/money.dart';
+import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 
 class ShareValueHeroCard extends StatelessWidget {
@@ -12,6 +13,7 @@ class ShareValueHeroCard extends StatelessWidget {
     required this.isStale,
     required this.isOffline,
     required this.onRefresh,
+    this.pricing,
     super.key,
   });
 
@@ -19,14 +21,15 @@ class ShareValueHeroCard extends StatelessWidget {
   final bool isStale;
   final bool isOffline;
   final VoidCallback onRefresh;
+  final SharePricing? pricing;
 
   @override
   Widget build(BuildContext context) {
-    final asOf = AddisTime.format(state.asOf);
+    final p = pricing;
+    final price = p?.computedPrice ?? state.currentShareValue;
+    final asOf = AddisTime.format(p?.asOf ?? state.asOf);
     final targetCents = int.parse(
-      Money.parse(
-        state.currentShareValue,
-      ).toStringAsFixed(2).replaceAll('.', ''),
+      Money.parse(price).toStringAsFixed(2).replaceAll('.', ''),
     );
     final badgeText = isOffline
         ? context.l10n.offlineStale(asOf)
@@ -101,6 +104,29 @@ class ShareValueHeroCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (p != null) ...[
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    _InfoChip(
+                      label: 'Pooled cash',
+                      value: Money.formatEtb(p.pooledCash),
+                    ),
+                    _InfoChip(
+                      label: 'Shares sold / available',
+                      value: '${p.soldShares} / ${p.availableShares}',
+                    ),
+                    _InfoChip(
+                      label: 'Price basis',
+                      value: p.priceBasis == 'offer'
+                          ? 'Offer price'
+                          : 'Computed',
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
         ),
@@ -112,5 +138,34 @@ class ShareValueHeroCard extends StatelessWidget {
     final amount = cents.abs();
     final sign = cents < 0 ? '-' : '';
     return '$sign${amount ~/ 100}.${(amount % 100).toString().padLeft(2, '0')}';
+  }
+}
+
+class _InfoChip extends StatelessWidget {
+  const _InfoChip({required this.label, required this.value});
+  final String label;
+  final String value;
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          style: Theme.of(
+            context,
+          ).textTheme.labelSmall?.copyWith(color: Colors.white70),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: Colors.white,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
   }
 }

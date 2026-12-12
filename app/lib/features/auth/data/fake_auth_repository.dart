@@ -50,10 +50,50 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> changePassword(String password) async {}
+  Future<void> signUpWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    if (password.length < 8) throw const FormatException('weak');
+    emit(AppUser(id: 'fake-user', phone: email));
+  }
+
+  @override
+  Future<void> signInWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    if (password.length < 8) throw const FormatException('invalid');
+    emit(AppUser(id: 'fake-user', phone: email));
+  }
+
+  @override
+  Future<void> sendPasswordResetOtp(String phone) async {
+    sendOtpCalls++;
+  }
+
+  @override
+  Future<void> resetPasswordWithOtp({
+    required String phone,
+    required String token,
+    required String newPassword,
+  }) async {
+    if (token != '123456') throw const FormatException('invalid');
+    if (newPassword.length < 8) throw const FormatException('weak');
+  }
+
+  @override
+  Future<void> changePassword(String password) async {
+    if (password.length < 8) throw const FormatException('weak');
+  }
 
   @override
   Future<void> signOut() async {
+    emit(null);
+  }
+
+  @override
+  Future<void> signOutEverywhere() async {
     emit(null);
   }
 

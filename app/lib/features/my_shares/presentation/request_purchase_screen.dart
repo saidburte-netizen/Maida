@@ -10,6 +10,7 @@ import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
 import 'my_shares_providers.dart';
 
 class RequestPurchaseScreen extends ConsumerStatefulWidget {
@@ -60,6 +61,7 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
   @override
   Widget build(BuildContext context) {
     final share = ref.watch(shareStateControllerProvider);
+    final pricing = ref.watch(sharePricingProvider).valueOrNull;
     final request = ref.watch(purchaseRequestControllerProvider);
     final offline = ref.watch(isOfflineProvider);
     final busy = request.isLoading;
@@ -69,9 +71,11 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
         child: SafeArea(
           child: share.when(
             data: (data) {
-              final remaining = data.state.remainingShares;
+              final remaining =
+                  pricing?.availableShares ?? data.state.remainingShares;
+              final price = pricing?.computedPrice ?? data.state.offerPrice;
               final total = Money.formatDecimalEtb(
-                Money.multiply(Money.parse(data.state.offerPrice), _count),
+                Money.multiply(Money.parse(price), _count),
               );
               return SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
@@ -91,7 +95,7 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                                     child: Text(context.l10n.offerPrice),
                                   ),
                                   Text(
-                                    Money.formatEtb(data.state.offerPrice),
+                                    Money.formatEtb(price),
                                     style: Theme.of(
                                       context,
                                     ).textTheme.titleMedium,

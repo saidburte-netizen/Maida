@@ -44,6 +44,8 @@ additional_redirect_urls = ["http://127.0.0.1:3000", "maida://auth/callback"]
 jwt_expiry = 3600
 enable_signup = true
 enable_anonymous_sign_ins = false
+minimum_password_length = 8
+password_requirements = ""
 
 [auth.rate_limit]
 email_sent = 10

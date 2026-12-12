@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:maida_sacco/core/errors/failure_l10n.dart';
 import 'package:maida_sacco/core/errors/failure_mapper.dart';
@@ -525,7 +526,16 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     final profile = profileAsync.valueOrNull;
     if (profile == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(context.l10n.staffDashboard)),
+        appBar: AppBar(
+          title: Text(context.l10n.staffDashboard),
+          actions: [
+            IconButton(
+              tooltip: 'Administration',
+              icon: const Icon(Icons.grid_view_outlined),
+              onPressed: () => context.push('/admin'),
+            ),
+          ],
+        ),
         body: BrandedPageBackground(
           child: const Padding(
             padding: EdgeInsets.all(16),

@@ -43,6 +43,37 @@ class SupabaseAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<void> signUpWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    await _client.auth.signUp(email: email, password: password);
+  }
+
+  @override
+  Future<void> signInWithPassword({
+    required String email,
+    required String password,
+  }) async {
+    await _client.auth.signInWithPassword(email: email, password: password);
+  }
+
+  @override
+  Future<void> sendPasswordResetOtp(String phone) async {
+    await _client.auth.signInWithOtp(phone: phone);
+  }
+
+  @override
+  Future<void> resetPasswordWithOtp({
+    required String phone,
+    required String token,
+    required String newPassword,
+  }) async {
+    await _client.auth.verifyOTP(phone: phone, token: token, type: OtpType.sms);
+    await _client.auth.updateUser(UserAttributes(password: newPassword));
+  }
+
+  @override
   Future<void> changePassword(String password) async {
     await _client.auth.updateUser(UserAttributes(password: password));
   }
@@ -50,5 +81,10 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async {
     await _client.auth.signOut();
+  }
+
+  @override
+  Future<void> signOutEverywhere() async {
+    await _client.auth.signOut(scope: SignOutScope.global);
   }
 }

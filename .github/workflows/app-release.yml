@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -99,11 +100,16 @@ jobs:
       - run: flutter gen-l10n
       - name: Build signed appbundle
         env:
-          BUILD_NAME: ${{ github.ref_name }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
           trap 'rm -f env/prod.json android/app/release.keystore android/key.properties' EXIT
-          BUILD_NAME="${BUILD_NAME#v}"
+          if [ "$REF_TYPE" = "tag" ]; then
+            BUILD_NAME="${REF_NAME#v}"
+          else
+            BUILD_NAME="$(grep '^version:' pubspec.yaml | sed 's/version: *//' | cut -d+ -f1)"
+          fi
           flutter build appbundle --release \
             --build-name="$BUILD_NAME" \
             --build-number="$BUILD_NUMBER" \
@@ -122,6 +128,7 @@ jobs:
           path: app/build/app-release-symbols.tar.gz
 
   publish:
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:

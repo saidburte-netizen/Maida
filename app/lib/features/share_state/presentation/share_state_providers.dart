@@ -5,6 +5,7 @@ import 'package:maida_sacco/core/network/supabase_provider.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/share_state/data/cached_share_state_repository.dart';
 import 'package:maida_sacco/features/share_state/data/supabase_share_state_repository.dart';
+import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 
 final cacheManagerProvider = Provider<CacheManager>((ref) => CacheManager());
@@ -29,4 +30,11 @@ final shareHistoryProvider = FutureProvider.autoDispose<List<ShareState>>((
 ) async {
   final repository = ref.watch(shareStateRepositoryProvider);
   return repository.getShareHistory(limit: 40);
+});
+
+final sharePricingProvider = FutureProvider.autoDispose<SharePricing>((
+  ref,
+) async {
+  final repository = ref.watch(shareStateRepositoryProvider);
+  return repository.getSharePricing();
 });

@@ -13,10 +13,16 @@ import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart'
 import 'package:maida_sacco/features/registration/presentation/account_status_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/under_review_screen.dart';
+import 'package:maida_sacco/features/registration/presentation/needs_changes_screen.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/profit_distribution_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_share_price_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_shares_manage_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_cash_pooling_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_console_screen.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 
@@ -77,9 +83,39 @@ final routerProvider = Provider<GoRouter>((ref) {
             _fadeSlidePage(state, const UnderReviewScreen()),
       ),
       GoRoute(
+        path: '/needs-changes',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const NeedsChangesScreen()),
+      ),
+      GoRoute(
         path: '/account-status',
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const AccountStatusScreen()),
+      ),
+      GoRoute(
+        path: '/admin',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AdminConsoleScreen()),
+      ),
+      GoRoute(
+        path: '/admin/cash-pooling',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AdminCashPoolingScreen()),
+      ),
+      GoRoute(
+        path: '/admin/shares-manage',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AdminSharesManageScreen()),
+      ),
+      GoRoute(
+        path: '/admin/share-price',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AdminSharePriceScreen()),
+      ),
+      GoRoute(
+        path: '/admin/profit-distribution',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const ProfitDistributionScreen()),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
@@ -111,18 +147,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/settings',
+                path: '/staff',
                 pageBuilder: (context, state) =>
-                    _fadeSlidePage(state, const SettingsScreen()),
+                    _fadeSlidePage(state, const StaffScreen()),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/staff',
+                path: '/settings',
                 pageBuilder: (context, state) =>
-                    _fadeSlidePage(state, const StaffScreen()),
+                    _fadeSlidePage(state, const SettingsScreen()),
               ),
             ],
           ),
@@ -167,6 +203,7 @@ String? resolveRedirect({
   const login = '/login';
   const register = '/register';
   const underReview = '/under-review';
+  const needsChanges = '/needs-changes';
   const accountStatus = '/account-status';
   const home = '/home';
 
@@ -212,6 +249,10 @@ String? resolveRedirect({
     if (location == underReview || location == splash) return null;
     return underReview;
   }
+  if (status == MemberStatus.needsChanges) {
+    if (location == needsChanges || location == splash) return null;
+    return needsChanges;
+  }
   if (status == MemberStatus.rejected || status == MemberStatus.suspended) {
     if (location == accountStatus || location == splash) return null;
     return accountStatus;
@@ -225,6 +266,7 @@ String? resolveRedirect({
       login,
       register,
       underReview,
+      needsChanges,
       accountStatus,
     };
     if (preAuthRoutes.contains(location)) return home;
@@ -256,19 +298,21 @@ class MemberShell extends StatelessWidget {
         activeIcon: _selectedTabIcon(Icons.savings),
         label: context.l10n.myShares,
       ),
-      BottomNavigationBarItem(
-        icon: const Icon(Icons.settings_outlined),
-        activeIcon: _selectedTabIcon(Icons.settings),
-        label: context.l10n.settings,
-      ),
       if (showStaff)
         BottomNavigationBarItem(
           icon: const Icon(Icons.admin_panel_settings_outlined),
           activeIcon: _selectedTabIcon(Icons.admin_panel_settings),
           label: context.l10n.staffDashboard,
         ),
+      BottomNavigationBarItem(
+        icon: const Icon(Icons.settings_outlined),
+        activeIcon: _selectedTabIcon(Icons.settings),
+        label: context.l10n.settings,
+      ),
     ];
-    final safeIndex = index >= items.length ? 0 : index;
+    final branchForItem = showStaff ? const [0, 1, 2, 3] : const [0, 1, 3];
+    final selectedItem = branchForItem.indexOf(index);
+    final safeIndex = selectedItem == -1 ? 0 : selectedItem;
     return Scaffold(
       body: navigationShell,
       bottomNavigationBar: PhysicalModel(
@@ -281,10 +325,13 @@ class MemberShell extends StatelessWidget {
           selectedIndex: safeIndex,
           surfaceTintColor: AppColors.white,
           indicatorShape: const StadiumBorder(),
-          onDestinationSelected: (next) => navigationShell.goBranch(
-            next,
-            initialLocation: next == navigationShell.currentIndex,
-          ),
+          onDestinationSelected: (next) {
+            final branch = branchForItem[next];
+            navigationShell.goBranch(
+              branch,
+              initialLocation: branch == navigationShell.currentIndex,
+            );
+          },
           destinations: items
               .map(
                 (item) => NavigationDestination(

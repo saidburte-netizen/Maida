@@ -127,4 +127,32 @@ class FakeStaffRepository implements StaffRepository {
     required String newPrice,
     required String reason,
   }) async {}
+
+  @override
+  Future<List<ProfitDistribution>> listProfitDistributions() async => const [];
+
+  @override
+  Future<ProfitDistributionReport> getProfitDistribution(String id) async {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> createProfitDistribution({
+    required String label,
+    required String totalProfit,
+    String? note,
+  }) async {}
+
+  @override
+  Future<void> publishSharePrice({String reason = 'manual'}) async {}
+
+  @override
+  Future<void> updateSetting({
+    required String key,
+    required Object value,
+  }) async {}
+
+  @override
+  Future<List<CashLedgerEntry>> listCashLedger({int limit = 50}) async =>
+      const [];
 }

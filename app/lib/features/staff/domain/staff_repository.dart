@@ -62,4 +62,16 @@ abstract class StaffRepository {
     required String decision,
     String? reason,
   });
+
+  Future<List<ProfitDistribution>> listProfitDistributions();
+  Future<ProfitDistributionReport> getProfitDistribution(String id);
+  Future<void> createProfitDistribution({
+    required String label,
+    required String totalProfit,
+    String? note,
+  });
+
+  Future<void> publishSharePrice({String reason = 'manual'});
+  Future<void> updateSetting({required String key, required Object value});
+  Future<List<CashLedgerEntry>> listCashLedger({int limit = 50});
 }

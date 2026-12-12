@@ -1,0 +1,43 @@
+-- Course materials RLS/storage policies. No begin/commit.
+drop policy if exists course_materials_select on public.course_materials;
+create policy course_materials_select on public.course_materials
+for select to authenticated
+using (
+  public.is_staff()
+  or exists (
+    select 1 from public.courses c
+    where c.id = course_id and c.status = 'published'
+  )
+);
+
+drop policy if exists course_files_read on storage.objects;
+create policy course_files_read on storage.objects
+for select to authenticated
+using (
+  bucket_id = 'course-files'
+  and (
+    public.is_staff()
+    or exists (
+      select 1
+      from public.course_materials cm
+      join public.courses c on c.id = cm.course_id
+      where cm.file_path = name and c.status = 'published'
+    )
+  )
+);
+
+drop policy if exists course_files_insert on storage.objects;
+create policy course_files_insert on storage.objects
+for insert to authenticated
+with check (
+  bucket_id = 'course-files'
+  and public.is_staff()
+);
+
+drop policy if exists course_files_delete on storage.objects;
+create policy course_files_delete on storage.objects
+for delete to authenticated
+using (
+  bucket_id = 'course-files'
+  and public.is_staff()
+);
