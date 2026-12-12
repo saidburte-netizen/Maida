@@ -93,29 +93,60 @@ final routerProvider = Provider<GoRouter>((ref) {
             _fadeSlidePage(state, const AccountStatusScreen()),
       ),
       GoRoute(
-        path: '/admin',
+        path: '/settings/manage-shares',
+        redirect: (context, state) {
+          final p = ref.read(profileProvider).valueOrNull;
+          if (p == null || !p.roles.contains(StaffRole.admin)) return '/home';
+          return null;
+        },
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const AdminConsoleScreen()),
-      ),
-      GoRoute(
-        path: '/admin/cash-pooling',
-        pageBuilder: (context, state) =>
-            _fadeSlidePage(state, const AdminCashPoolingScreen()),
-      ),
-      GoRoute(
-        path: '/admin/shares-manage',
-        pageBuilder: (context, state) =>
-            _fadeSlidePage(state, const AdminSharesManageScreen()),
-      ),
-      GoRoute(
-        path: '/admin/share-price',
-        pageBuilder: (context, state) =>
-            _fadeSlidePage(state, const AdminSharePriceScreen()),
-      ),
-      GoRoute(
-        path: '/admin/profit-distribution',
-        pageBuilder: (context, state) =>
-            _fadeSlidePage(state, const ProfitDistributionScreen()),
+        routes: [
+          GoRoute(
+            path: 'cash',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminCashPoolingScreen()),
+          ),
+          GoRoute(
+            path: 'shares',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminSharesManageScreen()),
+          ),
+          GoRoute(
+            path: 'price',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminSharePriceScreen()),
+          ),
+          GoRoute(
+            path: 'profit-distribution',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const ProfitDistributionScreen()),
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>

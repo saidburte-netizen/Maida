@@ -526,16 +526,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     final profile = profileAsync.valueOrNull;
     if (profile == null) {
       return Scaffold(
-        appBar: AppBar(
-          title: Text(context.l10n.staffDashboard),
-          actions: [
-            IconButton(
-              tooltip: 'Administration',
-              icon: const Icon(Icons.grid_view_outlined),
-              onPressed: () => context.push('/admin'),
-            ),
-          ],
-        ),
+        appBar: AppBar(title: Text(context.l10n.staffDashboard)),
         body: BrandedPageBackground(
           child: const Padding(
             padding: EdgeInsets.all(16),

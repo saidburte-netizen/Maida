@@ -37,21 +37,21 @@ class AdminConsoleScreen extends ConsumerWidget {
           icon: Icons.account_balance_wallet_outlined,
           title: 'Cash and pooling',
           subtitle: 'Add cash and view pooled cash / ledger',
-          route: '/admin/cash-pooling',
+          route: '/settings/manage-shares/cash',
         ),
       if (profile.canBoardChair)
         _AdminModule(
           icon: Icons.savings_outlined,
           title: 'Shares',
           subtitle: 'Add shares and review pending share changes',
-          route: '/admin/shares-manage',
+          route: '/settings/manage-shares/shares',
         ),
       if (profile.canBoardChair)
         _AdminModule(
           icon: Icons.price_change_outlined,
           title: 'Share price',
           subtitle: 'Published price, preview, and update hours',
-          route: '/admin/share-price',
+          route: '/settings/manage-shares/price',
         ),
       _AdminModule(
         icon: Icons.approval_outlined,
@@ -133,7 +133,7 @@ class AdminConsoleScreen extends ConsumerWidget {
           icon: Icons.pie_chart_outline,
           title: 'Profit Distribution',
           subtitle: 'Record shares, distribute annual profit, export report',
-          route: '/admin/profit-distribution',
+          route: '/settings/manage-shares/profit-distribution',
         ),
     ];
 
@@ -176,21 +176,21 @@ class AdminConsoleScreen extends ConsumerWidget {
           icon: Icons.add_card_outlined,
           title: 'Add cash',
           subtitle: 'Record pooled cash entry',
-          route: '/admin/cash-pooling',
+          route: '/settings/manage-shares/cash',
         ),
       if (profile.canBoardChair)
         _ActionCard(
           icon: Icons.add_chart_outlined,
           title: 'Add shares',
           subtitle: 'Request authorized share increase',
-          route: '/admin/shares-manage',
+          route: '/settings/manage-shares/shares',
         ),
       if (profile.canBoardChair)
         _ActionCard(
           icon: Icons.price_change_outlined,
           title: 'Share price',
           subtitle: 'Set price / publish / update hours',
-          route: '/admin/share-price',
+          route: '/settings/manage-shares/price',
         ),
     ];
 
