@@ -92,8 +92,8 @@ void main() {
     await tester.tap(find.text('Record audited results'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fiscal year'), findsOneWidget);
-    expect(find.text('Audited net surplus / profit'), findsOneWidget);
+    expect(find.text('Fiscal Year'), findsOneWidget);
+    expect(find.text('Audited Net Profit'), findsOneWidget);
   });
 
   testWidgets('board chair can open the approval confirmation', (tester) async {

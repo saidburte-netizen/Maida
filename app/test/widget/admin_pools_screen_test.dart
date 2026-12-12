@@ -105,7 +105,7 @@ void main() {
 
     expect(find.text('You do not have access to this area.'), findsNothing);
     expect(find.text('ETB 1000.00'), findsOneWidget);
-    expect(find.text('Operations'), findsOneWidget);
+    expect(find.text('Operating'), findsOneWidget);
   });
 }
 
