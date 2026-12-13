@@ -37,7 +37,7 @@ begin
         raise exception 'forbidden: member profile not found';
     end if;
 
-    if v_member.status not in ('draft', 'rejected', 'needs_changes') then
+    if v_member.status not in ('draft', 'rejected') then
         raise exception 'validation_failed: registration cannot be submitted in status %', v_member.status;
     end if;
 
