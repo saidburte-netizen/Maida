@@ -13,6 +13,7 @@ String? validationMessage(BuildContext context, String? code) {
     'invalid_name' => l10n.requiredField,
     'positive_number' => l10n.positiveNumber,
     'invalid_amount' => l10n.invalidAmount,
+    'weak_password' => 'Password must be at least 8 characters.',
     _ => l10n.validationError,
   };
 }

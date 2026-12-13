@@ -201,6 +201,143 @@ class BalanceCheckFailure {
   final String actual;
 }
 
+class StaffDuty {
+  const StaffDuty({required this.code, required this.title, this.description});
+
+  factory StaffDuty.fromJson(Map<String, dynamic> json) {
+    return StaffDuty(
+      code: json['code'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      description: json['description'] as String?,
+    );
+  }
+
+  final String code;
+  final String title;
+  final String? description;
+}
+
+class StaffMember {
+  const StaffMember({
+    required this.userId,
+    required this.displayName,
+    required this.active,
+    this.title,
+    this.phone,
+    this.roles = const [],
+    this.duties = const [],
+  });
+
+  factory StaffMember.fromJson(Map<String, dynamic> json) {
+    final rawRoles = json['roles'];
+    final rawDuties = json['duties'];
+    return StaffMember(
+      userId: json['user_id'] as String? ?? '',
+      displayName: json['display_name'] as String? ?? '',
+      title: json['title'] as String?,
+      phone: json['phone'] as String?,
+      active: json['active'] as bool? ?? true,
+      roles: rawRoles is List
+          ? rawRoles.whereType<String>().toList()
+          : const [],
+      duties: rawDuties is List
+          ? rawDuties
+                .whereType<Map>()
+                .map((item) => StaffDuty.fromJson(item.cast<String, dynamic>()))
+                .toList()
+          : const [],
+    );
+  }
+
+  final String userId;
+  final String displayName;
+  final String? title;
+  final String? phone;
+  final bool active;
+  final List<String> roles;
+  final List<StaffDuty> duties;
+}
+
+class StaffPerformance {
+  const StaffPerformance({
+    required this.userId,
+    required this.displayName,
+    this.roles = const [],
+    this.kycReviewed = 0,
+    this.kycApproved = 0,
+    this.kycAvgTurnaroundMinutes,
+    this.membersReviewed = 0,
+    this.shareRequestsDecided = 0,
+    this.approvalsDecided = 0,
+    this.enrollmentsDecided = 0,
+    this.auditActions = 0,
+    this.lastActiveAt,
+  });
+
+  factory StaffPerformance.fromJson(Map<String, dynamic> json) {
+    return StaffPerformance(
+      userId: json['user_id'] as String? ?? '',
+      displayName: json['display_name'] as String? ?? '',
+      roles: (json['roles'] as List?)?.whereType<String>().toList() ?? const [],
+      kycReviewed: (json['kyc_reviewed'] as num?)?.toInt() ?? 0,
+      kycApproved: (json['kyc_approved'] as num?)?.toInt() ?? 0,
+      kycAvgTurnaroundMinutes: (json['kyc_avg_turnaround_minutes'] as num?)
+          ?.toDouble(),
+      membersReviewed: (json['members_reviewed'] as num?)?.toInt() ?? 0,
+      shareRequestsDecided:
+          (json['share_requests_decided'] as num?)?.toInt() ?? 0,
+      approvalsDecided: (json['approvals_decided'] as num?)?.toInt() ?? 0,
+      enrollmentsDecided: (json['enrollments_decided'] as num?)?.toInt() ?? 0,
+      auditActions: (json['audit_actions'] as num?)?.toInt() ?? 0,
+      lastActiveAt: DateTime.tryParse(json['last_active_at'] as String? ?? ''),
+    );
+  }
+
+  final String userId;
+  final String displayName;
+  final List<String> roles;
+  final int kycReviewed;
+  final int kycApproved;
+  final double? kycAvgTurnaroundMinutes;
+  final int membersReviewed;
+  final int shareRequestsDecided;
+  final int approvalsDecided;
+  final int enrollmentsDecided;
+  final int auditActions;
+  final DateTime? lastActiveAt;
+}
+
+class AdminSetting {
+  const AdminSetting({
+    required this.key,
+    required this.value,
+    required this.description,
+    this.updatedAt,
+  });
+
+  factory AdminSetting.fromJson(Map<String, dynamic> json) {
+    return AdminSetting(
+      key: json['key'] as String? ?? '',
+      value: json['value'],
+      description: json['description'] as String? ?? '',
+      updatedAt: DateTime.tryParse(json['updated_at'] as String? ?? ''),
+    );
+  }
+
+  final String key;
+  final dynamic value;
+  final String description;
+  final DateTime? updatedAt;
+
+  String get textValue => value?.toString() ?? '';
+
+  List<String> get stringList {
+    final raw = value;
+    if (raw is List) return raw.whereType<String>().toList();
+    return const [];
+  }
+}
+
 class AuditEntry {
   const AuditEntry({
     required this.id,
@@ -224,5 +361,114 @@ class AuditEntry {
   final String action;
   final String entity;
   final String? actor;
+  final DateTime? createdAt;
+}
+
+class ProfitDistribution {
+  const ProfitDistribution({
+    required this.id,
+    required this.label,
+    required this.totalProfit,
+    required this.totalShares,
+    required this.memberCount,
+    required this.distributedAmount,
+    this.note,
+    this.createdAt,
+  });
+  factory ProfitDistribution.fromJson(Map<String, dynamic> json) =>
+      ProfitDistribution(
+        id: json['id'] as String? ?? '',
+        label: json['label'] as String? ?? '',
+        totalProfit: (json['total_profit'] ?? '0').toString(),
+        totalShares: (json['total_shares'] as num?)?.toInt() ?? 0,
+        memberCount: (json['member_count'] as num?)?.toInt() ?? 0,
+        distributedAmount: (json['distributed_amount'] ?? '0').toString(),
+        note: json['note'] as String?,
+        createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+      );
+  final String id;
+  final String label;
+  final String totalProfit;
+  final int totalShares;
+  final int memberCount;
+  final String distributedAmount;
+  final String? note;
+  final DateTime? createdAt;
+}
+
+class ProfitDistributionLine {
+  const ProfitDistributionLine({
+    required this.memberId,
+    required this.fullName,
+    required this.phone,
+    required this.shares,
+    required this.sharePercent,
+    required this.profitAmount,
+  });
+  factory ProfitDistributionLine.fromJson(Map<String, dynamic> json) =>
+      ProfitDistributionLine(
+        memberId: json['member_id'] as String? ?? '',
+        fullName: json['full_name'] as String? ?? '',
+        phone: json['phone'] as String? ?? '',
+        shares: (json['shares'] as num?)?.toInt() ?? 0,
+        sharePercent: (json['share_percent'] ?? '0').toString(),
+        profitAmount: (json['profit_amount'] ?? '0').toString(),
+      );
+  final String memberId;
+  final String fullName;
+  final String phone;
+  final int shares;
+  final String sharePercent;
+  final String profitAmount;
+}
+
+class ProfitDistributionReport {
+  const ProfitDistributionReport({
+    required this.distribution,
+    required this.lines,
+  });
+  factory ProfitDistributionReport.fromJson(Map<String, dynamic> json) =>
+      ProfitDistributionReport(
+        distribution: ProfitDistribution.fromJson(
+          (json['distribution'] as Map).cast<String, dynamic>(),
+        ),
+        lines: ((json['lines'] as List?) ?? const [])
+            .map(
+              (e) => ProfitDistributionLine.fromJson(
+                (e as Map).cast<String, dynamic>(),
+              ),
+            )
+            .toList(),
+      );
+  final ProfitDistribution distribution;
+  final List<ProfitDistributionLine> lines;
+}
+
+class CashLedgerEntry {
+  const CashLedgerEntry({
+    required this.id,
+    required this.direction,
+    required this.category,
+    required this.amount,
+    this.memo,
+    this.paymentRef,
+    this.createdAt,
+  });
+  factory CashLedgerEntry.fromJson(Map<String, dynamic> json) =>
+      CashLedgerEntry(
+        id: (json['id'] ?? '').toString(),
+        direction: json['direction'] as String? ?? '',
+        category: json['category'] as String? ?? '',
+        amount: (json['amount'] ?? '0').toString(),
+        memo: json['memo'] as String?,
+        paymentRef: json['payment_ref'] as String?,
+        createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+      );
+  final String id;
+  final String direction;
+  final String category;
+  final String amount;
+  final String? memo;
+  final String? paymentRef;
   final DateTime? createdAt;
 }

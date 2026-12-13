@@ -12,11 +12,7 @@
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 import { constantTimeEqual } from '../_shared/auth.ts';
 import { isSuccessStatus, jsonResponse } from '../_shared/http.ts';
-import {
-    nextAttemptAt,
-    postOutboxWebhook,
-    truncateError,
-} from '../_shared/outbox.ts';
+import { nextAttemptAt, postOutboxWebhook, truncateError } from '../_shared/outbox.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -138,7 +134,10 @@ Deno.serve(async (request) => {
     }
     const supplied = request.headers.get('x-outbox-secret') ?? '';
     if (!DISPATCH_SECRET || !constantTimeEqual(supplied, DISPATCH_SECRET)) {
-        return jsonResponse({ error: { code: 'forbidden', message: 'Invalid dispatch secret.' } }, 403);
+        return jsonResponse(
+            { error: { code: 'forbidden', message: 'Invalid dispatch secret.' } },
+            403,
+        );
     }
 
     try {

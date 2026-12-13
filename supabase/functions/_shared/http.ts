@@ -51,8 +51,8 @@ export async function cachedJsonResponse(
     };
     const ifNoneMatch = request.headers.get('if-none-match');
     if (
-        ifNoneMatch
-        && ifNoneMatch.split(',').map((part) => part.trim()).includes(etag)
+        ifNoneMatch &&
+        ifNoneMatch.split(',').map((part) => part.trim()).includes(etag)
     ) {
         return new Response(null, { status: 304, headers: responseHeaders });
     }

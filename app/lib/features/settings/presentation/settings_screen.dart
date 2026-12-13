@@ -159,6 +159,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ],
                 ),
               ),
+              if (profile?.roles.contains(StaffRole.admin) ?? false) ...[
+                const SizedBox(height: 16),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.admin_panel_settings_outlined),
+                    title: const Text('Manage shares'),
+                    subtitle: const Text(
+                      'Cash, shares, price, certificates, courses',
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/settings/manage-shares'),
+                  ),
+                ),
+              ],
               const SizedBox(height: 16),
               Card(
                 child: Column(

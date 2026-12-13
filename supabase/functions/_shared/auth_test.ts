@@ -1,11 +1,5 @@
 import { deepEqual, equal } from 'node:assert/strict';
-import {
-    constantTimeEqual,
-    extractApiKey,
-    hasScope,
-    hashApiKey,
-    normalizeScopes,
-} from './auth.ts';
+import { constantTimeEqual, extractApiKey, hashApiKey, hasScope, normalizeScopes } from './auth.ts';
 
 Deno.test('extractApiKey accepts a raw key header and rejects blanks', () => {
     equal(extractApiKey('maida_live_abc.def'), 'maida_live_abc.def');

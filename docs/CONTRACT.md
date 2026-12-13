@@ -26,8 +26,11 @@ decimals.
 
 ## 2. Authentication and roles
 
-The client authenticates with Supabase Auth (phone OTP in production). With
-PostgREST this means a JWT whose `sub` is the member's `auth.users.id`.
+The client authenticates with Supabase Auth. Phone+password sign-up/login is
+supported with phone+email OTP verification, phone-OTP sign-in, OTP password
+reset, and authenticated password change with re-authentication. Passwords are
+at least 8 characters. With PostgREST this means a JWT whose `sub` is the
+member's `auth.users.id`.
 
 | Role | How it is obtained | Capabilities |
 | --- | --- | --- |
@@ -163,9 +166,11 @@ newest first. Nullable fields are `null`, never omitted.
 
 ### `complete_registration(p_full_name, p_email, p_town, p_occupation, p_referrer_member_no, p_id_photo_path)`
 
-All parameters are `text`; nullable fields may be `null`. Requires
-authentication. The member moves to `pending_review`; ID review is separate.
-Returns the profile object from `get_my_profile()`.
+All parameters are `text`. `p_full_name` is required; `p_email` is required and
+must be a valid email (the app blocks empty email before calling); nullable
+fields `p_town`, `p_occupation`, `p_referrer_member_no`, and `p_id_photo_path`
+may be `null`. Requires authentication. The member moves to `pending_review`;
+ID review is separate. Returns the profile object from `get_my_profile()`.
 
 ### `request_share_purchase(p_shares bigint, p_idempotency_key uuid)`
 
@@ -331,6 +336,71 @@ Every state change writes `outbox_events` and a snapshot. The
 them to `OUTBOX_WEBHOOK_URL`, and retries with exponential backoff
 (30 s → 1 h cap). Receivers verify
 `x-maida-signature: sha256=HMAC_SHA256(secret, timestamp + "." + raw_body)`.
+
+## Phase B/C/E app additions (draft; requires owner sign-off)
+
+- `update_my_profile(p_full_name text, p_town text default null, p_occupation text default null, p_email text default null)`
+  returns `get_my_profile()` JSON for the authenticated member; `p_email`, when
+  provided, must be valid and is kept in sync with Auth. SECURITY DEFINER;
+  RLS still applies to `members`.
+- `record_pool_disbursement(p_pool_code text, p_amount numeric, p_memo text, p_idempotency_key uuid)`
+  returns jsonb. Requires treasurer/admin. Validates pool exists, amount is
+  positive, memo is present, idempotency key is present. Creates a
+  `cash_outflow` approval whose payload records `pool_code`, `amount`, `memo`,
+  and `idempotency_key`. The caller cannot approve their own request. Approval
+  by `board_chair`/`admin` fires a cash-ledger trigger that appends pool
+  `disbursement` `pool_ledger` and `pool_disbursement` `cash_ledger` rows
+  atomically, checks pooled cash and minimum reserve, updates
+  `share_state.pooled_cash`, and records idempotent replay.
+  `check_pool_balances()` is added and included in `smoke_check()`; staff can
+  call `check_pool_balances()`, other callers receive `forbidden`.
+  `apply_pool_disbursement_to_ledger()` is trigger-only and not executable by
+  `anon` or `authenticated`.
+- `list_all_courses()` returns all courses (published + unpublished + archived)
+  for `secretary`/`admin` course management. Its boolean `published`/`archived`
+  fields are derived from `courses.status`. `list_courses()` remains
+  member-facing published courses only.
+- Edge Function `kyc-signed-url` (`POST`): `secretary`/`admin` only; accepts a
+  `document_id` UUID; returns a 300-second `{ signed_url, expires_in }`; never
+  exposes raw stored paths to members. Direct staff SELECT on the
+  `kyc-documents` storage bucket is removed; review uses this signed-URL path.
+- Edge Function `admin-create-staff` (`POST`): `admin`-only; accepts
+  `display_name`, `phone`, `password`, `role`, optional `title`; creates auth
+  user + `staff_roles` + `staff_profiles`, marks the member verified with
+  rollback on failure; returns `{ user_id, role, phone, display_name }`; does
+  not return secrets.
+- New app screens/routes are wired; loading/empty/error/offline states and
+  en/am/om strings are required. Amharic/Oromo strings in this branch are
+  machine-assisted and require human review (`docs/L10N_REVIEW.md`).
+
+## Annual results and audited valuation (additive)
+
+- `record_annual_results(p_fiscal_year integer, p_audited_net_profit numeric, p_total_assets numeric, p_total_liabilities numeric, p_member_savings numeric, p_total_shares_at_year_end bigint, p_audit_report_ref text, p_idempotency_key uuid)`
+  is treasurer/admin-only. It stores a draft, snapshots the configured
+  Ethiopian fiscal-year-end label and the sold shares at recording time, and
+  creates a pending `annual_results` approval. Member savings are a liability
+  and must be included in total liabilities.
+- `approve_annual_results(p_annual_results_id uuid)` is board-chair/control-
+  committee only, rejects self-approval, and posts the audited valuation in the
+  same transaction. When VPS is positive it sets `current_share_value` to VPS
+  through the existing state-change/snapshot/audit/outbox path. It never changes
+  `offer_price`; that remains controlled by `set_offer_price`. When VPS is null,
+  zero, or negative, the result is still approved, the price is left unchanged,
+  and distinct board-chair/admin notifications plus `valuation.skipped`
+  audit/outbox events are written.
+- `list_annual_results()` returns the staff list, including status, approval
+  state, share basis, snapshots and formatted amounts.
+- `get_valuation_metrics()` is verified-member-only and returns the latest
+  approved row's EPS, VPS, net assets, fiscal year, Ethiopian year-end label,
+  share basis and audit timestamp. EPS is audited net profit divided by shares;
+  VPS is net assets divided by shares; shares are zero-safe (null metrics).
+- `app_settings.valuation_share_basis` is `'authorized'` or `'sold'` (default
+  `'authorized'`). `app_settings.fiscal_year_end_ethiopian` defaults to
+  `'Sene 30'`. Both are read at runtime, so the owner can change them without a
+  migration.
+- App routes: `/admin/annual-results` (record and approve) and the member
+  “Audited share value” card on the dashboard. Both use loading, empty, error
+  and offline states.
 
 ## 12. Ambiguities and decisions still needed
 

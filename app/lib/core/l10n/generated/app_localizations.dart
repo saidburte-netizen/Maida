@@ -1995,6 +1995,1254 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Actual'**
   String get actual;
+
+  /// No description provided for @addOffering.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Offering'**
+  String get addOffering;
+
+  /// No description provided for @addStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Staff'**
+  String get addStaff;
+
+  /// No description provided for @adminSettingApprovalThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Setting Approval Threshold'**
+  String get adminSettingApprovalThreshold;
+
+  /// No description provided for @adminSettingAtLeastOneKyc.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Setting At Least One Kyc'**
+  String get adminSettingAtLeastOneKyc;
+
+  /// No description provided for @adminSettingIdRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Setting Id Retention'**
+  String get adminSettingIdRetention;
+
+  /// No description provided for @adminSettingInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Setting Invalid'**
+  String get adminSettingInvalid;
+
+  /// No description provided for @adminSettingKycTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Setting Kyc Types'**
+  String get adminSettingKycTypes;
+
+  /// No description provided for @adminSettingRetentionRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Setting Retention Range'**
+  String get adminSettingRetentionRange;
+
+  /// No description provided for @adminSettingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Setting Saved'**
+  String get adminSettingSaved;
+
+  /// No description provided for @adminSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Settings'**
+  String get adminSettings;
+
+  /// No description provided for @adminSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Settings Subtitle'**
+  String get adminSettingsSubtitle;
+
+  /// No description provided for @allCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'All Caught Up'**
+  String get allCaughtUp;
+
+  /// No description provided for @allStatuses.
+  ///
+  /// In en, this message translates to:
+  /// **'All Statuses'**
+  String get allStatuses;
+
+  /// No description provided for @allocateToPool.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate To Pool'**
+  String get allocateToPool;
+
+  /// No description provided for @allocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocated'**
+  String get allocated;
+
+  /// No description provided for @announcementManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement Management'**
+  String get announcementManagement;
+
+  /// No description provided for @announcementSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement Saved'**
+  String get announcementSaved;
+
+  /// No description provided for @announcementsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements Subtitle'**
+  String get announcementsSubtitle;
+
+  /// No description provided for @announcementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements Title'**
+  String get announcementsTitle;
+
+  /// No description provided for @annualResultAwaitingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting approval'**
+  String get annualResultAwaitingApproval;
+
+  /// No description provided for @annualResultStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Result Status Approved'**
+  String get annualResultStatusApproved;
+
+  /// No description provided for @annualResultStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Result Status Draft'**
+  String get annualResultStatusDraft;
+
+  /// No description provided for @annualResultStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Result Status Pending'**
+  String get annualResultStatusPending;
+
+  /// No description provided for @annualResultStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Result Status Rejected'**
+  String get annualResultStatusRejected;
+
+  /// No description provided for @annualResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Results'**
+  String get annualResults;
+
+  /// No description provided for @annualResultsApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Results Approved'**
+  String get annualResultsApproved;
+
+  /// No description provided for @annualResultsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No annual results yet'**
+  String get annualResultsEmpty;
+
+  /// No description provided for @annualResultsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Record the first audited annual result to publish VPS and EPS.'**
+  String get annualResultsEmptyBody;
+
+  /// No description provided for @annualResultsSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Results Submitted'**
+  String get annualResultsSubmitted;
+
+  /// No description provided for @annualResultsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Results Subtitle'**
+  String get annualResultsSubtitle;
+
+  /// No description provided for @approvalsDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals Decided'**
+  String get approvalsDecided;
+
+  /// No description provided for @approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get approve;
+
+  /// No description provided for @approveAnnualResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve annual results'**
+  String get approveAnnualResults;
+
+  /// No description provided for @approveAnnualResultsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve these annual results?'**
+  String get approveAnnualResultsConfirm;
+
+  /// No description provided for @approvePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve Policy'**
+  String get approvePolicy;
+
+  /// No description provided for @archiveAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive Announcement'**
+  String get archiveAnnouncement;
+
+  /// No description provided for @archiveCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive Course'**
+  String get archiveCourse;
+
+  /// No description provided for @assignDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign Duty'**
+  String get assignDuty;
+
+  /// No description provided for @audience.
+  ///
+  /// In en, this message translates to:
+  /// **'Audience'**
+  String get audience;
+
+  /// No description provided for @audienceAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Audience All'**
+  String get audienceAll;
+
+  /// No description provided for @audienceMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Audience Members'**
+  String get audienceMembers;
+
+  /// No description provided for @audienceStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Audience Staff'**
+  String get audienceStaff;
+
+  /// No description provided for @auditActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Actions'**
+  String get auditActions;
+
+  /// No description provided for @auditReportRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Report Ref'**
+  String get auditReportRef;
+
+  /// No description provided for @auditReportRefHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit Report Ref Hint'**
+  String get auditReportRefHint;
+
+  /// No description provided for @auditedEps.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited Eps'**
+  String get auditedEps;
+
+  /// No description provided for @auditedNetAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited Net Assets'**
+  String get auditedNetAssets;
+
+  /// No description provided for @auditedNetProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited Net Profit'**
+  String get auditedNetProfit;
+
+  /// No description provided for @auditedShareValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited share value'**
+  String get auditedShareValue;
+
+  /// No description provided for @auditedVps.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited Vps'**
+  String get auditedVps;
+
+  /// No description provided for @bodyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Label'**
+  String get bodyLabel;
+
+  /// No description provided for @cannotApproveOwnResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Another board or control committee member must approve this result.'**
+  String get cannotApproveOwnResult;
+
+  /// No description provided for @capacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get capacity;
+
+  /// No description provided for @certificateIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate Issued'**
+  String get certificateIssued;
+
+  /// No description provided for @completeCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Course'**
+  String get completeCourse;
+
+  /// No description provided for @courseApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Applied'**
+  String get courseApplied;
+
+  /// No description provided for @courseApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Apply'**
+  String get courseApply;
+
+  /// No description provided for @courseCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Catalog'**
+  String get courseCatalog;
+
+  /// No description provided for @courseCategoryCooperative.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Category Cooperative'**
+  String get courseCategoryCooperative;
+
+  /// No description provided for @courseCategoryEntrepreneurship.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Category Entrepreneurship'**
+  String get courseCategoryEntrepreneurship;
+
+  /// No description provided for @courseCategoryFinancial.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Category Financial'**
+  String get courseCategoryFinancial;
+
+  /// No description provided for @courseCategoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Category General'**
+  String get courseCategoryGeneral;
+
+  /// No description provided for @courseCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Code'**
+  String get courseCode;
+
+  /// No description provided for @courseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Description'**
+  String get courseDescription;
+
+  /// No description provided for @courseFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Full'**
+  String get courseFull;
+
+  /// No description provided for @courseManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Management'**
+  String get courseManagement;
+
+  /// No description provided for @courseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Saved'**
+  String get courseSaved;
+
+  /// No description provided for @courseStatusApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Status Applied'**
+  String get courseStatusApplied;
+
+  /// No description provided for @courseStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Status Approved'**
+  String get courseStatusApproved;
+
+  /// No description provided for @courseStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Status Completed'**
+  String get courseStatusCompleted;
+
+  /// No description provided for @courseStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Status Rejected'**
+  String get courseStatusRejected;
+
+  /// No description provided for @courseStatusWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Status Withdrawn'**
+  String get courseStatusWithdrawn;
+
+  /// No description provided for @courseSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Summary'**
+  String get courseSummary;
+
+  /// No description provided for @courseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Title'**
+  String get courseTitle;
+
+  /// No description provided for @courseTitleAm.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Title Am'**
+  String get courseTitleAm;
+
+  /// No description provided for @courseTitleOm.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Title Om'**
+  String get courseTitleOm;
+
+  /// No description provided for @courseWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Withdraw'**
+  String get courseWithdraw;
+
+  /// No description provided for @courseWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Course Withdrawn'**
+  String get courseWithdrawn;
+
+  /// No description provided for @coursesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses Subtitle'**
+  String get coursesSubtitle;
+
+  /// No description provided for @coursesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses Title'**
+  String get coursesTitle;
+
+  /// No description provided for @create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get create;
+
+  /// No description provided for @currentDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Duties'**
+  String get currentDuties;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get currentPassword;
+
+  /// No description provided for @deactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get deactivate;
+
+  /// No description provided for @deactivateStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate Staff'**
+  String get deactivateStaff;
+
+  /// No description provided for @deactivateStaffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate Staff Body'**
+  String get deactivateStaffBody;
+
+  /// No description provided for @disburse.
+  ///
+  /// In en, this message translates to:
+  /// **'Disburse'**
+  String get disburse;
+
+  /// No description provided for @disbursementRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Disbursement Requested'**
+  String get disbursementRequested;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get endDate;
+
+  /// No description provided for @enrollments.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollments'**
+  String get enrollments;
+
+  /// No description provided for @enrollmentsDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Enrollments Decided'**
+  String get enrollmentsDecided;
+
+  /// No description provided for @fiscalYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal Year'**
+  String get fiscalYear;
+
+  /// No description provided for @fiscalYearEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal Year End'**
+  String get fiscalYearEnd;
+
+  /// No description provided for @fiscalYearEndNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiscal Year End Note'**
+  String get fiscalYearEndNote;
+
+  /// No description provided for @fromPool.
+  ///
+  /// In en, this message translates to:
+  /// **'From Pool'**
+  String get fromPool;
+
+  /// No description provided for @invalidInteger.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid Integer'**
+  String get invalidInteger;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid Number'**
+  String get invalidNumber;
+
+  /// No description provided for @kycAddDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Add Document'**
+  String get kycAddDocument;
+
+  /// No description provided for @kycApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Approved'**
+  String get kycApproved;
+
+  /// No description provided for @kycApprovedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Approved Label'**
+  String get kycApprovedLabel;
+
+  /// No description provided for @kycChooseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Choose Type'**
+  String get kycChooseType;
+
+  /// No description provided for @kycDrivingLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Driving License'**
+  String get kycDrivingLicense;
+
+  /// No description provided for @kycIdentityApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Identity Approved'**
+  String get kycIdentityApproved;
+
+  /// No description provided for @kycIdentityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Identity Required'**
+  String get kycIdentityRequired;
+
+  /// No description provided for @kycKebeleId.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Kebele Id'**
+  String get kycKebeleId;
+
+  /// No description provided for @kycNationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc National Id'**
+  String get kycNationalId;
+
+  /// No description provided for @kycNoDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc No Documents'**
+  String get kycNoDocuments;
+
+  /// No description provided for @kycOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Other'**
+  String get kycOther;
+
+  /// No description provided for @kycPassport.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Passport'**
+  String get kycPassport;
+
+  /// No description provided for @kycPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Pending'**
+  String get kycPending;
+
+  /// No description provided for @kycPendingUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Pending Upload'**
+  String get kycPendingUpload;
+
+  /// No description provided for @kycProofOfAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Proof Of Address'**
+  String get kycProofOfAddress;
+
+  /// No description provided for @kycRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Rejected'**
+  String get kycRejected;
+
+  /// No description provided for @kycResubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Resubmit'**
+  String get kycResubmit;
+
+  /// No description provided for @kycReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Reviewed'**
+  String get kycReviewed;
+
+  /// No description provided for @kycReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Reviews'**
+  String get kycReviews;
+
+  /// No description provided for @kycSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Saved Offline'**
+  String get kycSavedOffline;
+
+  /// No description provided for @kycSelfie.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Selfie'**
+  String get kycSelfie;
+
+  /// No description provided for @kycSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Subtitle'**
+  String get kycSubtitle;
+
+  /// No description provided for @kycSuperseded.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Superseded'**
+  String get kycSuperseded;
+
+  /// No description provided for @kycTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Title'**
+  String get kycTitle;
+
+  /// No description provided for @kycTurnaround.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Turnaround'**
+  String get kycTurnaround;
+
+  /// No description provided for @kycUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyc Uploaded'**
+  String get kycUploaded;
+
+  /// No description provided for @lastActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Active'**
+  String get lastActive;
+
+  /// No description provided for @liquidityPools.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquidity Pools'**
+  String get liquidityPools;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark All Read'**
+  String get markAllRead;
+
+  /// No description provided for @memberSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Member Savings'**
+  String get memberSavings;
+
+  /// No description provided for @memberServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Member Services'**
+  String get memberServices;
+
+  /// No description provided for @membersReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Members Reviewed'**
+  String get membersReviewed;
+
+  /// No description provided for @minReserve.
+  ///
+  /// In en, this message translates to:
+  /// **'Min Reserve'**
+  String get minReserve;
+
+  /// No description provided for @minReservePct.
+  ///
+  /// In en, this message translates to:
+  /// **'Min Reserve Pct'**
+  String get minReservePct;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @mustBeNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Must Be Non Negative'**
+  String get mustBeNonNegative;
+
+  /// No description provided for @myCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'My Courses'**
+  String get myCourses;
+
+  /// No description provided for @newAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'New Announcement'**
+  String get newAnnouncement;
+
+  /// No description provided for @newCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'New Course'**
+  String get newCourse;
+
+  /// No description provided for @noAnnouncements.
+  ///
+  /// In en, this message translates to:
+  /// **'No Announcements'**
+  String get noAnnouncements;
+
+  /// No description provided for @noCourseOfferings.
+  ///
+  /// In en, this message translates to:
+  /// **'No Course Offerings'**
+  String get noCourseOfferings;
+
+  /// No description provided for @noCourses.
+  ///
+  /// In en, this message translates to:
+  /// **'No Courses'**
+  String get noCourses;
+
+  /// No description provided for @noDuties.
+  ///
+  /// In en, this message translates to:
+  /// **'No Duties'**
+  String get noDuties;
+
+  /// No description provided for @noEnrollments.
+  ///
+  /// In en, this message translates to:
+  /// **'No Enrollments'**
+  String get noEnrollments;
+
+  /// No description provided for @noNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No Notifications'**
+  String get noNotifications;
+
+  /// No description provided for @noPolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'No Policies'**
+  String get noPolicies;
+
+  /// No description provided for @noStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'No Staff'**
+  String get noStaff;
+
+  /// No description provided for @notificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications Subtitle'**
+  String get notificationsSubtitle;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications Title'**
+  String get notificationsTitle;
+
+  /// No description provided for @offeringSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Offering Saved'**
+  String get offeringSaved;
+
+  /// No description provided for @offeringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offering Title'**
+  String get offeringTitle;
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overview;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @passwordMinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Password Min Hint'**
+  String get passwordMinHint;
+
+  /// No description provided for @pinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get pinned;
+
+  /// No description provided for @policies.
+  ///
+  /// In en, this message translates to:
+  /// **'Policies'**
+  String get policies;
+
+  /// No description provided for @policyDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy Decided'**
+  String get policyDecided;
+
+  /// No description provided for @policyProposed.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy Proposed'**
+  String get policyProposed;
+
+  /// No description provided for @policyVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy Version'**
+  String get policyVersion;
+
+  /// No description provided for @pool.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool'**
+  String get pool;
+
+  /// No description provided for @poolAllocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool Allocated'**
+  String get poolAllocated;
+
+  /// No description provided for @poolBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool Balances'**
+  String get poolBalances;
+
+  /// No description provided for @poolTransferred.
+  ///
+  /// In en, this message translates to:
+  /// **'Pool Transferred'**
+  String get poolTransferred;
+
+  /// No description provided for @proposePolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Propose Policy'**
+  String get proposePolicy;
+
+  /// No description provided for @publishAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish Announcement'**
+  String get publishAnnouncement;
+
+  /// No description provided for @publishCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish Course'**
+  String get publishCourse;
+
+  /// No description provided for @recordAnnualResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Record audited results'**
+  String get recordAnnualResults;
+
+  /// No description provided for @rejectDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject Document'**
+  String get rejectDocument;
+
+  /// No description provided for @rejectPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject Policy'**
+  String get rejectPolicy;
+
+  /// No description provided for @reserveBreached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve Breached'**
+  String get reserveBreached;
+
+  /// No description provided for @reserveHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve Healthy'**
+  String get reserveHealthy;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @role.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get role;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @savingsExceedLiabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings Exceed Liabilities'**
+  String get savingsExceedLiabilities;
+
+  /// No description provided for @shareBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Basis'**
+  String get shareBasis;
+
+  /// No description provided for @shareBasisAuthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Basis Authorized'**
+  String get shareBasisAuthorized;
+
+  /// No description provided for @shareBasisSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Basis Sold'**
+  String get shareBasisSold;
+
+  /// No description provided for @shareRequestsDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Requests Decided'**
+  String get shareRequestsDecided;
+
+  /// No description provided for @soldSharesAtYearEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold Shares At Year End'**
+  String get soldSharesAtYearEnd;
+
+  /// No description provided for @staffCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Created'**
+  String get staffCreated;
+
+  /// No description provided for @staffDeactivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Deactivated'**
+  String get staffDeactivated;
+
+  /// No description provided for @staffManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Management'**
+  String get staffManagement;
+
+  /// No description provided for @staffPerformance.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff Performance'**
+  String get staffPerformance;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get startDate;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Active'**
+  String get statusActive;
+
+  /// No description provided for @statusArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Archived'**
+  String get statusArchived;
+
+  /// No description provided for @statusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Draft'**
+  String get statusDraft;
+
+  /// No description provided for @statusPendingApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Pending Approval'**
+  String get statusPendingApproval;
+
+  /// No description provided for @statusPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Published'**
+  String get statusPublished;
+
+  /// No description provided for @statusSuperseded.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Superseded'**
+  String get statusSuperseded;
+
+  /// No description provided for @submitAnnualResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Annual Results'**
+  String get submitAnnualResults;
+
+  /// No description provided for @titleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title Label'**
+  String get titleLabel;
+
+  /// No description provided for @toPool.
+  ///
+  /// In en, this message translates to:
+  /// **'To Pool'**
+  String get toPool;
+
+  /// No description provided for @totalAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Assets'**
+  String get totalAssets;
+
+  /// No description provided for @totalLiabilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Liabilities'**
+  String get totalLiabilities;
+
+  /// No description provided for @totalSharesAtYearEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Shares At Year End'**
+  String get totalSharesAtYearEnd;
+
+  /// No description provided for @transferBetweenPools.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer Between Pools'**
+  String get transferBetweenPools;
+
+  /// No description provided for @unallocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Unallocated'**
+  String get unallocated;
+
+  /// No description provided for @valuationNotPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited valuation not published yet'**
+  String get valuationNotPublished;
+
+  /// No description provided for @valuationNotPublishedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The board has not approved annual results for the share value card.'**
+  String get valuationNotPublishedBody;
+
+  /// No description provided for @valuationOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Valuation Offline'**
+  String get valuationOffline;
+
+  /// No description provided for @viewDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'View Document'**
+  String get viewDocument;
+
+  /// No description provided for @allowedRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed: {min} - {max}'**
+  String allowedRange(String min, String max);
+
+  /// No description provided for @annualResultApprovedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved on {date}'**
+  String annualResultApprovedOn(String date);
+
+  /// No description provided for @approveAnnualResultsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve annual results for {year}? If VPS is positive, share value will be updated.'**
+  String approveAnnualResultsBody(int year);
+
+  /// No description provided for @auditedAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Audited, as of {date}'**
+  String auditedAsOf(String date);
+
+  /// No description provided for @courseCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate: {no}'**
+  String courseCertificate(String no);
+
+  /// No description provided for @courseSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{taken}/{capacity} seats'**
+  String courseSeats(int taken, int capacity);
+
+  /// No description provided for @unreadNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String unreadNotifications(int count);
 }
 
 class _AppLocalizationsDelegate

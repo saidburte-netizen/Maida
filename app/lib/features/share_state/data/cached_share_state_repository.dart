@@ -1,4 +1,5 @@
 import 'package:maida_sacco/core/cache/cache_manager.dart';
+import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 
@@ -37,4 +38,7 @@ class CachedShareStateRepository implements ShareStateRepository {
 
   @override
   Stream<ShareState> watchShareState() => _remote.watchShareState();
+
+  @override
+  Future<SharePricing> getSharePricing() => _remote.getSharePricing();
 }

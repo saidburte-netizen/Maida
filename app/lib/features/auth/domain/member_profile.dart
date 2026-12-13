@@ -1,6 +1,7 @@
 enum MemberStatus {
   draft,
   pendingReview,
+  needsChanges,
   verified,
   rejected,
   suspended,
@@ -82,6 +83,7 @@ class MemberProfile {
     return switch (value) {
       'draft' => MemberStatus.draft,
       'pending_review' => MemberStatus.pendingReview,
+      'needs_changes' => MemberStatus.needsChanges,
       'verified' => MemberStatus.verified,
       'rejected' => MemberStatus.rejected,
       'suspended' => MemberStatus.suspended,

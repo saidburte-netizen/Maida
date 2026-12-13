@@ -156,39 +156,31 @@ select throws_like(
 
 reset role;
 
--- Maker cannot approve their own request.
+-- Admin-direct: authorized staff can apply immediately; members cannot.
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '44444444-4444-4444-4444-444444444444', true);
 
 select is(
-    public.set_offer_price(105.00, 'Test self approval') ->> 'status',
-    'pending',
-    'chair can request a price change'
-);
-
-select throws_ok(
-    $$select public.approve_pending(
-        (select id from public.approvals
-         where kind = 'offer_price' and status = 'pending')
-    )$$,
-    'P0001',
-    'forbidden: a user can never approve their own request',
-    'self approval is rejected'
+    public.set_offer_price(105.00, 'Admin direct price') ->> 'status',
+    'approved',
+    'chair can set offer price directly (admin-direct)'
 );
 
 reset role;
 
--- Non-approver cannot approve.
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true);
 
 select throws_like(
-    $$select public.approve_pending(
-        (select id from public.approvals
-         where kind = 'offer_price' and status = 'pending')
-    )$$,
+    $$select public.set_offer_price(106.00, 'Member should not')$$,
     'forbidden%',
-    'ordinary member cannot approve'
+    'ordinary member cannot set offer price'
+);
+
+select throws_like(
+    $$select public.increase_authorized_shares(100, 'Member should not')$$,
+    'forbidden%',
+    'ordinary member cannot increase authorized shares'
 );
 
 reset role;

@@ -9,12 +9,7 @@
 // successful response carries a strong ETag plus an explicit Cache-Control.
 
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
-import {
-    extractApiKey,
-    hasScope,
-    hashApiKey,
-    normalizeScopes,
-} from '../_shared/auth.ts';
+import { extractApiKey, hashApiKey, hasScope, normalizeScopes } from '../_shared/auth.ts';
 import {
     cachedJsonResponse,
     clientIp,
@@ -161,10 +156,22 @@ async function handle(
 
     if (clientError) {
         console.error('api_clients lookup failed', clientError);
-        return errorResponse(500, 'internal_error', 'Authentication lookup failed.', requestId, CORS);
+        return errorResponse(
+            500,
+            'internal_error',
+            'Authentication lookup failed.',
+            requestId,
+            CORS,
+        );
     }
     if (!client) {
-        return errorResponse(401, 'invalid_api_key', 'API key is not valid or is disabled.', requestId, CORS);
+        return errorResponse(
+            401,
+            'invalid_api_key',
+            'API key is not valid or is disabled.',
+            requestId,
+            CORS,
+        );
     }
 
     context.clientId = client.id;
@@ -196,12 +203,24 @@ async function handle(
 
     if (path === '/v1/share-state') {
         if (!hasScope(scopes, 'read:share_state')) {
-            return errorResponse(403, 'insufficient_scope', 'Missing scope read:share_state.', requestId, responseHeaders);
+            return errorResponse(
+                403,
+                'insufficient_scope',
+                'Missing scope read:share_state.',
+                requestId,
+                responseHeaders,
+            );
         }
         const { data, error } = await supabase.rpc('get_share_state');
         if (error) {
             console.error('get_share_state failed', error);
-            return errorResponse(500, 'internal_error', 'Could not read share state.', requestId, responseHeaders);
+            return errorResponse(
+                500,
+                'internal_error',
+                'Could not read share state.',
+                requestId,
+                responseHeaders,
+            );
         }
         return await cachedJsonResponse(
             { data },
@@ -213,18 +232,34 @@ async function handle(
 
     if (path === '/v1/members') {
         if (!hasScope(scopes, 'read:members')) {
-            return errorResponse(403, 'insufficient_scope', 'Missing scope read:members.', requestId, responseHeaders);
+            return errorResponse(
+                403,
+                'insufficient_scope',
+                'Missing scope read:members.',
+                requestId,
+                responseHeaders,
+            );
         }
         const updatedSince = parseUpdatedSince(url.searchParams.get('updated_since'));
         if (updatedSince === undefined) {
-            return errorResponse(400, 'validation_failed', 'updated_since must be an ISO-8601 timestamp.', requestId, responseHeaders);
+            return errorResponse(
+                400,
+                'validation_failed',
+                'updated_since must be an ISO-8601 timestamp.',
+                requestId,
+                responseHeaders,
+            );
         }
         const afterRaw = url.searchParams.get('after_id');
-        const afterId = afterRaw !== null && /^[0-9a-f-]{36}$/i.test(afterRaw)
-            ? afterRaw
-            : null;
+        const afterId = afterRaw !== null && /^[0-9a-f-]{36}$/i.test(afterRaw) ? afterRaw : null;
         if (afterRaw !== null && afterId === null) {
-            return errorResponse(400, 'validation_failed', 'after_id must be a member UUID.', requestId, responseHeaders);
+            return errorResponse(
+                400,
+                'validation_failed',
+                'after_id must be a member UUID.',
+                requestId,
+                responseHeaders,
+            );
         }
         const { data, error } = await supabase.rpc('get_members_for_api', {
             p_updated_since: updatedSince,
@@ -233,18 +268,36 @@ async function handle(
         });
         if (error) {
             console.error('get_members_for_api failed', error);
-            return errorResponse(500, 'internal_error', 'Could not read members.', requestId, responseHeaders);
+            return errorResponse(
+                500,
+                'internal_error',
+                'Could not read members.',
+                requestId,
+                responseHeaders,
+            );
         }
         return await cachedJsonResponse({ data }, request, SYNC_CACHE, responseHeaders);
     }
 
     if (path === '/v1/ledger/shares' || path === '/v1/ledger/cash') {
         if (!hasScope(scopes, 'read:ledger')) {
-            return errorResponse(403, 'insufficient_scope', 'Missing scope read:ledger.', requestId, responseHeaders);
+            return errorResponse(
+                403,
+                'insufficient_scope',
+                'Missing scope read:ledger.',
+                requestId,
+                responseHeaders,
+            );
         }
         const afterId = parseAfterId(url.searchParams.get('after_id'));
         if (afterId === undefined) {
-            return errorResponse(400, 'validation_failed', 'after_id must be a non-negative integer.', requestId, responseHeaders);
+            return errorResponse(
+                400,
+                'validation_failed',
+                'after_id must be a non-negative integer.',
+                requestId,
+                responseHeaders,
+            );
         }
         const rpc = path.endsWith('/shares')
             ? 'get_share_ledger_for_api'
@@ -255,7 +308,13 @@ async function handle(
         });
         if (error) {
             console.error(`${rpc} failed`, error);
-            return errorResponse(500, 'internal_error', 'Could not read the ledger.', requestId, responseHeaders);
+            return errorResponse(
+                500,
+                'internal_error',
+                'Could not read the ledger.',
+                requestId,
+                responseHeaders,
+            );
         }
         return await cachedJsonResponse({ data }, request, SYNC_CACHE, responseHeaders);
     }

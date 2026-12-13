@@ -30,6 +30,7 @@ class HomeScreen extends ConsumerWidget {
     final verified = profile?.isVerified ?? false;
     final holdings = verified ? ref.watch(holdingsProvider) : null;
     final history = ref.watch(shareHistoryProvider);
+    final pricing = ref.watch(sharePricingProvider).valueOrNull;
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const DecoratedBox(
@@ -58,7 +59,8 @@ class HomeScreen extends ConsumerWidget {
                           .refresh();
                       ref
                         ..invalidate(shareHistoryProvider)
-                        ..invalidate(holdingsProvider);
+                        ..invalidate(holdingsProvider)
+                        ..invalidate(sharePricingProvider);
                     },
                     child: ListView(
                       padding: const EdgeInsets.all(16),
@@ -67,9 +69,13 @@ class HomeScreen extends ConsumerWidget {
                           state: data.state,
                           isStale: data.isStale,
                           isOffline: offline,
-                          onRefresh: () => ref
-                              .read(shareStateControllerProvider.notifier)
-                              .refresh(),
+                          pricing: pricing,
+                          onRefresh: () {
+                            ref
+                                .read(shareStateControllerProvider.notifier)
+                                .refresh();
+                            ref.invalidate(sharePricingProvider);
+                          },
                         ),
                         const SizedBox(height: 16),
                         Row(

@@ -36,12 +36,12 @@
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>NSCameraUsageDescription</key>
-	<string>Maida SACCO uses the camera to photograph your identity document for verification.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Maida SACCO lets you select your identity document photo for verification.</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Maida SACCO saves app images you choose to your photo library.</string>
-	<key>LSRequiresIPhoneOS</key>
+		<string>Maida SACCO uses the camera to photograph your identity document for verification.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Maida SACCO lets you select your identity document photo for verification.</string>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>Maida SACCO saves app images you choose to your photo library.</string>
+		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>UIApplicationSceneManifest</key>
 		<dict>

@@ -996,4 +996,644 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get actual => 'Actual';
+
+  @override
+  String get addOffering => 'Add Offering';
+
+  @override
+  String get addStaff => 'Add Staff';
+
+  @override
+  String get adminSettingApprovalThreshold =>
+      'Admin Setting Approval Threshold';
+
+  @override
+  String get adminSettingAtLeastOneKyc => 'Admin Setting At Least One Kyc';
+
+  @override
+  String get adminSettingIdRetention => 'Admin Setting Id Retention';
+
+  @override
+  String get adminSettingInvalid => 'Admin Setting Invalid';
+
+  @override
+  String get adminSettingKycTypes => 'Admin Setting Kyc Types';
+
+  @override
+  String get adminSettingRetentionRange => 'Admin Setting Retention Range';
+
+  @override
+  String get adminSettingSaved => 'Admin Setting Saved';
+
+  @override
+  String get adminSettings => 'Admin Settings';
+
+  @override
+  String get adminSettingsSubtitle => 'Admin Settings Subtitle';
+
+  @override
+  String get allCaughtUp => 'All Caught Up';
+
+  @override
+  String get allStatuses => 'All Statuses';
+
+  @override
+  String get allocateToPool => 'Allocate To Pool';
+
+  @override
+  String get allocated => 'Allocated';
+
+  @override
+  String get announcementManagement => 'Announcement Management';
+
+  @override
+  String get announcementSaved => 'Announcement Saved';
+
+  @override
+  String get announcementsSubtitle => 'Announcements Subtitle';
+
+  @override
+  String get announcementsTitle => 'Announcements Title';
+
+  @override
+  String get annualResultAwaitingApproval => 'Annual Result Awaiting Approval';
+
+  @override
+  String get annualResultStatusApproved => 'Annual Result Status Approved';
+
+  @override
+  String get annualResultStatusDraft => 'Annual Result Status Draft';
+
+  @override
+  String get annualResultStatusPending => 'Annual Result Status Pending';
+
+  @override
+  String get annualResultStatusRejected => 'Annual Result Status Rejected';
+
+  @override
+  String get annualResults => 'Annual Results';
+
+  @override
+  String get annualResultsApproved => 'Annual Results Approved';
+
+  @override
+  String get annualResultsEmpty => 'Annual Results Empty';
+
+  @override
+  String get annualResultsEmptyBody => 'Annual Results Empty Body';
+
+  @override
+  String get annualResultsSubmitted => 'Annual Results Submitted';
+
+  @override
+  String get annualResultsSubtitle => 'Annual Results Subtitle';
+
+  @override
+  String get approvalsDecided => 'Approvals Decided';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get approveAnnualResults => 'Approve Annual Results';
+
+  @override
+  String get approveAnnualResultsConfirm => 'Approve Annual Results Confirm';
+
+  @override
+  String get approvePolicy => 'Approve Policy';
+
+  @override
+  String get archiveAnnouncement => 'Archive Announcement';
+
+  @override
+  String get archiveCourse => 'Archive Course';
+
+  @override
+  String get assignDuty => 'Assign Duty';
+
+  @override
+  String get audience => 'Audience';
+
+  @override
+  String get audienceAll => 'Audience All';
+
+  @override
+  String get audienceMembers => 'Audience Members';
+
+  @override
+  String get audienceStaff => 'Audience Staff';
+
+  @override
+  String get auditActions => 'Audit Actions';
+
+  @override
+  String get auditReportRef => 'Audit Report Ref';
+
+  @override
+  String get auditReportRefHint => 'Audit Report Ref Hint';
+
+  @override
+  String get auditedEps => 'Audited Eps';
+
+  @override
+  String get auditedNetAssets => 'Audited Net Assets';
+
+  @override
+  String get auditedNetProfit => 'Audited Net Profit';
+
+  @override
+  String get auditedShareValue => 'Audited Share Value';
+
+  @override
+  String get auditedVps => 'Audited Vps';
+
+  @override
+  String get bodyLabel => 'Body Label';
+
+  @override
+  String get cannotApproveOwnResult => 'Cannot Approve Own Result';
+
+  @override
+  String get capacity => 'Capacity';
+
+  @override
+  String get certificateIssued => 'Certificate Issued';
+
+  @override
+  String get completeCourse => 'Complete Course';
+
+  @override
+  String get courseApplied => 'Course Applied';
+
+  @override
+  String get courseApply => 'Course Apply';
+
+  @override
+  String get courseCatalog => 'Course Catalog';
+
+  @override
+  String get courseCategoryCooperative => 'Course Category Cooperative';
+
+  @override
+  String get courseCategoryEntrepreneurship =>
+      'Course Category Entrepreneurship';
+
+  @override
+  String get courseCategoryFinancial => 'Course Category Financial';
+
+  @override
+  String get courseCategoryGeneral => 'Course Category General';
+
+  @override
+  String get courseCode => 'Course Code';
+
+  @override
+  String get courseDescription => 'Course Description';
+
+  @override
+  String get courseFull => 'Course Full';
+
+  @override
+  String get courseManagement => 'Course Management';
+
+  @override
+  String get courseSaved => 'Course Saved';
+
+  @override
+  String get courseStatusApplied => 'Course Status Applied';
+
+  @override
+  String get courseStatusApproved => 'Course Status Approved';
+
+  @override
+  String get courseStatusCompleted => 'Course Status Completed';
+
+  @override
+  String get courseStatusRejected => 'Course Status Rejected';
+
+  @override
+  String get courseStatusWithdrawn => 'Course Status Withdrawn';
+
+  @override
+  String get courseSummary => 'Course Summary';
+
+  @override
+  String get courseTitle => 'Course Title';
+
+  @override
+  String get courseTitleAm => 'Course Title Am';
+
+  @override
+  String get courseTitleOm => 'Course Title Om';
+
+  @override
+  String get courseWithdraw => 'Course Withdraw';
+
+  @override
+  String get courseWithdrawn => 'Course Withdrawn';
+
+  @override
+  String get coursesSubtitle => 'Courses Subtitle';
+
+  @override
+  String get coursesTitle => 'Courses Title';
+
+  @override
+  String get create => 'Create';
+
+  @override
+  String get currentDuties => 'Current Duties';
+
+  @override
+  String get currentPassword => 'Current Password';
+
+  @override
+  String get deactivate => 'Deactivate';
+
+  @override
+  String get deactivateStaff => 'Deactivate Staff';
+
+  @override
+  String get deactivateStaffBody => 'Deactivate Staff Body';
+
+  @override
+  String get disburse => 'Disburse';
+
+  @override
+  String get disbursementRequested => 'Disbursement Requested';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get endDate => 'End Date';
+
+  @override
+  String get enrollments => 'Enrollments';
+
+  @override
+  String get enrollmentsDecided => 'Enrollments Decided';
+
+  @override
+  String get fiscalYear => 'Fiscal Year';
+
+  @override
+  String get fiscalYearEnd => 'Fiscal Year End';
+
+  @override
+  String get fiscalYearEndNote => 'Fiscal Year End Note';
+
+  @override
+  String get fromPool => 'From Pool';
+
+  @override
+  String get invalidInteger => 'Invalid Integer';
+
+  @override
+  String get invalidNumber => 'Invalid Number';
+
+  @override
+  String get kycAddDocument => 'Kyc Add Document';
+
+  @override
+  String get kycApproved => 'Kyc Approved';
+
+  @override
+  String get kycApprovedLabel => 'Kyc Approved Label';
+
+  @override
+  String get kycChooseType => 'Kyc Choose Type';
+
+  @override
+  String get kycDrivingLicense => 'Kyc Driving License';
+
+  @override
+  String get kycIdentityApproved => 'Kyc Identity Approved';
+
+  @override
+  String get kycIdentityRequired => 'Kyc Identity Required';
+
+  @override
+  String get kycKebeleId => 'Kyc Kebele Id';
+
+  @override
+  String get kycNationalId => 'Kyc National Id';
+
+  @override
+  String get kycNoDocuments => 'Kyc No Documents';
+
+  @override
+  String get kycOther => 'Kyc Other';
+
+  @override
+  String get kycPassport => 'Kyc Passport';
+
+  @override
+  String get kycPending => 'Kyc Pending';
+
+  @override
+  String get kycPendingUpload => 'Kyc Pending Upload';
+
+  @override
+  String get kycProofOfAddress => 'Kyc Proof Of Address';
+
+  @override
+  String get kycRejected => 'Kyc Rejected';
+
+  @override
+  String get kycResubmit => 'Kyc Resubmit';
+
+  @override
+  String get kycReviewed => 'Kyc Reviewed';
+
+  @override
+  String get kycReviews => 'Kyc Reviews';
+
+  @override
+  String get kycSavedOffline => 'Kyc Saved Offline';
+
+  @override
+  String get kycSelfie => 'Kyc Selfie';
+
+  @override
+  String get kycSubtitle => 'Kyc Subtitle';
+
+  @override
+  String get kycSuperseded => 'Kyc Superseded';
+
+  @override
+  String get kycTitle => 'Kyc Title';
+
+  @override
+  String get kycTurnaround => 'Kyc Turnaround';
+
+  @override
+  String get kycUploaded => 'Kyc Uploaded';
+
+  @override
+  String get lastActive => 'Last Active';
+
+  @override
+  String get liquidityPools => 'Liquidity Pools';
+
+  @override
+  String get markAllRead => 'Mark All Read';
+
+  @override
+  String get memberSavings => 'Member Savings';
+
+  @override
+  String get memberServices => 'Member Services';
+
+  @override
+  String get membersReviewed => 'Members Reviewed';
+
+  @override
+  String get minReserve => 'Min Reserve';
+
+  @override
+  String get minReservePct => 'Min Reserve Pct';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get mustBeNonNegative => 'Must Be Non Negative';
+
+  @override
+  String get myCourses => 'My Courses';
+
+  @override
+  String get newAnnouncement => 'New Announcement';
+
+  @override
+  String get newCourse => 'New Course';
+
+  @override
+  String get noAnnouncements => 'No Announcements';
+
+  @override
+  String get noCourseOfferings => 'No Course Offerings';
+
+  @override
+  String get noCourses => 'No Courses';
+
+  @override
+  String get noDuties => 'No Duties';
+
+  @override
+  String get noEnrollments => 'No Enrollments';
+
+  @override
+  String get noNotifications => 'No Notifications';
+
+  @override
+  String get noPolicies => 'No Policies';
+
+  @override
+  String get noStaff => 'No Staff';
+
+  @override
+  String get notificationsSubtitle => 'Notifications Subtitle';
+
+  @override
+  String get notificationsTitle => 'Notifications Title';
+
+  @override
+  String get offeringSaved => 'Offering Saved';
+
+  @override
+  String get offeringTitle => 'Offering Title';
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get passwordMinHint => 'Password Min Hint';
+
+  @override
+  String get pinned => 'Pinned';
+
+  @override
+  String get policies => 'Policies';
+
+  @override
+  String get policyDecided => 'Policy Decided';
+
+  @override
+  String get policyProposed => 'Policy Proposed';
+
+  @override
+  String get policyVersion => 'Policy Version';
+
+  @override
+  String get pool => 'Pool';
+
+  @override
+  String get poolAllocated => 'Pool Allocated';
+
+  @override
+  String get poolBalances => 'Pool Balances';
+
+  @override
+  String get poolTransferred => 'Pool Transferred';
+
+  @override
+  String get proposePolicy => 'Propose Policy';
+
+  @override
+  String get publishAnnouncement => 'Publish Announcement';
+
+  @override
+  String get publishCourse => 'Publish Course';
+
+  @override
+  String get recordAnnualResults => 'Record Annual Results';
+
+  @override
+  String get rejectDocument => 'Reject Document';
+
+  @override
+  String get rejectPolicy => 'Reject Policy';
+
+  @override
+  String get reserveBreached => 'Reserve Breached';
+
+  @override
+  String get reserveHealthy => 'Reserve Healthy';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get savingsExceedLiabilities => 'Savings Exceed Liabilities';
+
+  @override
+  String get shareBasis => 'Share Basis';
+
+  @override
+  String get shareBasisAuthorized => 'Share Basis Authorized';
+
+  @override
+  String get shareBasisSold => 'Share Basis Sold';
+
+  @override
+  String get shareRequestsDecided => 'Share Requests Decided';
+
+  @override
+  String get soldSharesAtYearEnd => 'Sold Shares At Year End';
+
+  @override
+  String get staffCreated => 'Staff Created';
+
+  @override
+  String get staffDeactivated => 'Staff Deactivated';
+
+  @override
+  String get staffManagement => 'Staff Management';
+
+  @override
+  String get staffPerformance => 'Staff Performance';
+
+  @override
+  String get startDate => 'Start Date';
+
+  @override
+  String get statusActive => 'Status Active';
+
+  @override
+  String get statusArchived => 'Status Archived';
+
+  @override
+  String get statusDraft => 'Status Draft';
+
+  @override
+  String get statusPendingApproval => 'Status Pending Approval';
+
+  @override
+  String get statusPublished => 'Status Published';
+
+  @override
+  String get statusSuperseded => 'Status Superseded';
+
+  @override
+  String get submitAnnualResults => 'Submit Annual Results';
+
+  @override
+  String get titleLabel => 'Title Label';
+
+  @override
+  String get toPool => 'To Pool';
+
+  @override
+  String get totalAssets => 'Total Assets';
+
+  @override
+  String get totalLiabilities => 'Total Liabilities';
+
+  @override
+  String get totalSharesAtYearEnd => 'Total Shares At Year End';
+
+  @override
+  String get transferBetweenPools => 'Transfer Between Pools';
+
+  @override
+  String get unallocated => 'Unallocated';
+
+  @override
+  String get valuationNotPublished => 'Valuation Not Published';
+
+  @override
+  String get valuationNotPublishedBody => 'Valuation Not Published Body';
+
+  @override
+  String get valuationOffline => 'Valuation Offline';
+
+  @override
+  String get viewDocument => 'View Document';
+
+  @override
+  String allowedRange(String min, String max) {
+    return 'Allowed: $min - $max';
+  }
+
+  @override
+  String annualResultApprovedOn(String date) {
+    return 'Approved on $date';
+  }
+
+  @override
+  String approveAnnualResultsBody(int year) {
+    return 'Approve annual results for $year?';
+  }
+
+  @override
+  String auditedAsOf(String date) {
+    return 'As of $date';
+  }
+
+  @override
+  String courseCertificate(String no) {
+    return 'Certificate: $no';
+  }
+
+  @override
+  String courseSeats(int taken, int capacity) {
+    return '$taken/$capacity seats';
+  }
+
+  @override
+  String unreadNotifications(int count) {
+    return '$count unread';
+  }
 }

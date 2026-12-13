@@ -115,6 +115,31 @@ jobs:
           set -o pipefail
           supabase test db 2>&1 | tee /tmp/maida-ci/pgtap.log
 
+      - name: Audited valuation smoke probe
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: "54322"
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: postgres
+        run: |
+          set -o pipefail
+          psql -Atc "select case
+              when (public.smoke_check() ->> 'healthy')::boolean
+              then 'healthy'
+              else public.smoke_check()::text
+            end;" 2>&1 | tee /tmp/maida-ci/valuation-smoke.log | grep -qx 'healthy'
+          psql -Atc "select count(*)
+            from pg_proc as p
+            join pg_namespace as n on n.oid = p.pronamespace
+            where n.nspname = 'public'
+              and p.proname in (
+                'record_annual_results',
+                'approve_annual_results',
+                'get_valuation_metrics',
+                'list_annual_results'
+              );" 2>&1 | tee -a /tmp/maida-ci/valuation-smoke.log | grep -qx '4'
+
       - name: Regression dependencies
         working-directory: scripts/regression
         run: npm ci

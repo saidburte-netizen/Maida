@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 
@@ -38,6 +39,28 @@ class FakeShareStateRepository implements ShareStateRepository {
 
   @override
   Stream<ShareState> watchShareState() => _controller.stream;
+
+  @override
+  Future<SharePricing> getSharePricing() async {
+    if (error != null) {
+      final e = error!;
+      if (e is Exception || e is Error) throw e;
+      throw Exception(e);
+    }
+    final available = state.authorizedShares - state.soldShares;
+    final basis = state.soldShares == 0 ? 'offer' : 'computed';
+    return SharePricing(
+      pooledCash: state.pooledCash,
+      netOtherAssets: '0.00',
+      soldShares: state.soldShares,
+      authorizedShares: state.authorizedShares,
+      availableShares: available,
+      offerPrice: state.offerPrice,
+      computedPrice: state.currentShareValue,
+      priceBasis: basis,
+      asOf: state.asOf,
+    );
+  }
 
   void emit(ShareState next) {
     state = next;
