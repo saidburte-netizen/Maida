@@ -108,6 +108,9 @@ begin
 end;
 $$;
 
+revoke all on function public.create_profit_distribution(text, numeric, text) from public, anon;
+revoke all on function public.list_profit_distributions() from public, anon;
+revoke all on function public.get_profit_distribution(uuid) from public, anon;
 grant execute on function public.create_profit_distribution(text, numeric, text) to authenticated, service_role;
 grant execute on function public.list_profit_distributions() to authenticated, service_role;
 grant execute on function public.get_profit_distribution(uuid) to authenticated, service_role;

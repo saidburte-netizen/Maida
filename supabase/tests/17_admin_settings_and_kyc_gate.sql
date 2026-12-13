@@ -30,6 +30,12 @@ select throws_like(
 );
 
 reset role;
+-- The resubmission guard trigger allows this insert only as the member.
+select set_config(
+    'request.jwt.claim.sub',
+    '11111111-1111-1111-1111-111111111112',
+    true
+);
 insert into public.kyc_submissions (member_id, version, status)
 values (
     '11111111-1111-1111-1111-111111111112',

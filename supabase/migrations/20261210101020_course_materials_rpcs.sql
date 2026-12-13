@@ -86,6 +86,9 @@ begin
 end;
 $$;
 
+revoke all on function public.add_course_material(uuid, text, text, text, bigint) from public, anon;
+revoke all on function public.remove_course_material(uuid) from public, anon;
+revoke all on function public.list_course_materials(uuid) from public, anon;
 grant execute on function public.add_course_material(uuid, text, text, text, bigint) to authenticated, service_role;
 grant execute on function public.remove_course_material(uuid) to authenticated, service_role;
 grant execute on function public.list_course_materials(uuid) to authenticated, service_role;

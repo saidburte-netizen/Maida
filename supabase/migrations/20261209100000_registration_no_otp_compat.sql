@@ -1,6 +1,12 @@
 -- Registration no-OTP compat: allow complete_registration to set phone (email-signup flow).
 -- Forward-only, additive. No begin/commit.
 
+-- Drop the old 6-arg overload so 6-arg calls resolve unambiguously to the
+-- 7-arg version below (p_phone defaults to null).
+drop function if exists public.complete_registration(
+    text, text, text, text, text, text
+);
+
 create or replace function public.complete_registration(
     p_full_name text,
     p_email text,
@@ -115,6 +121,5 @@ begin
 end;
 $$;
 
+revoke all on function public.complete_registration(text, text, text, text, text, text, text) from public, anon;
 grant execute on function public.complete_registration(text, text, text, text, text, text, text) to authenticated, service_role;
--- Keep old 6-arg signature working.
-grant execute on function public.complete_registration(text, text, text, text, text, text) to authenticated, service_role;

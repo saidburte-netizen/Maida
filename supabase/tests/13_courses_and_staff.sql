@@ -39,12 +39,12 @@ reset role;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true);
 select public.set_course_status(
-    (select id from public.list_all_courses() where code = 'test-course'),
+    (select course_id from public.list_all_courses() where code = 'test-course'),
     'published'
 );
 select public.save_offering(
     null,
-    (select id from public.list_all_courses() where code = 'test-course'),
+    (select course_id from public.list_all_courses() where code = 'test-course'),
     'Cohort 1',
     current_date,
     current_date + 7,
