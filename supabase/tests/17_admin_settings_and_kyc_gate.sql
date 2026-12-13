@@ -4,10 +4,10 @@ set search_path = public, extensions;
 
 \ir _fixtures.psql
 
-select plan(14);
+select plan(11);
 
--- Verification now requires an approved identity document from the configured
--- KYC types. Reuse member two as a pending application.
+-- Verification requires an approved KYC submission (guard trigger).
+-- Reuse member two as a pending application.
 reset role;
 update public.members
 set status = 'pending_review', reviewed_at = null
@@ -25,26 +25,16 @@ select throws_like(
         'verified',
         'identity checked'
     )$$,
-    'validation_failed: an approved identity document is required',
-    'review_member refuses verification without an approved identity document'
+    'forbidden: KYC approval is required before verification',
+    'review_member refuses verification without an approved KYC submission'
 );
 
 reset role;
-insert into public.kyc_documents (
-    member_id,
-    doc_type,
-    storage_path,
-    status,
-    reviewed_by,
-    reviewed_at
-)
+insert into public.kyc_submissions (member_id, version, status)
 values (
     '11111111-1111-1111-1111-111111111112',
-    'national_id',
-    '11111111-1111-1111-1111-111111111112/national_id.jpg',
-    'approved',
-    '22222222-2222-2222-2222-222222222222',
-    now()
+    1,
+    'approved'
 );
 
 set local role authenticated;
@@ -59,7 +49,7 @@ select lives_ok(
         'verified',
         'identity checked'
     )$$,
-    'review_member verifies after an approved identity document exists'
+    'review_member verifies after an approved KYC submission exists'
 );
 select is(
     (select status::text from public.members
@@ -78,8 +68,8 @@ select set_config(
 );
 select is(
     jsonb_array_length(public.get_admin_settings()),
-    3,
-    'admin sees the three allow-listed settings'
+    2,
+    'admin sees the two allow-listed settings'
 );
 
 reset role;
@@ -147,85 +137,6 @@ select throws_like(
     )$$,
     'validation_failed: approval threshold is out of range',
     'negative approval thresholds are rejected'
-);
-select is(
-    public.update_setting(
-        'kyc_required_types',
-        '["passport"]'::jsonb
-    ) ->> 'changed',
-    'true',
-    'admin can change the accepted identity types'
-);
-
--- The configured KYC list is read by review_member at runtime.
-reset role;
-update public.members
-set status = 'pending_review', reviewed_at = null
-where id = '11111111-1111-1111-1111-111111111111';
-insert into public.kyc_documents (
-    member_id,
-    doc_type,
-    storage_path,
-    status,
-    reviewed_by,
-    reviewed_at
-)
-values (
-    '11111111-1111-1111-1111-111111111111',
-    'national_id',
-    '11111111-1111-1111-1111-111111111111/national_id.jpg',
-    'approved',
-    '22222222-2222-2222-2222-222222222222',
-    now()
-);
-
-set local role authenticated;
-select set_config(
-    'request.jwt.claim.sub',
-    '22222222-2222-2222-2222-222222222222',
-    true
-);
-select throws_like(
-    $$select public.review_member(
-        '11111111-1111-1111-1111-111111111111',
-        'verified',
-        'national id checked'
-    )$$,
-    'validation_failed: an approved identity document is required',
-    'a nationally approved document is refused when only passport is configured'
-);
-
-reset role;
-insert into public.kyc_documents (
-    member_id,
-    doc_type,
-    storage_path,
-    status,
-    reviewed_by,
-    reviewed_at
-)
-values (
-    '11111111-1111-1111-1111-111111111111',
-    'passport',
-    '11111111-1111-1111-1111-111111111111/passport.jpg',
-    'approved',
-    '22222222-2222-2222-2222-222222222222',
-    now()
-);
-
-set local role authenticated;
-select set_config(
-    'request.jwt.claim.sub',
-    '22222222-2222-2222-2222-222222222222',
-    true
-);
-select lives_ok(
-    $$select public.review_member(
-        '11111111-1111-1111-1111-111111111111',
-        'verified',
-        'passport checked'
-    )$$,
-    'review_member accepts a configured identity type'
 );
 
 reset role;
