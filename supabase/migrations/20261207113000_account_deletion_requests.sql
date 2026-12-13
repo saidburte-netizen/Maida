@@ -92,9 +92,9 @@ $$;
 
 create or replace function public.update_my_profile(
     p_full_name text,
-    p_email text,
-    p_town text,
-    p_occupation text
+    p_email text default null,
+    p_town text default null,
+    p_occupation text default null
 )
 returns jsonb
 language plpgsql
