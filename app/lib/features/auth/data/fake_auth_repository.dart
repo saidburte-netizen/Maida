@@ -11,6 +11,7 @@ class FakeAuthRepository implements AuthRepository {
   AppUser? _user;
   Object? sendOtpError;
   Object? verifyOtpError;
+  Object? signInWithPasswordError;
   int sendOtpCalls = 0;
   int googleSignInCalls = 0;
   Object? googleSignInError;
@@ -63,6 +64,7 @@ class FakeAuthRepository implements AuthRepository {
     required String email,
     required String password,
   }) async {
+    if (signInWithPasswordError != null) throw signInWithPasswordError!;
     if (password.length < 8) throw const FormatException('invalid');
     emit(AppUser(id: 'fake-user', phone: email));
   }

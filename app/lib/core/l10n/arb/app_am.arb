@@ -578,5 +578,44 @@
         "type": "int"
       }
     }
-  }
+  },
+  "adminModules": "አስተዳደር",
+  "announcementManagementSubtitle": "የአባል ማስታወቂያዎችን ያዘጋጁ እና ያትሙ",
+  "backToSignIn": "ወደ ግባ ተመለስ",
+  "courseManagementSubtitle": "ስልጠናዎችን፣ አቅርቦቶችን እና ምዝገባዎችን ያስተዳድሩ",
+  "forgotPassword": "የይለፍ ቃል ረስተዋል?",
+  "kycReviewsSubtitle": "የአባላትን የመታወቂያ ሰነዶች ገምግሙ",
+  "liquidityPoolsSubtitle": "የተሰበሰበ ገንዘብ ይመድቡ እና የመጠባበቂያ ገደቦችን ያዘጋጁ",
+  "loginWithOtpSubtitle": "በስልክዎ ወደሚላክ ባለ አንድ ጊዜ ኮድ ይግቡ",
+  "otpLoginTitle": "በኮድ ይግቡ",
+  "passwordResetSuccess": "የይለፍ ቃል ተስተካክሏል። በአዲሱ ይግቡ።",
+  "passwordsDoNotMatch": "የይለፍ ቃላት አይዛመዱም",
+  "profileUpdated": "መገለጫው ተዘምኗል",
+  "resetPassword": "የይለፍ ቃል ዳግም አስጀምር",
+  "resetPasswordTitle": "አዲስ የይለፍ ቃል ምረጥ",
+  "sendResetOtp": "የማስተካከያ ኮድ ላክ",
+  "shareOperations": "የድርሻ ስራዎች",
+  "shareOperationsSubtitle": "ጥያቄዎችን ገምግመው የድርሻ መዝገብ ያስገቡ",
+  "signIn": "ግባ",
+  "signOutEverywhere": "በሁሉም መሳሪያዎች ውጣ",
+  "signOutEverywhereBody": "ይህ በሁሉም መሳሪያዎች ላይ ያሉ ክፍለ ጊዜዎችን ያበቃል።",
+  "staffManagementSubtitle": "የሰራተኛ መለያዎችን ፍጠሩ እና ግዴታዎችን ይመድቡ",
+  "staffPerformanceSubtitle": "በግምገማዎች፣ ይሁንታዎች እና ምዝገባዎች ያለው እንቅስቃሴ",
+  "useOtpInstead": "በባለ አንድ ጊዜ ኮድ ይግቡ",
+  "email": "ኢሜይል",
+  "@offlineStale": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@staleBadge": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "auditLogSubtitle": "የማይለወጠውን የድርጊት መዝገብ ይገምግሙ"
 }

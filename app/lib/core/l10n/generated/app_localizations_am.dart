@@ -355,12 +355,12 @@ class AppLocalizationsAm extends AppLocalizations {
   String get updatedJustNow => 'አሁን ተዘምኗል';
 
   @override
-  String staleBadge(Object time) {
+  String staleBadge(String time) {
     return 'ከ$time የተቀመጠ ዋጋ';
   }
 
   @override
-  String offlineStale(Object time) {
+  String offlineStale(String time) {
     return 'ከመስመር ውጭ፡ ከ$time የተቀመጠ ዋጋ በማሳየት ላይ';
   }
 
@@ -1636,4 +1636,79 @@ class AppLocalizationsAm extends AppLocalizations {
   String unreadNotifications(int count) {
     return '$count unread';
   }
+
+  @override
+  String get email => 'ኢሜይል';
+
+  @override
+  String get adminModules => 'አስተዳደር';
+
+  @override
+  String get announcementManagementSubtitle => 'የአባል ማስታወቂያዎችን ያዘጋጁ እና ያትሙ';
+
+  @override
+  String get backToSignIn => 'ወደ ግባ ተመለስ';
+
+  @override
+  String get courseManagementSubtitle => 'ስልጠናዎችን፣ አቅርቦቶችን እና ምዝገባዎችን ያስተዳድሩ';
+
+  @override
+  String get forgotPassword => 'የይለፍ ቃል ረስተዋል?';
+
+  @override
+  String get kycReviewsSubtitle => 'የአባላትን የመታወቂያ ሰነዶች ገምግሙ';
+
+  @override
+  String get liquidityPoolsSubtitle => 'የተሰበሰበ ገንዘብ ይመድቡ እና የመጠባበቂያ ገደቦችን ያዘጋጁ';
+
+  @override
+  String get loginWithOtpSubtitle => 'በስልክዎ ወደሚላክ ባለ አንድ ጊዜ ኮድ ይግቡ';
+
+  @override
+  String get otpLoginTitle => 'በኮድ ይግቡ';
+
+  @override
+  String get passwordResetSuccess => 'የይለፍ ቃል ተስተካክሏል። በአዲሱ ይግቡ።';
+
+  @override
+  String get passwordsDoNotMatch => 'የይለፍ ቃላት አይዛመዱም';
+
+  @override
+  String get profileUpdated => 'መገለጫው ተዘምኗል';
+
+  @override
+  String get resetPassword => 'የይለፍ ቃል ዳግም አስጀምር';
+
+  @override
+  String get resetPasswordTitle => 'አዲስ የይለፍ ቃል ምረጥ';
+
+  @override
+  String get sendResetOtp => 'የማስተካከያ ኮድ ላክ';
+
+  @override
+  String get shareOperations => 'የድርሻ ስራዎች';
+
+  @override
+  String get shareOperationsSubtitle => 'ጥያቄዎችን ገምግመው የድርሻ መዝገብ ያስገቡ';
+
+  @override
+  String get signIn => 'ግባ';
+
+  @override
+  String get signOutEverywhere => 'በሁሉም መሳሪያዎች ውጣ';
+
+  @override
+  String get signOutEverywhereBody => 'ይህ በሁሉም መሳሪያዎች ላይ ያሉ ክፍለ ጊዜዎችን ያበቃል።';
+
+  @override
+  String get staffManagementSubtitle => 'የሰራተኛ መለያዎችን ፍጠሩ እና ግዴታዎችን ይመድቡ';
+
+  @override
+  String get staffPerformanceSubtitle => 'በግምገማዎች፣ ይሁንታዎች እና ምዝገባዎች ያለው እንቅስቃሴ';
+
+  @override
+  String get useOtpInstead => 'በባለ አንድ ጊዜ ኮድ ይግቡ';
+
+  @override
+  String get auditLogSubtitle => 'የማይለወጠውን የድርጊት መዝገብ ይገምግሙ';
 }

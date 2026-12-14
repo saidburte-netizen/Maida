@@ -667,5 +667,74 @@
         "type": "int"
       }
     }
+  },
+  "email": "Email",
+  "adminModules": "Administration",
+  "announcementManagementSubtitle": "Draft and publish member notices",
+  "backToSignIn": "Back to sign in",
+  "courseManagementSubtitle": "Manage courses, offerings and enrollments",
+  "forgotPassword": "Forgot password?",
+  "kycReviewsSubtitle": "Review member identity documents",
+  "liquidityPoolsSubtitle": "Allocate pooled cash and set reserve limits",
+  "loginWithOtpSubtitle": "Sign in with a one-time code sent to your phone",
+  "otpLoginTitle": "Sign in with a code",
+  "passwordResetSuccess": "Password reset. Sign in with your new password.",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "profileUpdated": "Profile updated",
+  "resetPassword": "Reset password",
+  "resetPasswordTitle": "Choose a new password",
+  "sendResetOtp": "Send reset code",
+  "shareOperations": "Share operations",
+  "shareOperationsSubtitle": "Review requests and post share ledger entries",
+  "signIn": "Sign in",
+  "signOutEverywhere": "Sign out everywhere",
+  "signOutEverywhereBody": "This ends all active sessions on every device.",
+  "staffManagementSubtitle": "Create staff accounts and assign duties",
+  "staffPerformanceSubtitle": "Activity across reviews, approvals and enrollments",
+  "useOtpInstead": "Sign in with a one-time code",
+  "@offlineStale": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@staleBadge": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@adminSettings": {
+    "description": "Admin settings"
+  },
+  "@adminSettingsSubtitle": {
+    "description": "Manage approval thresholds and required KYC types"
+  },
+  "auditLogSubtitle": "Review the immutable action trail",
+  "@auditLogSubtitle": {
+    "description": "Review the immutable action trail"
+  },
+  "@adminSettingApprovalThreshold": {
+    "description": "Cash approval threshold (ETB)"
+  },
+  "@adminSettingIdRetention": {
+    "description": "Rejected ID retention (days)"
+  },
+  "@adminSettingKycTypes": {
+    "description": "Required KYC identity types"
+  },
+  "@adminSettingSaved": {
+    "description": "Setting saved."
+  },
+  "@adminSettingInvalid": {
+    "description": "Enter a valid setting value."
+  },
+  "@adminSettingAtLeastOneKyc": {
+    "description": "Select at least one identity type."
+  },
+  "@adminSettingRetentionRange": {
+    "description": "Enter 1 to 3650 days."
   }
 }
