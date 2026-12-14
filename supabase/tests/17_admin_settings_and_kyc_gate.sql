@@ -4,7 +4,7 @@ set search_path = public, extensions;
 
 \ir _fixtures.psql
 
-select plan(11);
+select plan(16);
 
 -- Verification requires an approved KYC submission (guard trigger).
 -- Reuse member two as a pending application.
@@ -74,8 +74,17 @@ select set_config(
 );
 select is(
     jsonb_array_length(public.get_admin_settings()),
-    2,
-    'admin sees the two allow-listed settings'
+    3,
+    'admin sees the three allow-listed settings'
+);
+select is(
+    (
+        select s ->> 'value'
+        from jsonb_array_elements(public.get_admin_settings()) as s
+        where s ->> 'key' = 'price_update_hours'
+    ),
+    '0',
+    'admin sees price_update_hours defaulting to live mode (0)'
 );
 
 reset role;
@@ -143,6 +152,26 @@ select throws_like(
     )$$,
     'validation_failed: approval threshold is out of range',
     'negative approval thresholds are rejected'
+);
+select is(
+    public.update_setting('price_update_hours', '24'::jsonb) ->> 'changed',
+    'true',
+    'admin can disable live pricing (24h snapshots)'
+);
+select is(
+    public.update_setting('price_update_hours', '0'::jsonb) ->> 'changed',
+    'true',
+    'admin can re-enable live pricing (0 = live)'
+);
+select throws_like(
+    $$select public.update_setting('price_update_hours', '169'::jsonb)$$,
+    'validation_failed: price update hours must be between 0 and 168',
+    'price update hours above 168 are rejected'
+);
+select throws_like(
+    $$select public.update_setting('price_update_hours', '-1'::jsonb)$$,
+    'validation_failed: price update hours must be a whole number (0 means live)',
+    'negative price update hours are rejected'
 );
 
 reset role;
