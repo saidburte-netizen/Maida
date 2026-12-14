@@ -64,6 +64,23 @@ void main() {
       }
     });
 
+    test('staff with no member row reaches /home', () {
+      // Staff-only account: role exists but member registration was never
+      // completed (synthetic profile from get_my_profile fallback).
+      final result = resolveRedirect(
+        location: '/login',
+        signedIn: true,
+        profile: _profile(
+          status: MemberStatus.draft,
+          roles: const {StaffRole.member, StaffRole.admin},
+        ),
+        profileLoading: false,
+        languageChosen: true,
+        onboardingSeen: true,
+      );
+      expect(result, '/home');
+    });
+
     test('staff can access staff and home routes', () {
       final staff = _profile(
         status: MemberStatus.pendingReview,

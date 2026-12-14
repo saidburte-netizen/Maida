@@ -770,13 +770,13 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Saved value from {time}'**
-  String staleBadge(Object time);
+  String staleBadge(String time);
 
   /// No description provided for @offlineStale.
   ///
   /// In en, this message translates to:
   /// **'Offline: showing saved value from {time}'**
-  String offlineStale(Object time);
+  String offlineStale(String time);
 
   /// No description provided for @refresh.
   ///
@@ -2008,55 +2008,55 @@ abstract class AppLocalizations {
   /// **'Add Staff'**
   String get addStaff;
 
-  /// No description provided for @adminSettingApprovalThreshold.
+  /// Cash approval threshold (ETB)
   ///
   /// In en, this message translates to:
   /// **'Admin Setting Approval Threshold'**
   String get adminSettingApprovalThreshold;
 
-  /// No description provided for @adminSettingAtLeastOneKyc.
+  /// Select at least one identity type.
   ///
   /// In en, this message translates to:
   /// **'Admin Setting At Least One Kyc'**
   String get adminSettingAtLeastOneKyc;
 
-  /// No description provided for @adminSettingIdRetention.
+  /// Rejected ID retention (days)
   ///
   /// In en, this message translates to:
   /// **'Admin Setting Id Retention'**
   String get adminSettingIdRetention;
 
-  /// No description provided for @adminSettingInvalid.
+  /// Enter a valid setting value.
   ///
   /// In en, this message translates to:
   /// **'Admin Setting Invalid'**
   String get adminSettingInvalid;
 
-  /// No description provided for @adminSettingKycTypes.
+  /// Required KYC identity types
   ///
   /// In en, this message translates to:
   /// **'Admin Setting Kyc Types'**
   String get adminSettingKycTypes;
 
-  /// No description provided for @adminSettingRetentionRange.
+  /// Enter 1 to 3650 days.
   ///
   /// In en, this message translates to:
   /// **'Admin Setting Retention Range'**
   String get adminSettingRetentionRange;
 
-  /// No description provided for @adminSettingSaved.
+  /// Setting saved.
   ///
   /// In en, this message translates to:
   /// **'Admin Setting Saved'**
   String get adminSettingSaved;
 
-  /// No description provided for @adminSettings.
+  /// Admin settings
   ///
   /// In en, this message translates to:
   /// **'Admin Settings'**
   String get adminSettings;
 
-  /// No description provided for @adminSettingsSubtitle.
+  /// Manage approval thresholds and required KYC types
   ///
   /// In en, this message translates to:
   /// **'Admin Settings Subtitle'**
@@ -3243,6 +3243,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} unread'**
   String unreadNotifications(int count);
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @adminModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration'**
+  String get adminModules;
+
+  /// No description provided for @announcementManagementSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft and publish member notices'**
+  String get announcementManagementSubtitle;
+
+  /// No description provided for @backToSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignIn;
+
+  /// No description provided for @courseManagementSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage courses, offerings and enrollments'**
+  String get courseManagementSubtitle;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @kycReviewsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review member identity documents'**
+  String get kycReviewsSubtitle;
+
+  /// No description provided for @liquidityPoolsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocate pooled cash and set reserve limits'**
+  String get liquidityPoolsSubtitle;
+
+  /// No description provided for @loginWithOtpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with a one-time code sent to your phone'**
+  String get loginWithOtpSubtitle;
+
+  /// No description provided for @otpLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with a code'**
+  String get otpLoginTitle;
+
+  /// No description provided for @passwordResetSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset. Sign in with your new password.'**
+  String get passwordResetSuccess;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated'**
+  String get profileUpdated;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPassword;
+
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new password'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @sendResetOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset code'**
+  String get sendResetOtp;
+
+  /// No description provided for @shareOperations.
+  ///
+  /// In en, this message translates to:
+  /// **'Share operations'**
+  String get shareOperations;
+
+  /// No description provided for @shareOperationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review requests and post share ledger entries'**
+  String get shareOperationsSubtitle;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signOutEverywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out everywhere'**
+  String get signOutEverywhere;
+
+  /// No description provided for @signOutEverywhereBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This ends all active sessions on every device.'**
+  String get signOutEverywhereBody;
+
+  /// No description provided for @staffManagementSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create staff accounts and assign duties'**
+  String get staffManagementSubtitle;
+
+  /// No description provided for @staffPerformanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity across reviews, approvals and enrollments'**
+  String get staffPerformanceSubtitle;
+
+  /// No description provided for @useOtpInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with a one-time code'**
+  String get useOtpInstead;
+
+  /// Review the immutable action trail
+  ///
+  /// In en, this message translates to:
+  /// **'Review the immutable action trail'**
+  String get auditLogSubtitle;
 }
 
 class _AppLocalizationsDelegate

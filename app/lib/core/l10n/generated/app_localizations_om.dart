@@ -367,12 +367,12 @@ class AppLocalizationsOm extends AppLocalizations {
   String get updatedJustNow => 'Amma haaromfame';
 
   @override
-  String staleBadge(Object time) {
+  String staleBadge(String time) {
     return 'Gatii $time irraa olkaa\'ame';
   }
 
   @override
-  String offlineStale(Object time) {
+  String offlineStale(String time) {
     return 'Toora ala: gatii $time irraa olkaa\'ame agarsiisaa jira';
   }
 
@@ -1668,4 +1668,86 @@ class AppLocalizationsOm extends AppLocalizations {
   String unreadNotifications(int count) {
     return '$count unread';
   }
+
+  @override
+  String get email => 'Imeelii';
+
+  @override
+  String get adminModules => 'Bulchiinsa';
+
+  @override
+  String get announcementManagementSubtitle =>
+      'Beeksisaa memberootaa qopheessaa fi maxxansa';
+
+  @override
+  String get backToSignIn => 'Gara galii deebi\'i';
+
+  @override
+  String get courseManagementSubtitle => 'Leenjii fi darbii fi galii to\'achuu';
+
+  @override
+  String get forgotPassword => 'Jecha darbii dagattani?';
+
+  @override
+  String get kycReviewsSubtitle => 'Dokumeentii memberootaa mirkaneessaa';
+
+  @override
+  String get liquidityPoolsSubtitle =>
+      'Maallaqa walitti qabame qusaa fi daangaa eessaa';
+
+  @override
+  String get loginWithOtpSubtitle =>
+      'Koodii tokko yy\'ee fi phone keetti ergaa\'e galuuf itti fayyadami';
+
+  @override
+  String get otpLoginTitle => 'Koodiin galuu';
+
+  @override
+  String get passwordResetSuccess =>
+      'Jecha darbii haaromfame. Isaa haaraatin galii';
+
+  @override
+  String get passwordsDoNotMatch => 'Jechoota darbii wal hin qaqqabu';
+
+  @override
+  String get profileUpdated => 'Mirkanaa haaromfamee jira';
+
+  @override
+  String get resetPassword => 'Jecha darbii haara\'uu';
+
+  @override
+  String get resetPasswordTitle => 'Jecha darbii haara fili';
+
+  @override
+  String get sendResetOtp => 'Koodii haaromsaa ergee';
+
+  @override
+  String get shareOperations => 'Hojii qusaa';
+
+  @override
+  String get shareOperationsSubtitle =>
+      'Gaafannaa ilaalaa fi galii qusaa galchi';
+
+  @override
+  String get signIn => 'Galii';
+
+  @override
+  String get signOutEverywhere => 'Hundatti keessaa ba\'i';
+
+  @override
+  String get signOutEverywhereBody =>
+      'Kun sessionoota hunda kamiyyuu keessatti xumura';
+
+  @override
+  String get staffManagementSubtitle =>
+      'Akaawunti hojiilee uumi fi dirii qusaa';
+
+  @override
+  String get staffPerformanceSubtitle => 'Hojii mirkaneessaa, hayyama fi galii';
+
+  @override
+  String get useOtpInstead => 'Koodii tokko yy\'een galuu';
+
+  @override
+  String get auditLogSubtitle => 'Galmee gochaa hin jijjiiramne gamaaggami';
 }

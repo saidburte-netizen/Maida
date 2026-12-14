@@ -364,12 +364,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updatedJustNow => 'Updated just now';
 
   @override
-  String staleBadge(Object time) {
+  String staleBadge(String time) {
     return 'Saved value from $time';
   }
 
   @override
-  String offlineStale(Object time) {
+  String offlineStale(String time) {
     return 'Offline: showing saved value from $time';
   }
 
@@ -1667,4 +1667,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String unreadNotifications(int count) {
     return '$count unread';
   }
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get adminModules => 'Administration';
+
+  @override
+  String get announcementManagementSubtitle =>
+      'Draft and publish member notices';
+
+  @override
+  String get backToSignIn => 'Back to sign in';
+
+  @override
+  String get courseManagementSubtitle =>
+      'Manage courses, offerings and enrollments';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get kycReviewsSubtitle => 'Review member identity documents';
+
+  @override
+  String get liquidityPoolsSubtitle =>
+      'Allocate pooled cash and set reserve limits';
+
+  @override
+  String get loginWithOtpSubtitle =>
+      'Sign in with a one-time code sent to your phone';
+
+  @override
+  String get otpLoginTitle => 'Sign in with a code';
+
+  @override
+  String get passwordResetSuccess =>
+      'Password reset. Sign in with your new password.';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get profileUpdated => 'Profile updated';
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String get resetPasswordTitle => 'Choose a new password';
+
+  @override
+  String get sendResetOtp => 'Send reset code';
+
+  @override
+  String get shareOperations => 'Share operations';
+
+  @override
+  String get shareOperationsSubtitle =>
+      'Review requests and post share ledger entries';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signOutEverywhere => 'Sign out everywhere';
+
+  @override
+  String get signOutEverywhereBody =>
+      'This ends all active sessions on every device.';
+
+  @override
+  String get staffManagementSubtitle =>
+      'Create staff accounts and assign duties';
+
+  @override
+  String get staffPerformanceSubtitle =>
+      'Activity across reviews, approvals and enrollments';
+
+  @override
+  String get useOtpInstead => 'Sign in with a one-time code';
+
+  @override
+  String get auditLogSubtitle => 'Review the immutable action trail';
 }

@@ -578,5 +578,44 @@
         "type": "int"
       }
     }
-  }
+  },
+  "adminModules": "Bulchiinsa",
+  "announcementManagementSubtitle": "Beeksisaa memberootaa qopheessaa fi maxxansa",
+  "backToSignIn": "Gara galii deebi'i",
+  "courseManagementSubtitle": "Leenjii fi darbii fi galii to'achuu",
+  "forgotPassword": "Jecha darbii dagattani?",
+  "kycReviewsSubtitle": "Dokumeentii memberootaa mirkaneessaa",
+  "liquidityPoolsSubtitle": "Maallaqa walitti qabame qusaa fi daangaa eessaa",
+  "loginWithOtpSubtitle": "Koodii tokko yy'ee fi phone keetti ergaa'e galuuf itti fayyadami",
+  "otpLoginTitle": "Koodiin galuu",
+  "passwordResetSuccess": "Jecha darbii haaromfame. Isaa haaraatin galii",
+  "passwordsDoNotMatch": "Jechoota darbii wal hin qaqqabu",
+  "profileUpdated": "Mirkanaa haaromfamee jira",
+  "resetPassword": "Jecha darbii haara'uu",
+  "resetPasswordTitle": "Jecha darbii haara fili",
+  "sendResetOtp": "Koodii haaromsaa ergee",
+  "shareOperations": "Hojii qusaa",
+  "shareOperationsSubtitle": "Gaafannaa ilaalaa fi galii qusaa galchi",
+  "signIn": "Galii",
+  "signOutEverywhere": "Hundatti keessaa ba'i",
+  "signOutEverywhereBody": "Kun sessionoota hunda kamiyyuu keessatti xumura",
+  "staffManagementSubtitle": "Akaawunti hojiilee uumi fi dirii qusaa",
+  "staffPerformanceSubtitle": "Hojii mirkaneessaa, hayyama fi galii",
+  "useOtpInstead": "Koodii tokko yy'een galuu",
+  "email": "Imeelii",
+  "@offlineStale": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@staleBadge": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "auditLogSubtitle": "Galmee gochaa hin jijjiiramne gamaaggami"
 }
