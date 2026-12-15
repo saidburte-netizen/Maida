@@ -47,6 +47,13 @@ select is(
     'initial live price is the offer price'
 );
 
+-- now() is constant inside a test transaction, so space the initial snapshot
+-- out to make "latest snapshot" ordering deterministic for the assertions.
+reset role;
+update public.share_price_snapshots
+set published_at = now() - interval '1 hour'
+where basis = 'offer' and sold_shares = 0;
+
 -- A share/cash change updates share_state; the live trigger publishes a new
 -- snapshot in the same transaction/session.
 reset role;
