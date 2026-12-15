@@ -8,6 +8,8 @@ import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/live_price_badge.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/price_change_indicator.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
 
 final cashLedgerProvider = FutureProvider.autoDispose((ref) {
@@ -137,9 +139,12 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
             memo: memo.text.trim().isEmpty ? category : memo.text.trim(),
             idempotencyKey: Idempotency.next(),
           );
-      ref.invalidate(cashLedgerProvider);
-      ref.invalidate(sharePricingProvider);
-      ref.invalidate(shareStateControllerProvider);
+      ref
+        ..invalidate(cashLedgerProvider)
+        ..invalidate(sharePricingProvider)
+        ..invalidate(sharePriceHistoryProvider)
+        ..invalidate(priceChangeProvider)
+        ..invalidate(shareStateControllerProvider);
       if (mounted) _msg('Cash entry recorded. Dashboard price will refresh.');
     } catch (e) {
       if (mounted) _err(e);
@@ -151,6 +156,7 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
   @override
   Widget build(BuildContext context) {
     final pricing = ref.watch(sharePricingProvider);
+    final change = ref.watch(priceChangeProvider).valueOrNull;
     final ledger = ref.watch(cashLedgerProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Cash & Pooling')),
@@ -170,25 +176,33 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Pooled cash',
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w700),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Pooled cash',
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          LivePriceBadge(live: p.liveMode),
+                        ],
                       ),
                       const SizedBox(height: 8),
-                      _row(
-                        'Pooled cash',
-                        'ETB ${Money.formatEtb(p.pooledCash)}',
-                      ),
+                      _row('Pooled cash', Money.formatEtb(p.pooledCash)),
                       _row(
                         'Other net assets',
-                        'ETB ${Money.formatEtb(p.netOtherAssets)}',
+                        Money.formatEtb(p.netOtherAssets),
                       ),
                       _row('Shares sold', '${p.soldShares}'),
                       _row(
                         'Current share price',
-                        'ETB ${Money.formatEtb(p.computedPrice)}',
+                        Money.formatEtb(p.computedPrice),
                       ),
+                      if (change != null) ...[
+                        const SizedBox(height: 6),
+                        PriceChangeIndicator(change: change),
+                      ],
                       _row('Last updated', p.asOf.toLocal().toString()),
                     ],
                   ),
@@ -220,7 +234,7 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
                             (e) => Card(
                               child: ListTile(
                                 title: Text(
-                                  '${e.category} (${e.direction}) — ETB ${Money.formatEtb(e.amount)}',
+                                  '${e.category} (${e.direction}) — ${Money.formatEtb(e.amount)}',
                                 ),
                                 subtitle: Text(
                                   '${e.memo ?? ''}\n${e.createdAt?.toLocal() ?? ''}',

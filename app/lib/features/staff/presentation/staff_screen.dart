@@ -54,6 +54,9 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       ref
         ..invalidate(shareStateControllerProvider)
         ..invalidate(shareHistoryProvider)
+        ..invalidate(sharePricingProvider)
+        ..invalidate(sharePriceHistoryProvider)
+        ..invalidate(priceChangeProvider)
         ..invalidate(holdingsProvider)
         ..invalidate(balanceCheckProvider)
         ..invalidate(auditLogProvider);

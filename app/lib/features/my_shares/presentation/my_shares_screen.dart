@@ -10,6 +10,9 @@ import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/core/widgets/shimmer_box.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/live_price_badge.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/price_change_indicator.dart';
 import 'my_shares_providers.dart';
 
 class MySharesScreen extends ConsumerStatefulWidget {
@@ -27,6 +30,15 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
     final holdings = ref.watch(holdingsProvider);
     final requests = ref.watch(myRequestsProvider);
     final transactions = ref.watch(myTransactionsProvider(_transactionLimit));
+    final pricing = ref.watch(sharePricingProvider).valueOrNull;
+    final change = ref.watch(priceChangeProvider).valueOrNull;
+    void refreshPrice() {
+      ref
+        ..invalidate(sharePricingProvider)
+        ..invalidate(sharePriceHistoryProvider)
+        ..invalidate(priceChangeProvider);
+    }
+
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const DecoratedBox(
@@ -39,6 +51,7 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
               ref.invalidate(holdingsProvider);
               ref.invalidate(myRequestsProvider);
               ref.invalidate(myTransactionsProvider);
+              refreshPrice();
             },
             tooltip: context.l10n.refresh,
             icon: const Icon(Icons.refresh),
@@ -52,10 +65,51 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
               ref.invalidate(holdingsProvider);
               ref.invalidate(myRequestsProvider);
               ref.invalidate(myTransactionsProvider);
+              refreshPrice();
             },
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.price_change,
+                          color: AppColors.gold,
+                          size: 28,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('Share price'),
+                              const SizedBox(height: 4),
+                              Text(
+                                Money.formatEtb(
+                                  pricing?.computedPrice ?? '0.00',
+                                ),
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(
+                                      color: AppColors.navy,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                              ),
+                              if (change != null) ...[
+                                const SizedBox(height: 4),
+                                PriceChangeIndicator(change: change),
+                              ],
+                            ],
+                          ),
+                        ),
+                        LivePriceBadge(live: pricing?.liveMode ?? false),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
                 holdings.when(
                   data: (value) => Card(
                     clipBehavior: Clip.antiAlias,
