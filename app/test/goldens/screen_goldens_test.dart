@@ -16,6 +16,8 @@ import 'package:maida_sacco/features/my_shares/presentation/my_shares_screen.dar
 import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart';
 import 'package:maida_sacco/features/settings/domain/account_deletion_request.dart';
 import 'package:maida_sacco/features/settings/presentation/account_deletion_providers.dart';
+import 'package:maida_sacco/features/share_state/domain/share_price_history.dart';
+import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
@@ -40,6 +42,25 @@ void main() {
     policyCode: 'nav_v1',
     policyVersion: 1,
   );
+  final pricing = SharePricing(
+    pooledCash: '24000.00',
+    netOtherAssets: '0.00',
+    soldShares: 240,
+    authorizedShares: 1000,
+    availableShares: 760,
+    offerPrice: '100.00',
+    computedPrice: '100.00',
+    priceBasis: 'offer',
+    asOf: DateTime.utc(2026, 1, 1),
+  );
+  List<Override> priceOverrides() => [
+    sharePricingProvider.overrideWith((ref) async => pricing),
+    sharePriceHistoryProvider.overrideWith(
+      (ref, limit) async => const <SharePricePoint>[],
+    ),
+    priceChangeProvider.overrideWith((ref) async => null),
+  ];
+
   final memberProfile = MemberProfile(
     id: 'member-id',
     memberNo: 'MD-000001',
@@ -131,6 +152,7 @@ void main() {
           (ref) async => const MemberHolding(shares: 12),
         ),
         shareHistoryProvider.overrideWith((ref) async => const <ShareState>[]),
+        ...priceOverrides(),
       ],
       golden: 'goldens/dashboard.png',
     );
@@ -150,6 +172,7 @@ void main() {
         myTransactionsProvider.overrideWith(
           (ref, limit) async => const <MemberTransaction>[],
         ),
+        ...priceOverrides(),
       ],
       golden: 'goldens/my_shares.png',
     );

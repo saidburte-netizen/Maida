@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:maida_sacco/core/errors/failure_l10n.dart';
 import 'package:maida_sacco/core/errors/failure_mapper.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/live_price_badge.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/price_change_indicator.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/price_history_list.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
 
 class AdminSharePriceScreen extends ConsumerStatefulWidget {
@@ -26,7 +30,37 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
 
   void _msg(String m) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
-  void _err(Object e) => _msg(failureMessage(context, FailureMapper.from(e)));
+
+  void _err(Object e) {
+    final text = e is PostgrestException ? e.message : e.toString();
+    const marker = 'validation_failed:';
+    if (text.contains(marker)) {
+      var message = text.substring(text.indexOf(marker) + marker.length).trim();
+      final suffix = message.indexOf(RegExp('[,)]}'));
+      if (suffix != -1) message = message.substring(0, suffix).trim();
+      if (message.endsWith('}')) {
+        message = message.substring(0, message.length - 1).trim();
+      }
+      if (message.startsWith('"') && message.endsWith('"')) {
+        message = message.substring(1, message.length - 1);
+      }
+      _msg(message.isEmpty ? 'Invalid price setting.' : message);
+      return;
+    }
+    if (text.toLowerCase().contains('forbidden') ||
+        (e is PostgrestException && e.code == '42501')) {
+      _msg('No permission to change price settings.');
+      return;
+    }
+    _msg(failureMessage(context, FailureMapper.from(e)));
+  }
+
+  void _refreshPrice() {
+    ref
+      ..invalidate(sharePricingProvider)
+      ..invalidate(sharePriceHistoryProvider)
+      ..invalidate(priceChangeProvider);
+  }
 
   Future<void> _publishNow() async {
     setState(() => _busy = true);
@@ -34,7 +68,7 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
       await ref
           .read(staffRepositoryProvider)
           .publishSharePrice(reason: 'manual_publish');
-      ref.invalidate(sharePricingProvider);
+      _refreshPrice();
       if (mounted) _msg('Share price published.');
     } catch (e) {
       if (mounted) _err(e);
@@ -101,8 +135,7 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
             newPrice: double.parse(price.text.trim()).toStringAsFixed(2),
             reason: reason.text.trim(),
           );
-      ref.invalidate(sharePricingProvider);
-      ref.invalidate(sharePricingProvider);
+      _refreshPrice();
       if (mounted) _msg('Offer price updated by admin.');
     } catch (e) {
       if (mounted) _err(e);
@@ -112,8 +145,8 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
   }
 
   Future<void> _saveHours(int hours) async {
-    if (hours < 1 || hours > 168) {
-      _msg('Hours must be 1 to 168.');
+    if (hours < 0 || hours > 168) {
+      _msg('Hours must be 0 (live) to 168.');
       return;
     }
     setState(() => _busy = true);
@@ -121,8 +154,14 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
       await ref
           .read(staffRepositoryProvider)
           .updateSetting(key: 'price_update_hours', value: hours);
-      ref.invalidate(sharePricingProvider);
-      if (mounted) _msg('Price update hours saved ($hours h).');
+      _refreshPrice();
+      if (mounted) {
+        _msg(
+          hours == 0
+              ? 'Live price enabled (updates on every change).'
+              : 'Price update hours saved ($hours h).',
+        );
+      }
     } catch (e) {
       if (mounted) _err(e);
     } finally {
@@ -133,6 +172,8 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
   @override
   Widget build(BuildContext context) {
     final pricing = ref.watch(sharePricingProvider);
+    final change = ref.watch(priceChangeProvider).valueOrNull;
+    final history = ref.watch(sharePriceHistoryProvider(30));
     return Scaffold(
       appBar: AppBar(title: const Text('Share Price')),
       body: BrandedPageBackground(
@@ -146,7 +187,6 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
                 ? '${p.priceUpdateHours}'
                 : _hoursCtrl.text;
             final next = p.nextUpdateAt;
-            final nextText = next == null ? '-' : '${next.toLocal()}';
             final last = p.lastPublishedAt ?? p.asOf;
             return ListView(
               padding: const EdgeInsets.all(16),
@@ -157,41 +197,52 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'Current published price',
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'Current published price',
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            LivePriceBadge(live: p.liveMode),
+                          ],
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'ETB ${Money.formatEtb(p.computedPrice)}',
+                          Money.formatEtb(p.computedPrice),
                           style: Theme.of(context).textTheme.headlineMedium
                               ?.copyWith(fontWeight: FontWeight.w800),
                         ),
+                        if (change != null) ...[
+                          const SizedBox(height: 6),
+                          PriceChangeIndicator(change: change),
+                        ],
                         const SizedBox(height: 8),
                         Text(
                           'Basis: ${p.priceBasis == 'offer' ? 'Offer price (sold shares = 0)' : '(Pooled cash + net other assets) / sold shares (rounded half up)'}',
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'If published now the price would be: ETB ${Money.formatEtb(p.livePreviewPrice ?? p.computedPrice)} (${p.livePreviewBasis ?? p.priceBasis})',
+                          'If published now the price would be: ${Money.formatEtb(p.livePreviewPrice ?? p.computedPrice)} (${p.livePreviewBasis ?? p.priceBasis})',
                         ),
                         const SizedBox(height: 8),
-                        _row(
-                          'Pooled cash',
-                          'ETB ${Money.formatEtb(p.pooledCash)}',
-                        ),
+                        _row('Pooled cash', Money.formatEtb(p.pooledCash)),
                         _row(
                           'Other net assets',
-                          'ETB ${Money.formatEtb(p.netOtherAssets)}',
+                          Money.formatEtb(p.netOtherAssets),
                         ),
                         _row('Sold shares', '${p.soldShares}'),
-                        _row(
-                          'Offer price',
-                          'ETB ${Money.formatEtb(p.offerPrice)}',
-                        ),
+                        _row('Offer price', Money.formatEtb(p.offerPrice)),
                         _row('Last published', last.toLocal().toString()),
-                        _row('Next update at', nextText),
+                        if (p.liveMode)
+                          _row('Update mode', 'Live (updates on every change)')
+                        else
+                          _row(
+                            'Next update at',
+                            next == null ? '-' : '${next.toLocal()}',
+                          ),
                       ],
                     ),
                   ),
@@ -211,14 +262,20 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
                         const SizedBox(height: 8),
                         Wrap(
                           spacing: 8,
-                          children: [1, 6, 12, 24, 48]
-                              .map(
-                                (h) => OutlinedButton(
-                                  onPressed: _busy ? null : () => _saveHours(h),
-                                  child: Text('${h}h'),
+                          runSpacing: 8,
+                          children: [
+                            for (final hours in const [0, 1, 6, 12, 24, 48])
+                              OutlinedButton(
+                                onPressed: _busy
+                                    ? null
+                                    : () => _saveHours(hours),
+                                child: Text(
+                                  hours == 0
+                                      ? 'Live (updates on every change)'
+                                      : '${hours}h',
                                 ),
-                              )
-                              .toList(),
+                              ),
+                          ],
                         ),
                         const SizedBox(height: 8),
                         Row(
@@ -228,7 +285,7 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
                                 controller: _hoursCtrl,
                                 keyboardType: TextInputType.number,
                                 decoration: const InputDecoration(
-                                  labelText: 'Custom hours (1-168)',
+                                  labelText: 'Custom hours (0-168, 0 = live)',
                                   border: OutlineInputBorder(),
                                 ),
                               ),
@@ -265,6 +322,21 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
                       ],
                     ),
                   ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Share price history',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                history.when(
+                  data: (points) => PriceHistoryList(points: points),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
+                  error: (e, _) =>
+                      Text(failureMessage(context, FailureMapper.from(e))),
                 ),
               ],
             );

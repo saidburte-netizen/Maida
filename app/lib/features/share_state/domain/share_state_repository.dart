@@ -1,4 +1,5 @@
 import 'share_state.dart';
+import 'share_price_history.dart';
 import 'share_pricing.dart';
 
 abstract class ShareStateRepository {
@@ -9,4 +10,5 @@ abstract class ShareStateRepository {
   });
   Stream<ShareState> watchShareState();
   Future<SharePricing> getSharePricing();
+  Future<List<SharePricePoint>> listSharePriceHistory({required int limit});
 }

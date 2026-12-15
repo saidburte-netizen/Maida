@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:maida_sacco/core/errors/failure_l10n.dart';
 import 'package:maida_sacco/core/errors/failure_mapper.dart';
+import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/live_price_badge.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/price_change_indicator.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
 
 class AdminSharesManageScreen extends ConsumerStatefulWidget {
@@ -95,7 +98,10 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
             additional: int.parse(amount.text.trim()),
             reason: reason.text.trim(),
           );
-      ref.invalidate(sharePricingProvider);
+      ref
+        ..invalidate(sharePricingProvider)
+        ..invalidate(sharePriceHistoryProvider)
+        ..invalidate(priceChangeProvider);
       if (mounted)
         _msg(
           'Share increase submitted. Waiting for approval by another authorized person.',
@@ -110,6 +116,7 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
   @override
   Widget build(BuildContext context) {
     final pricing = ref.watch(sharePricingProvider);
+    final change = ref.watch(priceChangeProvider).valueOrNull;
     return Scaffold(
       appBar: AppBar(title: const Text('Shares')),
       floatingActionButton: FloatingActionButton.extended(
@@ -128,16 +135,27 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Share overview',
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w700),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Share overview',
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                          LivePriceBadge(live: p.liveMode),
+                        ],
                       ),
                       const SizedBox(height: 8),
                       _row('Authorized', '${p.authorizedShares}'),
                       _row('Sold', '${p.soldShares}'),
                       _row('Available', '${p.availableShares}'),
-                      _row('Offer price', 'ETB ${p.offerPrice}'),
+                      _row('Share price', Money.formatEtb(p.computedPrice)),
+                      if (change != null) ...[
+                        const SizedBox(height: 6),
+                        PriceChangeIndicator(change: change),
+                      ],
                     ],
                   ),
                 ),

@@ -1,15 +1,25 @@
 import 'dart:async';
 
+import 'package:maida_sacco/features/share_state/domain/share_price_history.dart';
 import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 
 class FakeShareStateRepository implements ShareStateRepository {
-  FakeShareStateRepository({required this.state, List<ShareState>? history})
-    : history = history ?? <ShareState>[];
+  FakeShareStateRepository({
+    required this.state,
+    List<ShareState>? history,
+    List<SharePricePoint>? priceHistory,
+    this.liveMode = false,
+    this.priceUpdateHours = 24,
+  }) : history = history ?? <ShareState>[],
+       priceHistory = priceHistory ?? <SharePricePoint>[];
 
   ShareState state;
   List<ShareState> history;
+  List<SharePricePoint> priceHistory;
+  bool liveMode;
+  int priceUpdateHours;
   Object? error;
   final StreamController<ShareState> _controller =
       StreamController<ShareState>.broadcast();
@@ -59,7 +69,24 @@ class FakeShareStateRepository implements ShareStateRepository {
       computedPrice: state.currentShareValue,
       priceBasis: basis,
       asOf: state.asOf,
+      priceUpdateHours: priceUpdateHours,
+      liveMode: liveMode,
+      nextUpdateAt: liveMode
+          ? null
+          : DateTime.now().toUtc().add(Duration(hours: priceUpdateHours)),
     );
+  }
+
+  @override
+  Future<List<SharePricePoint>> listSharePriceHistory({
+    required int limit,
+  }) async {
+    if (error != null) {
+      final e = error!;
+      if (e is Exception || e is Error) throw e;
+      throw Exception(e);
+    }
+    return priceHistory.take(limit).toList();
   }
 
   void emit(ShareState next) {

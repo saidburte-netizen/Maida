@@ -11,6 +11,8 @@ import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/live_price_badge.dart';
+import 'package:maida_sacco/features/share_state/presentation/widgets/price_change_indicator.dart';
 import 'my_shares_providers.dart';
 
 class RequestPurchaseScreen extends ConsumerStatefulWidget {
@@ -62,6 +64,7 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
   Widget build(BuildContext context) {
     final share = ref.watch(shareStateControllerProvider);
     final pricing = ref.watch(sharePricingProvider).valueOrNull;
+    final change = ref.watch(priceChangeProvider).valueOrNull;
     final request = ref.watch(purchaseRequestControllerProvider);
     final offline = ref.watch(isOfflineProvider);
     final busy = request.isLoading;
@@ -71,9 +74,8 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
         child: SafeArea(
           child: share.when(
             data: (data) {
-              final remaining =
-                  pricing?.availableShares ?? data.state.remainingShares;
-              final price = pricing?.computedPrice ?? data.state.offerPrice;
+              final remaining = pricing?.availableShares ?? 0;
+              final price = pricing?.computedPrice ?? '0.00';
               final total = Money.formatDecimalEtb(
                 Money.multiply(Money.parse(price), _count),
               );
@@ -88,20 +90,27 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(16),
                           child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 children: [
                                   Expanded(
-                                    child: Text(context.l10n.offerPrice),
+                                    child: Text(context.l10n.currentValue),
                                   ),
-                                  Text(
-                                    Money.formatEtb(price),
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleMedium,
+                                  LivePriceBadge(
+                                    live: pricing?.liveMode ?? false,
                                   ),
                                 ],
                               ),
+                              const SizedBox(height: 4),
+                              Text(
+                                Money.formatEtb(price),
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              if (change != null) ...[
+                                const SizedBox(height: 4),
+                                PriceChangeIndicator(change: change),
+                              ],
                               const SizedBox(height: 8),
                               Row(
                                 children: [

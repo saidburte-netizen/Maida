@@ -6,6 +6,8 @@ import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
+import 'live_price_badge.dart';
+import 'price_change_indicator.dart';
 
 class ShareValueHeroCard extends StatelessWidget {
   const ShareValueHeroCard({
@@ -14,6 +16,7 @@ class ShareValueHeroCard extends StatelessWidget {
     required this.isOffline,
     required this.onRefresh,
     this.pricing,
+    this.change,
     super.key,
   });
 
@@ -22,11 +25,12 @@ class ShareValueHeroCard extends StatelessWidget {
   final bool isOffline;
   final VoidCallback onRefresh;
   final SharePricing? pricing;
+  final PriceChange? change;
 
   @override
   Widget build(BuildContext context) {
     final p = pricing;
-    final price = p?.computedPrice ?? state.currentShareValue;
+    final price = p?.computedPrice ?? '0.00';
     final asOf = AddisTime.format(p?.asOf ?? state.asOf);
     final targetCents = int.parse(
       Money.parse(price).toStringAsFixed(2).replaceAll('.', ''),
@@ -55,6 +59,7 @@ class ShareValueHeroCard extends StatelessWidget {
                       ).textTheme.titleLarge?.copyWith(color: AppColors.white),
                     ),
                   ),
+                  LivePriceBadge(live: p?.liveMode ?? false),
                   IconButton(
                     onPressed: onRefresh,
                     tooltip: context.l10n.refresh,
@@ -79,6 +84,10 @@ class ShareValueHeroCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (change != null) ...[
+                const SizedBox(height: 6),
+                PriceChangeIndicator(change: change),
+              ],
               const SizedBox(height: 8),
               Text(
                 context.l10n.asOf(asOf),

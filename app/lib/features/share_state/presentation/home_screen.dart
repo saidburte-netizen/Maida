@@ -1,11 +1,9 @@
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/network/connectivity_provider.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
-import 'package:maida_sacco/core/utils/addis_time.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
@@ -13,10 +11,10 @@ import 'package:maida_sacco/core/widgets/offline_banner.dart';
 import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
-import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'share_state_controller.dart';
 import 'share_state_providers.dart';
+import 'widgets/price_history_chart.dart';
 import 'widgets/share_value_hero_card.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -29,8 +27,9 @@ class HomeScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider).valueOrNull;
     final verified = profile?.isVerified ?? false;
     final holdings = verified ? ref.watch(holdingsProvider) : null;
-    final history = ref.watch(shareHistoryProvider);
+    final priceHistory = ref.watch(sharePriceHistoryProvider(30));
     final pricing = ref.watch(sharePricingProvider).valueOrNull;
+    final change = ref.watch(priceChangeProvider).valueOrNull;
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const DecoratedBox(
@@ -58,9 +57,10 @@ class HomeScreen extends ConsumerWidget {
                           .read(shareStateControllerProvider.notifier)
                           .refresh();
                       ref
-                        ..invalidate(shareHistoryProvider)
                         ..invalidate(holdingsProvider)
-                        ..invalidate(sharePricingProvider);
+                        ..invalidate(sharePricingProvider)
+                        ..invalidate(sharePriceHistoryProvider)
+                        ..invalidate(priceChangeProvider);
                     },
                     child: ListView(
                       padding: const EdgeInsets.all(16),
@@ -70,11 +70,15 @@ class HomeScreen extends ConsumerWidget {
                           isStale: data.isStale,
                           isOffline: offline,
                           pricing: pricing,
+                          change: change,
                           onRefresh: () {
                             ref
                                 .read(shareStateControllerProvider.notifier)
                                 .refresh();
-                            ref.invalidate(sharePricingProvider);
+                            ref
+                              ..invalidate(sharePricingProvider)
+                              ..invalidate(sharePriceHistoryProvider)
+                              ..invalidate(priceChangeProvider);
                           },
                         ),
                         const SizedBox(height: 16),
@@ -103,19 +107,16 @@ class HomeScreen extends ConsumerWidget {
                           value: Money.formatEtb(data.state.pooledCash),
                           icon: Icons.account_balance_wallet_outlined,
                         ),
-                        const SizedBox(height: 12),
-                        _MetricCard(
-                          label: context.l10n.offerPrice,
-                          value: Money.formatEtb(data.state.offerPrice),
-                          icon: Icons.sell_outlined,
-                        ),
                         if (verified) ...[
                           const SizedBox(height: 16),
-                          _MySharesCard(holdings: holdings, share: data),
+                          _MySharesCard(
+                            holdings: holdings,
+                            price: pricing?.computedPrice ?? '0.00',
+                          ),
                         ],
                         const SizedBox(height: 16),
                         Text(
-                          context.l10n.shareHistory,
+                          'Price history (last 30)',
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const SizedBox(height: 8),
@@ -124,10 +125,10 @@ class HomeScreen extends ConsumerWidget {
                             padding: const EdgeInsets.fromLTRB(8, 20, 16, 8),
                             child: SizedBox(
                               height: 220,
-                              child: history.when(
+                              child: priceHistory.when(
                                 data: (points) => points.isEmpty
                                     ? Center(child: Text(context.l10n.noData))
-                                    : _HistoryChart(points: points),
+                                    : PriceHistoryChart(points: points),
                                 loading: () => const ShimmerBox(height: 220),
                                 error: (error, _) => Center(
                                   child: Text(context.l10n.loadFailed),
@@ -196,16 +197,16 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _MySharesCard extends StatelessWidget {
-  const _MySharesCard({required this.holdings, required this.share});
+  const _MySharesCard({required this.holdings, required this.price});
 
   final AsyncValue<MemberHolding>? holdings;
-  final ShareStateViewData share;
+  final String price;
 
   @override
   Widget build(BuildContext context) {
     final shares = holdings?.valueOrNull?.shares ?? 0;
     final value = Money.formatDecimalEtb(
-      Money.multiply(Money.parse(share.state.currentShareValue), shares),
+      Money.multiply(Money.parse(price), shares),
     );
     return Card(
       child: Padding(
@@ -291,81 +292,6 @@ class _MetricCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _HistoryChart extends StatelessWidget {
-  const _HistoryChart({required this.points});
-
-  final List<ShareState> points;
-
-  @override
-  Widget build(BuildContext context) {
-    final ordered = points.reversed.toList();
-    final spots = <FlSpot>[
-      for (var i = 0; i < ordered.length; i++)
-        FlSpot(i.toDouble(), double.parse(ordered[i].currentShareValue)),
-    ];
-    final maxY = spots.isEmpty
-        ? 1.0
-        : spots.map((spot) => spot.y).reduce((a, b) => a > b ? a : b);
-    final minY = spots.isEmpty
-        ? 0.0
-        : spots.map((spot) => spot.y).reduce((a, b) => a < b ? a : b);
-    return LineChart(
-      LineChartData(
-        minY: (minY * 0.95).floorToDouble(),
-        maxY: (maxY * 1.05).ceilToDouble(),
-        gridData: const FlGridData(drawVerticalLine: false),
-        borderData: FlBorderData(show: false),
-        titlesData: FlTitlesData(
-          topTitles: const AxisTitles(
-            sideTitles: SideTitles(showTitles: false),
-          ),
-          rightTitles: const AxisTitles(
-            sideTitles: SideTitles(showTitles: false),
-          ),
-          leftTitles: const AxisTitles(
-            sideTitles: SideTitles(showTitles: true, reservedSize: 44),
-          ),
-          bottomTitles: AxisTitles(
-            sideTitles: SideTitles(
-              showTitles: true,
-              interval: ordered.length <= 1
-                  ? 1
-                  : (ordered.length / 3).ceilToDouble(),
-              getTitlesWidget: (value, meta) {
-                final index = value.toInt();
-                if (index < 0 || index >= ordered.length)
-                  return const SizedBox.shrink();
-                return Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(
-                    AddisTime.formatShort(ordered[index].asOf),
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelSmall?.copyWith(color: AppColors.slate),
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-        lineBarsData: [
-          LineChartBarData(
-            spots: spots,
-            isCurved: true,
-            color: AppColors.navy,
-            barWidth: 3,
-            dotData: const FlDotData(show: false),
-            belowBarData: BarAreaData(
-              show: true,
-              color: AppColors.navy.withValues(alpha: 0.08),
-            ),
-          ),
-        ],
       ),
     );
   }

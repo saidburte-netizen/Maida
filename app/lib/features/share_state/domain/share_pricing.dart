@@ -1,3 +1,7 @@
+import 'package:decimal/decimal.dart';
+
+import 'package:maida_sacco/core/utils/money.dart';
+
 class SharePricing {
   const SharePricing({
     required this.pooledCash,
@@ -14,6 +18,7 @@ class SharePricing {
     this.priceUpdateHours = 24,
     this.livePreviewPrice,
     this.livePreviewBasis,
+    this.liveMode = false,
   });
 
   factory SharePricing.fromJson(Map<String, dynamic> json) {
@@ -36,6 +41,7 @@ class SharePricing {
       priceUpdateHours: (json['price_update_hours'] as num?)?.toInt() ?? 24,
       livePreviewPrice: json['live_preview_price'] as String?,
       livePreviewBasis: json['live_preview_basis'] as String?,
+      liveMode: json['live_mode'] as bool? ?? false,
     );
   }
 
@@ -53,6 +59,41 @@ class SharePricing {
   final int priceUpdateHours;
   final String? livePreviewPrice;
   final String? livePreviewBasis;
+  final bool liveMode;
 
   String get displayPrice => computedPrice;
+}
+
+class PriceChange {
+  const PriceChange({required this.current, required this.previous});
+
+  final String current;
+  final String previous;
+
+  Decimal get _currentAmount => Money.parse(current);
+  Decimal get _previousAmount => Money.parse(previous);
+  Decimal get amount => _currentAmount - _previousAmount;
+  double get percent {
+    final previous = _previousAmount.toDouble();
+    if (previous == 0) return 0;
+    return (_currentAmount.toDouble() - previous) / previous * 100;
+  }
+
+  bool get isUp => amount > Decimal.zero;
+  bool get isDown => amount < Decimal.zero;
+  bool get isUnchanged => amount == Decimal.zero;
+
+  String get arrow => isUp
+      ? '↑'
+      : isDown
+      ? '↓'
+      : '→';
+  String get amountLabel => Money.formatEtb(amount.abs().toStringAsFixed(2));
+  String get percentLabel =>
+      '${isUp
+          ? '+'
+          : isDown
+          ? '-'
+          : ''}${percent.abs().toStringAsFixed(1)}%';
+  String get label => '$arrow $amountLabel ($percentLabel)';
 }
