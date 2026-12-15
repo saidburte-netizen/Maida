@@ -29,6 +29,15 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
   void _err(Object e) => _msg(failureMessage(context, FailureMapper.from(e)));
 
+  void _refreshPrice() {
+    ref
+      ..invalidate(cashLedgerProvider)
+      ..invalidate(sharePricingProvider)
+      ..invalidate(sharePriceHistoryProvider)
+      ..invalidate(priceChangeProvider)
+      ..invalidate(shareStateControllerProvider);
+  }
+
   Future<void> _addCash() async {
     final amount = TextEditingController();
     final memo = TextEditingController();
@@ -139,12 +148,7 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
             memo: memo.text.trim().isEmpty ? category : memo.text.trim(),
             idempotencyKey: Idempotency.next(),
           );
-      ref
-        ..invalidate(cashLedgerProvider)
-        ..invalidate(sharePricingProvider)
-        ..invalidate(sharePriceHistoryProvider)
-        ..invalidate(priceChangeProvider)
-        ..invalidate(shareStateControllerProvider);
+      _refreshPrice();
       if (mounted) _msg('Cash entry recorded. Dashboard price will refresh.');
     } catch (e) {
       if (mounted) _err(e);
@@ -166,98 +170,101 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
         label: const Text('Add cash'),
       ),
       body: BrandedPageBackground(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            pricing.when(
-              data: (p) => Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'Pooled cash',
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
+        child: RefreshIndicator(
+          onRefresh: () async => _refreshPrice(),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              pricing.when(
+                data: (p) => Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'Pooled cash',
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.w700),
+                              ),
                             ),
-                          ),
-                          LivePriceBadge(live: p.liveMode),
+                            LivePriceBadge(live: p.liveMode),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        _row('Pooled cash', Money.formatEtb(p.pooledCash)),
+                        _row(
+                          'Other net assets',
+                          Money.formatEtb(p.netOtherAssets),
+                        ),
+                        _row('Shares sold', '${p.soldShares}'),
+                        _row(
+                          'Current share price',
+                          Money.formatEtb(p.computedPrice),
+                        ),
+                        if (change != null) ...[
+                          const SizedBox(height: 6),
+                          PriceChangeIndicator(change: change),
                         ],
-                      ),
-                      const SizedBox(height: 8),
-                      _row('Pooled cash', Money.formatEtb(p.pooledCash)),
-                      _row(
-                        'Other net assets',
-                        Money.formatEtb(p.netOtherAssets),
-                      ),
-                      _row('Shares sold', '${p.soldShares}'),
-                      _row(
-                        'Current share price',
-                        Money.formatEtb(p.computedPrice),
-                      ),
-                      if (change != null) ...[
-                        const SizedBox(height: 6),
-                        PriceChangeIndicator(change: change),
+                        _row('Last updated', p.asOf.toLocal().toString()),
                       ],
-                      _row('Last updated', p.asOf.toLocal().toString()),
-                    ],
+                    ),
+                  ),
+                ),
+                loading: () => const LinearProgressIndicator(),
+                error: (e, _) =>
+                    Text(failureMessage(context, FailureMapper.from(e))),
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'Cash ledger',
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              ledger.when(
+                data: (items) => items.isEmpty
+                    ? const Card(
+                        child: Padding(
+                          padding: EdgeInsets.all(16),
+                          child: Text('No cash entries yet.'),
+                        ),
+                      )
+                    : Column(
+                        children: items
+                            .map(
+                              (e) => Card(
+                                child: ListTile(
+                                  title: Text(
+                                    '${e.category} (${e.direction}) — ${Money.formatEtb(e.amount)}',
+                                  ),
+                                  subtitle: Text(
+                                    '${e.memo ?? ''}\n${e.createdAt?.toLocal() ?? ''}',
+                                  ),
+                                  isThreeLine: true,
+                                ),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                loading: () => const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                error: (e, _) => Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(failureMessage(context, FailureMapper.from(e))),
                   ),
                 ),
               ),
-              loading: () => const LinearProgressIndicator(),
-              error: (e, _) =>
-                  Text(failureMessage(context, FailureMapper.from(e))),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'Cash ledger',
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            ledger.when(
-              data: (items) => items.isEmpty
-                  ? const Card(
-                      child: Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Text('No cash entries yet.'),
-                      ),
-                    )
-                  : Column(
-                      children: items
-                          .map(
-                            (e) => Card(
-                              child: ListTile(
-                                title: Text(
-                                  '${e.category} (${e.direction}) — ${Money.formatEtb(e.amount)}',
-                                ),
-                                subtitle: Text(
-                                  '${e.memo ?? ''}\n${e.createdAt?.toLocal() ?? ''}',
-                                ),
-                                isThreeLine: true,
-                              ),
-                            ),
-                          )
-                          .toList(),
-                    ),
-              loading: () => const Padding(
-                padding: EdgeInsets.all(24),
-                child: Center(child: CircularProgressIndicator()),
-              ),
-              error: (e, _) => Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(failureMessage(context, FailureMapper.from(e))),
-                ),
-              ),
-            ),
-            const SizedBox(height: 80),
-          ],
+              const SizedBox(height: 80),
+            ],
+          ),
         ),
       ),
     );

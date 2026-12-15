@@ -22,6 +22,13 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
   void _err(Object e) => _msg(failureMessage(context, FailureMapper.from(e)));
 
+  void _refreshPrice() {
+    ref
+      ..invalidate(sharePricingProvider)
+      ..invalidate(sharePriceHistoryProvider)
+      ..invalidate(priceChangeProvider);
+  }
+
   Future<void> _addShares() async {
     final amount = TextEditingController();
     final reason = TextEditingController();
@@ -98,10 +105,7 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
             additional: int.parse(amount.text.trim()),
             reason: reason.text.trim(),
           );
-      ref
-        ..invalidate(sharePricingProvider)
-        ..invalidate(sharePriceHistoryProvider)
-        ..invalidate(priceChangeProvider);
+      _refreshPrice();
       if (mounted)
         _msg(
           'Share increase submitted. Waiting for approval by another authorized person.',
@@ -125,56 +129,59 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
         label: const Text('Add shares'),
       ),
       body: BrandedPageBackground(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            pricing.when(
-              data: (p) => Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'Share overview',
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
+        child: RefreshIndicator(
+          onRefresh: () async => _refreshPrice(),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              pricing.when(
+                data: (p) => Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'Share overview',
+                                style: Theme.of(context).textTheme.titleMedium
+                                    ?.copyWith(fontWeight: FontWeight.w700),
+                              ),
                             ),
-                          ),
-                          LivePriceBadge(live: p.liveMode),
+                            LivePriceBadge(live: p.liveMode),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        _row('Authorized', '${p.authorizedShares}'),
+                        _row('Sold', '${p.soldShares}'),
+                        _row('Available', '${p.availableShares}'),
+                        _row('Share price', Money.formatEtb(p.computedPrice)),
+                        if (change != null) ...[
+                          const SizedBox(height: 6),
+                          PriceChangeIndicator(change: change),
                         ],
-                      ),
-                      const SizedBox(height: 8),
-                      _row('Authorized', '${p.authorizedShares}'),
-                      _row('Sold', '${p.soldShares}'),
-                      _row('Available', '${p.availableShares}'),
-                      _row('Share price', Money.formatEtb(p.computedPrice)),
-                      if (change != null) ...[
-                        const SizedBox(height: 6),
-                        PriceChangeIndicator(change: change),
                       ],
-                    ],
+                    ),
+                  ),
+                ),
+                loading: () => const LinearProgressIndicator(),
+                error: (e, _) =>
+                    Text(failureMessage(context, FailureMapper.from(e))),
+              ),
+              const SizedBox(height: 12),
+              const Card(
+                child: Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Text(
+                    'Admin has full authority. Share changes are applied directly by admin.',
                   ),
                 ),
               ),
-              loading: () => const LinearProgressIndicator(),
-              error: (e, _) =>
-                  Text(failureMessage(context, FailureMapper.from(e))),
-            ),
-            const SizedBox(height: 12),
-            const Card(
-              child: Padding(
-                padding: EdgeInsets.all(16),
-                child: Text(
-                  'Admin has full authority. Share changes are applied directly by admin.',
-                ),
-              ),
-            ),
-            const SizedBox(height: 80),
-          ],
+              const SizedBox(height: 80),
+            ],
+          ),
         ),
       ),
     );

@@ -32,12 +32,16 @@ final shareStateRepositoryProvider = Provider<CachedShareStateRepository>((
 /// Emits whenever the published price snapshot or the underlying share state
 /// changes. Realtime is used when available; a 10-second poll keeps the price
 /// fresh even when realtime publications are not enabled.
-final sharePriceEventsProvider = StreamProvider.autoDispose<void>((ref) {
-  final controller = StreamController<void>.broadcast();
+final sharePriceEventsProvider = StreamProvider.autoDispose<int>((ref) {
+  final controller = StreamController<int>.broadcast();
   final subscriptions = <StreamSubscription<dynamic>>[];
+  var eventCount = 0;
 
+  // Riverpod compares AsyncData values by identity/equality. Repeated `null`
+  // events are all equal, so dependents would only refresh once. Emit a new,
+  // increasing counter on every event so pricing/history always re-run.
   void emit([dynamic _]) {
-    if (!controller.isClosed) controller.add(null);
+    if (!controller.isClosed) controller.add(++eventCount);
   }
 
   try {
