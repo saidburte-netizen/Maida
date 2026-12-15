@@ -56,8 +56,9 @@ jobs:
         run: |
           set -eu
           if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "Missing required SUPABASE_URL or SUPABASE_ANON_KEY secret." >&2
-            exit 1
+            echo "SUPABASE secrets unavailable (expected for Dependabot/secretless runs); using CI placeholder values for debug build." >&2
+            SUPABASE_URL="https://ci-placeholder.supabase.co"
+            SUPABASE_ANON_KEY="ci-placeholder-anon-key"
           fi
           if printf '%s' "$SUPABASE_URL" | grep -qi 'your-project'; then
             echo "SUPABASE_URL must point to the configured project, not a placeholder." >&2
