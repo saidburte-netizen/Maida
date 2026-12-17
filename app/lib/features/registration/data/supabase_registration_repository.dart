@@ -103,6 +103,14 @@ class SupabaseRegistrationRepository implements RegistrationRepository {
     return response == null ? null : KycSubmissionStatus.fromJson(response);
   }
 
+  @override
+  Future<MyKycStatus> fetchMyKycStatus() async {
+    final response = await _client.rpc<Map<String, dynamic>>(
+      'get_my_kyc_status',
+    );
+    return MyKycStatus.fromJson(response);
+  }
+
   static String _text(Object? value) => value as String? ?? '';
 
   static String? _nullableText(Object? value) {
@@ -182,6 +190,20 @@ class SupabaseRegistrationRepository implements RegistrationRepository {
         'p_idempotency_key': idempotencyKey,
         'p_consent': true,
         'p_consent_version': consentVersion,
+      },
+    );
+  }
+
+  @override
+  Future<void> resubmitRegistration({
+    required String submissionId,
+    required String idempotencyKey,
+  }) async {
+    await _client.rpc<Map<String, dynamic>>(
+      'resubmit_registration',
+      params: {
+        'p_submission_id': submissionId,
+        'p_idempotency_key': idempotencyKey,
       },
     );
   }

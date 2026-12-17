@@ -13,3 +13,7 @@ final latestKycStatusProvider =
     FutureProvider.autoDispose<KycSubmissionStatus?>((ref) {
       return ref.watch(registrationRepositoryProvider).fetchLatestKycStatus();
     });
+
+final myKycStatusProvider = FutureProvider.autoDispose<MyKycStatus>((ref) {
+  return ref.watch(registrationRepositoryProvider).fetchMyKycStatus();
+});

@@ -62,4 +62,8 @@ abstract class CourseRepository {
     required List<int> bytes,
     String? mimeType,
   });
+
+  Future<void> deleteCourseFile(String path);
+
+  Future<String> createCourseFileSignedUrl(String path);
 }

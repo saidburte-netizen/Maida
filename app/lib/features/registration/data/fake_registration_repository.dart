@@ -7,10 +7,12 @@ import 'package:maida_sacco/features/registration/domain/kyc_submission_status.d
 class FakeRegistrationRepository implements RegistrationRepository {
   SavedKycDraft? savedKycDraft;
   KycSubmissionStatus? kycStatus;
+  MyKycStatus? myKycStatus;
   KycRegistrationDraft? lastKycDraft;
   String? lastSubmissionId;
   String? lastIdempotencyKey;
   String? lastConsentVersion;
+  String? lastResubmitIdempotencyKey;
   final uploadedKycDocuments = <KycDocumentType>[];
   final uploadedKycDocumentIds = <KycDocumentType, String>{};
   Object? kycError;
@@ -25,6 +27,13 @@ class FakeRegistrationRepository implements RegistrationRepository {
   Future<KycSubmissionStatus?> fetchLatestKycStatus() async {
     if (kycError != null) throw kycError!;
     return kycStatus;
+  }
+
+  @override
+  Future<MyKycStatus> fetchMyKycStatus() async {
+    if (kycError != null) throw kycError!;
+    return myKycStatus ??
+        MyKycStatus(memberStatus: 'pending_review', submission: kycStatus);
   }
 
   @override
@@ -59,5 +68,15 @@ class FakeRegistrationRepository implements RegistrationRepository {
     lastSubmissionId = submissionId;
     lastIdempotencyKey = idempotencyKey;
     lastConsentVersion = consentVersion;
+  }
+
+  @override
+  Future<void> resubmitRegistration({
+    required String submissionId,
+    required String idempotencyKey,
+  }) async {
+    if (kycError != null) throw kycError!;
+    lastSubmissionId = submissionId;
+    lastResubmitIdempotencyKey = idempotencyKey;
   }
 }

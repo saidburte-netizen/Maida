@@ -17,6 +17,7 @@ import 'package:maida_sacco/features/registration/presentation/needs_changes_scr
 import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
+import 'package:maida_sacco/features/courses/presentation/courses_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/profit_distribution_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_simple_hub_screens.dart';
@@ -92,6 +93,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/account-status',
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const AccountStatusScreen()),
+      ),
+      GoRoute(
+        path: '/courses',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const CoursesScreen()),
       ),
       GoRoute(
         path: '/settings/manage-shares',
@@ -326,8 +332,8 @@ String? resolveRedirect({
     return underReview;
   }
   if (status == MemberStatus.needsChanges) {
-    if (location == needsChanges || location == splash) return null;
-    return needsChanges;
+    if (location == underReview || location == splash) return null;
+    return underReview;
   }
   if (status == MemberStatus.rejected || status == MemberStatus.suspended) {
     if (location == accountStatus || location == splash) return null;

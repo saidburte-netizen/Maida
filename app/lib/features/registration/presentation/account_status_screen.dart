@@ -7,6 +7,7 @@ import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/registration/presentation/registration_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
 
@@ -16,6 +17,8 @@ class AccountStatusScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileProvider).valueOrNull;
+    final kyc = ref.watch(myKycStatusProvider).valueOrNull;
+    final reason = kyc?.submission?.decisionReason;
     final message = switch (profile?.status) {
       MemberStatus.needsChanges =>
         'Your registration needs changes. Please review and resubmit.',
@@ -42,12 +45,33 @@ class AccountStatusScreen extends ConsumerWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
+              if (reason != null && reason.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Text(
+                  '${context.l10n.reason}: $reason',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(color: AppColors.slate),
+                ),
+              ],
               const SizedBox(height: 24),
               ElevatedButton.icon(
                 onPressed: () => ref.invalidate(profileProvider),
                 icon: const Icon(Icons.refresh),
                 label: Text(context.l10n.refreshStatus),
               ),
+              if (profile?.status == MemberStatus.rejected) ...[
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: () async {
+                    await ref.read(authRepositoryProvider).signOut();
+                    await ref.read(cacheManagerProvider).wipeAllForLogout();
+                    if (context.mounted) context.go('/register');
+                  },
+                  child: const Text('Start again'),
+                ),
+              ],
               const SizedBox(height: 8),
               OutlinedButton(
                 onPressed: () async {

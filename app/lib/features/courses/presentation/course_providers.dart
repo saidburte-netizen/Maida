@@ -29,3 +29,8 @@ final adminEnrollmentsProvider = FutureProvider.autoDispose
           .watch(courseRepositoryProvider)
           .listEnrollments(status: status);
     });
+
+final courseMaterialsProvider = FutureProvider.autoDispose
+    .family<List<CourseMaterial>, String>((ref, courseId) {
+      return ref.watch(courseRepositoryProvider).listCourseMaterials(courseId);
+    });

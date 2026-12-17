@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:maida_sacco/core/errors/app_failure.dart';
+import 'package:maida_sacco/core/utils/idempotency.dart';
 import 'package:maida_sacco/features/courses/domain/course_models.dart';
 import 'package:maida_sacco/features/courses/domain/course_repository.dart';
 
@@ -204,7 +205,7 @@ class SupabaseCourseRepository implements CourseRepository {
     String? mimeType,
   }) async {
     final safe = fileName.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_');
-    final path = '$courseId/${DateTime.now().millisecondsSinceEpoch}_$safe';
+    final path = '$courseId/${Idempotency.next()}_$safe';
     await _client.storage
         .from('course-files')
         .uploadBinary(
@@ -213,6 +214,19 @@ class SupabaseCourseRepository implements CourseRepository {
           fileOptions: FileOptions(contentType: mimeType, upsert: false),
         );
     return path;
+  }
+
+  @override
+  Future<void> deleteCourseFile(String path) async {
+    await _client.storage.from('course-files').remove(<String>[path]);
+  }
+
+  @override
+  Future<String> createCourseFileSignedUrl(String path) async {
+    final url = await _client.storage
+        .from('course-files')
+        .createSignedUrl(path, 300);
+    return url;
   }
 
   static List<T> _list<T>(
