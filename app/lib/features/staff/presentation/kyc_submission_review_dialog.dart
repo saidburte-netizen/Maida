@@ -105,22 +105,76 @@ class _KycSubmissionReviewDialogState extends State<KycSubmissionReviewDialog> {
     );
   }
 
-  Future<void> _decideRegistration(String decision) async {
-    final reason = decision == 'reject' ? await _reason() : null;
-    if (decision == 'reject' && reason == null || !mounted) return;
+  Future<List<String>?> _selectPendingDocuments(
+    List<KycReviewDocument> documents,
+  ) async {
+    final pending = documents.where((d) => d.status == 'pending').toList();
+    if (pending.isEmpty) return const [];
+    final selected = {for (final d in pending) d.id};
+    return showDialog<List<String>>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(context.l10n.kycNeedsChanges),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final doc in pending)
+                CheckboxListTile(
+                  value: selected.contains(doc.id),
+                  title: Text(_documentTitle(context, doc.type)),
+                  controlAffinity: ListTileControlAffinity.leading,
+                  onChanged: (value) => setDialogState(() {
+                    if (value == true) {
+                      selected.add(doc.id);
+                    } else {
+                      selected.remove(doc.id);
+                    }
+                  }),
+                ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(context.l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: selected.isEmpty
+                  ? null
+                  : () => Navigator.pop(context, selected.toList()),
+              child: Text(context.l10n.confirm),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _decideRegistration(
+    String decision, {
+    List<KycReviewDocument> documents = const [],
+  }) async {
+    List<String>? documentIds;
+    final needsReason = decision == 'reject' || decision == 'request_changes';
+    if (decision == 'request_changes') {
+      documentIds = await _selectPendingDocuments(documents);
+      if (documentIds == null || !mounted) return;
+      if (documentIds.isEmpty) return;
+    }
+    final reason = needsReason ? await _reason() : null;
+    if (needsReason && reason == null || !mounted) return;
+    final title = switch (decision) {
+      'approve' => context.l10n.kycApproveRegistration,
+      'request_changes' => context.l10n.kycNeedsChanges,
+      _ => context.l10n.kycRejectRegistration,
+    };
     final confirmed = await showConfirmationSheet(
       context,
-      title: decision == 'approve'
-          ? context.l10n.kycApproveRegistration
-          : context.l10n.kycRejectRegistration,
+      title: title,
       rows: [
         (label: context.l10n.requestId, value: widget.submissionId),
-        (
-          label: context.l10n.statusLabel,
-          value: decision == 'approve'
-              ? context.l10n.kycApproveRegistration
-              : context.l10n.kycRejectRegistration,
-        ),
+        (label: context.l10n.statusLabel, value: title),
         if (reason != null) (label: context.l10n.reason, value: reason),
       ],
     );
@@ -130,6 +184,7 @@ class _KycSubmissionReviewDialogState extends State<KycSubmissionReviewDialog> {
         submissionId: widget.submissionId,
         decision: decision,
         reason: reason,
+        documentIds: documentIds,
       ),
     );
     if (success && (decision == 'approve' || decision == 'reject')) {
@@ -257,14 +312,33 @@ class _KycSubmissionReviewDialogState extends State<KycSubmissionReviewDialog> {
                                   if (document.signedUrl.isNotEmpty)
                                     SizedBox(
                                       height: 220,
-                                      child: InteractiveViewer(
-                                        child: Image.network(
-                                          document.signedUrl,
-                                          fit: BoxFit.contain,
-                                          errorBuilder: (_, __, ___) => Center(
-                                            child: Text(
-                                              context.l10n.photoUnavailable,
+                                      child: GestureDetector(
+                                        onTap: () => showDialog<void>(
+                                          context: context,
+                                          builder: (_) => Dialog(
+                                            insetPadding: const EdgeInsets.all(
+                                              12,
                                             ),
+                                            child: InteractiveViewer(
+                                              child: Image.network(
+                                                document.signedUrl,
+                                                fit: BoxFit.contain,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                        child: InteractiveViewer(
+                                          child: Image.network(
+                                            document.signedUrl,
+                                            fit: BoxFit.contain,
+                                            errorBuilder: (_, __, ___) =>
+                                                Center(
+                                                  child: Text(
+                                                    context
+                                                        .l10n
+                                                        .photoUnavailable,
+                                                  ),
+                                                ),
                                           ),
                                         ),
                                       ),
@@ -317,6 +391,15 @@ class _KycSubmissionReviewDialogState extends State<KycSubmissionReviewDialog> {
                             ? null
                             : () => _decideRegistration('reject'),
                         child: Text(context.l10n.kycRejectRegistration),
+                      ),
+                      OutlinedButton(
+                        onPressed: _busy
+                            ? null
+                            : () => _decideRegistration(
+                                'request_changes',
+                                documents: detail.documents,
+                              ),
+                        child: Text(context.l10n.kycNeedsChanges),
                       ),
                       FilledButton.icon(
                         onPressed: _busy || !allDocumentsApproved

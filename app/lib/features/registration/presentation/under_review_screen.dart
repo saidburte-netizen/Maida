@@ -1,22 +1,168 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
+import 'package:maida_sacco/core/errors/failure_l10n.dart';
+import 'package:maida_sacco/core/errors/failure_mapper.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
+import 'package:maida_sacco/core/utils/idempotency.dart';
+import 'package:maida_sacco/core/utils/image_compressor.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
 import 'package:maida_sacco/features/registration/domain/kyc_submission_status.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_providers.dart';
 
-class UnderReviewScreen extends ConsumerWidget {
+class UnderReviewScreen extends ConsumerStatefulWidget {
   const UnderReviewScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<UnderReviewScreen> createState() => _UnderReviewScreenState();
+}
+
+class _UnderReviewScreenState extends ConsumerState<UnderReviewScreen> {
+  Timer? _pollTimer;
+  bool _busy = false;
+  String? _actionError;
+
+  @override
+  void initState() {
+    super.initState();
+    _pollTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (mounted) ref.invalidate(myKycStatusProvider);
+    });
+  }
+
+  @override
+  void dispose() {
+    _pollTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _refresh() async {
+    ref
+      ..invalidate(profileProvider)
+      ..invalidate(myKycStatusProvider);
+  }
+
+  Future<void> _replaceDocument(
+    KycDocumentReviewStatus document,
+    String submissionId,
+  ) async {
+    final user = ref.read(authRepositoryProvider).currentUser;
+    if (user == null || _busy) return;
+    final type = KycDocumentType.values
+        .where((value) => value.value == document.type)
+        .firstOrNull;
+    if (type == null) return;
+
+    final source = type == KycDocumentType.livenessSelfie
+        ? ImageSource.camera
+        : await showModalBottomSheet<ImageSource>(
+            context: context,
+            showDragHandle: true,
+            builder: (context) => SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.photo_camera_outlined),
+                    title: Text(context.l10n.chooseCamera),
+                    onTap: () => Navigator.of(context).pop(ImageSource.camera),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.photo_library_outlined),
+                    title: Text(context.l10n.chooseGallery),
+                    onTap: () => Navigator.of(context).pop(ImageSource.gallery),
+                  ),
+                ],
+              ),
+            ),
+          );
+    if (source == null || !mounted) return;
+
+    final picked = await ImagePicker().pickImage(
+      source: source,
+      imageQuality: 85,
+      preferredCameraDevice: type == KycDocumentType.livenessSelfie
+          ? CameraDevice.front
+          : CameraDevice.rear,
+    );
+    if (picked == null || !mounted) return;
+
+    setState(() {
+      _busy = true;
+      _actionError = null;
+    });
+    try {
+      final bytes = await IdPhotoCompressor.compress(
+        await picked.readAsBytes(),
+      );
+      await ref
+          .read(registrationRepositoryProvider)
+          .uploadKycDocument(
+            userId: user.id,
+            submissionId: submissionId,
+            documentType: type,
+            documentId: Idempotency.next(),
+            bytes: bytes,
+            livenessMetadata: type == KycDocumentType.livenessSelfie
+                ? {
+                    'captured_at': DateTime.now().toUtc().toIso8601String(),
+                    'challenge': 'selfie',
+                  }
+                : null,
+          );
+      if (mounted) {
+        ref.invalidate(myKycStatusProvider);
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () =>
+              _actionError = failureMessage(context, FailureMapper.from(error)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _resubmit(String submissionId) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _actionError = null;
+    });
+    try {
+      await ref
+          .read(registrationRepositoryProvider)
+          .resubmitRegistration(
+            submissionId: submissionId,
+            idempotencyKey: Idempotency.next(),
+          );
+      if (mounted) ref.invalidate(myKycStatusProvider);
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () =>
+              _actionError = failureMessage(context, FailureMapper.from(error)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final profile = ref.watch(profileProvider);
-    final kycStatus = ref.watch(latestKycStatusProvider);
+    final kycStatus = ref.watch(myKycStatusProvider);
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const DecoratedBox(
@@ -27,11 +173,7 @@ class UnderReviewScreen extends ConsumerWidget {
       body: BrandedPageBackground(
         child: SafeArea(
           child: RefreshIndicator(
-            onRefresh: () async {
-              ref
-                ..invalidate(profileProvider)
-                ..invalidate(latestKycStatusProvider);
-            },
+            onRefresh: _refresh,
             child: ListView(
               padding: const EdgeInsets.all(24),
               children: [
@@ -93,13 +235,18 @@ class UnderReviewScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 16),
                 _kycStatusCard(context, kycStatus),
+                if (_actionError != null) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    _actionError!,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
+                  ),
+                ],
                 const SizedBox(height: 20),
                 ElevatedButton.icon(
-                  onPressed: () {
-                    ref
-                      ..invalidate(profileProvider)
-                      ..invalidate(latestKycStatusProvider);
-                  },
+                  onPressed: _busy ? null : _refresh,
                   icon: const Icon(Icons.refresh),
                   label: Text(context.l10n.refreshStatus),
                 ),
@@ -111,12 +258,10 @@ class UnderReviewScreen extends ConsumerWidget {
     );
   }
 
-  Widget _kycStatusCard(
-    BuildContext context,
-    AsyncValue<KycSubmissionStatus?> status,
-  ) {
+  Widget _kycStatusCard(BuildContext context, AsyncValue<MyKycStatus> status) {
     return status.when(
-      data: (submission) {
+      data: (myStatus) {
+        final submission = myStatus.submission;
         if (submission == null) {
           return Card(
             child: Padding(
@@ -131,6 +276,12 @@ class UnderReviewScreen extends ConsumerWidget {
           for (final document in submission.latestDocuments)
             document.type: document,
         };
+        final canResubmit =
+            submission.status == 'needs_changes' &&
+            submission.latestDocuments.isNotEmpty &&
+            submission.latestDocuments.every(
+              (document) => document.status != 'rejected',
+            );
         return Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -188,7 +339,29 @@ class UnderReviewScreen extends ConsumerWidget {
                       ),
                       subtitle: _reasonText(document.rejectReason),
                     ),
+                    if (submission.status == 'needs_changes' &&
+                        document.status == 'rejected')
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: OutlinedButton.icon(
+                          onPressed: _busy
+                              ? null
+                              : () => _replaceDocument(document, submission.id),
+                          icon: const Icon(Icons.upload_file_outlined),
+                          label: const Text('Fix and re-send'),
+                        ),
+                      ),
+                    const SizedBox(height: 8),
                   ],
+                if (submission.status == 'needs_changes') ...[
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    onPressed: canResubmit && !_busy
+                        ? () => _resubmit(submission.id)
+                        : null,
+                    child: const Text('Send again'),
+                  ),
+                ],
               ],
             ),
           ),
@@ -263,7 +436,7 @@ class UnderReviewScreen extends ConsumerWidget {
     return switch (status) {
       MemberStatus.draft => context.l10n.profileTitle,
       MemberStatus.pendingReview => context.l10n.underReviewTitle,
-      MemberStatus.needsChanges => 'Needs changes',
+      MemberStatus.needsChanges => context.l10n.kycNeedsChanges,
       MemberStatus.verified => context.l10n.approvedStatus,
       MemberStatus.rejected => context.l10n.rejectedStatus,
       MemberStatus.suspended => context.l10n.accountSuspended,

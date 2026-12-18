@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -12,15 +11,12 @@ import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/registration/domain/kyc_registration_draft.dart';
 import 'registration_providers.dart';
 
-enum RegistrationStep { phone, otp, profile, underReview }
+enum RegistrationStep { signup, profile, underReview }
 
 class RegistrationState {
   const RegistrationState({
-    this.step = RegistrationStep.phone,
+    this.step = RegistrationStep.signup,
     this.phone = '',
-    this.attemptsLeft = 5,
-    this.resendSeconds = 0,
-    this.otpExpired = false,
     this.busy = false,
     this.error,
     this.kycSubmissionId,
@@ -31,9 +27,6 @@ class RegistrationState {
 
   final RegistrationStep step;
   final String phone;
-  final int attemptsLeft;
-  final int resendSeconds;
-  final bool otpExpired;
   final bool busy;
   final AppFailure? error;
   final String? kycSubmissionId;
@@ -44,9 +37,6 @@ class RegistrationState {
   RegistrationState copyWith({
     RegistrationStep? step,
     String? phone,
-    int? attemptsLeft,
-    int? resendSeconds,
-    bool? otpExpired,
     bool? busy,
     AppFailure? error,
     bool clearError = false,
@@ -58,9 +48,6 @@ class RegistrationState {
     return RegistrationState(
       step: step ?? this.step,
       phone: phone ?? this.phone,
-      attemptsLeft: attemptsLeft ?? this.attemptsLeft,
-      resendSeconds: resendSeconds ?? this.resendSeconds,
-      otpExpired: otpExpired ?? this.otpExpired,
       busy: busy ?? this.busy,
       error: clearError ? null : error ?? this.error,
       kycSubmissionId: kycSubmissionId ?? this.kycSubmissionId,
@@ -79,12 +66,8 @@ final registrationControllerProvider =
     );
 
 class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
-  Timer? _timer;
-  DateTime? _otpSentAt;
-
   @override
   RegistrationState build() {
-    ref.onDispose(() => _timer?.cancel());
     final user = ref.read(authRepositoryProvider).currentUser;
     if (user == null) return const RegistrationState();
     return RegistrationState(
@@ -93,58 +76,27 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     );
   }
 
-  Future<void> sendOtp(String phone) async {
+  /// Sign up with email/password and go straight to the registration form.
+  /// Phone verification is intentionally not part of this flow.
+  Future<bool> signUp({
+    required String phone,
+    required String email,
+    required String password,
+  }) async {
     state = state.copyWith(busy: true, clearError: true, phone: phone);
     try {
-      await ref.read(authRepositoryProvider).sendOtp(phone);
-      _otpSentAt = DateTime.now();
-      state = state.copyWith(
-        step: RegistrationStep.otp,
-        busy: false,
-        attemptsLeft: 5,
-        resendSeconds: 60,
-        otpExpired: false,
-      );
-      _startTimer();
-    } catch (error) {
-      state = state.copyWith(busy: false, error: FailureMapper.from(error));
-    }
-  }
-
-  Future<void> resendOtp() async {
-    if (state.resendSeconds > 0) return;
-    await sendOtp(state.phone);
-  }
-
-  Future<void> verifyOtp(String token) async {
-    if (state.attemptsLeft <= 0) {
-      state = state.copyWith(error: const RateLimitedFailure());
-      return;
-    }
-    if (_otpSentAt != null &&
-        DateTime.now().difference(_otpSentAt!) > const Duration(minutes: 5)) {
-      state = state.copyWith(
-        otpExpired: true,
-        error: const ValidationFailure(),
-      );
-      return;
-    }
-    state = state.copyWith(busy: true, clearError: true);
-    try {
-      await ref.read(authRepositoryProvider).verifyOtp(state.phone, token);
-      _timer?.cancel();
+      await ref
+          .read(authRepositoryProvider)
+          .signUpWithPassword(email: email, password: password);
       state = state.copyWith(
         step: RegistrationStep.profile,
         busy: false,
-        resendSeconds: 0,
+        phone: phone,
       );
+      return true;
     } catch (error) {
-      final attempts = state.attemptsLeft - 1;
-      state = state.copyWith(
-        busy: false,
-        attemptsLeft: attempts < 0 ? 0 : attempts,
-        error: FailureMapper.from(error),
-      );
+      state = state.copyWith(busy: false, error: FailureMapper.from(error));
+      return false;
     }
   }
 
@@ -281,29 +233,12 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     ref.invalidate(profileProvider);
   }
 
-  void _startTimer() {
-    _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      final seconds = state.resendSeconds - 1;
-      final expired =
-          _otpSentAt != null &&
-          DateTime.now().difference(_otpSentAt!) > const Duration(minutes: 5);
-      state = state.copyWith(
-        resendSeconds: seconds < 0 ? 0 : seconds,
-        otpExpired: expired,
-      );
-      if (seconds <= 0 && expired) timer.cancel();
-    });
-  }
-
   static Future<Uint8List> _readPhoto(String path) async {
     final original = await File(path).readAsBytes();
     return IdPhotoCompressor.compress(original);
   }
 
   void reset() {
-    _timer?.cancel();
-    _otpSentAt = null;
     state = const RegistrationState();
   }
 

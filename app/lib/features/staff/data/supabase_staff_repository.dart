@@ -192,20 +192,12 @@ class SupabaseStaffRepository implements StaffRepository {
 
   @override
   Future<KycReviewDetail> getKycSubmissionDetail(String submissionId) async {
-    final response = await _client.functions.invoke(
-      'kyc-submission-detail',
-      body: {'submission_id': submissionId},
+    final response = await _client.rpc<dynamic>(
+      'get_kyc_submission_detail',
+      params: {'p_submission_id': submissionId},
     );
-    if (response.status < 200 || response.status >= 300) {
-      throw const ServerFailure();
-    }
-    final body = response.data;
-    if (body is! Map || body['data'] is! Map) {
-      throw const ServerFailure();
-    }
-    return KycReviewDetail.fromJson(
-      (body['data'] as Map).cast<String, dynamic>(),
-    );
+    if (response is! Map) throw const ServerFailure();
+    return KycReviewDetail.fromJson(response.cast<String, dynamic>());
   }
 
   @override
@@ -229,6 +221,7 @@ class SupabaseStaffRepository implements StaffRepository {
     required String submissionId,
     required String decision,
     String? reason,
+    List<String>? documentIds,
   }) async {
     await _client.rpc<dynamic>(
       'decide_registration',
@@ -236,7 +229,7 @@ class SupabaseStaffRepository implements StaffRepository {
         'p_submission_id': submissionId,
         'p_decision': decision,
         'p_reason': reason,
-        'p_document_ids': null,
+        'p_document_ids': documentIds,
       },
     );
   }

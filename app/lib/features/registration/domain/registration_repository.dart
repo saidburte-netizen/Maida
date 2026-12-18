@@ -8,6 +8,8 @@ abstract class RegistrationRepository {
 
   Future<KycSubmissionStatus?> fetchLatestKycStatus();
 
+  Future<MyKycStatus> fetchMyKycStatus();
+
   Future<String> saveKycDraft({required KycRegistrationDraft draft});
 
   Future<void> uploadKycDocument({
@@ -23,6 +25,11 @@ abstract class RegistrationRepository {
     required String submissionId,
     required String idempotencyKey,
     required String consentVersion,
+  });
+
+  Future<void> resubmitRegistration({
+    required String submissionId,
+    required String idempotencyKey,
   });
 }
 

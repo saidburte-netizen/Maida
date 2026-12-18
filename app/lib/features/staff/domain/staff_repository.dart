@@ -61,6 +61,7 @@ abstract class StaffRepository {
     required String submissionId,
     required String decision,
     String? reason,
+    List<String>? documentIds,
   });
 
   Future<List<ProfitDistribution>> listProfitDistributions();

@@ -11,6 +11,7 @@ import 'package:maida_sacco/core/widgets/app_error_view.dart';
 import 'package:maida_sacco/core/widgets/offline_banner.dart';
 import 'package:maida_sacco/features/courses/domain/course_models.dart';
 import 'package:maida_sacco/features/courses/presentation/course_providers.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class CoursesScreen extends ConsumerStatefulWidget {
   const CoursesScreen({super.key});
@@ -287,9 +288,105 @@ class _CourseCard extends StatelessWidget {
                   ),
                 ),
               ),
+          const SizedBox(height: 12),
+          _CourseMaterialsSection(courseId: course.id),
         ],
       ),
     );
+  }
+}
+
+class _CourseMaterialsSection extends ConsumerWidget {
+  const _CourseMaterialsSection({required this.courseId});
+
+  final String courseId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final materials = ref.watch(courseMaterialsProvider(courseId));
+    return materials.when(
+      data: (items) {
+        if (items.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Files', style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 4),
+            for (final material in items)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(_iconFor(material)),
+                title: Text(material.title),
+                subtitle: Text(_subtitle(material)),
+                trailing: const Icon(Icons.open_in_new),
+                onTap: () => _open(context, ref, material),
+              ),
+          ],
+        );
+      },
+      loading: () => const Padding(
+        padding: EdgeInsets.symmetric(vertical: 8),
+        child: LinearProgressIndicator(),
+      ),
+      error: (_, __) => const SizedBox.shrink(),
+    );
+  }
+
+  static Future<void> _open(
+    BuildContext context,
+    WidgetRef ref,
+    CourseMaterial material,
+  ) async {
+    try {
+      final url = await ref
+          .read(courseRepositoryProvider)
+          .createCourseFileSignedUrl(material.filePath);
+      final uri = Uri.parse(url);
+      final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (!ok && context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Could not open file.')));
+      }
+    } catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(failureMessage(context, FailureMapper.from(error))),
+          ),
+        );
+      }
+    }
+  }
+
+  static IconData _iconFor(CourseMaterial material) {
+    final name = material.title.toLowerCase();
+    final mime = (material.mimeType ?? '').toLowerCase();
+    if (mime.contains('pdf') || name.endsWith('.pdf')) {
+      return Icons.picture_as_pdf_outlined;
+    }
+    if (mime.contains('presentation') ||
+        name.endsWith('.ppt') ||
+        name.endsWith('.pptx')) {
+      return Icons.slideshow_outlined;
+    }
+    if (mime.contains('word') ||
+        name.endsWith('.doc') ||
+        name.endsWith('.docx')) {
+      return Icons.description_outlined;
+    }
+    return Icons.insert_drive_file_outlined;
+  }
+
+  static String _subtitle(CourseMaterial material) {
+    final size = material.sizeBytes;
+    final type = material.title.split('.').last.toUpperCase();
+    if (size == null) return type;
+    final mb = size / (1024 * 1024);
+    final sizeLabel = mb >= 1
+        ? '${mb.toStringAsFixed(1)} MB'
+        : '${(size / 1024).toStringAsFixed(0)} KB';
+    return '$type • $sizeLabel';
   }
 }
 

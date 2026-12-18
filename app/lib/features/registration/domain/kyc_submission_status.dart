@@ -1,3 +1,23 @@
+class MyKycStatus {
+  const MyKycStatus({required this.memberStatus, required this.submission});
+
+  factory MyKycStatus.fromJson(Map<String, dynamic> json) {
+    final submission = json['submission'];
+    return MyKycStatus(
+      memberStatus: json['member_status'] as String? ?? 'draft',
+      submission: submission is Map
+          ? KycSubmissionStatus.fromRpcJson(
+              Map<String, dynamic>.from(submission),
+              documents: json['documents'],
+            )
+          : null,
+    );
+  }
+
+  final String memberStatus;
+  final KycSubmissionStatus? submission;
+}
+
 class KycSubmissionStatus {
   const KycSubmissionStatus({
     required this.id,
@@ -8,16 +28,19 @@ class KycSubmissionStatus {
     this.decisionReason,
   });
 
-  factory KycSubmissionStatus.fromJson(Map<String, dynamic> json) {
-    final documents = json['kyc_documents'];
+  factory KycSubmissionStatus.fromRpcJson(
+    Map<String, dynamic> json, {
+    Object? documents,
+  }) {
+    final docs = documents ?? json['kyc_documents'];
     return KycSubmissionStatus(
       id: json['id'] as String,
       status: json['status'] as String,
       submittedAt: DateTime.tryParse(json['submitted_at'] as String? ?? ''),
       decidedAt: DateTime.tryParse(json['decided_at'] as String? ?? ''),
       decisionReason: json['decision_reason'] as String?,
-      documents: documents is List
-          ? documents
+      documents: docs is List
+          ? docs
                 .whereType<Map>()
                 .map(
                   (document) => KycDocumentReviewStatus.fromJson(
@@ -27,6 +50,10 @@ class KycSubmissionStatus {
                 .toList()
           : const [],
     );
+  }
+
+  factory KycSubmissionStatus.fromJson(Map<String, dynamic> json) {
+    return KycSubmissionStatus.fromRpcJson(json);
   }
 
   final String id;

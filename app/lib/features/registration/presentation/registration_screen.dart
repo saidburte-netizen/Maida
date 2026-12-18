@@ -27,10 +27,10 @@ class RegistrationScreen extends ConsumerStatefulWidget {
 }
 
 class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
-  final _phoneFormKey = GlobalKey<FormState>();
+  final _signupFormKey = GlobalKey<FormState>();
   final _profileFormKey = GlobalKey<FormState>();
   final _phone = TextEditingController();
-  final _otp = TextEditingController();
+  final _password = TextEditingController();
   final _fullName = TextEditingController();
   final _email = TextEditingController();
   final _town = TextEditingController();
@@ -49,6 +49,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   int _profileStepIndex = 0;
   String? _frontPhotoPath;
   String? _backPhotoPath;
+  String? _livenessPhotoPath;
   DateTime? _dateOfBirthValue;
   String _gender = 'prefer_not_to_say';
   String _idType = 'fayida';
@@ -70,7 +71,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   void dispose() {
     _draftSaveTimer?.cancel();
     _phone.dispose();
-    _otp.dispose();
+    _password.dispose();
     _fullName.dispose();
     _email.dispose();
     _town.dispose();
@@ -108,10 +109,13 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         return;
       }
       setState(() {
-        if (documentType == KycDocumentType.idFront) {
-          _frontPhotoPath = picked.path;
-        } else {
-          _backPhotoPath = picked.path;
+        switch (documentType) {
+          case KycDocumentType.idFront:
+            _frontPhotoPath = picked.path;
+          case KycDocumentType.idBack:
+            _backPhotoPath = picked.path;
+          case KycDocumentType.livenessSelfie:
+            _livenessPhotoPath = picked.path;
         }
       });
       ref
@@ -128,6 +132,10 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   Future<void> _choosePhotoSource({
     required KycDocumentType documentType,
   }) async {
+    if (documentType == KycDocumentType.livenessSelfie) {
+      await _pickPhoto(ImageSource.camera, documentType: documentType);
+      return;
+    }
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
       showDragHandle: true,
@@ -168,30 +176,16 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     if ((_frontPhotoPath == null &&
             !uploaded.contains(KycDocumentType.idFront)) ||
         (_backPhotoPath == null &&
-            !uploaded.contains(KycDocumentType.idBack))) {
+            !uploaded.contains(KycDocumentType.idBack)) ||
+        (_livenessPhotoPath == null &&
+            !uploaded.contains(KycDocumentType.livenessSelfie))) {
       setState(() => _photoError = context.l10n.idPhotosRequired);
       return;
     }
     final controller = ref.read(registrationControllerProvider.notifier);
     final submissionId = await controller.saveKycDraft(_draftFromFields());
     if (submissionId == null || !mounted) return;
-    for (final (type, path) in [
-      (KycDocumentType.idFront, _frontPhotoPath),
-      (KycDocumentType.idBack, _backPhotoPath),
-    ]) {
-      if (path == null ||
-          ref
-              .read(registrationControllerProvider)
-              .uploadedKycDocuments
-              .contains(type)) {
-        continue;
-      }
-      final uploaded = await controller.uploadKycDocument(
-        documentType: type,
-        localPath: path,
-      );
-      if (!uploaded || !mounted) return;
-    }
+    if (!await _uploadSelectedDocuments(controller)) return;
     if (mounted) {
       ScaffoldMessenger.of(
         context,
@@ -274,6 +268,36 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         : _referrer.text.trim(),
   );
 
+  Future<bool> _uploadSelectedDocuments(
+    RegistrationController controller,
+  ) async {
+    for (final (type, path) in [
+      (KycDocumentType.idFront, _frontPhotoPath),
+      (KycDocumentType.idBack, _backPhotoPath),
+      (KycDocumentType.livenessSelfie, _livenessPhotoPath),
+    ]) {
+      if (path == null ||
+          ref
+              .read(registrationControllerProvider)
+              .uploadedKycDocuments
+              .contains(type)) {
+        continue;
+      }
+      final success = await controller.uploadKycDocument(
+        documentType: type,
+        localPath: path,
+        livenessMetadata: type == KycDocumentType.livenessSelfie
+            ? {
+                'captured_at': DateTime.now().toUtc().toIso8601String(),
+                'challenge': 'selfie',
+              }
+            : null,
+      );
+      if (!success || !mounted) return false;
+    }
+    return true;
+  }
+
   Future<void> _advanceProfileStep() async {
     if (_restoringDraft ||
         !(_profileFormKey.currentState?.validate() ?? false)) {
@@ -287,7 +311,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
       if ((_frontPhotoPath == null &&
               !uploaded.contains(KycDocumentType.idFront)) ||
           (_backPhotoPath == null &&
-              !uploaded.contains(KycDocumentType.idBack))) {
+              !uploaded.contains(KycDocumentType.idBack)) ||
+          (_livenessPhotoPath == null &&
+              !uploaded.contains(KycDocumentType.livenessSelfie))) {
         setState(() => _photoError = context.l10n.idPhotosRequired);
         return;
       }
@@ -296,23 +322,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     final submissionId = await controller.saveKycDraft(_draftFromFields());
     if (submissionId == null || !mounted) return;
     if (_profileStepIndex == 2) {
-      for (final (type, path) in [
-        (KycDocumentType.idFront, _frontPhotoPath),
-        (KycDocumentType.idBack, _backPhotoPath),
-      ]) {
-        if (path == null ||
-            ref
-                .read(registrationControllerProvider)
-                .uploadedKycDocuments
-                .contains(type)) {
-          continue;
-        }
-        final success = await controller.uploadKycDocument(
-          documentType: type,
-          localPath: path,
-        );
-        if (!success || !mounted) return;
-      }
+      if (!await _uploadSelectedDocuments(controller)) return;
     }
     if (mounted) setState(() => _profileStepIndex++);
   }
@@ -343,7 +353,6 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
       setState(() => _profileStepIndex--);
       return;
     }
-    _otp.clear();
     ref.read(registrationControllerProvider.notifier).reset();
   }
 
@@ -370,9 +379,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(registrationControllerProvider);
     final activeStep = switch (state.step) {
-      RegistrationStep.phone => 0,
-      RegistrationStep.otp => 1,
-      RegistrationStep.profile || RegistrationStep.underReview => 2,
+      RegistrationStep.signup => 0,
+      RegistrationStep.profile => 1,
+      RegistrationStep.underReview => 2,
     };
     ref.listen(registrationControllerProvider, (previous, next) {
       if (next.step == RegistrationStep.underReview && mounted) {
@@ -385,8 +394,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           decoration: BoxDecoration(gradient: AppColors.headerGradient),
         ),
         title: Text(switch (state.step) {
-          RegistrationStep.phone => context.l10n.register,
-          RegistrationStep.otp => context.l10n.otpTitle,
+          RegistrationStep.signup => context.l10n.register,
           RegistrationStep.profile => context.l10n.profileTitle,
           RegistrationStep.underReview => context.l10n.underReviewTitle,
         }),
@@ -422,8 +430,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: switch (state.step) {
-                  RegistrationStep.phone => _phoneStep(context, state),
-                  RegistrationStep.otp => _otpStep(context, state),
+                  RegistrationStep.signup => _signupStep(context, state),
                   RegistrationStep.profile => _profileStep(context, state),
                   RegistrationStep.underReview => const Center(
                     child: Padding(
@@ -440,9 +447,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     );
   }
 
-  Widget _phoneStep(BuildContext context, RegistrationState state) {
+  Widget _signupStep(BuildContext context, RegistrationState state) {
     return Form(
-      key: _phoneFormKey,
+      key: _signupFormKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -470,6 +477,30 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             validator: (value) =>
                 validationMessage(context, Validators.phone(value)),
           ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _email,
+            keyboardType: TextInputType.emailAddress,
+            decoration: InputDecoration(
+              labelText: context.l10n.emailLabel,
+              prefixIcon: const Icon(Icons.mail_outline),
+            ),
+            validator: (value) => validationMessage(
+              context,
+              Validators.required(value) ?? Validators.email(value),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _password,
+            obscureText: true,
+            decoration: InputDecoration(
+              labelText: context.l10n.password,
+              prefixIcon: const Icon(Icons.lock_outline),
+            ),
+            validator: (value) =>
+                validationMessage(context, Validators.password(value)),
+          ),
           if (state.error != null) ...[
             const SizedBox(height: 12),
             Text(
@@ -483,11 +514,15 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           ElevatedButton(
             onPressed: state.busy
                 ? null
-                : () {
-                    if (_phoneFormKey.currentState?.validate() ?? false) {
-                      ref
+                : () async {
+                    if (_signupFormKey.currentState?.validate() ?? false) {
+                      await ref
                           .read(registrationControllerProvider.notifier)
-                          .sendOtp(_phone.text.trim());
+                          .signUp(
+                            phone: _phone.text.trim(),
+                            email: _email.text.trim(),
+                            password: _password.text,
+                          );
                     }
                   },
             child: state.busy
@@ -496,7 +531,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     height: 22,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : Text(context.l10n.sendOtp),
+                : Text(context.l10n.createAccount),
           ),
           const SizedBox(height: 8),
           TextButton(
@@ -505,76 +540,6 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _otpStep(BuildContext context, RegistrationState state) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(height: 8),
-        Text(
-          context.l10n.otpSentTo(state.phone),
-          style: Theme.of(context).textTheme.bodyLarge,
-        ),
-        const SizedBox(height: 20),
-        TextField(
-          controller: _otp,
-          keyboardType: TextInputType.number,
-          maxLength: 6,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          decoration: InputDecoration(
-            labelText: context.l10n.enterOtp,
-            counterText: '',
-            prefixIcon: const Icon(Icons.password_outlined),
-          ),
-        ),
-        Text(context.l10n.attemptsRemaining(state.attemptsLeft)),
-        if (state.otpExpired) ...[
-          const SizedBox(height: 8),
-          Text(
-            context.l10n.otpExpired,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
-          ),
-        ],
-        if (state.error != null) ...[
-          const SizedBox(height: 8),
-          Text(
-            failureMessage(context, state.error!),
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(color: AppColors.alert),
-          ),
-        ],
-        const SizedBox(height: 20),
-        ElevatedButton(
-          onPressed: state.busy
-              ? null
-              : () => ref
-                    .read(registrationControllerProvider.notifier)
-                    .verifyOtp(_otp.text.trim()),
-          child: state.busy
-              ? const SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(context.l10n.verify),
-        ),
-        const SizedBox(height: 8),
-        TextButton(
-          onPressed: state.resendSeconds == 0 && !state.busy
-              ? ref.read(registrationControllerProvider.notifier).resendOtp
-              : null,
-          child: Text(
-            state.resendSeconds > 0
-                ? context.l10n.resendIn(state.resendSeconds)
-                : context.l10n.resend,
-          ),
-        ),
-      ],
     );
   }
 
@@ -908,14 +873,14 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           documentType: KycDocumentType.idBack,
           uploaded: state.uploadedKycDocuments.contains(KycDocumentType.idBack),
         ),
-        Card(
-          child: ListTile(
-            leading: const Icon(
-              Icons.face_retouching_off,
-              color: AppColors.alert,
-            ),
-            title: Text(context.l10n.livenessUnavailableTitle),
-            subtitle: Text(context.l10n.livenessUnavailableBody),
+        const SizedBox(height: 12),
+        _documentCard(
+          context,
+          title: context.l10n.livenessSelfie,
+          photoPath: _livenessPhotoPath,
+          documentType: KycDocumentType.livenessSelfie,
+          uploaded: state.uploadedKycDocuments.contains(
+            KycDocumentType.livenessSelfie,
           ),
         ),
         if (_photoError != null)
@@ -964,14 +929,12 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           uploaded: state.uploadedKycDocuments.contains(KycDocumentType.idBack),
         ),
         const SizedBox(height: 12),
-        Card(
-          child: ListTile(
-            leading: const Icon(
-              Icons.face_retouching_off,
-              color: AppColors.alert,
-            ),
-            title: Text(context.l10n.livenessUnavailableTitle),
-            subtitle: Text(context.l10n.livenessUnavailableBody),
+        _documentPreview(
+          context,
+          context.l10n.livenessSelfie,
+          _livenessPhotoPath,
+          uploaded: state.uploadedKycDocuments.contains(
+            KycDocumentType.livenessSelfie,
           ),
         ),
       ],

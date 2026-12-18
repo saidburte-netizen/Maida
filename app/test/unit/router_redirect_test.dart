@@ -184,7 +184,7 @@ void main() {
       expect(result, '/home');
     });
 
-    test('needs_changes member is sent to needs-changes screen', () {
+    test('needs_changes member is sent to under-review screen', () {
       final result = resolveRedirect(
         location: '/home',
         signedIn: true,
@@ -193,7 +193,7 @@ void main() {
         languageChosen: true,
         onboardingSeen: true,
       );
-      expect(result, '/needs-changes');
+      expect(result, '/under-review');
     });
   });
 }

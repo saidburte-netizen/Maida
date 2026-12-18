@@ -1,7 +1,7 @@
 name: maida_sacco
 description: Maida SACCO mobile app - save together, grow together.
 publish_to: 'none'
-version: 0.3.9+29
+version: 0.3.10+30
 
 environment:
   sdk: '>=3.10.0 <4.0.0'
@@ -20,6 +20,7 @@ dependencies:
   fl_chart: ^0.69.2
   intl: ^0.20.3
   image_picker: ^1.1.2
+  file_picker: ^13.6.3
   crypto: ^3.0.8
   logger: ^2.5.0
   decimal: ^3.0.2
