@@ -197,8 +197,8 @@ select set_config(
     'test.replacement_doc_id',
     (select id from public.kyc_documents
      where submission_id = current_setting('test.kyc_id')::uuid
-       and doc_type = 'id_front'
-     order by created_at desc limit 1)::text,
+       and storage_path like '%aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jpg'
+     limit 1)::text,
     true
 );
 reset role;
