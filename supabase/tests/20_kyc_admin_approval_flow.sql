@@ -124,6 +124,12 @@ set local role authenticated;
 select set_config(
     'request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true
 );
+select public.review_document(
+    current_setting('test.id_back_doc_id')::uuid, 'approved', null
+);
+select public.review_document(
+    current_setting('test.liveness_doc_id')::uuid, 'approved', null
+);
 select set_config(
     'test.rejected_doc_id',
     public.review_document(
@@ -132,6 +138,7 @@ select set_config(
     ) ->> 'document_id',
     true
 );
+reset role;
 select is(
     (select status from public.kyc_submissions
      where id = current_setting('test.kyc_id')::uuid),
@@ -249,12 +256,6 @@ select set_config(
 );
 select public.review_document(
     current_setting('test.replacement_doc_id')::uuid, 'approved', null
-);
-select public.review_document(
-    current_setting('test.id_back_doc_id')::uuid, 'approved', null
-);
-select public.review_document(
-    current_setting('test.liveness_doc_id')::uuid, 'approved', null
 );
 select throws_like(
     $$select public.review_document(
