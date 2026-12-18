@@ -184,14 +184,15 @@ select throws_like(
 -- Replace the rejected document and resubmit.
 reset role;
 insert into public.kyc_documents (
-    submission_id, member_id, doc_type, storage_path, sha256, size_bytes, status
+    submission_id, member_id, doc_type, storage_path, sha256, size_bytes,
+    status, created_at
 )
 values (
     current_setting('test.kyc_id')::uuid,
     '77777777-7777-7777-7777-777777777777', 'id_front',
     '77777777-7777-7777-7777-777777777777/id_front_'
     'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jpg',
-    repeat('d', 64), 100, 'pending'
+    repeat('d', 64), 100, 'pending', clock_timestamp()
 );
 select set_config(
     'test.replacement_doc_id',
