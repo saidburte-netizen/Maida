@@ -23,7 +23,7 @@ select public.save_course(
 );
 select set_config(
     'test.course_id',
-    (select course_id from public.list_all_courses() where code = 'files-course'),
+    (select course_id from public.list_all_courses() where code = 'files-course')::text,
     true
 );
 select public.set_course_status(

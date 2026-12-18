@@ -7,16 +7,17 @@ set search_path = public, extensions;
 select no_plan();
 
 -- A member can submit without any phone OTP confirmation.
-reset role;
-set local role authenticated;
-select set_config(
-    'request.jwt.claim.sub', '77777777-7777-7777-7777-777777777777', true
-);
+-- Read auth.users as the test owner; the authenticated role cannot select it.
 select is(
     (select phone_confirmed_at is null from auth.users
      where id = '77777777-7777-7777-7777-777777777777'),
     true,
     'the test member has never confirmed a phone OTP'
+);
+reset role;
+set local role authenticated;
+select set_config(
+    'request.jwt.claim.sub', '77777777-7777-7777-7777-777777777777', true
 );
 select set_config(
     'test.kyc_id',
