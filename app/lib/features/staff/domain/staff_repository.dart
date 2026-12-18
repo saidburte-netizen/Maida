@@ -75,4 +75,20 @@ abstract class StaffRepository {
   Future<void> publishSharePrice({String reason = 'manual'});
   Future<void> updateSetting({required String key, required Object value});
   Future<List<CashLedgerEntry>> listCashLedger({int limit = 50});
+
+  /// Admin cash/share exchange at the live share price.
+  Future<List<VerifiedMember>> listVerifiedMembers();
+  Future<ExchangeQuote> adminQuoteExchange({String? amount, int? shares});
+  Future<ExchangeResult> adminIssueShares({
+    required String memberId,
+    required int shares,
+    required String paymentRef,
+    required String idempotencyKey,
+  });
+  Future<ExchangeResult> adminRedeemShares({
+    required String memberId,
+    required int shares,
+    required String paymentRef,
+    required String idempotencyKey,
+  });
 }

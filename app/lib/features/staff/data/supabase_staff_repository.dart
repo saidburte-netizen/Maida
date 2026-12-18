@@ -290,6 +290,89 @@ class SupabaseStaffRepository implements StaffRepository {
     return _list(res, CashLedgerEntry.fromJson);
   }
 
+  @override
+  Future<List<VerifiedMember>> listVerifiedMembers() async {
+    final rows = await _client
+        .from('members')
+        .select('id,member_no,full_name,phone')
+        .eq('status', 'verified')
+        .order('full_name');
+    final holdingRows = await _client
+        .from('member_holdings')
+        .select('member_id,shares');
+    final sharesByMember = <String, int>{
+      for (final row in holdingRows)
+        (row['member_id'] ?? '').toString():
+            (row['shares'] as num?)?.toInt() ?? 0,
+    };
+    return rows
+        .map(
+          (row) => VerifiedMember(
+            id: (row['id'] ?? '').toString(),
+            memberNo: (row['member_no'] ?? '').toString(),
+            fullName: (row['full_name'] ?? '').toString(),
+            phone: row['phone'] as String?,
+            shares: sharesByMember[(row['id'] ?? '').toString()] ?? 0,
+          ),
+        )
+        .toList();
+  }
+
+  @override
+  Future<ExchangeQuote> adminQuoteExchange({
+    String? amount,
+    int? shares,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'admin_quote_exchange',
+      params: {'p_amount': amount, 'p_shares': shares},
+    );
+    return ExchangeQuote.fromJson(_one(response));
+  }
+
+  @override
+  Future<ExchangeResult> adminIssueShares({
+    required String memberId,
+    required int shares,
+    required String paymentRef,
+    required String idempotencyKey,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'admin_issue_shares',
+      params: {
+        'p_member_id': memberId,
+        'p_shares': shares,
+        'p_payment_ref': paymentRef,
+        'p_idempotency_key': idempotencyKey,
+      },
+    );
+    return ExchangeResult.fromJson(_one(response));
+  }
+
+  @override
+  Future<ExchangeResult> adminRedeemShares({
+    required String memberId,
+    required int shares,
+    required String paymentRef,
+    required String idempotencyKey,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'admin_redeem_shares',
+      params: {
+        'p_member_id': memberId,
+        'p_shares': shares,
+        'p_payment_ref': paymentRef,
+        'p_idempotency_key': idempotencyKey,
+      },
+    );
+    return ExchangeResult.fromJson(_one(response));
+  }
+
+  static Map<String, dynamic> _one(Object? value) {
+    if (value is Map) return value.cast<String, dynamic>();
+    throw const ServerFailure();
+  }
+
   static List<T> _list<T>(
     Object? value,
     T Function(Map<String, dynamic>) parse,

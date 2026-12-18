@@ -1,0 +1,197 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'package:maida_sacco/core/theme/app_theme.dart';
+import 'package:maida_sacco/features/staff/data/fake_staff_repository.dart';
+import 'package:maida_sacco/features/staff/domain/staff_models.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_cash_share_exchange_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
+
+const _members = <VerifiedMember>[
+  VerifiedMember(
+    id: '11111111-1111-1111-1111-111111111111',
+    memberNo: 'M-001',
+    fullName: 'Asha Tesfaye',
+    phone: '0911111111',
+    shares: 5,
+  ),
+  VerifiedMember(
+    id: '22222222-2222-2222-2222-222222222222',
+    memberNo: 'M-002',
+    fullName: 'Bekele Alemu',
+    phone: '0922222222',
+    shares: 0,
+  ),
+];
+
+Future<void> _pumpScreen(
+  WidgetTester tester,
+  FakeStaffRepository repo, {
+  int initialIndex = 0,
+}) async {
+  tester.view.physicalSize = const Size(900, 1500);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        staffRepositoryProvider.overrideWithValue(repo),
+        verifiedMembersProvider.overrideWith((ref) async => _members),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        home: AdminCashShareExchangeScreen(initialIndex: initialIndex),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> _selectMember(WidgetTester tester, String label) async {
+  await tester.tap(find.byKey(const Key('exchange-member')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _quoteByAmount(WidgetTester tester, String amount) async {
+  await tester.enterText(find.byKey(const Key('exchange-amount')), amount);
+  await tester.pump(const Duration(milliseconds: 400));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  testWidgets('shows both tabs and searches verified members', (tester) async {
+    final repo = FakeStaffRepository()..verifiedMembers = _members;
+    await _pumpScreen(tester, repo);
+
+    expect(find.text('Add cash (sell shares)'), findsWidgets);
+    expect(find.text('Withdraw cash (redeem shares)'), findsWidgets);
+    expect(find.text('Rounded down to whole shares'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('exchange-search')), 'M-001');
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('exchange-member')));
+    await tester.pumpAndSettle();
+    expect(find.text('Asha Tesfaye (M-001)'), findsOneWidget);
+    expect(find.text('Bekele Alemu (M-002)'), findsNothing);
+  });
+
+  testWidgets('debounces a quote and confirms cash in', (tester) async {
+    final repo = FakeStaffRepository()..verifiedMembers = _members;
+    await _pumpScreen(tester, repo);
+
+    await _selectMember(tester, 'Asha Tesfaye (M-001)');
+    await _quoteByAmount(tester, '250.75');
+
+    expect(repo.quoteCalls, 1);
+    expect(find.text('ETB 200.00'), findsWidgets);
+    expect(find.text('ETB 50.75'), findsOneWidget);
+    expect(find.text('Rounded down to whole shares'), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('exchange-payment-ref')),
+      'PAY-IN-1',
+    );
+    await tester.tap(find.byKey(const Key('exchange-submit')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Confirm exchange'), findsOneWidget);
+    expect(find.textContaining('Member: Asha Tesfaye (M-001)'), findsOneWidget);
+    expect(find.textContaining('Shares: 2'), findsOneWidget);
+    expect(find.textContaining('Amount: ETB 200.00'), findsOneWidget);
+    expect(find.textContaining('Payment reference: PAY-IN-1'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Confirm'));
+    await tester.pumpAndSettle();
+
+    expect(repo.exchangeCalls, hasLength(1));
+    expect(repo.exchangeCalls.single.kind, 'issue');
+    expect(repo.exchangeCalls.single.memberId, _members.first.id);
+    expect(repo.exchangeCalls.single.shares, 2);
+    expect(repo.exchangeCalls.single.paymentRef, 'PAY-IN-1');
+    expect(find.text('Issued 2 shares for ETB 200.00.'), findsOneWidget);
+  });
+
+  testWidgets('redeem retry reuses the same idempotency key', (tester) async {
+    final repo = FakeStaffRepository()
+      ..verifiedMembers = _members
+      ..exchangeFailuresRemaining = 1
+      ..exchangeError = Exception(
+        'insufficient_cash: redemption needs 100.00 but pooled cash is 0.00',
+      );
+    await _pumpScreen(tester, repo, initialIndex: 1);
+
+    await tester.tap(find.text('By shares'));
+    await tester.pumpAndSettle();
+    await _selectMember(tester, 'Asha Tesfaye (M-001) — 5 shares');
+    await tester.enterText(find.byKey(const Key('exchange-shares')), '2');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('exchange-payment-ref')),
+      'PAY-OUT-1',
+    );
+
+    Future<void> confirm() async {
+      await tester.tap(find.byKey(const Key('exchange-submit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Confirm'));
+      await tester.pumpAndSettle();
+    }
+
+    await confirm();
+    expect(
+      find.text(
+        'Not enough pooled cash for this redemption. Choose fewer shares.',
+      ),
+      findsOneWidget,
+    );
+    expect(repo.exchangeCalls, hasLength(1));
+
+    await confirm();
+    expect(repo.exchangeCalls, hasLength(2));
+    expect(
+      repo.exchangeCalls.first.idempotencyKey,
+      repo.exchangeCalls.last.idempotencyKey,
+    );
+    expect(repo.exchangeCalls.last.kind, 'redeem');
+    expect(find.text('Redeemed 2 shares for ETB 200.00.'), findsOneWidget);
+  });
+
+  test('exchange errors map to plain language', () {
+    expect(
+      exchangeErrorText(Exception('not_verified: holder must be verified')),
+      'Choose a verified member.',
+    );
+    expect(
+      exchangeErrorText(
+        Exception(
+          'insufficient_remaining_shares: requested 9 but only 2 remain',
+        ),
+      ),
+      'Not enough shares remain authorized. Choose fewer shares.',
+    );
+    expect(
+      exchangeErrorText(
+        PostgrestException(
+          message: 'validation_failed: member holds 2 shares but 5 requested',
+        ),
+      ),
+      'The member holds only 2 shares. Choose fewer shares.',
+    );
+    expect(
+      exchangeErrorText(
+        Exception(
+          'validation_failed: pooled cash is 10.00 with no shares sold; '
+          'clear it first',
+        ),
+      ),
+      'Clear pooled cash before issuing shares when no shares have been sold.',
+    );
+  });
+}

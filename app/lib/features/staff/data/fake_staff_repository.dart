@@ -7,9 +7,33 @@ class FakeStaffRepository implements StaffRepository {
   List<MemberQueueItem> queue = <MemberQueueItem>[];
   List<BalanceCheckFailure> balances = <BalanceCheckFailure>[];
   List<AuditEntry> audit = <AuditEntry>[];
+  List<VerifiedMember> verifiedMembers = <VerifiedMember>[];
+  ExchangeQuote quote = const ExchangeQuote(
+    pricePerShare: '100.00',
+    shares: 2,
+    amount: '200.00',
+    remainder: '50.75',
+    pooledCash: '0.00',
+    soldShares: 0,
+    remainingShares: 1000,
+  );
   Object? error;
+  Object? exchangeError;
+  Object? quoteError;
+  int exchangeFailuresRemaining = 0;
   int confirmCalls = 0;
+  int quoteCalls = 0;
   final List<String> idempotencyKeys = <String>[];
+  final List<ExchangeCall> exchangeCalls = <ExchangeCall>[];
+
+  void _maybeFailExchange() {
+    if (exchangeFailuresRemaining > 0) {
+      exchangeFailuresRemaining--;
+      final e = exchangeError ?? Exception('exchange failed');
+      if (e is Exception || e is Error) throw e;
+      throw Exception(e);
+    }
+  }
 
   @override
   Future<void> approvePending(String approvalId) async {}
@@ -51,6 +75,7 @@ class FakeStaffRepository implements StaffRepository {
     required String submissionId,
     required String decision,
     String? reason,
+    List<String>? documentIds,
   }) async {}
 
   @override
@@ -155,4 +180,71 @@ class FakeStaffRepository implements StaffRepository {
   @override
   Future<List<CashLedgerEntry>> listCashLedger({int limit = 50}) async =>
       const [];
+
+  @override
+  Future<List<VerifiedMember>> listVerifiedMembers() async => verifiedMembers;
+
+  @override
+  Future<ExchangeQuote> adminQuoteExchange({
+    String? amount,
+    int? shares,
+  }) async {
+    quoteCalls++;
+    if (quoteError != null) throw quoteError!;
+    return quote;
+  }
+
+  @override
+  Future<ExchangeResult> adminIssueShares({
+    required String memberId,
+    required int shares,
+    required String paymentRef,
+    required String idempotencyKey,
+  }) async {
+    exchangeCalls.add(
+      ExchangeCall('issue', memberId, shares, paymentRef, idempotencyKey),
+    );
+    _maybeFailExchange();
+    return ExchangeResult(
+      shares: shares,
+      amount: quote.amount,
+      pricePerShare: quote.pricePerShare,
+      version: 2,
+    );
+  }
+
+  @override
+  Future<ExchangeResult> adminRedeemShares({
+    required String memberId,
+    required int shares,
+    required String paymentRef,
+    required String idempotencyKey,
+  }) async {
+    exchangeCalls.add(
+      ExchangeCall('redeem', memberId, shares, paymentRef, idempotencyKey),
+    );
+    _maybeFailExchange();
+    return ExchangeResult(
+      shares: shares,
+      amount: quote.amount,
+      pricePerShare: quote.pricePerShare,
+      version: 3,
+    );
+  }
+}
+
+class ExchangeCall {
+  const ExchangeCall(
+    this.kind,
+    this.memberId,
+    this.shares,
+    this.paymentRef,
+    this.idempotencyKey,
+  );
+
+  final String kind;
+  final String memberId;
+  final int shares;
+  final String paymentRef;
+  final String idempotencyKey;
 }
