@@ -53,6 +53,27 @@ values
         '77777777-7777-7777-7777-777777777777/liveness_c.jpg',
         repeat('c', 64), 100, 'pending'
     );
+select set_config(
+    'test.id_front_doc_id',
+    (select id from public.kyc_documents
+     where submission_id = current_setting('test.kyc_id')::uuid
+       and doc_type = 'id_front' limit 1)::text,
+    true
+);
+select set_config(
+    'test.id_back_doc_id',
+    (select id from public.kyc_documents
+     where submission_id = current_setting('test.kyc_id')::uuid
+       and doc_type = 'id_back' limit 1)::text,
+    true
+);
+select set_config(
+    'test.liveness_doc_id',
+    (select id from public.kyc_documents
+     where submission_id = current_setting('test.kyc_id')::uuid
+       and doc_type = 'liveness_selfie' limit 1)::text,
+    true
+);
 
 set local role authenticated;
 select set_config(
@@ -106,11 +127,7 @@ select set_config(
 select set_config(
     'test.rejected_doc_id',
     public.review_document(
-        (
-            select id from public.kyc_documents
-            where submission_id = current_setting('test.kyc_id')::uuid
-              and doc_type = 'id_front'
-        ),
+        current_setting('test.id_front_doc_id')::uuid,
         'rejected', 'ID photo is blurry'
     ) ->> 'document_id',
     true
@@ -169,6 +186,14 @@ values (
     'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa.jpg',
     repeat('d', 64), 100, 'pending'
 );
+select set_config(
+    'test.replacement_doc_id',
+    (select id from public.kyc_documents
+     where submission_id = current_setting('test.kyc_id')::uuid
+       and doc_type = 'id_front'
+     order by created_at desc limit 1)::text,
+    true
+);
 reset role;
 set local role authenticated;
 select set_config(
@@ -222,16 +247,18 @@ set local role authenticated;
 select set_config(
     'request.jwt.claim.sub', '22222222-2222-2222-2222-222222222222', true
 );
-select public.review_document(id, 'approved', null)
-from public.kyc_documents
-where submission_id = current_setting('test.kyc_id')::uuid
-  and status = 'pending';
+select public.review_document(
+    current_setting('test.replacement_doc_id')::uuid, 'approved', null
+);
+select public.review_document(
+    current_setting('test.id_back_doc_id')::uuid, 'approved', null
+);
+select public.review_document(
+    current_setting('test.liveness_doc_id')::uuid, 'approved', null
+);
 select throws_like(
     $$select public.review_document(
-        (select id from public.kyc_documents
-         where submission_id = current_setting('test.kyc_id')::uuid
-           and doc_type = 'id_front'
-         order by created_at desc limit 1),
+        current_setting('test.replacement_doc_id')::uuid,
         'approved', null
     )$$,
     'conflict: document is not pending review%',

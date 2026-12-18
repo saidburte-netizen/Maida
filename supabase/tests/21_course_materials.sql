@@ -109,6 +109,8 @@ select is(
     'removed materials disappear from the list'
 );
 
+-- Bucket metadata is readable by the test owner.
+reset role;
 select ok(
     (select allowed_mime_types from storage.buckets where id = 'course-files')
         @> array['application/msword', 'application/vnd.ms-powerpoint']::text[],
