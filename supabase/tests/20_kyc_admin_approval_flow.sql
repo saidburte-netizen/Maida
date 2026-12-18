@@ -29,6 +29,8 @@ select set_config(
     true
 );
 
+-- Seed rows as the test owner; the authenticated role cannot insert directly.
+reset role;
 insert into public.kyc_documents (
     submission_id, member_id, doc_type, storage_path, sha256, size_bytes, status
 )
@@ -52,6 +54,10 @@ values
         repeat('c', 64), 100, 'pending'
     );
 
+set local role authenticated;
+select set_config(
+    'request.jwt.claim.sub', '77777777-7777-7777-7777-777777777777', true
+);
 select is(
     public.submit_registration(
         current_setting('test.kyc_id')::uuid,

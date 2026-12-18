@@ -43,9 +43,12 @@ select is(
     'staff can add a course material'
 );
 select is(
-    (select count(*)::integer from public.list_course_materials(
-        current_setting('test.course_id')::uuid
-    )),
+    (
+        select count(*)::integer
+        from jsonb_array_elements(public.list_course_materials(
+            current_setting('test.course_id')::uuid
+        ))
+    ),
     1,
     'staff lists the added material'
 );
@@ -56,9 +59,12 @@ select set_config(
     'request.jwt.claim.sub', '11111111-1111-1111-1111-111111111111', true
 );
 select is(
-    (select count(*)::integer from public.list_course_materials(
-        current_setting('test.course_id')::uuid
-    )),
+    (
+        select count(*)::integer
+        from jsonb_array_elements(public.list_course_materials(
+            current_setting('test.course_id')::uuid
+        ))
+    ),
     1,
     'members can list materials of a published course'
 );
@@ -83,9 +89,9 @@ select is(
     public.remove_course_material(
         (
             select (m ->> 'id')::uuid
-            from public.list_course_materials(
+            from jsonb_array_elements(public.list_course_materials(
                 current_setting('test.course_id')::uuid
-            ) as m
+            )) as m
             limit 1
         )
     ) ->> 'removed',
@@ -93,9 +99,12 @@ select is(
     'staff can remove a course material'
 );
 select is(
-    (select count(*)::integer from public.list_course_materials(
-        current_setting('test.course_id')::uuid
-    )),
+    (
+        select count(*)::integer
+        from jsonb_array_elements(public.list_course_materials(
+            current_setting('test.course_id')::uuid
+        ))
+    ),
     0,
     'removed materials disappear from the list'
 );
