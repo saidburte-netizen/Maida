@@ -22,7 +22,7 @@ void main() {
     );
   }
 
-  testWidgets('Add cash form validates amount', (tester) async {
+  testWidgets('Add adjustment form validates amount', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -37,10 +37,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Add cash'));
+    await tester.tap(find.text('Add adjustment'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Add cash'), findsWidgets);
+    expect(find.text('Add adjustment'), findsWidgets);
 
     await tester.tap(find.text('Submit'));
     await tester.pumpAndSettle();

@@ -33,7 +33,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Cash & pooling'), findsOneWidget);
+    expect(find.text('Cash & shares'), findsOneWidget);
+    expect(find.text('Income / expense adjustment'), findsOneWidget);
     expect(find.text('Shares'), findsOneWidget);
     expect(find.text('Share price & update hours'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Staff & roles'), 300);
@@ -58,7 +59,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Cash & pooling'), findsNothing);
+    expect(find.text('Cash & shares'), findsNothing);
+    expect(find.text('Income / expense adjustment'), findsNothing);
     expect(find.text('Shares'), findsNothing);
   });
 }

@@ -24,6 +24,7 @@ import 'package:maida_sacco/features/staff/presentation/admin_simple_hub_screens
 import 'package:maida_sacco/features/staff/presentation/admin_share_price_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_shares_manage_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_cash_pooling_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_cash_share_exchange_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_console_screen.dart';
 import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
@@ -119,6 +120,17 @@ final routerProvider = Provider<GoRouter>((ref) {
             },
             pageBuilder: (context, state) =>
                 _fadeSlidePage(state, const AdminCashPoolingScreen()),
+          ),
+          GoRoute(
+            path: 'cash-shares',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminCashShareExchangeScreen()),
           ),
           GoRoute(
             path: 'shares',

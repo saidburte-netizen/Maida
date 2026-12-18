@@ -472,3 +472,86 @@ class CashLedgerEntry {
   final String? paymentRef;
   final DateTime? createdAt;
 }
+
+class VerifiedMember {
+  const VerifiedMember({
+    required this.id,
+    required this.memberNo,
+    required this.fullName,
+    this.phone,
+    this.shares = 0,
+  });
+
+  factory VerifiedMember.fromJson(Map<String, dynamic> json) => VerifiedMember(
+    id: (json['id'] ?? '').toString(),
+    memberNo: (json['member_no'] ?? '').toString(),
+    fullName: (json['full_name'] ?? '').toString(),
+    phone: json['phone'] as String?,
+    shares: (json['shares'] as num?)?.toInt() ?? 0,
+  );
+
+  final String id;
+  final String memberNo;
+  final String fullName;
+  final String? phone;
+  final int shares;
+
+  bool matches(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    return fullName.toLowerCase().contains(q) ||
+        memberNo.toLowerCase().contains(q) ||
+        (phone?.contains(q) ?? false);
+  }
+}
+
+class ExchangeQuote {
+  const ExchangeQuote({
+    required this.pricePerShare,
+    required this.shares,
+    required this.amount,
+    required this.remainder,
+    required this.pooledCash,
+    required this.soldShares,
+    required this.remainingShares,
+  });
+
+  factory ExchangeQuote.fromJson(Map<String, dynamic> json) => ExchangeQuote(
+    pricePerShare: (json['price_per_share'] ?? '0.00').toString(),
+    shares: (json['shares'] as num?)?.toInt() ?? 0,
+    amount: (json['amount'] ?? '0.00').toString(),
+    remainder: (json['remainder'] ?? '0.00').toString(),
+    pooledCash: (json['pooled_cash'] ?? '0.00').toString(),
+    soldShares: (json['sold_shares'] as num?)?.toInt() ?? 0,
+    remainingShares: (json['remaining_shares'] as num?)?.toInt() ?? 0,
+  );
+
+  final String pricePerShare;
+  final int shares;
+  final String amount;
+  final String remainder;
+  final String pooledCash;
+  final int soldShares;
+  final int remainingShares;
+}
+
+class ExchangeResult {
+  const ExchangeResult({
+    required this.shares,
+    required this.amount,
+    required this.pricePerShare,
+    required this.version,
+  });
+
+  factory ExchangeResult.fromJson(Map<String, dynamic> json) => ExchangeResult(
+    shares: (json['shares'] as num?)?.toInt() ?? 0,
+    amount: (json['amount'] ?? '0.00').toString(),
+    pricePerShare: (json['price_per_share'] ?? '0.00').toString(),
+    version: (json['version'] as num?)?.toInt() ?? 0,
+  );
+
+  final int shares;
+  final String amount;
+  final String pricePerShare;
+  final int version;
+}

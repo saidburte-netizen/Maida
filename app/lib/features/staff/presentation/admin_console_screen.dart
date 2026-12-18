@@ -27,9 +27,15 @@ class AdminConsoleScreen extends ConsumerWidget {
 
     final modules = <_AdminModule>[
       _AdminModule(
+        icon: Icons.swap_horiz,
+        title: 'Cash & shares',
+        subtitle: 'Cash in sells shares and cash out redeems shares',
+        route: '/settings/manage-shares/cash-shares',
+      ),
+      _AdminModule(
         icon: Icons.account_balance_wallet_outlined,
-        title: 'Cash & pooling',
-        subtitle: 'Add cash and view pooled cash / ledger',
+        title: 'Income / expense adjustment',
+        subtitle: 'Raw cash ledger entries — this changes the share price',
         route: '/settings/manage-shares/cash',
       ),
       _AdminModule(

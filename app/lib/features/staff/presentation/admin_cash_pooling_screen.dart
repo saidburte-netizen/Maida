@@ -48,7 +48,7 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => AlertDialog(
-          title: const Text('Add cash'),
+          title: const Text('Add adjustment'),
           content: Form(
             key: formKey,
             child: Column(
@@ -120,7 +120,7 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Confirm cash entry'),
+        title: const Text('Confirm adjustment'),
         content: Text(
           '$category ($direction) ETB ${amount.text.trim()}?\n${memo.text.trim()}',
         ),
@@ -163,11 +163,11 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
     final change = ref.watch(priceChangeProvider).valueOrNull;
     final ledger = ref.watch(cashLedgerProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Cash & Pooling')),
+      appBar: AppBar(title: const Text('Income / expense adjustment')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _busy ? null : _addCash,
         icon: const Icon(Icons.add),
-        label: const Text('Add cash'),
+        label: const Text('Add adjustment'),
       ),
       body: BrandedPageBackground(
         child: RefreshIndicator(
@@ -175,6 +175,27 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'This changes the share price.',
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Do not use this screen for member money. Use '
+                        'Cash & shares for member cash in and cash out.',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
               pricing.when(
                 data: (p) => Card(
                   child: Padding(
