@@ -1,8 +1,9 @@
-create table if not exists public._fn_parts (id serial primary key, grp int, txt text);
-delete from public._fn_parts
+-- Session-local assembly helper; never exposed as a public relation.
+create temporary table _fn_parts (id serial primary key, grp int, txt text);
+delete from _fn_parts
 where grp = 3;
 
-insert into public._fn_parts (grp, txt) values (3, $chunk$CREATE OR REPLACE FUNCTION public.confirm_share_purchase(p_request_id uuid, p_cash_received numeric, p_payment_ref text, p_idempotency_key uuid)
+insert into _fn_parts (grp, txt) values (3, $chunk$CREATE OR REPLACE FUNCTION public.confirm_share_purchase(p_request_id uuid, p_cash_received numeric, p_payment_ref text, p_idempotency_key uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -91,7 +92,7 @@ begin
     v_before_request := to_jsonb(v_request);
 
 $chunk$);
-insert into public._fn_parts (grp, txt) values (3, $chunk$    insert into public.share_ledger (
+insert into _fn_parts (grp, txt) values (3, $chunk$    insert into public.share_ledger (
         member_id,
         kind,
         shares,
@@ -196,7 +197,7 @@ insert into public._fn_parts (grp, txt) values (3, $chunk$    insert into public
             'share_ledger_id', v_share_ledger.id,
             'shares', v_share_ledger.shares,
 $chunk$);
-insert into public._fn_parts (grp, txt) values (3, $chunk$            'price_per_share', public.format_money(v_share_ledger.price_per_share),
+insert into _fn_parts (grp, txt) values (3, $chunk$            'price_per_share', public.format_money(v_share_ledger.price_per_share),
             'amount', public.format_money(v_share_ledger.amount),
             'issued_at', public.iso_utc(v_share_ledger.created_at)
         )
@@ -220,4 +221,4 @@ end;
 $function$;
 $chunk$);
 
-do $x$ begin execute (select string_agg(txt,'' order by id) from public._fn_parts where grp=3); delete from public._fn_parts where grp=3; end $x$;
+do $x$ begin execute (select string_agg(txt,'' order by id) from _fn_parts where grp=3); delete from _fn_parts where grp=3; end $x$;
