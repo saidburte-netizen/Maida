@@ -91,4 +91,10 @@ abstract class StaffRepository {
     required String paymentRef,
     required String idempotencyKey,
   });
+
+  /// Removes pooled cash that is not backed by sold shares.
+  Future<ClearCashResult> adminClearUnbackedCash({
+    required String memo,
+    required String idempotencyKey,
+  });
 }

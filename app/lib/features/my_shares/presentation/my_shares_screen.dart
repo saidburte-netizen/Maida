@@ -133,6 +133,14 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
                               style: Theme.of(context).textTheme.headlineLarge
                                   ?.copyWith(color: AppColors.white),
                             ),
+                            if (pricing?.liveMode ?? false) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                'Value at live price: '
+                                '${Money.formatDecimalEtb(Money.multiply(Money.parse(pricing!.computedPrice), value.shares))}',
+                                style: const TextStyle(color: AppColors.white),
+                              ),
+                            ],
                             const SizedBox(height: 16),
                             ElevatedButton.icon(
                               style: ElevatedButton.styleFrom(
