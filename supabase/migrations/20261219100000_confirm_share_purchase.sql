@@ -1,7 +1,8 @@
 create table if not exists public._fn_parts (id serial primary key, grp int, txt text);
-delete from public._fn_parts where grp=3;
+delete from public._fn_parts
+where grp = 3;
 
-insert into public._fn_parts(grp,txt) values (3, $chunk$CREATE OR REPLACE FUNCTION public.confirm_share_purchase(p_request_id uuid, p_cash_received numeric, p_payment_ref text, p_idempotency_key uuid)
+insert into public._fn_parts (grp, txt) values (3, $chunk$CREATE OR REPLACE FUNCTION public.confirm_share_purchase(p_request_id uuid, p_cash_received numeric, p_payment_ref text, p_idempotency_key uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -89,7 +90,8 @@ begin
 
     v_before_request := to_jsonb(v_request);
 
-$chunk$);insert into public._fn_parts(grp,txt) values (3, $chunk$    insert into public.share_ledger (
+$chunk$);
+insert into public._fn_parts (grp, txt) values (3, $chunk$    insert into public.share_ledger (
         member_id,
         kind,
         shares,
@@ -193,7 +195,8 @@ $chunk$);insert into public._fn_parts(grp,txt) values (3, $chunk$    insert into
             'request_id', v_request.id,
             'share_ledger_id', v_share_ledger.id,
             'shares', v_share_ledger.shares,
-$chunk$);insert into public._fn_parts(grp,txt) values (3, $chunk$            'price_per_share', public.format_money(v_share_ledger.price_per_share),
+$chunk$);
+insert into public._fn_parts (grp, txt) values (3, $chunk$            'price_per_share', public.format_money(v_share_ledger.price_per_share),
             'amount', public.format_money(v_share_ledger.amount),
             'issued_at', public.iso_utc(v_share_ledger.created_at)
         )
