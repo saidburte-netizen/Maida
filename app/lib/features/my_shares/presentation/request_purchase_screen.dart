@@ -94,8 +94,8 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Expanded(
-                                    child: Text(context.l10n.currentValue),
+                                  const Expanded(
+                                    child: Text('Live price per share'),
                                   ),
                                   LivePriceBadge(
                                     live: pricing?.liveMode ?? false,
@@ -106,6 +106,12 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                               Text(
                                 Money.formatEtb(price),
                                 style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 6),
+                              const Text(
+                                'This is the live price. The final amount is '
+                                'set when an admin confirms your request.',
+                                style: TextStyle(fontSize: 12),
                               ),
                               if (change != null) ...[
                                 const SizedBox(height: 4),
@@ -185,7 +191,7 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  context.l10n.total,
+                                  'Amount at live price',
                                   style: Theme.of(
                                     context,
                                   ).textTheme.titleMedium,

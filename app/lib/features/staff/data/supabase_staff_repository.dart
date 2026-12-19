@@ -11,10 +11,11 @@ class SupabaseStaffRepository implements StaffRepository {
 
   @override
   Future<List<PendingPurchaseRequest>> listPendingRequests() async {
-    return _list(
-      await _client.rpc<dynamic>('list_pending_requests'),
-      PendingPurchaseRequest.fromJson,
-    );
+    final response = await _client.rpc<dynamic>('list_pending_requests');
+    if (response is Map) {
+      return _list(response['items'], PendingPurchaseRequest.fromJson);
+    }
+    return _list(response, PendingPurchaseRequest.fromJson);
   }
 
   @override
@@ -366,6 +367,18 @@ class SupabaseStaffRepository implements StaffRepository {
       },
     );
     return ExchangeResult.fromJson(_one(response));
+  }
+
+  @override
+  Future<ClearCashResult> adminClearUnbackedCash({
+    required String memo,
+    required String idempotencyKey,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'admin_clear_unbacked_cash',
+      params: {'p_memo': memo, 'p_idempotency_key': idempotencyKey},
+    );
+    return ClearCashResult.fromJson(_one(response));
   }
 
   static Map<String, dynamic> _one(Object? value) {

@@ -22,7 +22,19 @@ class FakeStaffRepository implements StaffRepository {
   Object? quoteError;
   int exchangeFailuresRemaining = 0;
   int confirmCalls = 0;
+  int rejectCalls = 0;
+  String? lastRequestId;
+  String? lastCashReceived;
+  String? lastPaymentRef;
+  String? lastRejectReason;
   int quoteCalls = 0;
+  int clearCashCalls = 0;
+  ClearCashResult clearCashResult = const ClearCashResult(
+    cleared: '10.00',
+    cashLedgerId: 'cash-ledger-1',
+  );
+  Object? clearCashError;
+  final List<String> clearCashKeys = <String>[];
   final List<String> idempotencyKeys = <String>[];
   final List<ExchangeCall> exchangeCalls = <ExchangeCall>[];
 
@@ -58,12 +70,26 @@ class FakeStaffRepository implements StaffRepository {
     required String idempotencyKey,
   }) async {
     confirmCalls++;
+    lastRequestId = requestId;
+    lastCashReceived = cashReceived;
+    lastPaymentRef = paymentRef;
     idempotencyKeys.add(idempotencyKey);
     if (error != null) {
       final e = error!;
       if (e is Exception || e is Error) throw e;
       throw Exception(e);
     }
+  }
+
+  @override
+  Future<ClearCashResult> adminClearUnbackedCash({
+    required String memo,
+    required String idempotencyKey,
+  }) async {
+    clearCashCalls++;
+    clearCashKeys.add(idempotencyKey);
+    if (clearCashError != null) throw clearCashError!;
+    return clearCashResult;
   }
 
   @override
@@ -131,7 +157,11 @@ class FakeStaffRepository implements StaffRepository {
   Future<void> rejectPurchase({
     required String requestId,
     required String reason,
-  }) async {}
+  }) async {
+    rejectCalls++;
+    lastRequestId = requestId;
+    lastRejectReason = reason;
+  }
 
   @override
   Future<void> reviewMember({

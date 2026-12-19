@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:maida_sacco/core/utils/idempotency.dart';
+import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
@@ -12,6 +13,7 @@ import 'package:maida_sacco/features/share_state/presentation/share_state_provid
 import 'package:maida_sacco/features/staff/domain/staff_models.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_cash_pooling_screen.dart'
     show cashLedgerProvider;
+import 'package:maida_sacco/features/staff/presentation/admin_pending_requests_tab.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
 
 /// Admin-only "Cash & shares": cash in sells shares and cash out redeems
@@ -20,31 +22,125 @@ import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
 class AdminCashShareExchangeScreen extends StatelessWidget {
   const AdminCashShareExchangeScreen({super.key, this.initialIndex = 0});
 
-  /// Starting tab: 0 for cash in, 1 for cash out. Tests use this to open the
-  /// redemption tab without depending on tab-bar hit testing.
+  /// Starting tab: 0 for cash in, 1 for cash out, 2 for pending member
+  /// requests. Tests use this to open a tab without hit-testing the tab bar.
   final int initialIndex;
 
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 2,
+      length: 3,
       initialIndex: initialIndex,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Cash & shares'),
+          actions: const [_ClearTestCashAction()],
           bottom: const TabBar(
             tabs: [
               Tab(text: 'Add cash (sell shares)'),
               Tab(text: 'Withdraw cash (redeem shares)'),
+              Tab(text: 'Pending member requests'),
             ],
           ),
         ),
         body: BrandedPageBackground(
-          child: const TabBarView(
-            children: [_ExchangeTab(issue: true), _ExchangeTab(issue: false)],
+          child: TabBarView(
+            children: [
+              const _ExchangeTab(issue: true),
+              const _ExchangeTab(issue: false),
+              const AdminPendingRequestsTab(),
+            ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Clears test cash only while no shares have been sold. Once shares are sold,
+/// pooled cash belongs to members and cannot be removed as an adjustment.
+class _ClearTestCashAction extends ConsumerStatefulWidget {
+  const _ClearTestCashAction();
+
+  @override
+  ConsumerState<_ClearTestCashAction> createState() =>
+      _ClearTestCashActionState();
+}
+
+class _ClearTestCashActionState extends ConsumerState<_ClearTestCashAction> {
+  bool _busy = false;
+
+  void _invalidate() {
+    ref
+      ..invalidate(shareStateControllerProvider)
+      ..invalidate(sharePricingProvider)
+      ..invalidate(sharePriceHistoryProvider)
+      ..invalidate(priceChangeProvider)
+      ..invalidate(holdingsProvider)
+      ..invalidate(cashLedgerProvider)
+      ..invalidate(verifiedMembersProvider)
+      ..invalidate(pendingRequestsProvider);
+  }
+
+  Future<void> _clear() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Clear test cash'),
+        content: const Text(
+          'Remove pooled cash recorded before any shares were sold. '
+          'This writes a cash-out adjustment.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Clear'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    setState(() => _busy = true);
+    try {
+      final result = await ref
+          .read(staffRepositoryProvider)
+          .adminClearUnbackedCash(
+            memo: 'Clear test cash with no shares sold',
+            idempotencyKey: Idempotency.next(),
+          );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Cleared ETB ${result.cleared}.')));
+      _invalidate();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(exchangeErrorText(e))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final share = ref.watch(shareStateControllerProvider).valueOrNull;
+    final canClear =
+        share != null &&
+        share.state.soldShares == 0 &&
+        Money.parse(share.state.pooledCash) > Money.parse('0.00');
+    if (!canClear) return const SizedBox.shrink();
+    return IconButton(
+      key: const Key('clear-test-cash'),
+      onPressed: _busy ? null : _clear,
+      icon: const Icon(Icons.cleaning_services_outlined),
+      tooltip: 'Clear test cash',
     );
   }
 }
@@ -59,7 +155,22 @@ String exchangeErrorText(Object error) {
     return 'Not enough shares remain authorized. Choose fewer shares.';
   }
   if (text.contains('insufficient_cash')) {
+    if (text.contains('cash received')) {
+      return 'Cash received is less than the amount due.';
+    }
     return 'Not enough pooled cash for this redemption. Choose fewer shares.';
+  }
+  if (text.contains('exceeds amount due')) {
+    return 'Cash received must match the amount due.';
+  }
+  if (text.contains('cash received must be positive')) {
+    return 'Enter a positive cash amount.';
+  }
+  if (text.contains('shares are already sold')) {
+    return 'Cash cannot be cleared after shares have been sold.';
+  }
+  if (text.contains('no pooled cash to clear')) {
+    return 'There is no pooled cash to clear.';
   }
   final holds = RegExp(
     r'member holds (\d+) shares but (\d+) requested',
@@ -164,7 +275,8 @@ class _ExchangeTabState extends ConsumerState<_ExchangeTab> {
       ..invalidate(priceChangeProvider)
       ..invalidate(holdingsProvider)
       ..invalidate(cashLedgerProvider)
-      ..invalidate(verifiedMembersProvider);
+      ..invalidate(verifiedMembersProvider)
+      ..invalidate(pendingRequestsProvider);
   }
 
   Future<void> _submit() async {
