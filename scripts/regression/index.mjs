@@ -158,6 +158,17 @@ function money(value) {
     return `${negative ? '-' : ''}${whole}.${fraction}`;
 }
 
+/** confirm_share_purchase prices at the live state, not the request snapshot. */
+async function livePrice() {
+    const row = (await query(
+        `select sold_shares, offer_price, current_share_value
+         from public.share_state where id = 1`,
+    )).rows[0];
+    return Number(row.sold_shares) === 0
+        ? row.offer_price
+        : row.current_share_value;
+}
+
 /** Half away from zero, matching PostgreSQL round(numeric, 2). */
 function roundDiv(numerator, denominator) {
     assert.notEqual(denominator, 0n, 'division by zero in NAV recomputation');
@@ -505,13 +516,19 @@ async function concurrencySuite() {
     )).items;
     check(pending.length === sharers.length, 'unexpected pending request count', pending);
 
+    const live = await livePrice();
     const confirmations = await Promise.all(
         pending.map((request, index) => rpc(
             STAFF.treasurer.id,
             `select public.confirm_share_purchase(
                 $1::uuid, $2::numeric, $3::text, $4::uuid
             ) as result`,
-            [request.request_id, request.amount, `CONC-${index + 1}`, nextKey()],
+            [
+                request.request_id,
+                money(BigInt(request.shares) * cents(live)),
+                `CONC-${index + 1}`,
+                nextKey(),
+            ],
         )),
     );
     check(
@@ -528,13 +545,10 @@ async function concurrencySuite() {
         [3, nextKey()],
     );
     const raceRow = (await query(
-        `select r.id, r.shares, s.offer_price
-         from public.share_requests as r
-         cross join public.share_state as s
-         where r.id = $1 and s.id = 1`,
+        `select id, shares from public.share_requests where id = $1`,
         [raceRequest.request_id],
     )).rows[0];
-    const raceAmount = money(BigInt(raceRow.shares) * cents(raceRow.offer_price));
+    const raceAmount = money(BigInt(raceRow.shares) * cents(await livePrice()));
 
     const raceResults = await Promise.allSettled([
         rpc(STAFF.treasurer.id,
@@ -628,8 +642,7 @@ async function randomConfirm() {
     )).rows;
     if (pending.length === 0) return 'skip';
     const request = pick(pending);
-    const offer = (await query('select offer_price from public.share_state where id = 1')).rows[0];
-    const amount = money(BigInt(request.shares) * cents(offer.offer_price));
+    const amount = money(BigInt(request.shares) * cents(await livePrice()));
     await rpc(
         STAFF.treasurer.id,
         'select public.confirm_share_purchase($1::uuid,$2::numeric,$3,$4::uuid) as result',
