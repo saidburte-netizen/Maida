@@ -5,16 +5,24 @@ class PendingPurchaseRequest {
     this.memberId,
     this.memberNo,
     this.fullName,
+    this.pricePerShare,
+    this.amount,
+    this.cashReceived,
+    this.paymentRef,
     this.createdAt,
   });
 
   factory PendingPurchaseRequest.fromJson(Map<String, dynamic> json) {
     return PendingPurchaseRequest(
-      id: json['id'] as String? ?? '',
+      id: (json['request_id'] ?? json['id'] ?? '').toString(),
       shares: (json['shares'] as num?)?.toInt() ?? 0,
       memberId: json['member_id'] as String?,
       memberNo: json['member_no'] as String?,
       fullName: json['full_name'] as String?,
+      pricePerShare: json['price_per_share']?.toString(),
+      amount: json['amount']?.toString(),
+      cashReceived: json['cash_received']?.toString(),
+      paymentRef: json['payment_ref'] as String?,
       createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
     );
   }
@@ -24,6 +32,10 @@ class PendingPurchaseRequest {
   final String? memberId;
   final String? memberNo;
   final String? fullName;
+  final String? pricePerShare;
+  final String? amount;
+  final String? cashReceived;
+  final String? paymentRef;
   final DateTime? createdAt;
 }
 
@@ -554,4 +566,17 @@ class ExchangeResult {
   final String amount;
   final String pricePerShare;
   final int version;
+}
+
+class ClearCashResult {
+  const ClearCashResult({required this.cleared, this.cashLedgerId = ''});
+
+  factory ClearCashResult.fromJson(Map<String, dynamic> json) =>
+      ClearCashResult(
+        cleared: (json['cleared'] ?? '0.00').toString(),
+        cashLedgerId: (json['cash_ledger_id'] ?? '').toString(),
+      );
+
+  final String cleared;
+  final String cashLedgerId;
 }
