@@ -60,7 +60,8 @@ class HomeScreen extends ConsumerWidget {
                         ..invalidate(holdingsProvider)
                         ..invalidate(sharePricingProvider)
                         ..invalidate(sharePriceHistoryProvider)
-                        ..invalidate(priceChangeProvider);
+                        ..invalidate(priceChangeProvider)
+                        ..invalidate(shareReportProvider);
                     },
                     child: ListView(
                       padding: const EdgeInsets.all(16),
@@ -78,7 +79,8 @@ class HomeScreen extends ConsumerWidget {
                             ref
                               ..invalidate(sharePricingProvider)
                               ..invalidate(sharePriceHistoryProvider)
-                              ..invalidate(priceChangeProvider);
+                              ..invalidate(priceChangeProvider)
+                              ..invalidate(shareReportProvider);
                           },
                         ),
                         const SizedBox(height: 16),

@@ -10,6 +10,7 @@ import 'package:maida_sacco/features/share_state/data/cached_share_state_reposit
 import 'package:maida_sacco/features/share_state/data/supabase_share_state_repository.dart';
 import 'package:maida_sacco/features/share_state/domain/share_price_history.dart';
 import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
+import 'package:maida_sacco/features/share_state/domain/share_report.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 
 final cacheManagerProvider = Provider<CacheManager>((ref) => CacheManager());
@@ -98,6 +99,13 @@ final sharePriceHistoryProvider = FutureProvider.autoDispose
           .watch(shareStateRepositoryProvider)
           .listSharePriceHistory(limit: limit);
     });
+
+final shareReportProvider = FutureProvider.autoDispose.family<ShareReport, int>(
+  (ref, days) async {
+    ref.watch(sharePriceEventsProvider);
+    return ref.watch(shareStateRepositoryProvider).getShareReport(days: days);
+  },
+);
 
 /// The change between the live computed price and the most recent different
 /// published price. History is newest-first; in live mode the newest snapshot

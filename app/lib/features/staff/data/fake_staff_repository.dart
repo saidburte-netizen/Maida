@@ -35,6 +35,17 @@ class FakeStaffRepository implements StaffRepository {
   );
   Object? clearCashError;
   final List<String> clearCashKeys = <String>[];
+  int priceEditCalls = 0;
+  String? lastPriceTarget;
+  String? lastPriceReason;
+  SharePriceEditResult priceEditResult = const SharePriceEditResult(
+    price: '125.00',
+    previousPrice: '100.00',
+    method: 'offer_price',
+    netOtherAssets: '0.00',
+  );
+  Object? priceEditError;
+  final List<String> priceEditKeys = <String>[];
   final List<String> idempotencyKeys = <String>[];
   final List<ExchangeCall> exchangeCalls = <ExchangeCall>[];
 
@@ -90,6 +101,20 @@ class FakeStaffRepository implements StaffRepository {
     clearCashKeys.add(idempotencyKey);
     if (clearCashError != null) throw clearCashError!;
     return clearCashResult;
+  }
+
+  @override
+  Future<SharePriceEditResult> adminSetSharePrice({
+    required String targetPrice,
+    required String reason,
+    required String idempotencyKey,
+  }) async {
+    priceEditCalls++;
+    lastPriceTarget = targetPrice;
+    lastPriceReason = reason;
+    priceEditKeys.add(idempotencyKey);
+    if (priceEditError != null) throw priceEditError!;
+    return priceEditResult;
   }
 
   @override

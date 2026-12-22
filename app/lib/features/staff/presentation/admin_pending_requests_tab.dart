@@ -63,7 +63,8 @@ class _State extends ConsumerState<AdminPendingRequestsTab> {
       ..invalidate(holdingsProvider)
       ..invalidate(cashLedgerProvider)
       ..invalidate(verifiedMembersProvider)
-      ..invalidate(pendingRequestsProvider);
+      ..invalidate(pendingRequestsProvider)
+      ..invalidate(shareReportProvider);
   }
 
   Future<void> _confirm(

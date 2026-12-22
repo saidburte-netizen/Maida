@@ -5,6 +5,7 @@ import 'package:maida_sacco/core/errors/failure_l10n.dart';
 import 'package:maida_sacco/core/errors/failure_mapper.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/widgets/live_price_badge.dart';
 import 'package:maida_sacco/features/share_state/presentation/widgets/price_change_indicator.dart';
@@ -26,7 +27,9 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
     ref
       ..invalidate(sharePricingProvider)
       ..invalidate(sharePriceHistoryProvider)
-      ..invalidate(priceChangeProvider);
+      ..invalidate(priceChangeProvider)
+      ..invalidate(shareStateControllerProvider)
+      ..invalidate(shareReportProvider);
   }
 
   Future<void> _addShares() async {

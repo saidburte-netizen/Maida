@@ -51,6 +51,12 @@ class AdminConsoleScreen extends ConsumerWidget {
         route: '/settings/manage-shares/price',
       ),
       _AdminModule(
+        icon: Icons.show_chart,
+        title: 'Share report',
+        subtitle: 'Price, pooled cash and sold shares over time',
+        route: '/settings/manage-shares/report',
+      ),
+      _AdminModule(
         icon: Icons.workspace_premium_outlined,
         title: 'Certificates',
         subtitle: 'Share purchase certificates',

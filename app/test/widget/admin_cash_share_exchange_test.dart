@@ -328,6 +328,74 @@ void main() {
     expect(find.byKey(const Key('clear-test-cash')), findsNothing);
   });
 
+  testWidgets('admin edits the share price with a reason', (tester) async {
+    final repo = FakeStaffRepository();
+    await _pumpScreen(
+      tester,
+      repo,
+      shareState: _shareState(soldShares: 2, pooledCash: '200.00'),
+    );
+
+    await tester.tap(find.byKey(const Key('edit-share-price')));
+    await tester.pumpAndSettle();
+    expect(find.text('Current price: ETB 100.00'), findsOneWidget);
+    expect(
+      find.textContaining(
+        'With shares sold, this adjusts net other assets so price = '
+        '(pooled cash + net other assets) / shares sold.',
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byKey(const Key('price-edit-submit')));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a positive price.'), findsOneWidget);
+    expect(find.text('Reason is required.'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('price-edit-target')), '125');
+    await tester.enterText(
+      find.byKey(const Key('price-edit-reason')),
+      'Annual valuation review',
+    );
+    await tester.tap(find.byKey(const Key('price-edit-submit')));
+    await tester.pumpAndSettle();
+
+    expect(repo.priceEditCalls, 1);
+    expect(repo.lastPriceTarget, '125');
+    expect(repo.lastPriceReason, 'Annual valuation review');
+    expect(repo.priceEditKeys, hasLength(1));
+    expect(find.text('Share price updated'), findsOneWidget);
+    expect(find.textContaining('Previous price: ETB 100.00'), findsOneWidget);
+    expect(find.textContaining('New price: ETB 125.00'), findsOneWidget);
+  });
+
+  testWidgets('price edit failure shows the server validation message', (
+    tester,
+  ) async {
+    final repo = FakeStaffRepository()
+      ..priceEditError = PostgrestException(
+        message: 'validation_failed: price must be positive',
+      );
+    await _pumpScreen(
+      tester,
+      repo,
+      shareState: _shareState(soldShares: 2, pooledCash: '200.00'),
+    );
+
+    await tester.tap(find.byKey(const Key('edit-share-price')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('price-edit-target')), '125');
+    await tester.enterText(
+      find.byKey(const Key('price-edit-reason')),
+      'Annual valuation review',
+    );
+    await tester.tap(find.byKey(const Key('price-edit-submit')));
+    await tester.pumpAndSettle();
+
+    expect(repo.priceEditCalls, 1);
+    expect(find.text('price must be positive'), findsOneWidget);
+  });
+
   test('exchange errors map to plain language', () {
     expect(
       exchangeErrorText(Exception('not_verified: holder must be verified')),
