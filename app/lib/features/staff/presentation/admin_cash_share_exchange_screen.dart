@@ -34,7 +34,7 @@ class AdminCashShareExchangeScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Cash & shares'),
-          actions: const [_ClearTestCashAction()],
+          actions: const [_EditSharePriceAction(), _ClearTestCashAction()],
           bottom: const TabBar(
             tabs: [
               Tab(text: 'Add cash (sell shares)'),
@@ -53,6 +53,192 @@ class AdminCashShareExchangeScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Edits the live share price with a required reason.
+class _EditSharePriceAction extends ConsumerStatefulWidget {
+  const _EditSharePriceAction();
+
+  @override
+  ConsumerState<_EditSharePriceAction> createState() =>
+      _EditSharePriceActionState();
+}
+
+class _EditSharePriceActionState extends ConsumerState<_EditSharePriceAction> {
+  bool _busy = false;
+  String? _idempotencyKey;
+
+  void _invalidate() {
+    ref
+      ..invalidate(shareStateControllerProvider)
+      ..invalidate(shareHistoryProvider)
+      ..invalidate(sharePricingProvider)
+      ..invalidate(sharePriceHistoryProvider)
+      ..invalidate(priceChangeProvider)
+      ..invalidate(holdingsProvider)
+      ..invalidate(cashLedgerProvider)
+      ..invalidate(verifiedMembersProvider)
+      ..invalidate(pendingRequestsProvider)
+      ..invalidate(shareReportProvider);
+  }
+
+  Future<void> _edit() async {
+    final currentPrice =
+        ref
+            .read(shareStateControllerProvider)
+            .valueOrNull
+            ?.state
+            .currentShareValue ??
+        ref.read(sharePricingProvider).valueOrNull?.computedPrice ??
+        '0.00';
+    final values = await showDialog<({String target, String reason})>(
+      context: context,
+      builder: (ctx) => _SharePriceEditDialog(currentPrice: currentPrice),
+    );
+    if (values == null || !mounted || _busy) return;
+
+    _idempotencyKey ??= Idempotency.next();
+    setState(() => _busy = true);
+    try {
+      final result = await ref
+          .read(staffRepositoryProvider)
+          .adminSetSharePrice(
+            targetPrice: values.target,
+            reason: values.reason,
+            idempotencyKey: _idempotencyKey!,
+          );
+      if (!mounted) return;
+      _idempotencyKey = null;
+      _invalidate();
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Share price updated'),
+          content: Text(
+            'Previous price: ETB ${result.previousPrice}\n'
+            'New price: ETB ${result.price}\n'
+            'Method: ${result.method == 'offer_price' ? 'Offer price' : 'Net other assets adjustment'}',
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Done'),
+            ),
+          ],
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(exchangeErrorText(e))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      key: const Key('edit-share-price'),
+      onPressed: _busy ? null : _edit,
+      icon: const Icon(Icons.price_change_outlined),
+      tooltip: 'Edit share price',
+    );
+  }
+}
+
+class _SharePriceEditDialog extends StatefulWidget {
+  const _SharePriceEditDialog({required this.currentPrice});
+
+  final String currentPrice;
+
+  @override
+  State<_SharePriceEditDialog> createState() => _SharePriceEditDialogState();
+}
+
+class _SharePriceEditDialogState extends State<_SharePriceEditDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _target = TextEditingController();
+  final _reason = TextEditingController();
+
+  @override
+  void dispose() {
+    _target.dispose();
+    _reason.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    Navigator.pop(context, (
+      target: _target.text.trim(),
+      reason: _reason.text.trim(),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Edit share price'),
+      content: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Current price: ETB ${widget.currentPrice}'),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('price-edit-target'),
+                controller: _target,
+                autofocus: true,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: const InputDecoration(
+                  labelText: 'Target price (ETB)',
+                ),
+                validator: (value) {
+                  final parsed = double.tryParse((value ?? '').trim());
+                  if (parsed == null || parsed <= 0) {
+                    return 'Enter a positive price.';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                key: const Key('price-edit-reason'),
+                controller: _reason,
+                decoration: const InputDecoration(labelText: 'Reason'),
+                validator: (value) =>
+                    (value ?? '').trim().isEmpty ? 'Reason is required.' : null,
+              ),
+              const SizedBox(height: 14),
+              Text(
+                'With shares sold, this adjusts net other assets so price = '
+                '(pooled cash + net other assets) / shares sold.',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          key: const Key('price-edit-submit'),
+          onPressed: _submit,
+          child: const Text('Update price'),
+        ),
+      ],
     );
   }
 }
@@ -79,7 +265,8 @@ class _ClearTestCashActionState extends ConsumerState<_ClearTestCashAction> {
       ..invalidate(holdingsProvider)
       ..invalidate(cashLedgerProvider)
       ..invalidate(verifiedMembersProvider)
-      ..invalidate(pendingRequestsProvider);
+      ..invalidate(pendingRequestsProvider)
+      ..invalidate(shareReportProvider);
   }
 
   Future<void> _clear() async {
@@ -190,6 +377,18 @@ String exchangeErrorText(Object error) {
   if (text.contains('shares must be positive')) {
     return 'Enter a positive share count.';
   }
+  final validation = RegExp(
+    r'validation_failed:\s*([^"}]+)',
+    caseSensitive: false,
+  ).firstMatch(raw);
+  if (validation != null) {
+    final message = validation
+        .group(1)!
+        .trim()
+        .replaceAll(RegExp(r'[,)]+$'), '')
+        .trim();
+    return message.isEmpty ? 'Check the form and try again.' : message;
+  }
   return 'Could not complete the exchange: $raw';
 }
 
@@ -276,7 +475,8 @@ class _ExchangeTabState extends ConsumerState<_ExchangeTab> {
       ..invalidate(holdingsProvider)
       ..invalidate(cashLedgerProvider)
       ..invalidate(verifiedMembersProvider)
-      ..invalidate(pendingRequestsProvider);
+      ..invalidate(pendingRequestsProvider)
+      ..invalidate(shareReportProvider);
   }
 
   Future<void> _submit() async {

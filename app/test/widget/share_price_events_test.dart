@@ -9,6 +9,7 @@ import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/features/share_state/data/cached_share_state_repository.dart';
 import 'package:maida_sacco/features/share_state/domain/share_price_history.dart';
 import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
+import 'package:maida_sacco/features/share_state/domain/share_report.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
@@ -52,6 +53,10 @@ class _CountingShareStateRepository implements ShareStateRepository {
 
   @override
   Future<List<SharePricePoint>> listSharePriceHistory({required int limit}) =>
+      throw UnimplementedError('not used by this test');
+
+  @override
+  Future<ShareReport> getShareReport({int days = 30}) =>
       throw UnimplementedError('not used by this test');
 }
 

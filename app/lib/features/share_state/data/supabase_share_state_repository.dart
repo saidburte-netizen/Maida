@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:maida_sacco/features/share_state/domain/share_price_history.dart';
 import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
+import 'package:maida_sacco/features/share_state/domain/share_report.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 
@@ -62,5 +63,15 @@ class SupabaseShareStateRepository implements ShareStateRepository {
           (e) => SharePricePoint.fromJson((e as Map).cast<String, dynamic>()),
         )
         .toList();
+  }
+
+  @override
+  Future<ShareReport> getShareReport({int days = 30}) async {
+    final res = await _client.rpc<dynamic>(
+      'get_share_report',
+      params: {'p_days': days},
+    );
+    final map = (res as Map).cast<String, dynamic>();
+    return ShareReport.fromJson(map);
   }
 }

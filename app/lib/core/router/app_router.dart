@@ -17,6 +17,7 @@ import 'package:maida_sacco/features/registration/presentation/needs_changes_scr
 import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_report_screen.dart';
 import 'package:maida_sacco/features/courses/presentation/courses_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/profit_distribution_screen.dart';
@@ -110,6 +111,17 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const AdminConsoleScreen()),
         routes: [
+          GoRoute(
+            path: 'report',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const ShareReportScreen()),
+          ),
           GoRoute(
             path: 'cash',
             redirect: (context, state) {

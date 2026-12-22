@@ -6,6 +6,7 @@ import 'package:maida_sacco/core/errors/failure_mapper.dart';
 import 'package:maida_sacco/core/utils/idempotency.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
+import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/widgets/live_price_badge.dart';
@@ -13,6 +14,7 @@ import 'package:maida_sacco/features/share_state/presentation/widgets/price_chan
 import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
 
 final cashLedgerProvider = FutureProvider.autoDispose((ref) {
+  ref.watch(sharePriceEventsProvider);
   return ref.watch(staffRepositoryProvider).listCashLedger(limit: 50);
 });
 
@@ -35,7 +37,9 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
       ..invalidate(sharePricingProvider)
       ..invalidate(sharePriceHistoryProvider)
       ..invalidate(priceChangeProvider)
-      ..invalidate(shareStateControllerProvider);
+      ..invalidate(shareStateControllerProvider)
+      ..invalidate(holdingsProvider)
+      ..invalidate(shareReportProvider);
   }
 
   Future<void> _addCash() async {

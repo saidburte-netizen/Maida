@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:maida_sacco/core/network/supabase_provider.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
 import 'package:maida_sacco/features/staff/data/supabase_staff_repository.dart';
 import 'package:maida_sacco/features/staff/domain/staff_models.dart';
 import 'package:maida_sacco/features/staff/domain/staff_repository.dart';
@@ -11,6 +12,7 @@ final staffRepositoryProvider = Provider<StaffRepository>((ref) {
 
 final pendingRequestsProvider =
     FutureProvider.autoDispose<List<PendingPurchaseRequest>>((ref) {
+      ref.watch(sharePriceEventsProvider);
       return ref.watch(staffRepositoryProvider).listPendingRequests();
     });
 
@@ -28,6 +30,7 @@ final memberQueueProvider = FutureProvider.autoDispose<List<MemberQueueItem>>((
 
 final verifiedMembersProvider =
     FutureProvider.autoDispose<List<VerifiedMember>>((ref) {
+      ref.watch(sharePriceEventsProvider);
       return ref.watch(staffRepositoryProvider).listVerifiedMembers();
     });
 

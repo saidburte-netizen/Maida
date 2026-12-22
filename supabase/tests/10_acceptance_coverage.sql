@@ -6,17 +6,18 @@ set search_path = public, extensions;
 
 select no_plan();
 
--- Anonymous cannot execute any public function or read any public table.
+-- Anonymous can only execute the pre-login app requirements gate; it cannot
+-- call any other public function or read any public table.
 select is(
     (
-        select count(*)::integer
+        select string_agg(p.proname, ',' order by p.proname)
         from pg_proc as p
         join pg_namespace as n on n.oid = p.pronamespace
         where n.nspname = 'public'
           and has_function_privilege('anon', p.oid, 'EXECUTE')
     ),
-    0,
-    'anon cannot execute any public function'
+    'get_app_requirements',
+    'anon can execute only the pre-login app requirements function'
 );
 select is(
     (

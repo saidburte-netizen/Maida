@@ -5,22 +5,26 @@ import 'package:maida_sacco/core/utils/idempotency.dart';
 import 'package:maida_sacco/features/my_shares/data/supabase_my_shares_repository.dart';
 import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
 import 'package:maida_sacco/features/my_shares/domain/my_shares_repository.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
 
 final mySharesRepositoryProvider = Provider<MySharesRepository>((ref) {
   return SupabaseMySharesRepository(ref.watch(supabaseClientProvider));
 });
 
 final holdingsProvider = FutureProvider.autoDispose<MemberHolding>((ref) {
+  ref.watch(sharePriceEventsProvider);
   return ref.watch(mySharesRepositoryProvider).getHoldings();
 });
 
 final myRequestsProvider =
     FutureProvider.autoDispose<List<SharePurchaseRequest>>((ref) {
+      ref.watch(sharePriceEventsProvider);
       return ref.watch(mySharesRepositoryProvider).listRequests();
     });
 
 final myTransactionsProvider = FutureProvider.autoDispose
     .family<List<MemberTransaction>, int>((ref, limit) {
+      ref.watch(sharePriceEventsProvider);
       return ref
           .watch(mySharesRepositoryProvider)
           .listTransactions(limit: limit);

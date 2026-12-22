@@ -59,7 +59,8 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
         ..invalidate(priceChangeProvider)
         ..invalidate(holdingsProvider)
         ..invalidate(balanceCheckProvider)
-        ..invalidate(auditLogProvider);
+        ..invalidate(auditLogProvider)
+        ..invalidate(shareReportProvider);
       _showMessage(success);
     } catch (error) {
       if (mounted)

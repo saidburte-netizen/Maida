@@ -97,4 +97,11 @@ abstract class StaffRepository {
     required String memo,
     required String idempotencyKey,
   });
+
+  /// Adjusts the live share price with a required audit reason.
+  Future<SharePriceEditResult> adminSetSharePrice({
+    required String targetPrice,
+    required String reason,
+    required String idempotencyKey,
+  });
 }

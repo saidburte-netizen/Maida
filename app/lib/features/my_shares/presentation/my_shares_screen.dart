@@ -36,7 +36,8 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
       ref
         ..invalidate(sharePricingProvider)
         ..invalidate(sharePriceHistoryProvider)
-        ..invalidate(priceChangeProvider);
+        ..invalidate(priceChangeProvider)
+        ..invalidate(shareReportProvider);
     }
 
     return Scaffold(

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:maida_sacco/features/share_state/domain/share_price_history.dart';
 import 'package:maida_sacco/features/share_state/domain/share_pricing.dart';
+import 'package:maida_sacco/features/share_state/domain/share_report.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state_repository.dart';
 
@@ -10,6 +11,7 @@ class FakeShareStateRepository implements ShareStateRepository {
     required this.state,
     List<ShareState>? history,
     List<SharePricePoint>? priceHistory,
+    this.report,
     this.liveMode = false,
     this.priceUpdateHours = 24,
   }) : history = history ?? <ShareState>[],
@@ -18,6 +20,8 @@ class FakeShareStateRepository implements ShareStateRepository {
   ShareState state;
   List<ShareState> history;
   List<SharePricePoint> priceHistory;
+  ShareReport? report;
+  final List<int> reportDays = <int>[];
   bool liveMode;
   int priceUpdateHours;
   Object? error;
@@ -87,6 +91,32 @@ class FakeShareStateRepository implements ShareStateRepository {
       throw Exception(e);
     }
     return priceHistory.take(limit).toList();
+  }
+
+  @override
+  Future<ShareReport> getShareReport({int days = 30}) async {
+    reportDays.add(days);
+    if (error != null) {
+      final e = error!;
+      if (e is Exception || e is Error) throw e;
+      throw Exception(e);
+    }
+    final current = report;
+    if (current != null) return current;
+    final available = state.authorizedShares - state.soldShares;
+    return ShareReport(
+      summary: ShareReportSummary(
+        price: state.currentShareValue,
+        soldShares: state.soldShares,
+        remainingShares: available,
+        pooledCash: state.pooledCash,
+        netOtherAssets: '0.00',
+        holders: state.soldShares > 0 ? 1 : 0,
+        totalIssued: state.soldShares,
+        totalRedeemed: 0,
+      ),
+      series: const <ShareReportPoint>[],
+    );
   }
 
   void emit(ShareState next) {

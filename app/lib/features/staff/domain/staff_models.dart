@@ -580,3 +580,25 @@ class ClearCashResult {
   final String cleared;
   final String cashLedgerId;
 }
+
+class SharePriceEditResult {
+  const SharePriceEditResult({
+    required this.price,
+    required this.previousPrice,
+    required this.method,
+    required this.netOtherAssets,
+  });
+
+  factory SharePriceEditResult.fromJson(Map<String, dynamic> json) =>
+      SharePriceEditResult(
+        price: (json['price'] ?? '0.00').toString(),
+        previousPrice: (json['previous_price'] ?? '0.00').toString(),
+        method: (json['method'] ?? '').toString(),
+        netOtherAssets: (json['net_other_assets'] ?? '0.00').toString(),
+      );
+
+  final String price;
+  final String previousPrice;
+  final String method;
+  final String netOtherAssets;
+}

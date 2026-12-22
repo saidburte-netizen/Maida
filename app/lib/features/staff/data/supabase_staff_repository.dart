@@ -381,6 +381,23 @@ class SupabaseStaffRepository implements StaffRepository {
     return ClearCashResult.fromJson(_one(response));
   }
 
+  @override
+  Future<SharePriceEditResult> adminSetSharePrice({
+    required String targetPrice,
+    required String reason,
+    required String idempotencyKey,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'admin_set_share_price',
+      params: {
+        'p_target_price': targetPrice,
+        'p_reason': reason,
+        'p_idempotency_key': idempotencyKey,
+      },
+    );
+    return SharePriceEditResult.fromJson(_one(response));
+  }
+
   static Map<String, dynamic> _one(Object? value) {
     if (value is Map) return value.cast<String, dynamic>();
     throw const ServerFailure();
