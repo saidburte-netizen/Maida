@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 15
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.confirm == 'DEPLOY' }}
     steps:
+      - uses: actions/checkout@v7
       - name: Install PostgreSQL client
         run: |
           sudo apt-get update
