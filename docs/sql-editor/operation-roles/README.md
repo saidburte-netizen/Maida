@@ -21,7 +21,7 @@ These ordered parts contain the six new migrations (`20261223090000`–`20261223
 | [part15.sql](part15.sql) | 4440 | `20261223090300_role_permission_matrix.sql` |
 | [part16.sql](part16.sql) | 3568 | `20261223090300_role_permission_matrix.sql` |
 | [part17.sql](part17.sql) | 3647 | `20261223090300_role_permission_matrix.sql` |
-| [part18.sql](part18.sql) | 7233 | `20261223090300_role_permission_matrix.sql` |
+| [part18.sql](part18.sql) | 7242 | `20261223090300_role_permission_matrix.sql` |
 | [part19.sql](part19.sql) | 4083 | `20261223090300_role_permission_matrix.sql` |
 | [part20.sql](part20.sql) | 599 | `20261223090300_role_permission_matrix.sql` |
 | [part21.sql](part21.sql) | 2904 | `20261223090400_demo_seed_helpers.sql` |

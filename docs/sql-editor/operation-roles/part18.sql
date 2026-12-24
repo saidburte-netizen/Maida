@@ -4,12 +4,17 @@
 
 begin;
 
-CREATE OR REPLACE FUNCTION public.confirm_share_purchase(p_request_id uuid, p_cash_received numeric, p_payment_ref text, p_idempotency_key uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public', 'pg_temp'
-AS $function$
+create or replace function public.confirm_share_purchase(
+    p_request_id uuid,
+    p_cash_received numeric,
+    p_payment_ref text,
+    p_idempotency_key uuid
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $function$
 declare
     v_uid uuid := public.require_staff(
         array['secretary', 'treasurer', 'admin', 'cashier']::public.app_role[]
