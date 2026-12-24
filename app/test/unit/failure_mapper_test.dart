@@ -28,21 +28,6 @@ void main() {
       );
       expect(
         FailureMapper.from(
-          const AuthException(
-            'confirm your email',
-            code: 'email_not_confirmed',
-          ),
-        ),
-        isA<EmailNotConfirmedFailure>(),
-      );
-      expect(
-        FailureMapper.from(
-          const AuthException('captcha failed', code: 'captcha_failed'),
-        ),
-        isA<CaptchaFailure>(),
-      );
-      expect(
-        FailureMapper.from(
           const AuthException('unexpected auth error', code: 'unexpected'),
         ),
         isA<UnknownFailure>(),

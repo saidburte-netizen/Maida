@@ -13,7 +13,7 @@ const CORS = {
     'access-control-allow-headers': 'authorization, content-type, apikey, x-client-info',
     'access-control-allow-methods': 'POST, OPTIONS',
 };
-const REVIEWER_ROLES = ['secretary', 'admin'];
+const REVIEWER_ROLES = ['secretary', 'admin', 'registration_reviewer'];
 
 let service: SupabaseClient | null = null;
 if (SUPABASE_URL && SERVICE_ROLE_KEY) {

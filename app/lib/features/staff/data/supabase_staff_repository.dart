@@ -193,12 +193,14 @@ class SupabaseStaffRepository implements StaffRepository {
 
   @override
   Future<KycReviewDetail> getKycSubmissionDetail(String submissionId) async {
-    final response = await _client.rpc<dynamic>(
-      'get_kyc_submission_detail',
-      params: {'p_submission_id': submissionId},
+    final response = await _client.functions.invoke(
+      'kyc-submission-detail',
+      body: {'submission_id': submissionId},
     );
-    if (response is! Map) throw const ServerFailure();
-    return KycReviewDetail.fromJson(response.cast<String, dynamic>());
+    final raw = response.data;
+    final data = raw is Map && raw['data'] is Map ? raw['data'] : raw;
+    if (data is! Map) throw const ServerFailure();
+    return KycReviewDetail.fromJson(data.cast<String, dynamic>());
   }
 
   @override
@@ -396,6 +398,148 @@ class SupabaseStaffRepository implements StaffRepository {
       },
     );
     return SharePriceEditResult.fromJson(_one(response));
+  }
+
+  @override
+  Future<List<StaffMember>> listStaff() async {
+    final response = await _client.rpc<dynamic>('list_staff');
+    return _list(response, StaffMember.fromJson);
+  }
+
+  @override
+  Future<void> createStaff({
+    required String email,
+    String? phone,
+    required String password,
+    required String displayName,
+    String? title,
+    required String role,
+  }) async {
+    await _invokeAdminStaff({
+      'action': 'create',
+      'email': email,
+      'password': password,
+      if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
+      'display_name': displayName,
+      if (title != null && title.trim().isNotEmpty) 'title': title.trim(),
+      'role': role,
+    });
+  }
+
+  @override
+  Future<void> updateStaff({
+    required String userId,
+    required String displayName,
+    String? title,
+    String? phone,
+    String? role,
+    required bool active,
+  }) async {
+    await _invokeAdminStaff({
+      'action': 'update',
+      'user_id': userId,
+      'display_name': displayName,
+      'title': title ?? '',
+      'phone': phone ?? '',
+      if (role != null) 'role': role,
+      'active': active,
+    });
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String userId,
+    required String password,
+  }) async {
+    await _invokeAdminStaff({
+      'action': 'reset_password',
+      'user_id': userId,
+      'password': password,
+    });
+  }
+
+  @override
+  Future<List<StaffSearchMember>> searchMembers(String query) async {
+    final response = await _client.rpc<dynamic>(
+      'admin_search_members',
+      params: {'p_query': query.trim(), 'p_limit': 50},
+    );
+    final raw = response is Map ? response['items'] : response;
+    return _list(raw, StaffSearchMember.fromJson);
+  }
+
+  @override
+  Future<StaffTaskBoard> listMyTasks({
+    String? queue,
+    String? status,
+    int limit = 100,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'list_my_staff_tasks',
+      params: {'p_queue': queue, 'p_status': status, 'p_limit': limit},
+    );
+    return StaffTaskBoard.fromJson(_one(response));
+  }
+
+  @override
+  Future<StaffTaskBoard> listAdminTasks({int limit = 100}) async {
+    final response = await _client.rpc<dynamic>(
+      'admin_list_staff_tasks',
+      params: {'p_limit': limit},
+    );
+    return StaffTaskBoard.fromJson(_one(response));
+  }
+
+  @override
+  Future<void> adminAssignTask({
+    required String assigneeId,
+    required String queue,
+    required String title,
+    String? description,
+    required String priority,
+    required String idempotencyKey,
+  }) async {
+    await _client.rpc<dynamic>(
+      'admin_assign_staff_task',
+      params: {
+        'p_assignee_id': assigneeId,
+        'p_queue': queue,
+        'p_title': title,
+        'p_description': description,
+        'p_priority': priority,
+        'p_idempotency_key': idempotencyKey,
+      },
+    );
+  }
+
+  @override
+  Future<void> updateMyTask({
+    required String taskId,
+    required String status,
+  }) async {
+    await _client.rpc<dynamic>(
+      'update_my_staff_task',
+      params: {'p_task_id': taskId, 'p_status': status},
+    );
+  }
+
+  @override
+  Future<void> adminCancelTask(String taskId) async {
+    await _client.rpc<dynamic>(
+      'admin_cancel_staff_task',
+      params: {'p_task_id': taskId},
+    );
+  }
+
+  Future<void> _invokeAdminStaff(Map<String, dynamic> body) async {
+    final response = await _client.functions.invoke(
+      'admin-create-staff',
+      body: body,
+    );
+    final data = response.data;
+    if (data is Map && data['error'] != null) {
+      throw const ServerFailure();
+    }
   }
 
   static Map<String, dynamic> _one(Object? value) {

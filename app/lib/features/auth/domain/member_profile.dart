@@ -15,6 +15,12 @@ enum StaffRole {
   boardChair,
   controlCommittee,
   admin,
+  registrationReviewer,
+  support,
+  cashier,
+  loanOfficer,
+  accountant,
+  financeManager,
 }
 
 class MemberProfile {
@@ -30,6 +36,7 @@ class MemberProfile {
     this.occupation,
     this.idPhotoPath,
     this.createdAt,
+    this.staffActive = true,
   });
 
   factory MemberProfile.fromJson(Map<String, dynamic> json) {
@@ -38,7 +45,7 @@ class MemberProfile {
         (json['roles'] as List?)?.whereType<String>() ?? const <String>[];
     final roles = <StaffRole>{
       StaffRole.member,
-      ...rawRoles.map(_roleFromString),
+      ...rawRoles.map(_roleFromString).whereType<StaffRole>(),
     };
     return MemberProfile(
       id: json['id'] as String? ?? '',
@@ -52,6 +59,7 @@ class MemberProfile {
       occupation: json['occupation'] as String?,
       idPhotoPath: json['id_photo_path'] as String?,
       createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+      staffActive: json['staff_active'] as bool? ?? true,
     );
   }
 
@@ -66,10 +74,13 @@ class MemberProfile {
   final String? occupation;
   final String? idPhotoPath;
   final DateTime? createdAt;
+  final bool staffActive;
 
   bool get isVerified => status == MemberStatus.verified;
   bool get isStaff => roles.any((role) => role != StaffRole.member);
+  bool get isAdmin => hasRole(StaffRole.admin);
   bool hasRole(StaffRole role) => roles.contains(role);
+
   bool get canTreasurer =>
       hasRole(StaffRole.treasurer) || hasRole(StaffRole.admin);
   bool get canBoardChair =>
@@ -78,6 +89,38 @@ class MemberProfile {
       hasRole(StaffRole.secretary) || hasRole(StaffRole.admin);
   bool get canControlCommittee =>
       hasRole(StaffRole.controlCommittee) || hasRole(StaffRole.admin);
+
+  bool get canRegistrationReview =>
+      hasRole(StaffRole.admin) ||
+      hasRole(StaffRole.secretary) ||
+      hasRole(StaffRole.registrationReviewer);
+  bool get isRegistrationReviewerOnly =>
+      hasRole(StaffRole.registrationReviewer) &&
+      !isAdmin &&
+      !hasRole(StaffRole.secretary);
+  bool get canPurchaseDesk =>
+      hasRole(StaffRole.admin) ||
+      hasRole(StaffRole.secretary) ||
+      hasRole(StaffRole.treasurer) ||
+      hasRole(StaffRole.cashier);
+  bool get canCashDesk =>
+      hasRole(StaffRole.admin) || hasRole(StaffRole.treasurer);
+  bool get canFinanceRead =>
+      hasRole(StaffRole.admin) ||
+      hasRole(StaffRole.treasurer) ||
+      hasRole(StaffRole.boardChair) ||
+      hasRole(StaffRole.controlCommittee) ||
+      hasRole(StaffRole.accountant) ||
+      hasRole(StaffRole.financeManager);
+  bool get canSupportTasks =>
+      hasRole(StaffRole.admin) ||
+      hasRole(StaffRole.support) ||
+      hasRole(StaffRole.loanOfficer);
+  bool get canManageStaff => hasRole(StaffRole.admin);
+  bool get canViewStaff =>
+      isAdmin ||
+      hasRole(StaffRole.boardChair) ||
+      hasRole(StaffRole.controlCommittee);
 
   static MemberStatus _statusFromString(String value) {
     return switch (value) {
@@ -91,14 +134,36 @@ class MemberProfile {
     };
   }
 
-  static StaffRole _roleFromString(String value) {
+  static StaffRole? _roleFromString(String value) {
     return switch (value) {
+      'member' => StaffRole.member,
       'secretary' => StaffRole.secretary,
       'treasurer' => StaffRole.treasurer,
       'board_chair' => StaffRole.boardChair,
       'control_committee' => StaffRole.controlCommittee,
       'admin' => StaffRole.admin,
-      _ => StaffRole.member,
+      'registration_reviewer' => StaffRole.registrationReviewer,
+      'support' => StaffRole.support,
+      'cashier' => StaffRole.cashier,
+      'loan_officer' => StaffRole.loanOfficer,
+      'accountant' => StaffRole.accountant,
+      'finance_manager' => StaffRole.financeManager,
+      _ => null,
     };
   }
+
+  static String roleValue(StaffRole role) => switch (role) {
+    StaffRole.member => 'member',
+    StaffRole.secretary => 'secretary',
+    StaffRole.treasurer => 'treasurer',
+    StaffRole.boardChair => 'board_chair',
+    StaffRole.controlCommittee => 'control_committee',
+    StaffRole.admin => 'admin',
+    StaffRole.registrationReviewer => 'registration_reviewer',
+    StaffRole.support => 'support',
+    StaffRole.cashier => 'cashier',
+    StaffRole.loanOfficer => 'loan_officer',
+    StaffRole.accountant => 'accountant',
+    StaffRole.financeManager => 'finance_manager',
+  };
 }

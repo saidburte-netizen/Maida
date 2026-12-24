@@ -13,12 +13,12 @@ import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart'
 import 'package:maida_sacco/features/registration/presentation/account_status_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/registration_screen.dart';
 import 'package:maida_sacco/features/registration/presentation/under_review_screen.dart';
-import 'package:maida_sacco/features/registration/presentation/needs_changes_screen.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_controller.dart';
 import 'package:maida_sacco/features/settings/presentation/settings_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_report_screen.dart';
 import 'package:maida_sacco/features/courses/presentation/courses_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/profit_distribution_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_simple_hub_screens.dart';
@@ -85,11 +85,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/under-review',
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const UnderReviewScreen()),
-      ),
-      GoRoute(
-        path: '/needs-changes',
-        pageBuilder: (context, state) =>
-            _fadeSlidePage(state, const NeedsChangesScreen()),
       ),
       GoRoute(
         path: '/account-status',
@@ -197,7 +192,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               return null;
             },
             pageBuilder: (context, state) =>
-                _fadeSlidePage(state, const AdminApprovalsKycScreen()),
+                _fadeSlidePage(state, const StaffScreen()),
           ),
           GoRoute(
             path: 'staff-roles',
@@ -208,7 +203,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               return null;
             },
             pageBuilder: (context, state) =>
-                _fadeSlidePage(state, const AdminStaffRolesScreen()),
+                _fadeSlidePage(state, const AdminStaffScreen()),
           ),
           GoRoute(
             path: 'profit-distribution',

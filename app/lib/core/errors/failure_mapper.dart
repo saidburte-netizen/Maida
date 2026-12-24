@@ -9,6 +9,7 @@ import 'app_failure.dart';
 class FailureMapper {
   static AppFailure from(Object error) {
     if (error is AppFailure) return error;
+    if (error is FunctionException) return _fromFunction(error);
     if (error is AuthException) return _fromAuth(error);
     if (error is PostgrestException) return _fromPostgrest(error);
     if (error is SocketException) return const NetworkFailure();
@@ -26,6 +27,40 @@ class FailureMapper {
     return const UnknownFailure();
   }
 
+  static AppFailure _fromFunction(FunctionException error) {
+    dynamic details = error.details;
+    if (details is Map) {
+      final body = details['error'];
+      if (body is Map) {
+        final code = body['code']?.toString();
+        final message = body['message']?.toString();
+        switch (code) {
+          case 'validation_failed':
+            return ValidationFailure('validation_failed', message);
+          case 'conflict':
+            return ConflictFailure('conflict', message);
+          case 'forbidden':
+            return ForbiddenFailure('forbidden', message);
+          case 'unauthorized':
+            return const UnauthorizedFailure();
+          case 'not_found':
+            return ValidationFailure('not_found', message);
+          case 'internal_error':
+          case 'configuration_error':
+            return ServerFailure(code ?? 'server', message);
+        }
+      }
+    }
+    if (error.status == 401 || error.status == 403) {
+      return const ForbiddenFailure();
+    }
+    if (error.status == 400 || error.status == 409 || error.status == 422) {
+      return const ValidationFailure();
+    }
+    if (error.status == 429) return const RateLimitedFailure();
+    return const ServerFailure();
+  }
+
   static AppFailure _fromAuth(AuthException error) {
     if (kDebugMode && error.code != null) {
       debugPrint('Supabase auth error code: ${error.code}');
@@ -37,12 +72,6 @@ class FailureMapper {
     final message = error.message.toLowerCase();
     if (code == 'invalid_credentials') {
       return const InvalidCredentialsFailure();
-    }
-    if (code == 'email_not_confirmed') {
-      return const EmailNotConfirmedFailure();
-    }
-    if (code?.contains('captcha') == true || message.contains('captcha')) {
-      return const CaptchaFailure();
     }
     if (code == 'over_request_rate_limit' ||
         code == 'over_email_send_rate_limit' ||

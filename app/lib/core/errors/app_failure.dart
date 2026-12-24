@@ -24,14 +24,6 @@ class InvalidCredentialsFailure extends AppFailure {
   const InvalidCredentialsFailure() : super('invalid_credentials');
 }
 
-class EmailNotConfirmedFailure extends AppFailure {
-  const EmailNotConfirmedFailure() : super('email_not_confirmed');
-}
-
-class CaptchaFailure extends AppFailure {
-  const CaptchaFailure() : super('captcha');
-}
-
 class ForbiddenFailure extends AppFailure {
   const ForbiddenFailure([super.code = 'forbidden', super.debugMessage]);
 }

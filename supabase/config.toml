@@ -58,17 +58,19 @@ web3 = 0
 [auth.email]
 enabled = true
 enable_signup = true
-double_confirm_changes = true
-enable_confirmations = true
+# Password-only account creation/verification is handled by public-signup and
+# admin-create-staff with confirmed users, so Supabase never sends OTP emails.
+double_confirm_changes = false
+enable_confirmations = false
 otp_length = 6
 otp_expiry = 300
 max_frequency = "60s"
 
 [auth.sms]
-enabled = true
-enable_signup = true
-enable_confirmations = true
-template = "Your Maida SACCO verification code is {{ .Code }}. It expires in 5 minutes."
+enabled = false
+enable_signup = false
+enable_confirmations = false
+template = ""
 otp_length = 6
 otp_expiry = 300
 max_frequency = "60s"
@@ -83,15 +85,13 @@ verify_jwt = false
 [functions.outbox-dispatcher]
 verify_jwt = false
 
-# Local/staging test numbers only. Production sends through the configured
-# provider; no test OTP map is loaded there. Never add real member numbers here.
-[auth.sms.test_otp]
-"251900000001" = "123456"
-"251900000002" = "123456"
-"251900000003" = "123456"
-"251900000004" = "123456"
-"251900000005" = "123456"
+# Public password-only sign-up authenticates itself with project keys and
+# creates a confirmed account through the service role.
+[functions.public-signup]
+verify_jwt = false
 
+# SMS OTP test numbers are intentionally removed: authentication is
+# password-only and no verification codes are sent.
 [auth.sms.twilio]
 enabled = false
 account_sid = ""

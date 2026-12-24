@@ -30,7 +30,7 @@ members to the shell. The database, not client routing, is authoritative for
 authorization.
 
 Supabase Auth supplies the user UUID (`auth.uid()`). An auth trigger creates a
-draft `members` row. Phone OTP and Google sign-in are implemented; Settings can change an
+draft `members` row. Profile-password signup/login and Google sign-in are implemented; Settings can change an
 authenticated user's password, but password sign-in and recovery are not
 implemented. Roles come from `staff_roles` and include
 secretary, treasurer, board chair, control committee and admin. Control
@@ -174,7 +174,7 @@ backend deployment.
 ```mermaid
 flowchart TD
   A[Launch] --> B[Language and onboarding]
-  B --> C[Supabase Auth: phone OTP or Google]
+  B --> C[Supabase Auth: password or Google]
   C --> D{Profile status}
   D -->|draft| E[Save versioned KYC draft]
   E --> F[Upload ID front, back and selfie]

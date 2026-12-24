@@ -474,8 +474,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               hintText: context.l10n.phoneExample,
               prefixIcon: const Icon(Icons.phone_outlined),
             ),
-            validator: (value) =>
-                validationMessage(context, Validators.phone(value)),
+            validator: (value) => value == null || value.trim().isEmpty
+                ? null
+                : validationMessage(context, Validators.phone(value)),
           ),
           const SizedBox(height: 12),
           TextFormField(

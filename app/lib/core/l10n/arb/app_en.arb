@@ -26,21 +26,6 @@
   "noAccount": "New to Maida SACCO?",
   "phoneNumber": "Phone number",
   "phoneHint": "+251 9XXXXXXXX or +251 7XXXXXXXX",
-  "captchaPrompt": "I'm not a robot",
-  "captchaSubtitle": "Security verification",
-  "continueWithGoogle": "Continue with Google",
-  "sendOtp": "Send code",
-  "phoneRequired": "Enter your phone number.",
-  "otpTitle": "Enter verification code",
-  "enterOtp": "Enter the 6-digit code",
-  "otpSentTo": "We sent a 6-digit code to {phone}.",
-  "verify": "Verify",
-  "resendIn": "Resend in {seconds}s",
-  "resend": "Resend code",
-  "attemptsRemaining": "Attempts remaining: {count}",
-  "attemptsExceeded": "Too many attempts. Request a new code.",
-  "invalidOtp": "The code is incorrect or has expired. Please try again.",
-  "otpExpired": "This code has expired. Request a new code.",
   "profileTitle": "Complete your profile",
   "registrationStepPersonal": "Personal details",
   "registrationStepAddress": "Address and work",
@@ -268,8 +253,6 @@
   "timeoutError": "The request took too long. Please try again.",
   "unauthorizedError": "Your session has expired. Please log in again.",
   "invalidCredentialsError": "The username or password is incorrect.",
-  "emailNotConfirmedError": "Confirm your email address before signing in.",
-  "captchaError": "Complete the security check and try again.",
   "forbiddenError": "You do not have permission to perform this action.",
   "validationError": "Please check the information you entered.",
   "rateLimitedError": "Too many attempts. Please wait and try again.",
@@ -280,7 +263,6 @@
   "notVerifiedError": "Your account must be verified before performing this action.",
   "serverError": "A server error occurred. Please try again later.",
   "unknownError": "Something went wrong. Please try again.",
-  "otpRateLimited": "Too many code requests. Please wait before trying again.",
   "stepOf": "Step {current} of {total}",
   "appVersion": "Version {version}",
   "memberSince": "Member since {date}",
@@ -309,27 +291,6 @@
   "shareCount": "{count} shares",
   "etbAmount": "ETB {amount}",
   "percentValue": "{value}%",
-  "@otpSentTo": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
-  "@resendIn": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@attemptsRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "@asOf": {
     "placeholders": {
       "time": {
@@ -671,19 +632,12 @@
   "email": "Email",
   "adminModules": "Administration",
   "announcementManagementSubtitle": "Draft and publish member notices",
-  "backToSignIn": "Back to sign in",
   "courseManagementSubtitle": "Manage courses, offerings and enrollments",
-  "forgotPassword": "Forgot password?",
   "kycReviewsSubtitle": "Review member identity documents",
   "liquidityPoolsSubtitle": "Allocate pooled cash and set reserve limits",
-  "loginWithOtpSubtitle": "Sign in with a one-time code sent to your phone",
-  "otpLoginTitle": "Sign in with a code",
-  "passwordResetSuccess": "Password reset. Sign in with your new password.",
   "passwordsDoNotMatch": "Passwords do not match",
   "profileUpdated": "Profile updated",
   "resetPassword": "Reset password",
-  "resetPasswordTitle": "Choose a new password",
-  "sendResetOtp": "Send reset code",
   "shareOperations": "Share operations",
   "shareOperationsSubtitle": "Review requests and post share ledger entries",
   "signIn": "Sign in",
@@ -691,7 +645,6 @@
   "signOutEverywhereBody": "This ends all active sessions on every device.",
   "staffManagementSubtitle": "Create staff accounts and assign duties",
   "staffPerformanceSubtitle": "Activity across reviews, approvals and enrollments",
-  "useOtpInstead": "Sign in with a one-time code",
   "@offlineStale": {
     "placeholders": {
       "time": {
@@ -736,5 +689,96 @@
   },
   "@adminSettingRetentionRange": {
     "description": "Enter 1 to 3650 days."
+  },
+  "accountantTools": "Accounting",
+  "active": "Active",
+  "adminPasswordResetHint": "Forgot your password? Ask a SACCO admin to reset it for you.",
+  "allRoles": "All roles",
+  "allTasks": "All tasks",
+  "assignTask": "Assign task",
+  "cancelTask": "Cancel task",
+  "cashLedger": "Cash ledger",
+  "cashierTools": "Cashier desk",
+  "completeTask": "Complete",
+  "disable": "Disable",
+  "disableStaff": "Disable staff account?",
+  "disableStaffBody": "This signs the staff member out, blocks sign-in and revokes staff privileges.",
+  "editStaff": "Edit staff",
+  "emailOrPhone": "Email or phone",
+  "enable": "Enable",
+  "enableStaff": "Enable staff account?",
+  "enableStaffBody": "This restores sign-in and staff access for this account.",
+  "generatePassword": "Generate password",
+  "hidePassword": "Hide password",
+  "inactive": "Disabled",
+  "kycPendingCount": "{count} pending",
+  "kycResubmission": "Resubmitted",
+  "lastSignIn": "Last sign-in",
+  "loadingLabel": "Loading...",
+  "loanOfficerTasks": "Loan tasks",
+  "memberPasswordResetHint": "Search members by name, email, phone or member number to set a new password.",
+  "members": "Members",
+  "myTasksSummary": "{open} open · {inProgress} in progress",
+  "never": "Never",
+  "noCashEntries": "No cash ledger entries yet.",
+  "noMatchingStaff": "No staff match these filters.",
+  "noMembersFound": "No members found. Try a different search.",
+  "noTasks": "No tasks assigned in this queue.",
+  "priorityHigh": "High",
+  "priorityLow": "Low",
+  "priorityNormal": "Normal",
+  "priorityUrgent": "Urgent",
+  "queueAccount": "Accounts",
+  "queueGeneral": "General",
+  "queueKycFollowUp": "KYC follow-up",
+  "queueLoans": "Loans",
+  "queuePayments": "Payments",
+  "registrationReviewQueue": "Registration review",
+  "reopenTask": "Reopen",
+  "resetStaffPassword": "Reset password",
+  "resetStaffPasswordBody": "Set a new password for this account. Share it securely; it will not be shown again.",
+  "reviewerQueueHint": "Review pending registrations and documents. Rejected documents show the reason to the member.",
+  "roleAccountant": "Accountant",
+  "roleCashier": "Cashier",
+  "roleFinanceManager": "Finance manager",
+  "roleLoanOfficer": "Loan officer",
+  "roleRegistrationReviewer": "Registration reviewer",
+  "roleSupport": "Support",
+  "search": "Search",
+  "searchMembers": "Search members",
+  "showPassword": "Show password",
+  "staffDisabled": "Staff account disabled.",
+  "staffEnabled": "Staff account enabled.",
+  "staffPasswordReset": "Password reset.",
+  "staffUpdated": "Staff account updated.",
+  "startTask": "Start task",
+  "supportTasks": "Support tasks",
+  "taskAssigned": "Task assigned.",
+  "taskDescription": "Description",
+  "taskPriority": "Priority",
+  "taskQueueLabel": "Queue",
+  "taskStatusCancelled": "Cancelled",
+  "taskStatusDone": "Done",
+  "taskStatusInProgress": "In progress",
+  "taskStatusOpen": "Open",
+  "taskTitle": "Title",
+  "tasksQueueHint": "Tasks assigned to you. Pick a queue or status to filter; badges show active work.",
+  "tasksUpdated": "Task updated.",
+  "@kycPendingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@myTasksSummary": {
+    "placeholders": {
+      "open": {
+        "type": "int"
+      },
+      "inProgress": {
+        "type": "int"
+      }
+    }
   }
 }

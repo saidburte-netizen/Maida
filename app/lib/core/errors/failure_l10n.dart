@@ -11,16 +11,11 @@ String failureMessage(BuildContext context, AppFailure failure) {
     TimeoutFailure() => l10n.timeoutError,
     UnauthorizedFailure(code: 'invalid_credentials') =>
       l10n.invalidCredentialsError,
-    UnauthorizedFailure(code: 'email_not_confirmed') =>
-      l10n.emailNotConfirmedError,
     UnauthorizedFailure() => l10n.unauthorizedError,
     InvalidCredentialsFailure() => l10n.invalidCredentialsError,
-    EmailNotConfirmedFailure() => l10n.emailNotConfirmedError,
-    CaptchaFailure() => l10n.captchaError,
     ForbiddenFailure(code: 'not_verified') => l10n.notVerifiedError,
     ForbiddenFailure() => l10n.forbiddenError,
     NotVerifiedFailure() => l10n.notVerifiedError,
-    ValidationFailure(code: 'captcha_failed') => l10n.captchaError,
     ValidationFailure() => l10n.validationError,
     RateLimitedFailure() => l10n.rateLimitedError,
     ConflictFailure() => l10n.conflictError,

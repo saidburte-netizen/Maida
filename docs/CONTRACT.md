@@ -26,28 +26,42 @@ decimals.
 
 ## 2. Authentication and roles
 
-The client authenticates with Supabase Auth. Phone+password sign-up/login is
-supported with phone+email OTP verification, phone-OTP sign-in, OTP password
-reset, and authenticated password change with re-authentication. Passwords are
-at least 8 characters. With PostgREST this means a JWT whose `sub` is the
-member's `auth.users.id`.
+The client authenticates with Supabase Auth using passwords only. Public
+sign-up creates an already-confirmed email/password account (with optional
+phone/password support for an existing phone identity), and the app then signs
+in with password. Staff accounts are created confirmed by an admin and can sign
+in with email/password or phone/password where present. Password reset uses
+email or phone recovery links/codes without an in-app OTP step; a signed-in
+user changes their password only after re-entering the current password.
+There are no verification-code, captcha or security-question requirements.
+Passwords are at least 8 characters. With PostgREST this means a JWT whose
+`sub` is the member's `auth.users.id`.
 
 | Role | How it is obtained | Capabilities |
 | --- | --- | --- |
 | `anon` | no JWT | no RPCs and no table access |
-| authenticated member | phone OTP | own profile, holdings, requests, transactions; purchase requests |
+| authenticated member | email/password or phone/password | own profile, holdings, requests, transactions; purchase requests |
 | verified member | ID review complete | `get_share_state`, `get_share_history` in addition to member capabilities |
 | `secretary` | `staff_roles` | member review, purchase confirm/reject, pending list |
 | `treasurer` | `staff_roles` | purchase confirm/reject, cash entries, redemption requests |
 | `board_chair` | `staff_roles` | approvals, price/authorized-share/valuation requests, reversals |
 | `control_committee` | `staff_roles` | **read-only** audit/approval views; blocked from writes |
-| `admin` | `staff_roles` | staff-role management and all approval/staff operations |
+| `admin` | `staff_roles` | staff/member account management, all approval/staff operations, share-price and registration review, courses |
+| `registration_reviewer` | `staff_roles` | registration review queue, signed document viewing, per-document approve/reject reasons, whole-registration decisions |
+| `support` | `staff_roles` | assigned task queues and status updates only; cannot call reviewer/treasury/finance/admin RPCs |
+| `cashier` | `staff_roles` | pending purchase desk confirm/reject only; cannot post cash entries or redeem shares |
+| `loan_officer` | `staff_roles` | assigned loan task queues and status updates only |
+| `accountant` | `staff_roles` | balance checks, cash ledger and profit-distribution views; no cash posting or staff administration |
+| `finance_manager` | `staff_roles` | accounting views and permitted finance approvals; no staff administration or direct cash posting |
 
 `control_committee` is intentionally read-only. `require_verified()` rejects it
 even for member actions such as purchasing shares. Aggregate reads
-(`get_share_state`, `get_share_history`) require a verified member or any staff
-role; anonymous clients are rejected. `check_balances()` is limited to
-`control_committee`, `treasurer`, `board_chair` and `admin`.
+(`get_share_state`, `get_share_history`) require a verified member or any active
+staff role; anonymous clients are rejected. `check_balances()` is limited to
+`control_committee`, `treasurer`, `board_chair`, `accountant`,
+`finance_manager` and `admin`. Disabled staff retain role rows for display but
+all role helpers require an active staff profile, and the database rejects
+cross-role RPC calls even if the client UI hides the action.
 
 ## 3. Error contract
 

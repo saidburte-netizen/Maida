@@ -93,58 +93,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneHint => '+251 9XXXXXXXX or +251 7XXXXXXXX';
 
   @override
-  String get captchaPrompt => 'I\'m not a robot';
-
-  @override
-  String get captchaSubtitle => 'Security verification';
-
-  @override
-  String get continueWithGoogle => 'Continue with Google';
-
-  @override
-  String get sendOtp => 'Send code';
-
-  @override
-  String get phoneRequired => 'Enter your phone number.';
-
-  @override
-  String get otpTitle => 'Enter verification code';
-
-  @override
-  String get enterOtp => 'Enter the 6-digit code';
-
-  @override
-  String otpSentTo(String phone) {
-    return 'We sent a 6-digit code to $phone.';
-  }
-
-  @override
-  String get verify => 'Verify';
-
-  @override
-  String resendIn(int seconds) {
-    return 'Resend in ${seconds}s';
-  }
-
-  @override
-  String get resend => 'Resend code';
-
-  @override
-  String attemptsRemaining(int count) {
-    return 'Attempts remaining: $count';
-  }
-
-  @override
-  String get attemptsExceeded => 'Too many attempts. Request a new code.';
-
-  @override
-  String get invalidOtp =>
-      'The code is incorrect or has expired. Please try again.';
-
-  @override
-  String get otpExpired => 'This code has expired. Request a new code.';
-
-  @override
   String get profileTitle => 'Complete your profile';
 
   @override
@@ -863,13 +811,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The username or password is incorrect.';
 
   @override
-  String get emailNotConfirmedError =>
-      'Confirm your email address before signing in.';
-
-  @override
-  String get captchaError => 'Complete the security check and try again.';
-
-  @override
   String get forbiddenError =>
       'You do not have permission to perform this action.';
 
@@ -904,10 +845,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unknownError => 'Something went wrong. Please try again.';
-
-  @override
-  String get otpRateLimited =>
-      'Too many code requests. Please wait before trying again.';
 
   @override
   String stepOf(int current, int total) {
@@ -1679,14 +1616,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Draft and publish member notices';
 
   @override
-  String get backToSignIn => 'Back to sign in';
-
-  @override
   String get courseManagementSubtitle =>
       'Manage courses, offerings and enrollments';
-
-  @override
-  String get forgotPassword => 'Forgot password?';
 
   @override
   String get kycReviewsSubtitle => 'Review member identity documents';
@@ -1696,17 +1627,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allocate pooled cash and set reserve limits';
 
   @override
-  String get loginWithOtpSubtitle =>
-      'Sign in with a one-time code sent to your phone';
-
-  @override
-  String get otpLoginTitle => 'Sign in with a code';
-
-  @override
-  String get passwordResetSuccess =>
-      'Password reset. Sign in with your new password.';
-
-  @override
   String get passwordsDoNotMatch => 'Passwords do not match';
 
   @override
@@ -1714,12 +1634,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetPassword => 'Reset password';
-
-  @override
-  String get resetPasswordTitle => 'Choose a new password';
-
-  @override
-  String get sendResetOtp => 'Send reset code';
 
   @override
   String get shareOperations => 'Share operations';
@@ -1747,8 +1661,238 @@ class AppLocalizationsEn extends AppLocalizations {
       'Activity across reviews, approvals and enrollments';
 
   @override
-  String get useOtpInstead => 'Sign in with a one-time code';
+  String get auditLogSubtitle => 'Review the immutable action trail';
 
   @override
-  String get auditLogSubtitle => 'Review the immutable action trail';
+  String get accountantTools => 'Accounting';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get adminPasswordResetHint =>
+      'Forgot your password? Ask a SACCO admin to reset it for you.';
+
+  @override
+  String get allRoles => 'All roles';
+
+  @override
+  String get allTasks => 'All tasks';
+
+  @override
+  String get assignTask => 'Assign task';
+
+  @override
+  String get cancelTask => 'Cancel task';
+
+  @override
+  String get cashLedger => 'Cash ledger';
+
+  @override
+  String get cashierTools => 'Cashier desk';
+
+  @override
+  String get completeTask => 'Complete';
+
+  @override
+  String get disable => 'Disable';
+
+  @override
+  String get disableStaff => 'Disable staff account?';
+
+  @override
+  String get disableStaffBody =>
+      'This signs the staff member out, blocks sign-in and revokes staff privileges.';
+
+  @override
+  String get editStaff => 'Edit staff';
+
+  @override
+  String get emailOrPhone => 'Email or phone';
+
+  @override
+  String get enable => 'Enable';
+
+  @override
+  String get enableStaff => 'Enable staff account?';
+
+  @override
+  String get enableStaffBody =>
+      'This restores sign-in and staff access for this account.';
+
+  @override
+  String get generatePassword => 'Generate password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get inactive => 'Disabled';
+
+  @override
+  String kycPendingCount(int count) {
+    return '$count pending';
+  }
+
+  @override
+  String get kycResubmission => 'Resubmitted';
+
+  @override
+  String get lastSignIn => 'Last sign-in';
+
+  @override
+  String get loadingLabel => 'Loading...';
+
+  @override
+  String get loanOfficerTasks => 'Loan tasks';
+
+  @override
+  String get memberPasswordResetHint =>
+      'Search members by name, email, phone or member number to set a new password.';
+
+  @override
+  String get members => 'Members';
+
+  @override
+  String myTasksSummary(int open, int inProgress) {
+    return '$open open · $inProgress in progress';
+  }
+
+  @override
+  String get never => 'Never';
+
+  @override
+  String get noCashEntries => 'No cash ledger entries yet.';
+
+  @override
+  String get noMatchingStaff => 'No staff match these filters.';
+
+  @override
+  String get noMembersFound => 'No members found. Try a different search.';
+
+  @override
+  String get noTasks => 'No tasks assigned in this queue.';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityNormal => 'Normal';
+
+  @override
+  String get priorityUrgent => 'Urgent';
+
+  @override
+  String get queueAccount => 'Accounts';
+
+  @override
+  String get queueGeneral => 'General';
+
+  @override
+  String get queueKycFollowUp => 'KYC follow-up';
+
+  @override
+  String get queueLoans => 'Loans';
+
+  @override
+  String get queuePayments => 'Payments';
+
+  @override
+  String get registrationReviewQueue => 'Registration review';
+
+  @override
+  String get reopenTask => 'Reopen';
+
+  @override
+  String get resetStaffPassword => 'Reset password';
+
+  @override
+  String get resetStaffPasswordBody =>
+      'Set a new password for this account. Share it securely; it will not be shown again.';
+
+  @override
+  String get reviewerQueueHint =>
+      'Review pending registrations and documents. Rejected documents show the reason to the member.';
+
+  @override
+  String get roleAccountant => 'Accountant';
+
+  @override
+  String get roleCashier => 'Cashier';
+
+  @override
+  String get roleFinanceManager => 'Finance manager';
+
+  @override
+  String get roleLoanOfficer => 'Loan officer';
+
+  @override
+  String get roleRegistrationReviewer => 'Registration reviewer';
+
+  @override
+  String get roleSupport => 'Support';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchMembers => 'Search members';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get staffDisabled => 'Staff account disabled.';
+
+  @override
+  String get staffEnabled => 'Staff account enabled.';
+
+  @override
+  String get staffPasswordReset => 'Password reset.';
+
+  @override
+  String get staffUpdated => 'Staff account updated.';
+
+  @override
+  String get startTask => 'Start task';
+
+  @override
+  String get supportTasks => 'Support tasks';
+
+  @override
+  String get taskAssigned => 'Task assigned.';
+
+  @override
+  String get taskDescription => 'Description';
+
+  @override
+  String get taskPriority => 'Priority';
+
+  @override
+  String get taskQueueLabel => 'Queue';
+
+  @override
+  String get taskStatusCancelled => 'Cancelled';
+
+  @override
+  String get taskStatusDone => 'Done';
+
+  @override
+  String get taskStatusInProgress => 'In progress';
+
+  @override
+  String get taskStatusOpen => 'Open';
+
+  @override
+  String get taskTitle => 'Title';
+
+  @override
+  String get tasksQueueHint =>
+      'Tasks assigned to you. Pick a queue or status to filter; badges show active work.';
+
+  @override
+  String get tasksUpdated => 'Task updated.';
 }

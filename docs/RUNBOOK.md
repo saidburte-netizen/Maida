@@ -16,10 +16,12 @@ maker-checker operations, and recovery. It assumes the migrations in
    - `OUTBOX_WEBHOOK_URL`
    - `OUTBOX_WEBHOOK_SECRET`
    - `OUTBOX_DISPATCHER_SECRET`
-4. Configure the SMS provider in Supabase Auth (Twilio, MessageBird, TextLocal
-   or Vonage) and the production phone OTP template.
+4. Confirm Supabase Auth has password signup enabled and email/SMS OTP
+   confirmations disabled (the app creates confirmed password accounts through
+   `public-signup` and `admin-create-staff`).
 5. Deploy with `supabase db push`, then deploy the functions with
-   `supabase functions deploy`.
+   `supabase functions deploy`; `public-signup`, `api-v1` and
+   `outbox-dispatcher` use `--no-verify-jwt`.
 
 Migrations are forward-only after the first successful push. Never edit an
 applied migration; add a new one.
@@ -29,15 +31,16 @@ applied migration; add a new one.
 There is deliberately no public "make me admin" RPC. The first administrator is
 created by an operator with database access.
 
-1. Create the person's Supabase Auth user through the dashboard (phone OTP),
-   or let them sign up normally. The auth trigger creates a `public.members`
-   row in `draft` status with a generated `MD-000001` member number.
+1. Create the person's confirmed Supabase Auth user through the dashboard
+   (email/password or phone/password, no OTP), or let them create a password
+   account through the app. The auth trigger creates a `public.members` row
+   in `draft` status with a generated member number.
 2. Find the user id:
 
    ```sql
    select id, phone, email, created_at
    from auth.users
-   where phone = '<E.164 phone without +>';
+   where email = '<email>' or phone = '<E.164 phone without +>';
    ```
 
 3. Grant the first admin role as the database owner (service role or SQL
@@ -49,8 +52,10 @@ created by an operator with database access.
    on conflict (user_id, role) do nothing;
    ```
 
-   `granted_by` is nullable specifically for bootstrap. Every later grant must
-   go through `public.grant_staff_role(...)`, which requires an existing admin.
+   `granted_by` is nullable specifically for bootstrap. Every later staff
+   account and role change must go through the admin Staff screen/Edge Function
+   (`admin-create-staff`), which writes audit rows and keeps Auth plus profile
+   active state in sync.
 4. Verify:
 
    ```sql

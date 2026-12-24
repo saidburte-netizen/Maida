@@ -23,5 +23,11 @@ final authStateProvider = StreamProvider<AppUser?>((ref) {
 final profileProvider = FutureProvider<MemberProfile?>((ref) async {
   final user = ref.watch(authStateProvider).valueOrNull;
   if (user == null) return null;
-  return ref.watch(profileRepositoryProvider).getMyProfile();
+  final profile = await ref.watch(profileRepositoryProvider).getMyProfile();
+  if (profile != null && profile.isStaff && !profile.staffActive) {
+    // A disabled staff account is immediately signed out and loses access.
+    await ref.read(authRepositoryProvider).signOut();
+    return null;
+  }
+  return profile;
 });

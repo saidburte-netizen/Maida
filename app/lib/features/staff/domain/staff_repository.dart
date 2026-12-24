@@ -104,4 +104,46 @@ abstract class StaffRepository {
     required String reason,
     required String idempotencyKey,
   });
+
+  // Admin staff/member management.
+  Future<List<StaffMember>> listStaff();
+  Future<void> createStaff({
+    required String email,
+    String? phone,
+    required String password,
+    required String displayName,
+    String? title,
+    required String role,
+  });
+  Future<void> updateStaff({
+    required String userId,
+    required String displayName,
+    String? title,
+    String? phone,
+    String? role,
+    required bool active,
+  });
+  Future<void> resetPassword({
+    required String userId,
+    required String password,
+  });
+  Future<List<StaffSearchMember>> searchMembers(String query);
+
+  // Support / loan-officer tasks.
+  Future<StaffTaskBoard> listMyTasks({
+    String? queue,
+    String? status,
+    int limit = 100,
+  });
+  Future<StaffTaskBoard> listAdminTasks({int limit = 100});
+  Future<void> adminAssignTask({
+    required String assigneeId,
+    required String queue,
+    required String title,
+    String? description,
+    required String priority,
+    required String idempotencyKey,
+  });
+  Future<void> updateMyTask({required String taskId, required String status});
+  Future<void> adminCancelTask(String taskId);
 }

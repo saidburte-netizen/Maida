@@ -262,96 +262,6 @@ abstract class AppLocalizations {
   /// **'+251 9XXXXXXXX or +251 7XXXXXXXX'**
   String get phoneHint;
 
-  /// No description provided for @captchaPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m not a robot'**
-  String get captchaPrompt;
-
-  /// No description provided for @captchaSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Security verification'**
-  String get captchaSubtitle;
-
-  /// No description provided for @continueWithGoogle.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue with Google'**
-  String get continueWithGoogle;
-
-  /// No description provided for @sendOtp.
-  ///
-  /// In en, this message translates to:
-  /// **'Send code'**
-  String get sendOtp;
-
-  /// No description provided for @phoneRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your phone number.'**
-  String get phoneRequired;
-
-  /// No description provided for @otpTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter verification code'**
-  String get otpTitle;
-
-  /// No description provided for @enterOtp.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the 6-digit code'**
-  String get enterOtp;
-
-  /// No description provided for @otpSentTo.
-  ///
-  /// In en, this message translates to:
-  /// **'We sent a 6-digit code to {phone}.'**
-  String otpSentTo(String phone);
-
-  /// No description provided for @verify.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify'**
-  String get verify;
-
-  /// No description provided for @resendIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend in {seconds}s'**
-  String resendIn(int seconds);
-
-  /// No description provided for @resend.
-  ///
-  /// In en, this message translates to:
-  /// **'Resend code'**
-  String get resend;
-
-  /// No description provided for @attemptsRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Attempts remaining: {count}'**
-  String attemptsRemaining(int count);
-
-  /// No description provided for @attemptsExceeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many attempts. Request a new code.'**
-  String get attemptsExceeded;
-
-  /// No description provided for @invalidOtp.
-  ///
-  /// In en, this message translates to:
-  /// **'The code is incorrect or has expired. Please try again.'**
-  String get invalidOtp;
-
-  /// No description provided for @otpExpired.
-  ///
-  /// In en, this message translates to:
-  /// **'This code has expired. Request a new code.'**
-  String get otpExpired;
-
   /// No description provided for @profileTitle.
   ///
   /// In en, this message translates to:
@@ -1714,18 +1624,6 @@ abstract class AppLocalizations {
   /// **'The username or password is incorrect.'**
   String get invalidCredentialsError;
 
-  /// No description provided for @emailNotConfirmedError.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm your email address before signing in.'**
-  String get emailNotConfirmedError;
-
-  /// No description provided for @captchaError.
-  ///
-  /// In en, this message translates to:
-  /// **'Complete the security check and try again.'**
-  String get captchaError;
-
   /// No description provided for @forbiddenError.
   ///
   /// In en, this message translates to:
@@ -1785,12 +1683,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get unknownError;
-
-  /// No description provided for @otpRateLimited.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many code requests. Please wait before trying again.'**
-  String get otpRateLimited;
 
   /// No description provided for @stepOf.
   ///
@@ -3262,23 +3154,11 @@ abstract class AppLocalizations {
   /// **'Draft and publish member notices'**
   String get announcementManagementSubtitle;
 
-  /// No description provided for @backToSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to sign in'**
-  String get backToSignIn;
-
   /// No description provided for @courseManagementSubtitle.
   ///
   /// In en, this message translates to:
   /// **'Manage courses, offerings and enrollments'**
   String get courseManagementSubtitle;
-
-  /// No description provided for @forgotPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Forgot password?'**
-  String get forgotPassword;
 
   /// No description provided for @kycReviewsSubtitle.
   ///
@@ -3291,24 +3171,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allocate pooled cash and set reserve limits'**
   String get liquidityPoolsSubtitle;
-
-  /// No description provided for @loginWithOtpSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with a one-time code sent to your phone'**
-  String get loginWithOtpSubtitle;
-
-  /// No description provided for @otpLoginTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with a code'**
-  String get otpLoginTitle;
-
-  /// No description provided for @passwordResetSuccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Password reset. Sign in with your new password.'**
-  String get passwordResetSuccess;
 
   /// No description provided for @passwordsDoNotMatch.
   ///
@@ -3327,18 +3189,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset password'**
   String get resetPassword;
-
-  /// No description provided for @resetPasswordTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a new password'**
-  String get resetPasswordTitle;
-
-  /// No description provided for @sendResetOtp.
-  ///
-  /// In en, this message translates to:
-  /// **'Send reset code'**
-  String get sendResetOtp;
 
   /// No description provided for @shareOperations.
   ///
@@ -3382,17 +3232,455 @@ abstract class AppLocalizations {
   /// **'Activity across reviews, approvals and enrollments'**
   String get staffPerformanceSubtitle;
 
-  /// No description provided for @useOtpInstead.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with a one-time code'**
-  String get useOtpInstead;
-
   /// Review the immutable action trail
   ///
   /// In en, this message translates to:
   /// **'Review the immutable action trail'**
   String get auditLogSubtitle;
+
+  /// No description provided for @accountantTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting'**
+  String get accountantTools;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @adminPasswordResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password? Ask a SACCO admin to reset it for you.'**
+  String get adminPasswordResetHint;
+
+  /// No description provided for @allRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'All roles'**
+  String get allRoles;
+
+  /// No description provided for @allTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks'**
+  String get allTasks;
+
+  /// No description provided for @assignTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign task'**
+  String get assignTask;
+
+  /// No description provided for @cancelTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel task'**
+  String get cancelTask;
+
+  /// No description provided for @cashLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash ledger'**
+  String get cashLedger;
+
+  /// No description provided for @cashierTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashier desk'**
+  String get cashierTools;
+
+  /// No description provided for @completeTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get completeTask;
+
+  /// No description provided for @disable.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get disable;
+
+  /// No description provided for @disableStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable staff account?'**
+  String get disableStaff;
+
+  /// No description provided for @disableStaffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This signs the staff member out, blocks sign-in and revokes staff privileges.'**
+  String get disableStaffBody;
+
+  /// No description provided for @editStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit staff'**
+  String get editStaff;
+
+  /// No description provided for @emailOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or phone'**
+  String get emailOrPhone;
+
+  /// No description provided for @enable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get enable;
+
+  /// No description provided for @enableStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable staff account?'**
+  String get enableStaff;
+
+  /// No description provided for @enableStaffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This restores sign-in and staff access for this account.'**
+  String get enableStaffBody;
+
+  /// No description provided for @generatePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate password'**
+  String get generatePassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get inactive;
+
+  /// No description provided for @kycPendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending'**
+  String kycPendingCount(int count);
+
+  /// No description provided for @kycResubmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Resubmitted'**
+  String get kycResubmission;
+
+  /// No description provided for @lastSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sign-in'**
+  String get lastSignIn;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loadingLabel;
+
+  /// No description provided for @loanOfficerTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan tasks'**
+  String get loanOfficerTasks;
+
+  /// No description provided for @memberPasswordResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search members by name, email, phone or member number to set a new password.'**
+  String get memberPasswordResetHint;
+
+  /// No description provided for @members.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get members;
+
+  /// No description provided for @myTasksSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{open} open · {inProgress} in progress'**
+  String myTasksSummary(int open, int inProgress);
+
+  /// No description provided for @never.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get never;
+
+  /// No description provided for @noCashEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No cash ledger entries yet.'**
+  String get noCashEntries;
+
+  /// No description provided for @noMatchingStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff match these filters.'**
+  String get noMatchingStaff;
+
+  /// No description provided for @noMembersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No members found. Try a different search.'**
+  String get noMembersFound;
+
+  /// No description provided for @noTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks assigned in this queue.'**
+  String get noTasks;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @priorityNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get priorityNormal;
+
+  /// No description provided for @priorityUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get priorityUrgent;
+
+  /// No description provided for @queueAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get queueAccount;
+
+  /// No description provided for @queueGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get queueGeneral;
+
+  /// No description provided for @queueKycFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'KYC follow-up'**
+  String get queueKycFollowUp;
+
+  /// No description provided for @queueLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get queueLoans;
+
+  /// No description provided for @queuePayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get queuePayments;
+
+  /// No description provided for @registrationReviewQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration review'**
+  String get registrationReviewQueue;
+
+  /// No description provided for @reopenTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get reopenTask;
+
+  /// No description provided for @resetStaffPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetStaffPassword;
+
+  /// No description provided for @resetStaffPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a new password for this account. Share it securely; it will not be shown again.'**
+  String get resetStaffPasswordBody;
+
+  /// No description provided for @reviewerQueueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Review pending registrations and documents. Rejected documents show the reason to the member.'**
+  String get reviewerQueueHint;
+
+  /// No description provided for @roleAccountant.
+  ///
+  /// In en, this message translates to:
+  /// **'Accountant'**
+  String get roleAccountant;
+
+  /// No description provided for @roleCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashier'**
+  String get roleCashier;
+
+  /// No description provided for @roleFinanceManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance manager'**
+  String get roleFinanceManager;
+
+  /// No description provided for @roleLoanOfficer.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan officer'**
+  String get roleLoanOfficer;
+
+  /// No description provided for @roleRegistrationReviewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration reviewer'**
+  String get roleRegistrationReviewer;
+
+  /// No description provided for @roleSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get roleSupport;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @searchMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search members'**
+  String get searchMembers;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @staffDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account disabled.'**
+  String get staffDisabled;
+
+  /// No description provided for @staffEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account enabled.'**
+  String get staffEnabled;
+
+  /// No description provided for @staffPasswordReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset.'**
+  String get staffPasswordReset;
+
+  /// No description provided for @staffUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff account updated.'**
+  String get staffUpdated;
+
+  /// No description provided for @startTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Start task'**
+  String get startTask;
+
+  /// No description provided for @supportTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Support tasks'**
+  String get supportTasks;
+
+  /// No description provided for @taskAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Task assigned.'**
+  String get taskAssigned;
+
+  /// No description provided for @taskDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get taskDescription;
+
+  /// No description provided for @taskPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get taskPriority;
+
+  /// No description provided for @taskQueueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get taskQueueLabel;
+
+  /// No description provided for @taskStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get taskStatusCancelled;
+
+  /// No description provided for @taskStatusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get taskStatusDone;
+
+  /// No description provided for @taskStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get taskStatusInProgress;
+
+  /// No description provided for @taskStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get taskStatusOpen;
+
+  /// No description provided for @taskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get taskTitle;
+
+  /// No description provided for @tasksQueueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks assigned to you. Pick a queue or status to filter; badges show active work.'**
+  String get tasksQueueHint;
+
+  /// No description provided for @tasksUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task updated.'**
+  String get tasksUpdated;
 }
 
 class _AppLocalizationsDelegate

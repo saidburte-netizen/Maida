@@ -236,6 +236,8 @@ class StaffMember {
     required this.active,
     this.title,
     this.phone,
+    this.email,
+    this.lastSignInAt,
     this.roles = const [],
     this.duties = const [],
   });
@@ -248,6 +250,8 @@ class StaffMember {
       displayName: json['display_name'] as String? ?? '',
       title: json['title'] as String?,
       phone: json['phone'] as String?,
+      email: json['email'] as String?,
+      lastSignInAt: DateTime.tryParse(json['last_sign_in_at'] as String? ?? ''),
       active: json['active'] as bool? ?? true,
       roles: rawRoles is List
           ? rawRoles.whereType<String>().toList()
@@ -265,9 +269,140 @@ class StaffMember {
   final String displayName;
   final String? title;
   final String? phone;
+  final String? email;
+  final DateTime? lastSignInAt;
   final bool active;
   final List<String> roles;
   final List<StaffDuty> duties;
+
+  bool matches(String rawQuery) {
+    final query = rawQuery.trim().toLowerCase();
+    if (query.isEmpty) return true;
+    return displayName.toLowerCase().contains(query) ||
+        (email?.toLowerCase().contains(query) ?? false) ||
+        (phone?.toLowerCase().contains(query) ?? false) ||
+        roles.any((role) => role.toLowerCase().contains(query));
+  }
+}
+
+class StaffTask {
+  const StaffTask({
+    required this.id,
+    required this.assigneeId,
+    required this.queue,
+    required this.title,
+    required this.priority,
+    required this.status,
+    this.description,
+    this.assigneeName,
+    this.assigneeEmail,
+    this.createdAt,
+    this.updatedAt,
+    this.startedAt,
+    this.completedAt,
+  });
+
+  factory StaffTask.fromJson(Map<String, dynamic> json) {
+    return StaffTask(
+      id: json['id'] as String? ?? '',
+      assigneeId: json['assignee_id'] as String? ?? '',
+      assigneeName: json['assignee_name'] as String?,
+      assigneeEmail: json['assignee_email'] as String?,
+      queue: json['queue'] as String? ?? 'general',
+      title: json['title'] as String? ?? '',
+      description: json['description'] as String?,
+      priority: json['priority'] as String? ?? 'normal',
+      status: json['status'] as String? ?? 'open',
+      createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
+      updatedAt: DateTime.tryParse(json['updated_at'] as String? ?? ''),
+      startedAt: DateTime.tryParse(json['started_at'] as String? ?? ''),
+      completedAt: DateTime.tryParse(json['completed_at'] as String? ?? ''),
+    );
+  }
+
+  final String id;
+  final String assigneeId;
+  final String? assigneeName;
+  final String? assigneeEmail;
+  final String queue;
+  final String title;
+  final String? description;
+  final String priority;
+  final String status;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+  final DateTime? startedAt;
+  final DateTime? completedAt;
+
+  bool get isOpen => status == 'open' || status == 'in_progress';
+}
+
+class StaffTaskBoard {
+  const StaffTaskBoard({
+    required this.items,
+    this.queueCounts = const {},
+    this.statusCounts = const {},
+    this.total = 0,
+  });
+
+  factory StaffTaskBoard.fromJson(Map<String, dynamic> json) {
+    return StaffTaskBoard(
+      items: (json['items'] as List? ?? const [])
+          .whereType<Map>()
+          .map((item) => StaffTask.fromJson(item.cast<String, dynamic>()))
+          .toList(),
+      queueCounts: _counts(json['queue_counts']),
+      statusCounts: _counts(json['status_counts']),
+      total:
+          (json['total'] as num?)?.toInt() ??
+          (json['items'] as List? ?? const []).length,
+    );
+  }
+
+  final List<StaffTask> items;
+  final Map<String, int> queueCounts;
+  final Map<String, int> statusCounts;
+  final int total;
+
+  int get activeCount =>
+      (statusCounts['open'] ?? 0) + (statusCounts['in_progress'] ?? 0);
+
+  static Map<String, int> _counts(Object? raw) {
+    if (raw is! Map) return const {};
+    return {
+      for (final entry in raw.entries)
+        entry.key.toString(): (entry.value as num?)?.toInt() ?? 0,
+    };
+  }
+}
+
+class StaffSearchMember {
+  const StaffSearchMember({
+    required this.id,
+    required this.memberNo,
+    required this.fullName,
+    this.email,
+    this.phone,
+    this.status,
+  });
+
+  factory StaffSearchMember.fromJson(Map<String, dynamic> json) {
+    return StaffSearchMember(
+      id: json['id'] as String? ?? '',
+      memberNo: json['member_no'] as String? ?? '',
+      fullName: json['full_name'] as String? ?? '',
+      email: json['email'] as String?,
+      phone: json['phone'] as String?,
+      status: json['status'] as String?,
+    );
+  }
+
+  final String id;
+  final String memberNo;
+  final String fullName;
+  final String? email;
+  final String? phone;
+  final String? status;
 }
 
 class StaffPerformance {
