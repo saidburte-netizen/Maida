@@ -1,6 +1,6 @@
 # Supabase SQL Editor deployment parts
 
-These ordered parts contain the six new migrations (`20261223090000`–`20261223090500`) split at complete statement boundaries (never inside a function body) to fit the SQL Editor. Run `partNN.sql` in numeric order. Parts after `part01` are self-contained transactions; the enum additions in `part01` are autocommitted as required by PostgreSQL.
+These ordered parts contain the seven new migrations (`20261223090000`–`20261223090600`) split at complete statement boundaries (never inside a function body) to fit the SQL Editor. Run `partNN.sql` in numeric order. Parts after `part01` are self-contained transactions; the enum additions in `part01` are autocommitted as required by PostgreSQL.
 
 | Part | Bytes | Source migration |
 | --- | ---: | --- |
@@ -30,5 +30,6 @@ These ordered parts contain the six new migrations (`20261223090000`–`20261223
 | [part24.sql](part24.sql) | 6271 | `20261223090400_demo_seed_helpers.sql` |
 | [part25.sql](part25.sql) | 981 | `20261223090400_demo_seed_helpers.sql` |
 | [part26.sql](part26.sql) | 3004 | `20261223090500_resubmission_version_tracking.sql` |
+| [part27.sql](part27.sql) | 821 | `20261223090600_service_role_table_grants.sql` |
 
 Review `docs/ROLLBACK.md` before applying. Never paste production credentials into SQL files.
