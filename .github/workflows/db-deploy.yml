@@ -11,117 +11,72 @@ on:
         description: Type DEPLOY to apply migrations
         required: true
         type: string
-  push:
-    tags:
-      - "db-v*"
-
-concurrency:
-  group: db-deploy-${{ github.ref }}
-  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   deploy:
-    name: Push migrations and functions
+    name: Probe direct database connection
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment || 'staging' }}
-    timeout-minutes: 30
+    timeout-minutes: 15
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.confirm == 'DEPLOY' }}
     steps:
-      - uses: actions/checkout@v7
-
-      - uses: supabase/setup-cli@v1
-        with:
-          version: 3.5.0
-
-      - name: Verify required secrets
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Probe connection and migration history
         env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
-          test -n "$SUPABASE_ACCESS_TOKEN"
-          test -n "$SUPABASE_DB_PASSWORD"
-          test -n "$SUPABASE_PROJECT_ID" -o -n "$SUPABASE_URL"
-
-      - name: Resolve project ref
-        id: project
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
-        run: |
+          set -euo pipefail
           ref="$SUPABASE_PROJECT_ID"
           if [ -z "$ref" ]; then
             host="${SUPABASE_URL#https://}"
             host="${host%%/*}"
             ref="${host%%.*}"
           fi
-          if [ -z "$ref" ] || printf '%s' "$ref" | grep -q 'your-project'; then
-            echo "Could not resolve the Supabase project ref." >&2
+          export PGPASSWORD="$SUPABASE_DB_PASSWORD"
+          found=""
+          for host in \
+            db.$ref.supabase.co \
+            aws-0-eu-central-1.pooler.supabase.com \
+            aws-1-eu-central-1.pooler.supabase.com \
+            aws-0-eu-west-1.pooler.supabase.com \
+            aws-1-eu-west-1.pooler.supabase.com \
+            aws-0-eu-west-2.pooler.supabase.com \
+            aws-1-eu-west-2.pooler.supabase.com \
+            aws-0-us-east-1.pooler.supabase.com \
+            aws-1-us-east-1.pooler.supabase.com \
+            aws-0-us-west-1.pooler.supabase.com \
+            aws-1-us-west-1.pooler.supabase.com \
+            aws-0-ap-southeast-1.pooler.supabase.com \
+            aws-1-ap-southeast-1.pooler.supabase.com \
+            aws-0-ap-northeast-1.pooler.supabase.com \
+            aws-1-ap-northeast-1.pooler.supabase.com \
+            aws-0-ap-south-1.pooler.supabase.com \
+            aws-1-ap-south-1.pooler.supabase.com; do
+            for user in "postgres.$ref" "postgres"; do
+              for port in 5432 6543; do
+                if psql "host=$host port=$port user=$user dbname=postgres sslmode=require connect_timeout=6" -Atc "select 1" >/dev/null 2>&1; then
+                  echo "Connected using host=$host user=$user port=$port"
+                  found="$host|$user|$port"
+                  break 3
+                fi
+              done
+            done
+          done
+          if [ -z "$found" ]; then
+            echo "No database connection succeeded" >&2
             exit 1
           fi
-          echo "ref=$ref" >> "$GITHUB_OUTPUT"
-
-      - name: Show pending migrations
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
-        run: |
-          supabase link --project-ref "$SUPABASE_PROJECT_ID"
-          supabase migration list
-
-      - name: Push migrations
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
-          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-        run: |
-          supabase db push --password "$SUPABASE_DB_PASSWORD"
-
-      - name: Deploy integration API
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
-        run: |
-          # Partners authenticate with API keys, not Supabase JWTs.
-          supabase functions deploy api-v1 \
-            --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
-
-      - name: Deploy outbox dispatcher
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
-        run: |
-          # The dispatcher uses x-outbox-secret, not a Supabase JWT.
-          supabase functions deploy outbox-dispatcher \
-            --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
-
-      - name: Deploy public password signup
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
-        run: |
-          # New signups have no session yet; the function validates and returns
-          # no session, then the app performs a normal password sign-in.
-          supabase functions deploy public-signup \
-            --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
-
-      - name: Deploy authenticated staff and KYC functions
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
-        run: |
-          for fn in admin-create-staff kyc-signed-url kyc-submission-detail; do
-            supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_ID"
-          done
-
-      - name: Verify deployment
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
-        run: |
-          supabase migration list
-          supabase functions list --project-ref "$SUPABASE_PROJECT_ID"
+          IFS='|' read -r host user port <<< "$found"
+          conn="host=$host port=$port user=$user dbname=postgres sslmode=require connect_timeout=10"
+          echo "Migration history:"
+          psql "$conn" -Atc "select version from supabase_migrations.schema_migrations order by version" || true
+          echo "Tables:"
+          psql "$conn" -Atc "select tablename from pg_tables where schemaname='public' order by tablename" | head -60 || true
