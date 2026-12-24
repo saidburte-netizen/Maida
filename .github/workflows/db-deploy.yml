@@ -76,13 +76,13 @@ jobs:
           fi
           IFS='|' read -r host user port <<< "$found"
           conn="host=$host port=$port user=$user dbname=postgres sslmode=require connect_timeout=10"
-          echo "Migration history:"
-          psql "$conn" -Atc "select version from supabase_migrations.schema_migrations order by version" || true
-          echo "Functions:"
-          psql "$conn" -Atc "select proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' order by proname" | tr '\n' ' '; echo
-          echo "KYC columns:"
-          psql "$conn" -Atc "select column_name from information_schema.columns where table_schema='public' and table_name='kyc_submissions' order by ordinal_position" | tr '\n' ' '; echo
-          echo "Staff columns:"
-          psql "$conn" -Atc "select column_name from information_schema.columns where table_schema='public' and table_name='staff_profiles' order by ordinal_position" | tr '\n' ' '; echo
-          echo "Enums:"
-          psql "$conn" -Atc "select t.typname||':'||string_agg(e.enumlabel,',' order by e.enumsortorder) from pg_type t join pg_enum e on e.enumtypid=t.oid group by t.typname order by t.typname"
+          echo "Applying operation-role migrations:"
+          for f in supabase/migrations/2026122309*.sql; do
+            echo "  $f"
+            psql "$conn" -v ON_ERROR_STOP=1 -f "$f" >/dev/null
+          done
+          echo "Applied migrations successfully"
+          echo "New roles:"
+          psql "$conn" -Atc "select t.typname||':'||string_agg(e.enumlabel,',' order by e.enumsortorder) from pg_type t join pg_enum e on e.enumtypid=t.oid where t.typname='app_role' group by t.typname"
+          echo "New functions:"
+          psql "$conn" -Atc "select proname from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and proname in ('admin_search_members','service_seed_demo_member','service_seed_demo_reviewer','service_seed_demo_pending_registration','list_my_staff_tasks') order by proname"
