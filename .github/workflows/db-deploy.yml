@@ -78,7 +78,7 @@ jobs:
           IFS='|' read -r host user port <<< "$found"
           conn="host=$host port=$port user=$user dbname=postgres sslmode=require connect_timeout=10"
           echo "Applying operation-role migrations:"
-          for f in supabase/migrations/2026122309*.sql; do
+          for f in supabase/migrations/20261223090600_service_role_table_grants.sql; do
             echo "  $f"
             psql "$conn" -v ON_ERROR_STOP=1 -f "$f" >/dev/null
           done
