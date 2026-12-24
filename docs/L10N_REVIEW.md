@@ -23,7 +23,7 @@ All am/om strings in ARB files should be reviewed by native speakers before rele
 
 ## Phase B/C-E additions
 
-All newly added keys in this branch (auth password/OTP reset, KYC, courses, announcements, notifications, admin, pools, settings) are draft en + machine-assisted am/om and **require native-speaker review** before release.
+All newly added keys in this branch (auth password signup/login/reset, KYC, courses, announcements, notifications, admin, pools, settings) are draft en + machine-assisted am/om and **require native-speaker review** before release.
 
 ## Annual results / audited valuation additions
 

@@ -87,7 +87,11 @@ class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
     try {
       await ref
           .read(authRepositoryProvider)
-          .signUpWithPassword(email: email, password: password);
+          .signUpWithPassword(
+            email: email,
+            phone: phone.trim().isEmpty ? null : phone.trim(),
+            password: password,
+          );
       state = state.copyWith(
         step: RegistrationStep.profile,
         busy: false,

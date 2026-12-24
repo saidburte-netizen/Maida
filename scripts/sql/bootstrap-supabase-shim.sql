@@ -56,8 +56,13 @@ create table if not exists auth.users (
     raw_app_meta_data jsonb default '{}'::jsonb,
     raw_user_meta_data jsonb default '{}'::jsonb,
     created_at timestamptz default now(),
-    updated_at timestamptz default now()
+    updated_at timestamptz default now(),
+    last_sign_in_at timestamptz
 );
+
+-- Existing local clusters created before staff last-sign-in support.
+alter table if exists auth.users
+    add column if not exists last_sign_in_at timestamptz;
 
 create or replace function auth.uid()
 returns uuid

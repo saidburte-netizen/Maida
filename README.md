@@ -10,7 +10,7 @@ Ethiopia. This monorepo contains:
 
 ## Product scope (v1)
 - Current share value and share-state transparency
-- Member registration with phone OTP
+- Member registration and staff sign-in with email/password; established phone accounts can use phone/password
 - Role-gated staff operations (confirm purchases, cash entries, approvals, member review, balance check)
 - Auditable, append-only financial ledgers
 - Read-only integration API and signed outbox events
@@ -19,7 +19,7 @@ Ethiopia. This monorepo contains:
 ```text
 app/                 Flutter application
 supabase/
-  config.toml        local Supabase settings (OTP, storage, auth)
+  config.toml        local Supabase settings (password auth, storage)
   seed.sql           local-only seed (never deployed to production)
   migrations/        forward-only schema, RPCs, RLS, storage
   tests/             pgTAP suites + shared fixtures
@@ -53,8 +53,11 @@ The backend implements SHARED CONTRACT v1:
   staff access follows `staff_roles`; the control committee is read-only.
 - **Private ID storage** — the `member-ids` bucket with per-member folder
   policies, never public URLs.
-- **Auth** — phone OTP (6 digits, 5-minute expiry, resend throttle), local-only
-  test numbers, email fallback disabled by default.
+- **Auth** — password-only signup/sign-in/password reset for confirmed
+  email/password accounts, with phone/password supported for existing phone
+  identities. No OTP, captcha or email confirmation step is required. Staff
+  accounts are auto-confirmed and created atomically through the admin staff
+  function; disabled staff lose privileges and are signed out.
 - **Idempotency** — every money-moving RPC takes a UUID key and replays the
   original response instead of double-posting.
 - **Integration API** — key-hashed, scoped, rate-limited read API in
@@ -84,8 +87,8 @@ supabase test db
 Without Docker, use the native PostgreSQL fallback in
 [`docs/DEV_SETUP.md`](docs/DEV_SETUP.md#native-postgresql-fallback-no-docker).
 
-The local seed admin is phone `251900000001`, OTP `123456`, password
-`local-dev-only`. It exists only for local development.
+The local seed admin is phone `251900000001`, password `local-dev-only`.
+It exists only for local development and signs in with phone + password.
 
 ## Verification
 
@@ -100,7 +103,9 @@ PGHOST=127.0.0.1 PGPORT=54322 PGUSER=postgres PGPASSWORD=postgres \
 
 # Edge Function helpers
 deno test --allow-env supabase/functions/_shared
-deno check supabase/functions/api-v1/index.ts supabase/functions/outbox-dispatcher/index.ts
+deno check supabase/functions/api-v1/index.ts supabase/functions/outbox-dispatcher/index.ts \
+  supabase/functions/kyc-submission-detail/index.ts supabase/functions/kyc-signed-url/index.ts \
+  supabase/functions/public-signup/index.ts supabase/functions/admin-create-staff/index.ts
 
 # Upgrade path (after tagging the foundation commit v0.1.0)
 ./scripts/upgrade-test.sh
@@ -126,7 +131,7 @@ The client contract is [`docs/CONTRACT.md`](docs/CONTRACT.md). It records the
 RPC names, JSON shapes, money/time conventions, error prefixes, and the
 decisions still needed from the board/operations:
 
-1. SMS provider, sender ID and billing.
+1. Optional SMS notification provider, sender ID and billing (not used for authentication).
 2. Confirmed authorized share capital (launch default 100,000).
 3. Cash approval threshold (launch default 10,000 ETB).
 4. Sign-off on the `nav_v1` valuation formula.

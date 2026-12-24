@@ -5,7 +5,7 @@ const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const CORS = {
     'access-control-allow-origin': '*',
-    'access-control-allow-headers': 'authorization, content-type',
+    'access-control-allow-headers': 'authorization, content-type, apikey, x-client-info',
     'access-control-allow-methods': 'POST, OPTIONS',
 };
 
@@ -71,30 +71,45 @@ Deno.serve(async (request) => {
         );
     }
 
-    const documents = (detail as { documents?: unknown }).documents;
-    if (!Array.isArray(documents)) {
+    const rawDocuments = (detail as { documents?: unknown }).documents;
+    if (!Array.isArray(rawDocuments)) {
         return respond({ error: { code: 'invalid_submission' } }, 500);
     }
+    // Show only the latest version of each document type so replacements
+    // after a needs-changes request replace the old preview cleanly.
+    const latestByType = new Map<string, Record<string, unknown>>();
+    for (const raw of rawDocuments) {
+        if (typeof raw !== 'object' || raw === null) {
+            return respond({ error: { code: 'invalid_submission' } }, 500);
+        }
+        const doc = raw as Record<string, unknown>;
+        const docType = typeof doc.doc_type === 'string' ? doc.doc_type : '';
+        const current = latestByType.get(docType);
+        const isNewer = !current
+            || String(doc.created_at ?? '') > String(current.created_at ?? '')
+            || (String(doc.created_at ?? '') === String(current.created_at ?? '')
+                && String(doc.id ?? '') > String(current.id ?? ''));
+        if (isNewer) latestByType.set(docType, doc);
+    }
+    const documents = [...latestByType.values()].sort((a, b) =>
+        String(a.doc_type ?? '').localeCompare(String(b.doc_type ?? ''))
+    );
 
     const serviceClient = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
         auth: { persistSession: false, autoRefreshToken: false },
     });
     const signedDocuments = [];
     for (const document of documents) {
-        if (
-            typeof document !== 'object'
-            || document === null
-            || typeof (document as { storage_path?: unknown }).storage_path !== 'string'
-        ) {
+        if (typeof document.storage_path !== 'string') {
             return respond({ error: { code: 'invalid_submission' } }, 500);
         }
         const { data, error } = await serviceClient.storage
             .from('member-ids')
-            .createSignedUrl((document as { storage_path: string }).storage_path, 60);
+            .createSignedUrl(document.storage_path, 60);
         if (error || !data?.signedUrl) {
             return respond({ error: { code: 'document_unavailable' } }, 500);
         }
-        const { storage_path: _storagePath, ...safeDocument } = document as Record<string, unknown>;
+        const { storage_path: _storagePath, ...safeDocument } = document;
         signedDocuments.push({
             ...safeDocument,
             signed_url: data.signedUrl,

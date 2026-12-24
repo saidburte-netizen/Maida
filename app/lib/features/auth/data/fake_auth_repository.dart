@@ -9,12 +9,16 @@ class FakeAuthRepository implements AuthRepository {
   final StreamController<AppUser?> _controller =
       StreamController<AppUser?>.broadcast();
   AppUser? _user;
-  Object? sendOtpError;
-  Object? verifyOtpError;
+  Object? signUpError;
   Object? signInWithPasswordError;
-  int sendOtpCalls = 0;
-  int googleSignInCalls = 0;
-  Object? googleSignInError;
+  Object? changePasswordError;
+  int signUpCalls = 0;
+  int signInCalls = 0;
+  int changePasswordCalls = 0;
+  String? lastCurrentPassword;
+  String? lastNewPassword;
+  String? lastPhone;
+  String? lastFullName;
 
   @override
   Stream<AppUser?> authStateChanges() async* {
@@ -31,62 +35,43 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<void> signInWithGoogle() async {
-    googleSignInCalls++;
-    if (googleSignInError != null) throw googleSignInError!;
-    emit(const AppUser(id: 'fake-google-user'));
-  }
-
-  @override
-  Future<void> sendOtp(String phone) async {
-    sendOtpCalls++;
-    if (sendOtpError != null) throw sendOtpError!;
-  }
-
-  @override
-  Future<void> verifyOtp(String phone, String token) async {
-    if (verifyOtpError != null) throw verifyOtpError!;
-    if (token != '123456') throw const FormatException('invalid');
-    emit(AppUser(id: 'fake-user', phone: phone));
-  }
-
-  @override
   Future<void> signUpWithPassword({
     required String email,
+    String? phone,
+    String? fullName,
     required String password,
   }) async {
+    signUpCalls++;
+    lastPhone = phone;
+    lastFullName = fullName;
+    if (signUpError != null) throw signUpError!;
     if (password.length < 8) throw const FormatException('weak');
-    emit(AppUser(id: 'fake-user', phone: email));
+    emit(AppUser(id: 'fake-user', phone: phone ?? email));
   }
 
   @override
   Future<void> signInWithPassword({
-    required String email,
+    required String identifier,
     required String password,
   }) async {
+    signInCalls++;
     if (signInWithPasswordError != null) throw signInWithPasswordError!;
     if (password.length < 8) throw const FormatException('invalid');
-    emit(AppUser(id: 'fake-user', phone: email));
+    emit(AppUser(id: 'fake-user', phone: identifier));
   }
 
   @override
-  Future<void> sendPasswordResetOtp(String phone) async {
-    sendOtpCalls++;
-  }
-
-  @override
-  Future<void> resetPasswordWithOtp({
-    required String phone,
-    required String token,
+  Future<void> changePassword({
+    required String currentPassword,
     required String newPassword,
   }) async {
-    if (token != '123456') throw const FormatException('invalid');
-    if (newPassword.length < 8) throw const FormatException('weak');
-  }
-
-  @override
-  Future<void> changePassword(String password) async {
-    if (password.length < 8) throw const FormatException('weak');
+    changePasswordCalls++;
+    lastCurrentPassword = currentPassword;
+    lastNewPassword = newPassword;
+    if (changePasswordError != null) throw changePasswordError!;
+    if (currentPassword.length < 8 || newPassword.length < 8) {
+      throw const FormatException('weak');
+    }
   }
 
   @override

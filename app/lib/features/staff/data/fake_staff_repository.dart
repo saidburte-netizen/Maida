@@ -48,6 +48,21 @@ class FakeStaffRepository implements StaffRepository {
   final List<String> priceEditKeys = <String>[];
   final List<String> idempotencyKeys = <String>[];
   final List<ExchangeCall> exchangeCalls = <ExchangeCall>[];
+  List<StaffMember> staff = <StaffMember>[];
+  List<StaffSearchMember> memberSearchResults = <StaffSearchMember>[];
+  List<StaffTask> tasks = <StaffTask>[];
+  StaffTaskBoard taskBoard = const StaffTaskBoard(items: []);
+  int createStaffCalls = 0;
+  int updateStaffCalls = 0;
+  int resetPasswordCalls = 0;
+  String? lastUpdatedStaffId;
+  String? lastUpdatedRole;
+  bool? lastUpdatedActive;
+  String? lastStaffPassword;
+  String? lastCreatedStaffEmail;
+  String? lastCreatedStaffPassword;
+  String? lastCreatedStaffRole;
+  String? lastTaskStatus;
 
   void _maybeFailExchange() {
     if (exchangeFailuresRemaining > 0) {
@@ -285,6 +300,168 @@ class FakeStaffRepository implements StaffRepository {
       pricePerShare: quote.pricePerShare,
       version: 3,
     );
+  }
+
+  @override
+  Future<List<StaffMember>> listStaff() async => staff;
+
+  @override
+  Future<void> createStaff({
+    required String email,
+    String? phone,
+    required String password,
+    required String displayName,
+    String? title,
+    required String role,
+  }) async {
+    createStaffCalls++;
+    lastCreatedStaffEmail = email;
+    lastCreatedStaffPassword = password;
+    lastCreatedStaffRole = role;
+    staff = [
+      ...staff,
+      StaffMember(
+        userId: 'staff-${staff.length + 1}',
+        displayName: displayName,
+        title: title,
+        phone: phone,
+        email: email,
+        active: true,
+        roles: [role],
+      ),
+    ];
+  }
+
+  @override
+  Future<void> updateStaff({
+    required String userId,
+    required String displayName,
+    String? title,
+    String? phone,
+    String? role,
+    required bool active,
+  }) async {
+    updateStaffCalls++;
+    lastUpdatedStaffId = userId;
+    lastUpdatedRole = role;
+    lastUpdatedActive = active;
+    staff = [
+      for (final member in staff)
+        if (member.userId == userId)
+          StaffMember(
+            userId: member.userId,
+            displayName: displayName,
+            title: title,
+            phone: phone,
+            email: member.email,
+            lastSignInAt: member.lastSignInAt,
+            active: active,
+            roles: role == null ? member.roles : [role],
+          )
+        else
+          member,
+    ];
+  }
+
+  @override
+  Future<void> resetPassword({
+    required String userId,
+    required String password,
+  }) async {
+    resetPasswordCalls++;
+    lastStaffPassword = password;
+  }
+
+  @override
+  Future<List<StaffSearchMember>> searchMembers(String query) async {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return const [];
+    return memberSearchResults
+        .where(
+          (member) =>
+              member.fullName.toLowerCase().contains(q) ||
+              member.memberNo.toLowerCase().contains(q) ||
+              (member.email?.toLowerCase().contains(q) ?? false) ||
+              (member.phone?.toLowerCase().contains(q) ?? false),
+        )
+        .toList();
+  }
+
+  @override
+  Future<StaffTaskBoard> listMyTasks({
+    String? queue,
+    String? status,
+    int limit = 100,
+  }) async {
+    var items = tasks.isEmpty ? taskBoard.items : tasks;
+    if (queue != null) items = items.where((t) => t.queue == queue).toList();
+    if (status != null) items = items.where((t) => t.status == status).toList();
+    return StaffTaskBoard(
+      items: items.take(limit).toList(),
+      queueCounts: taskBoard.queueCounts,
+      statusCounts: taskBoard.statusCounts,
+      total: items.length,
+    );
+  }
+
+  @override
+  Future<StaffTaskBoard> listAdminTasks({int limit = 100}) async => taskBoard;
+
+  @override
+  Future<void> adminAssignTask({
+    required String assigneeId,
+    required String queue,
+    required String title,
+    String? description,
+    required String priority,
+    required String idempotencyKey,
+  }) async {
+    tasks = [
+      ...tasks,
+      StaffTask(
+        id: 'task-${tasks.length + 1}',
+        assigneeId: assigneeId,
+        queue: queue,
+        title: title,
+        description: description,
+        priority: priority,
+        status: 'open',
+      ),
+    ];
+  }
+
+  @override
+  Future<void> updateMyTask({
+    required String taskId,
+    required String status,
+  }) async {
+    lastTaskStatus = status;
+    tasks = [
+      for (final task in tasks)
+        if (task.id == taskId)
+          StaffTask(
+            id: task.id,
+            assigneeId: task.assigneeId,
+            assigneeName: task.assigneeName,
+            assigneeEmail: task.assigneeEmail,
+            queue: task.queue,
+            title: task.title,
+            description: task.description,
+            priority: task.priority,
+            status: status,
+            createdAt: task.createdAt,
+            updatedAt: task.updatedAt,
+            startedAt: task.startedAt,
+            completedAt: task.completedAt,
+          )
+        else
+          task,
+    ];
+  }
+
+  @override
+  Future<void> adminCancelTask(String taskId) async {
+    await updateMyTask(taskId: taskId, status: 'cancelled');
   }
 }
 

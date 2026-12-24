@@ -386,6 +386,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Future<void> _changePassword() async {
+    final current = TextEditingController();
     final password = TextEditingController();
     final confirmation = TextEditingController();
     final formKey = GlobalKey<FormState>();
@@ -401,6 +402,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   TextFormField(
+                    controller: current,
+                    obscureText: true,
+                    decoration: InputDecoration(
+                      labelText: context.l10n.currentPassword,
+                    ),
+                    validator: (value) => (value?.length ?? 0) >= 8
+                        ? null
+                        : context.l10n.passwordTooShort,
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
                     controller: password,
                     obscureText: true,
                     decoration: InputDecoration(
@@ -410,6 +422,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ? null
                         : context.l10n.passwordTooShort,
                   ),
+                  const SizedBox(height: 12),
                   TextFormField(
                     controller: confirmation,
                     obscureText: true,
@@ -441,13 +454,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
       );
       if (saved != true || !mounted) return;
-      await ref.read(authRepositoryProvider).changePassword(password.text);
+      await ref
+          .read(authRepositoryProvider)
+          .changePassword(
+            currentPassword: current.text,
+            newPassword: password.text,
+          );
       if (mounted) _showMessage(context.l10n.passwordChanged);
     } catch (error) {
       if (mounted) {
         _showMessage(failureMessage(context, FailureMapper.from(error)));
       }
     } finally {
+      current.dispose();
       password.dispose();
       confirmation.dispose();
     }

@@ -19,7 +19,6 @@ class ChangePasswordScreen extends ConsumerStatefulWidget {
 
 class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _phone = TextEditingController();
   final _current = TextEditingController();
   final _next = TextEditingController();
   final _confirm = TextEditingController();
@@ -27,15 +26,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
   bool _show = false;
 
   @override
-  void initState() {
-    super.initState();
-    final profile = ref.read(profileProvider).valueOrNull;
-    _phone.text = profile?.phone ?? '';
-  }
-
-  @override
   void dispose() {
-    _phone.dispose();
     _current.dispose();
     _next.dispose();
     _confirm.dispose();
@@ -49,7 +40,6 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       await ref
           .read(authRepositoryProvider)
           .changePassword(
-            phone: _phone.text.trim(),
             currentPassword: _current.text,
             newPassword: _next.text,
           );
@@ -89,17 +79,6 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
-                  controller: _phone,
-                  keyboardType: TextInputType.phone,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.phoneNumber,
-                    prefixIcon: const Icon(Icons.phone_outlined),
-                  ),
-                  validator: (value) =>
-                      validationMessage(context, Validators.phone(value)),
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
                   controller: _current,
                   obscureText: !_show,
                   decoration: InputDecoration(
@@ -112,9 +91,12 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                       ),
                     ),
                   ),
-                  validator: (value) => Validators.password(value) == null
-                      ? null
-                      : context.l10n.passwordMinHint,
+                  validator: (value) {
+                    final result = Validators.password(value);
+                    return result == null
+                        ? null
+                        : validationMessage(context, result);
+                  },
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -124,9 +106,12 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
                     labelText: context.l10n.newPassword,
                     prefixIcon: const Icon(Icons.lock_reset),
                   ),
-                  validator: (value) => Validators.password(value) == null
-                      ? null
-                      : context.l10n.passwordMinHint,
+                  validator: (value) {
+                    final result = Validators.password(value);
+                    return result == null
+                        ? null
+                        : validationMessage(context, result);
+                  },
                 ),
                 const SizedBox(height: 12),
                 TextFormField(

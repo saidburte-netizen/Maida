@@ -12,6 +12,7 @@ import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/core/widgets/shimmer_box.dart';
+import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
@@ -33,6 +34,14 @@ class StaffScreen extends ConsumerStatefulWidget {
 
 class _StaffScreenState extends ConsumerState<StaffScreen> {
   final Set<String> _busy = <String>{};
+  static const ({String? queue, String? status}) _allTaskFilter = (
+    queue: null,
+    status: null,
+  );
+  String? _taskQueue;
+  String? _taskStatus;
+  bool _taskInitialized = false;
+  String _reviewerFilter = 'all';
 
   void _showMessage(String message) {
     if (!mounted) return;
@@ -555,10 +564,49 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
         ),
       );
     }
+    if (profile.canSupportTasks && !_taskInitialized) {
+      _taskInitialized = true;
+      final onlyLoanOfficer =
+          profile.hasRole(StaffRole.loanOfficer) &&
+          !profile.hasRole(StaffRole.support) &&
+          !profile.hasRole(StaffRole.admin);
+      if (onlyLoanOfficer) _taskQueue = 'loans';
+    }
+    final taskCount = profile.canSupportTasks
+        ? (ref
+                  .watch(myTasksProvider(_allTaskFilter))
+                  .valueOrNull
+                  ?.activeCount ??
+              0)
+        : 0;
     final tabs = <({String label, Widget view})>[
       (label: context.l10n.dashboard, view: _dashboardTab()),
+      if (profile.canRegistrationReview)
+        (
+          label:
+              '${context.l10n.registrationReviewQueue}'
+              '${_reviewerPendingBadge()}',
+          view: _reviewerTab(),
+        ),
+      if (profile.canSupportTasks)
+        (
+          label:
+              '${profile.hasRole(StaffRole.loanOfficer) && !profile.hasRole(StaffRole.support) ? context.l10n.loanOfficerTasks : context.l10n.supportTasks}'
+              '${taskCount > 0 ? ' ($taskCount)' : ''}',
+          view: _tasksTab(profile),
+        ),
       if (profile.canTreasurer)
         (label: context.l10n.treasurerTools, view: _treasurerTab()),
+      if (profile.hasRole(StaffRole.cashier))
+        (
+          label: context.l10n.cashierTools,
+          view: _treasurerTab(showCashActions: false),
+        ),
+      if (profile.canFinanceRead &&
+          (profile.hasRole(StaffRole.accountant) ||
+              profile.hasRole(StaffRole.financeManager) ||
+              profile.hasRole(StaffRole.admin)))
+        (label: context.l10n.accountantTools, view: _accountantTab()),
       if (profile.canBoardChair)
         (label: context.l10n.boardChairTools, view: _boardTab()),
       if (profile.canSecretary)
@@ -620,12 +668,28 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
     );
   }
 
+  String _reviewerPendingBadge() {
+    final count = ref.watch(kycReviewQueueProvider).valueOrNull?.length ?? 0;
+    return count > 0 ? ' ($count)' : '';
+  }
+
   Widget _dashboardTab() {
-    final balance = ref.watch(balanceCheckProvider);
+    final profile = ref.watch(profileProvider).valueOrNull;
+    final canFinance = profile?.canFinanceRead ?? false;
+    final balance = canFinance ? ref.watch(balanceCheckProvider) : null;
     final share = ref.watch(shareStateControllerProvider);
     return RefreshIndicator(
       onRefresh: () async {
-        ref.invalidate(balanceCheckProvider);
+        if (canFinance) ref.invalidate(balanceCheckProvider);
+        if (profile?.canSupportTasks ?? false) {
+          ref.invalidate(myTasksProvider);
+        }
+        if (profile?.canRegistrationReview ?? false) {
+          ref.invalidate(kycReviewQueueProvider);
+        }
+        if (profile?.canPurchaseDesk ?? false) {
+          ref.invalidate(pendingRequestsProvider);
+        }
         await ref.read(shareStateControllerProvider.notifier).refresh();
       },
       child: ListView(
@@ -652,83 +716,161 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             error: (error, _) => AppErrorView(error: error),
           ),
           const SizedBox(height: 16),
-          Text(
-            context.l10n.balanceCheck,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 8),
-          balance.when(
-            data: (checks) => checks.isEmpty
-                ? Card(
-                    child: ListTile(
-                      leading: const Icon(
-                        Icons.check_circle,
-                        color: AppColors.success,
-                      ),
-                      title: Text(context.l10n.allChecksPass),
-                    ),
-                  )
-                : Card(
-                    child: Column(
-                      children: [
-                        ListTile(
-                          leading: const Icon(
-                            Icons.error_outline,
-                            color: AppColors.alert,
-                          ),
-                          title: Text(context.l10n.failedChecks),
-                        ),
-                        for (final check in checks)
-                          ListTile(
-                            title: Text(check.checkCode),
-                            subtitle: Text(
-                              '${context.l10n.expected}: ${check.expected} · ${context.l10n.actual}: ${check.actual}',
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-            loading: () => const ShimmerBox(height: 96),
-            error: (error, _) => AppErrorView(
-              error: error,
-              onRetry: () => ref.invalidate(balanceCheckProvider),
+          if (canFinance) ...[
+            Text(
+              context.l10n.balanceCheck,
+              style: Theme.of(context).textTheme.titleLarge,
             ),
-          ),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: () => ref.invalidate(balanceCheckProvider),
-            icon: const Icon(Icons.refresh),
-            label: Text(context.l10n.balanceCheck),
-          ),
+            const SizedBox(height: 8),
+            balance!.when(
+              data: (checks) => checks.isEmpty
+                  ? Card(
+                      child: ListTile(
+                        leading: const Icon(
+                          Icons.check_circle,
+                          color: AppColors.success,
+                        ),
+                        title: Text(context.l10n.allChecksPass),
+                      ),
+                    )
+                  : Card(
+                      child: Column(
+                        children: [
+                          ListTile(
+                            leading: const Icon(
+                              Icons.error_outline,
+                              color: AppColors.alert,
+                            ),
+                            title: Text(context.l10n.failedChecks),
+                          ),
+                          for (final check in checks)
+                            ListTile(
+                              title: Text(check.checkCode),
+                              subtitle: Text(
+                                '${context.l10n.expected}: ${check.expected} · ${context.l10n.actual}: ${check.actual}',
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+              loading: () => const ShimmerBox(height: 96),
+              error: (error, _) => AppErrorView(
+                error: error,
+                onRetry: () => ref.invalidate(balanceCheckProvider),
+              ),
+            ),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: () => ref.invalidate(balanceCheckProvider),
+              icon: const Icon(Icons.refresh),
+              label: Text(context.l10n.balanceCheck),
+            ),
+          ] else
+            ..._roleSummary(profile),
         ],
       ),
     );
   }
 
-  Widget _treasurerTab() {
+  List<Widget> _roleSummary(MemberProfile? profile) {
+    if (profile == null) return const [];
+    final cards = <Widget>[];
+    if (profile.canRegistrationReview) {
+      final queue = ref.watch(kycReviewQueueProvider);
+      cards.add(
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.fact_check_outlined),
+            title: Text(context.l10n.registrationReviewQueue),
+            subtitle: Text(
+              queue.when(
+                data: (items) => context.l10n.kycPendingCount(items.length),
+                loading: () => context.l10n.loadingLabel,
+                error: (_, _) => context.l10n.loadFailed,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    if (profile.canSupportTasks) {
+      final board = ref.watch(myTasksProvider(_allTaskFilter));
+      cards.add(
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.assignment_outlined),
+            title: Text(context.l10n.supportTasks),
+            subtitle: Text(
+              board.when(
+                data: (value) => context.l10n.myTasksSummary(
+                  value.statusCounts['open'] ?? 0,
+                  value.statusCounts['in_progress'] ?? 0,
+                ),
+                loading: () => context.l10n.loadingLabel,
+                error: (_, _) => context.l10n.loadFailed,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    if (profile.canPurchaseDesk) {
+      final pending = ref.watch(pendingRequestsProvider);
+      cards.add(
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.receipt_long_outlined),
+            title: Text(context.l10n.pendingRequests),
+            subtitle: Text(
+              pending.when(
+                data: (items) => context.l10n.kycPendingCount(items.length),
+                loading: () => context.l10n.loadingLabel,
+                error: (_, _) => context.l10n.loadFailed,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    if (cards.isEmpty) {
+      cards.add(
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: Text(context.l10n.staffDashboard),
+          ),
+        ),
+      );
+    }
+    return cards;
+  }
+
+  Widget _treasurerTab({bool showCashActions = true}) {
     final pending = ref.watch(pendingRequestsProvider);
     return RefreshIndicator(
       onRefresh: () async => ref.invalidate(pendingRequestsProvider),
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              ElevatedButton.icon(
-                onPressed: _busy.contains('cash') ? null : _postCash,
-                icon: const Icon(Icons.add_card),
-                label: Text(context.l10n.postCashEntry),
-              ),
-              OutlinedButton.icon(
-                onPressed: _busy.contains('redeem') ? null : _redeemShares,
-                icon: const Icon(Icons.currency_exchange),
-                label: Text(context.l10n.redeemShares),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
+          if (showCashActions) ...[
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: _busy.contains('cash') ? null : _postCash,
+                  icon: const Icon(Icons.add_card),
+                  label: Text(context.l10n.postCashEntry),
+                ),
+                OutlinedButton.icon(
+                  onPressed: _busy.contains('redeem') ? null : _redeemShares,
+                  icon: const Icon(Icons.currency_exchange),
+                  label: Text(context.l10n.redeemShares),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+          ],
           Text(
             context.l10n.pendingRequests,
             style: Theme.of(context).textTheme.titleLarge,
@@ -817,6 +959,482 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
             error: (error, _) => AppErrorView(
               error: error,
               onRetry: () => ref.invalidate(pendingRequestsProvider),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _reviewerTab() {
+    final queue = ref.watch(kycReviewQueueProvider);
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(kycReviewQueueProvider),
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            context.l10n.registrationReviewQueue,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            context.l10n.reviewerQueueHint,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final filter in const [
+                'all',
+                'submitted',
+                'in_review',
+                'needs_changes',
+              ])
+                ChoiceChip(
+                  label: Text(_reviewerFilterLabel(filter)),
+                  selected: _reviewerFilter == filter,
+                  onSelected: (_) => setState(() => _reviewerFilter = filter),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          queue.when(
+            data: (items) {
+              final filtered = _reviewerFilter == 'all'
+                  ? items
+                  : items
+                        .where((item) => item.status == _reviewerFilter)
+                        .toList();
+              if (filtered.isEmpty) {
+                return Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Center(
+                      child: Text(
+                        context.l10n.kycQueueEmpty,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                );
+              }
+              return Column(
+                children: [
+                  for (final submission in filtered)
+                    Card(
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          child: Text('#${submission.version}'),
+                        ),
+                        title: Text(submission.fullName),
+                        subtitle: Text(
+                          [
+                            submission.memberNo,
+                            _kycStatusLabel(submission.status),
+                            context.l10n.kycAgeHours(submission.ageHours),
+                            if (submission.version > 1)
+                              context.l10n.kycResubmission,
+                          ].join(' · '),
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _openKycReview(submission),
+                      ),
+                    ),
+                ],
+              );
+            },
+            loading: () => const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: CircularProgressIndicator(),
+              ),
+            ),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(kycReviewQueueProvider),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _reviewerFilterLabel(String filter) => switch (filter) {
+    'submitted' => context.l10n.kycSubmitted,
+    'in_review' => context.l10n.kycInReview,
+    'needs_changes' => context.l10n.kycNeedsChanges,
+    _ => context.l10n.allStatuses,
+  };
+
+  String _queueLabel(String queue) => switch (queue) {
+    'account' => context.l10n.queueAccount,
+    'payments' => context.l10n.queuePayments,
+    'kyc_follow_up' => context.l10n.queueKycFollowUp,
+    'loans' => context.l10n.queueLoans,
+    _ => context.l10n.queueGeneral,
+  };
+
+  String _priorityLabel(String priority) => switch (priority) {
+    'low' => context.l10n.priorityLow,
+    'high' => context.l10n.priorityHigh,
+    'urgent' => context.l10n.priorityUrgent,
+    _ => context.l10n.priorityNormal,
+  };
+
+  String _taskStatusLabel(String status) => switch (status) {
+    'open' => context.l10n.taskStatusOpen,
+    'in_progress' => context.l10n.taskStatusInProgress,
+    'done' => context.l10n.taskStatusDone,
+    'cancelled' => context.l10n.taskStatusCancelled,
+    _ => status,
+  };
+
+  Widget _tasksTab(MemberProfile profile) {
+    final filter = (queue: _taskQueue, status: _taskStatus);
+    final board = ref.watch(myTasksProvider(filter));
+    const queues = ['general', 'account', 'payments', 'kyc_follow_up', 'loans'];
+    const statuses = ['open', 'in_progress', 'done', 'cancelled'];
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(myTasksProvider),
+      child: board.when(
+        data: (data) => ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(
+              context.l10n.supportTasks,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              context.l10n.tasksQueueHint,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 10),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(
+                        '${context.l10n.allTasks} (${data.activeCount})',
+                      ),
+                      selected: _taskQueue == null,
+                      onSelected: (_) => setState(() => _taskQueue = null),
+                    ),
+                  ),
+                  for (final queue in queues)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(
+                          '${_queueLabel(queue)} '
+                          '(${data.queueCounts[queue] ?? 0})',
+                        ),
+                        selected: _taskQueue == queue,
+                        onSelected: (_) => setState(
+                          () => _taskQueue = _taskQueue == queue ? null : queue,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      label: Text(context.l10n.allStatuses),
+                      selected: _taskStatus == null,
+                      onSelected: (_) => setState(() => _taskStatus = null),
+                    ),
+                  ),
+                  for (final status in statuses)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(
+                          '${_taskStatusLabel(status)} '
+                          '(${data.statusCounts[status] ?? 0})',
+                        ),
+                        selected: _taskStatus == status,
+                        onSelected: (_) => setState(
+                          () => _taskStatus = _taskStatus == status
+                              ? null
+                              : status,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (data.items.isEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Center(
+                    child: Text(
+                      context.l10n.noTasks,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              )
+            else
+              for (final task in data.items)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                task.title,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
+                            Chip(label: Text(_taskStatusLabel(task.status))),
+                          ],
+                        ),
+                        if (task.description != null &&
+                            task.description!.isNotEmpty) ...[
+                          const SizedBox(height: 4),
+                          Text(task.description!),
+                        ],
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            Chip(label: Text(_queueLabel(task.queue))),
+                            Chip(label: Text(_priorityLabel(task.priority))),
+                            if (task.createdAt != null)
+                              Text(
+                                AddisTime.format(task.createdAt!),
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: _taskActions(task),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+          ],
+        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) => AppErrorView(
+          error: error,
+          onRetry: () => ref.invalidate(myTasksProvider),
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _taskActions(StaffTask task) {
+    ButtonStyleButton button(
+      String label,
+      String nextStatus, {
+      bool primary = false,
+      IconData? icon,
+    }) {
+      final key = 'task-${task.id}-$nextStatus';
+      final busy = _busy.contains(key);
+      final onPressed = busy ? null : () => _updateTask(task, nextStatus);
+      final child = busy
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Text(label);
+      if (primary) {
+        return FilledButton.icon(
+          onPressed: onPressed,
+          icon: icon == null ? const Icon(Icons.check) : Icon(icon),
+          label: child,
+        );
+      }
+      return OutlinedButton.icon(
+        onPressed: onPressed,
+        icon: icon == null ? const Icon(Icons.swap_horiz) : Icon(icon),
+        label: child,
+      );
+    }
+
+    return switch (task.status) {
+      'open' => [
+        button(
+          context.l10n.startTask,
+          'in_progress',
+          primary: true,
+          icon: Icons.play_arrow,
+        ),
+        button(
+          context.l10n.cancelTask,
+          'cancelled',
+          icon: Icons.cancel_outlined,
+        ),
+      ],
+      'in_progress' => [
+        button(
+          context.l10n.completeTask,
+          'done',
+          primary: true,
+          icon: Icons.task_alt,
+        ),
+        button(context.l10n.reopenTask, 'open', icon: Icons.undo),
+      ],
+      'done' => [
+        button(
+          context.l10n.reopenTask,
+          'in_progress',
+          primary: true,
+          icon: Icons.replay,
+        ),
+      ],
+      'cancelled' => [
+        button(
+          context.l10n.reopenTask,
+          'open',
+          primary: true,
+          icon: Icons.replay,
+        ),
+      ],
+      _ => const [],
+    };
+  }
+
+  Future<void> _updateTask(StaffTask task, String status) async {
+    final key = 'task-${task.id}-$status';
+    setState(() => _busy.add(key));
+    try {
+      await ref
+          .read(staffRepositoryProvider)
+          .updateMyTask(taskId: task.id, status: status);
+      ref
+        ..invalidate(myTasksProvider)
+        ..invalidate(adminTasksProvider);
+      _showMessage(context.l10n.tasksUpdated);
+    } catch (error) {
+      if (mounted) {
+        _showMessage(failureMessage(context, FailureMapper.from(error)));
+      }
+    } finally {
+      if (mounted) setState(() => _busy.remove(key));
+    }
+  }
+
+  Widget _accountantTab() {
+    final balance = ref.watch(balanceCheckProvider);
+    final ledger = ref.watch(accountingCashLedgerProvider);
+    return RefreshIndicator(
+      onRefresh: () async {
+        ref
+          ..invalidate(balanceCheckProvider)
+          ..invalidate(accountingCashLedgerProvider);
+      },
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            context.l10n.balanceCheck,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 8),
+          balance.when(
+            data: (checks) => checks.isEmpty
+                ? Card(
+                    child: ListTile(
+                      leading: const Icon(
+                        Icons.check_circle,
+                        color: AppColors.success,
+                      ),
+                      title: Text(context.l10n.allChecksPass),
+                    ),
+                  )
+                : Card(
+                    child: Column(
+                      children: [
+                        for (final check in checks)
+                          ListTile(
+                            title: Text(check.checkCode),
+                            subtitle: Text(
+                              '${context.l10n.expected}: ${check.expected} · ${context.l10n.actual}: ${check.actual}',
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+            loading: () => const ShimmerBox(height: 96),
+            error: (error, _) => AppErrorView(error: error),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            context.l10n.cashLedger,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 8),
+          ledger.when(
+            data: (items) => items.isEmpty
+                ? Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Center(child: Text(context.l10n.noCashEntries)),
+                    ),
+                  )
+                : Column(
+                    children: [
+                      for (final entry in items)
+                        Card(
+                          child: ListTile(
+                            leading: Icon(
+                              entry.direction == 'in'
+                                  ? Icons.south_west
+                                  : Icons.north_east,
+                              color: entry.direction == 'in'
+                                  ? AppColors.success
+                                  : AppColors.alert,
+                            ),
+                            title: Text(entry.category),
+                            subtitle: Text(
+                              [
+                                if (entry.memo != null &&
+                                    entry.memo!.isNotEmpty)
+                                  entry.memo!,
+                                if (entry.createdAt != null)
+                                  AddisTime.format(entry.createdAt!),
+                              ].join(' · '),
+                            ),
+                            trailing: Text(
+                              Money.formatEtb(entry.amount),
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+            loading: () => const ShimmerBox(height: 120),
+            error: (error, _) => AppErrorView(
+              error: error,
+              onRetry: () => ref.invalidate(accountingCashLedgerProvider),
             ),
           ),
         ],

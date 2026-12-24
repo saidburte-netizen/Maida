@@ -28,8 +28,8 @@ supabase test db                  # pgTAP suite
 The local seed creates one verified admin:
 
 - phone: `251900000001`
-- OTP: `123456`
 - password: `local-dev-only` (local only, never reuse)
+- sign in with phone + password; OTP is disabled
 
 ## Test order matters
 

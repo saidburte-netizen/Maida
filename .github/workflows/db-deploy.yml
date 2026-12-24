@@ -39,17 +39,36 @@ jobs:
       - name: Verify required secrets
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
           test -n "$SUPABASE_ACCESS_TOKEN"
-          test -n "$SUPABASE_PROJECT_ID"
           test -n "$SUPABASE_DB_PASSWORD"
+          test -n "$SUPABASE_PROJECT_ID" -o -n "$SUPABASE_URL"
+
+      - name: Resolve project ref
+        id: project
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+        run: |
+          ref="$SUPABASE_PROJECT_ID"
+          if [ -z "$ref" ]; then
+            host="${SUPABASE_URL#https://}"
+            host="${host%%/*}"
+            ref="${host%%.*}"
+          fi
+          if [ -z "$ref" ] || printf '%s' "$ref" | grep -q 'your-project'; then
+            echo "Could not resolve the Supabase project ref." >&2
+            exit 1
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Show pending migrations
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
         run: |
           supabase link --project-ref "$SUPABASE_PROJECT_ID"
           supabase migration list
@@ -57,7 +76,7 @@ jobs:
       - name: Push migrations
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
           supabase db push --password "$SUPABASE_DB_PASSWORD"
@@ -65,7 +84,7 @@ jobs:
       - name: Deploy integration API
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
         run: |
           # Partners authenticate with API keys, not Supabase JWTs.
           supabase functions deploy api-v1 \
@@ -74,16 +93,35 @@ jobs:
       - name: Deploy outbox dispatcher
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
         run: |
           # The dispatcher uses x-outbox-secret, not a Supabase JWT.
           supabase functions deploy outbox-dispatcher \
             --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
 
+      - name: Deploy public password signup
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
+        run: |
+          # New signups have no session yet; the function validates and returns
+          # no session, then the app performs a normal password sign-in.
+          supabase functions deploy public-signup \
+            --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
+
+      - name: Deploy authenticated staff and KYC functions
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
+        run: |
+          for fn in admin-create-staff kyc-signed-url kyc-submission-detail; do
+            supabase functions deploy "$fn" --project-ref "$SUPABASE_PROJECT_ID"
+          done
+
       - name: Verify deployment
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+          SUPABASE_PROJECT_ID: ${{ steps.project.outputs.ref }}
         run: |
           supabase migration list
           supabase functions list --project-ref "$SUPABASE_PROJECT_ID"

@@ -40,16 +40,19 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('password login is the default mode', (tester) async {
+  testWidgets('password login is the only sign-in mode', (tester) async {
     final auth = FakeAuthRepository();
     await pump(tester, auth: auth);
 
     expect(find.text('Sign in'), findsWidgets);
-    expect(find.widgetWithText(TextFormField, 'Email'), findsOneWidget);
+    expect(
+      find.widgetWithText(TextFormField, 'Email or phone'),
+      findsOneWidget,
+    );
     expect(find.widgetWithText(TextFormField, 'Password'), findsOneWidget);
-    // Secondary options remain available.
-    expect(find.text('Sign in with a one-time code'), findsOneWidget);
-    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(find.text('Continue with Google'), findsNothing);
+    expect(find.text('Sign in with a one-time code'), findsNothing);
+    expect(find.text("I'm not a robot"), findsNothing);
   });
 
   testWidgets('shows validation when password sign in is empty', (
@@ -63,7 +66,10 @@ void main() {
 
     // Form validation blocks submission (no signed-in user).
     expect(auth.currentUser, isNull);
-    expect(find.widgetWithText(TextFormField, 'Email'), findsOneWidget);
+    expect(
+      find.widgetWithText(TextFormField, 'Email or phone'),
+      findsOneWidget,
+    );
     expect(find.widgetWithText(TextFormField, 'Password'), findsOneWidget);
     // At least one validation error is rendered.
     final errors = tester
@@ -83,7 +89,7 @@ void main() {
     await pump(tester, auth: auth);
 
     await tester.enterText(
-      find.widgetWithText(TextFormField, 'Email'),
+      find.widgetWithText(TextFormField, 'Email or phone'),
       'user@example.com',
     );
     await tester.enterText(

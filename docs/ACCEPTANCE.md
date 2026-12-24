@@ -1,3 +1,5 @@
+> Historical pre-password audit: OTP, captcha and email-confirmation steps listed below are superseded by the password-only auth flow. See README/CONTRACT/GAPS for current behavior.
+
 # Acceptance Checklist
 
 Status is evidence-based. Do not mark PASS without reproducible evidence.
