@@ -64,6 +64,24 @@ class ApprovalRequiredFailure extends AppFailure {
   ]);
 }
 
+class MarketClosedFailure extends AppFailure {
+  const MarketClosedFailure([super.code = 'market_closed', super.debugMessage]);
+}
+
+class SecondConfirmationFailure extends AppFailure {
+  const SecondConfirmationFailure([
+    super.code = 'second_confirmation_required',
+    super.debugMessage,
+  ]);
+}
+
+class InsufficientHeldSharesFailure extends AppFailure {
+  const InsufficientHeldSharesFailure([
+    super.code = 'insufficient_shares',
+    super.debugMessage,
+  ]);
+}
+
 class NotVerifiedFailure extends AppFailure {
   const NotVerifiedFailure([super.code = 'not_verified', super.debugMessage]);
 }

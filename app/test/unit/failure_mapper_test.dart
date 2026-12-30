@@ -67,6 +67,10 @@ void main() {
       'validation_failed': ValidationFailure,
       'approval_required': ApprovalRequiredFailure,
       'not_verified': NotVerifiedFailure,
+      'market_closed': MarketClosedFailure,
+      'second_confirmation_required': SecondConfirmationFailure,
+      'rate_limited': RateLimitedFailure,
+      'insufficient_shares': InsufficientHeldSharesFailure,
     };
     for (final entry in cases.entries) {
       final failure = FailureMapper.from(

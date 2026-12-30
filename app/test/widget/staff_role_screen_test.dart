@@ -12,6 +12,9 @@ import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/settings/presentation/account_deletion_providers.dart';
 import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
+import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/share_trade/data/fake_share_trade_repository.dart';
+import 'package:maida_sacco/features/share_trade/presentation/share_trade_providers.dart';
 import 'package:maida_sacco/features/staff/data/fake_staff_repository.dart';
 import 'package:maida_sacco/features/staff/domain/staff_models.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_providers.dart';
@@ -49,10 +52,15 @@ void main() {
     List<KycReviewItem> kyc = const [],
   }) async {
     final repo = repository ?? FakeStaffRepository();
+    final tradeRepo = FakeShareTradeRepository(currentUserId: user.id);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           profileProvider.overrideWith((ref) async => user),
+          sharePriceEventsProvider.overrideWith(
+            (ref) => const Stream<int>.empty(),
+          ),
+          shareTradeRepositoryProvider.overrideWithValue(tradeRepo),
           staffRepositoryProvider.overrideWithValue(repo),
           isOfflineProvider.overrideWithValue(false),
           shareStateControllerProvider.overrideWith(

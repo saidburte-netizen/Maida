@@ -18,6 +18,16 @@ import 'package:maida_sacco/features/settings/presentation/settings_screen.dart'
 import 'package:maida_sacco/features/share_state/presentation/home_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_report_screen.dart';
 import 'package:maida_sacco/features/courses/presentation/courses_screen.dart';
+import 'package:maida_sacco/features/kyc/presentation/kyc_screen.dart';
+import 'package:maida_sacco/features/announcements/presentation/announcements_screen.dart';
+import 'package:maida_sacco/features/notifications/presentation/notifications_screen.dart';
+import 'package:maida_sacco/features/share_trade/domain/share_trade_models.dart';
+import 'package:maida_sacco/features/share_trade/presentation/market_screen.dart';
+import 'package:maida_sacco/features/share_trade/presentation/my_trade_requests_screen.dart';
+import 'package:maida_sacco/features/share_trade/presentation/new_trade_request_screen.dart';
+import 'package:maida_sacco/features/share_trade/presentation/trade_receipt_screen.dart';
+import 'package:maida_sacco/features/share_trade/presentation/trade_request_chat_screen.dart';
+import 'package:maida_sacco/features/staff/presentation/admin_settings_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/admin_staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/staff_screen.dart';
 import 'package:maida_sacco/features/staff/presentation/profit_distribution_screen.dart';
@@ -95,6 +105,54 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/courses',
         pageBuilder: (context, state) =>
             _fadeSlidePage(state, const CoursesScreen()),
+      ),
+      GoRoute(
+        path: '/kyc',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const KycScreen()),
+      ),
+      GoRoute(
+        path: '/announcements',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const AnnouncementsScreen()),
+      ),
+      GoRoute(
+        path: '/notifications',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const NotificationsScreen()),
+      ),
+      GoRoute(
+        path: '/market',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const MarketScreen()),
+      ),
+      GoRoute(
+        path: '/market/request/:type',
+        pageBuilder: (context, state) {
+          final type = state.pathParameters['type'] == 'sell'
+              ? TradeType.sell
+              : TradeType.buy;
+          return _fadeSlidePage(state, NewTradeRequestScreen(type: type));
+        },
+      ),
+      GoRoute(
+        path: '/market/requests',
+        pageBuilder: (context, state) =>
+            _fadeSlidePage(state, const MyTradeRequestsScreen()),
+      ),
+      GoRoute(
+        path: '/market/requests/:id',
+        pageBuilder: (context, state) => _fadeSlidePage(
+          state,
+          TradeRequestChatScreen(requestId: state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/market/requests/:id/receipt',
+        pageBuilder: (context, state) => _fadeSlidePage(
+          state,
+          TradeReceiptScreen(requestId: state.pathParameters['id']!),
+        ),
       ),
       GoRoute(
         path: '/settings/manage-shares',
@@ -204,6 +262,17 @@ final routerProvider = Provider<GoRouter>((ref) {
             },
             pageBuilder: (context, state) =>
                 _fadeSlidePage(state, const AdminStaffScreen()),
+          ),
+          GoRoute(
+            path: 'settings',
+            redirect: (context, state) {
+              final p = ref.read(profileProvider).valueOrNull;
+              if (p == null || !p.roles.contains(StaffRole.admin))
+                return '/home';
+              return null;
+            },
+            pageBuilder: (context, state) =>
+                _fadeSlidePage(state, const AdminSettingsScreen()),
           ),
           GoRoute(
             path: 'profit-distribution',

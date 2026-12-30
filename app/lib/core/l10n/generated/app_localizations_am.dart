@@ -1860,4 +1860,638 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get tasksUpdated => 'Task updated.';
+
+  @override
+  String get shareMarket => 'የአክሲዮን ገበያ';
+
+  @override
+  String get marketChartTab => 'ገበታ';
+
+  @override
+  String get marketAboutTab => 'ስለ';
+
+  @override
+  String get marketTradeTab => 'ንግድ';
+
+  @override
+  String get sharePriceLabel => 'የአክሲዮን ዋጋ';
+
+  @override
+  String get marketClosedTitle => 'ንግድ ተዘግቷል';
+
+  @override
+  String get marketClosedBanner =>
+      'የአክሲዮን ንግድ ለጊዜው ተዘግቷል። ገበያውን ማየት እና ክፍት ጥያቄዎችን ማስተዳደር ይችላሉ።';
+
+  @override
+  String get marketChange24h => 'የ24 ሰዓት ለውጥ';
+
+  @override
+  String get marketHigh24h => 'የ24 ሰዓት ከፍተኛ';
+
+  @override
+  String get marketLow24h => 'የ24 ሰዓት ዝቅተኛ';
+
+  @override
+  String get marketVolume24h => 'የ24 ሰዓት መጠን';
+
+  @override
+  String get marketAllTimeHigh => 'የሁሉም ጊዜ ከፍተኛ';
+
+  @override
+  String get marketAllTimeLow => 'የሁሉም ጊዜ ዝቅተኛ';
+
+  @override
+  String get marketChange7d => '7ቀ';
+
+  @override
+  String get marketChange30d => '30ቀ';
+
+  @override
+  String get marketPriceBasisOffer => 'የቀረበ ዋጋ';
+
+  @override
+  String get marketPriceBasisComputed => 'ከNAV የተሰላ';
+
+  @override
+  String get marketLastUpdate => 'የመጨረሻ ዋጋ ማዘመኛ';
+
+  @override
+  String get marketNoData => 'እስካሁን የገበያ መረጃ የለም';
+
+  @override
+  String get marketNoDataBody => 'ከመጀመሪያው የዋጋ ማዘመኛ በኋላ ገበታዎች ይታያሉ።';
+
+  @override
+  String get marketAutoRefresh => 'በየ30 ሰከንዱ ይታደሳል';
+
+  @override
+  String get marketOpen => 'ገበያ ክፍት';
+
+  @override
+  String get interval15m => '15ደ';
+
+  @override
+  String get interval1h => '1ሰ';
+
+  @override
+  String get interval4h => '4ሰ';
+
+  @override
+  String get interval1d => '1ቀ';
+
+  @override
+  String get interval1w => '1ሳ';
+
+  @override
+  String get chartLegendMA5 => 'MA5';
+
+  @override
+  String get chartLegendMA10 => 'MA10';
+
+  @override
+  String get chartLegendMA20 => 'MA20';
+
+  @override
+  String get chartAverageBuy => 'አማካይ ግዢ';
+
+  @override
+  String get chartResetZoom => 'አጉላትን ዳግም አስጀምር';
+
+  @override
+  String get chartZoomIn => 'አጉላ';
+
+  @override
+  String get chartZoomOut => 'አሳንስ';
+
+  @override
+  String get holdingStripTitle => 'የእርስዎ አክሲዮን';
+
+  @override
+  String get holdingShares => 'አክሲዮኖች';
+
+  @override
+  String get holdingValue => 'ዋጋ';
+
+  @override
+  String get holdingAvgBuy => 'አማካይ የግዢ ዋጋ';
+
+  @override
+  String aboutTitle(String name) {
+    return 'ስለ $name';
+  }
+
+  @override
+  String get aboutAuthorizedShares => 'የተፈቀዱ አክሲዮኖች';
+
+  @override
+  String get aboutOfferedShares => 'የቀረቡ አክሲዮኖች';
+
+  @override
+  String get aboutSoldShares => 'የተሸጡ አክሲዮኖች';
+
+  @override
+  String get aboutCirculatingShares => 'በሰርኩሌሽን ላይ ያሉ አክሲዮኖች';
+
+  @override
+  String get aboutAvailableShares => 'ያሉ አክሲዮኖች';
+
+  @override
+  String get aboutPooledCash => 'የተሰበሰበ ጥሬ ገንዘብ';
+
+  @override
+  String get aboutNetOtherAssets => 'ሌሎች የተጣራ ሀብቶች';
+
+  @override
+  String get aboutTotalNav => 'ጠቅላላ NAV';
+
+  @override
+  String get aboutOfferPrice => 'የቀረበ ዋጋ';
+
+  @override
+  String get aboutLivePrice => 'የአሁኑ ዋጋ';
+
+  @override
+  String get aboutPriceBasis => 'የዋጋ መሠረት';
+
+  @override
+  String get aboutLastUpdated => 'መጨረሻ የተዘመነው';
+
+  @override
+  String get aboutPooledCashExplain =>
+      'የተሰበሰበ ጥሬ ገንዘብ ማለት ሳኮው ከአክሲዮን ግዢ እና ከሥራው ያገኘው ገንዘብ ነው።';
+
+  @override
+  String get aboutOtherAssetsExplain =>
+      'ሌሎች የተጣራ ሀብቶች ማለት ሳኮው ከሚከፍለው ሲቀነስ የሚያላቸው ንብረቶች ናቸው፣ የተሰበሰበ ጥሬ ገንዘብ ሳይጨምር።';
+
+  @override
+  String get aboutNavFormula =>
+      'የእያንዳንዱ አክሲዮን ዋጋ የተሰበሰበ ጥሬ ገንዘብ እና ሌሎች የተጣራ ሀብቶች ድምር በተሸጡ አክሲዮኖች ሲካፈል ነው።';
+
+  @override
+  String get aboutBasisOfferExplain =>
+      'እስካሁን ምንም አክሲዮን አልተሸጠም፣ ስለዚህ ዋጋው የቀረበው ዋጋ ነው።';
+
+  @override
+  String get aboutBasisComputedExplain =>
+      'ዋጋው ከጠቅላላ NAV በተሸጡ አክሲዮኖች ሲካፈል ይሰላል።';
+
+  @override
+  String get aboutDataNote => 'ቁጥሮቹ በቀጥታ ከሳኮው የአክሲዮን መዝገብ ይመጣሉ።';
+
+  @override
+  String get tradeBuyShares => 'አክሲዮን ግዛ';
+
+  @override
+  String get tradeSellShares => 'አክሲዮን ሽጥ';
+
+  @override
+  String get tradeNewBuyRequest => 'አዲስ የግዢ ጥያቄ';
+
+  @override
+  String get tradeNewSellRequest => 'አዲስ የሽያጭ ጥያቄ';
+
+  @override
+  String get tradeFinalPriceNote => 'የመጨረሻው ዋጋ በፈቃድ ጊዜ በአሁኑ የአክሲዮን ዋጋ ይወሰናል።';
+
+  @override
+  String get tradeEstimatedTotal => 'ግምታዊ ጠቅላላ';
+
+  @override
+  String get tradeLivePrice => 'የአሁኑ ዋጋ';
+
+  @override
+  String get tradeAvailableToBuy => 'ለግዢ ያሉ';
+
+  @override
+  String get tradeSharesYouHold => 'የሚይዙት አክሲዮን';
+
+  @override
+  String get tradeShares => 'አክሲዮኖች';
+
+  @override
+  String get tradeQuantity => 'ብዛት';
+
+  @override
+  String get tradeSendRequest => 'ጥያቄ ላክ';
+
+  @override
+  String get tradeRequestSent => 'ጥያቄ ተልኳል።';
+
+  @override
+  String get tradeRequestFailed => 'ጥያቄ መላክ አልተቻለም።';
+
+  @override
+  String get tradeMyRequests => 'የእኔ ጥያቄዎች';
+
+  @override
+  String get tradeNoRequests => 'እስካሁን የአክሲዮን ጥያቄ የለዎትም።';
+
+  @override
+  String get tradeOpenRequests => 'ክፍት';
+
+  @override
+  String get tradeInReviewRequests => 'በግምገማ ላይ';
+
+  @override
+  String get tradeCompletedRequests => 'ተጠናቋል';
+
+  @override
+  String get tradeRejectedRequests => 'ተቀባይነት አላገኘም';
+
+  @override
+  String get tradeCancelledRequests => 'ተሰርዟል';
+
+  @override
+  String get tradeStatusOpen => 'ክፍት';
+
+  @override
+  String get tradeStatusInReview => 'በግምገማ ላይ';
+
+  @override
+  String get tradeStatusApproved => 'ተፈቅዷል';
+
+  @override
+  String get tradeStatusCompleted => 'ተጠናቋል';
+
+  @override
+  String get tradeStatusRejected => 'ተቀባይነት አላገኘም';
+
+  @override
+  String get tradeStatusCancelled => 'ተሰርዟል';
+
+  @override
+  String get tradeStatusUnknown => 'ያልታወቀ';
+
+  @override
+  String get tradeTypeBuy => 'ግዢ';
+
+  @override
+  String get tradeTypeSell => 'ሽያጭ';
+
+  @override
+  String get tradeStatusOpenBanner => 'ይህ ጥያቄ በሳኮ ሠራተኞች እንዲገመገም በመጠባበቅ ላይ ነው።';
+
+  @override
+  String get tradeStatusInReviewBanner => 'የሳኮ ሠራተኛ ይህን ጥያቄ በግምገማ ላይ ነው።';
+
+  @override
+  String get tradeStatusCompletedBanner => 'በመጨረሻው የፈቃድ ዋጋ ተጠናቋል።';
+
+  @override
+  String get tradeStatusRejectedBanner => 'ይህ ጥያቄ ተቀባይነት አላገኘም።';
+
+  @override
+  String get tradeStatusCancelledBanner => 'ይህ ጥያቄ ተሰርዟል።';
+
+  @override
+  String get tradeCancelRequest => 'ጥያቄ ሰርዝ';
+
+  @override
+  String get tradeCancelConfirm => 'ይህን ጥያቄ ይሰርዙ?';
+
+  @override
+  String get tradeCancelConfirmBody => 'ጥያቄው ይዘጋል እንደገና መክፈት አይቻልም።';
+
+  @override
+  String get tradeCancelled => 'ጥያቄ ተሰርዟል።';
+
+  @override
+  String tradeRejectionReason(String reason) {
+    return 'ምክንያት፦ $reason';
+  }
+
+  @override
+  String get tradeQuotedPrice => 'የተጠቀሰ ዋጋ';
+
+  @override
+  String get tradeFinalPrice => 'የመጨረሻ ዋጋ';
+
+  @override
+  String get tradeFinalAmount => 'የመጨረሻ መጠን';
+
+  @override
+  String get tradePaymentReference => 'የክፍያ ማጣቀሻ';
+
+  @override
+  String get tradePaymentReferenceHint => 'የባንክ ወይም የሞባይል ገንዘብ ማጣቀሻ';
+
+  @override
+  String get tradePaymentReferenceRequired => 'ለግዢ ፈቃድ የክፍያ ማጣቀሻ ያስፈልጋል።';
+
+  @override
+  String get tradeSetPaymentReference => 'የክፍያ ማጣቀሻ አስገባ';
+
+  @override
+  String get tradePaymentReferenceSaved => 'የክፍያ ማጣቀሻ ተቀምጧል።';
+
+  @override
+  String get tradeChatTitle => 'የጥያቄ ውይይት';
+
+  @override
+  String get tradeMessageHint => 'መልእክት ይጻፉ…';
+
+  @override
+  String get tradeSendMessage => 'ላክ';
+
+  @override
+  String get tradeAttachProof => 'የክፍያ ማስረጃ አያይዝ';
+
+  @override
+  String get tradeAttachImage => 'ምስል አያይዝ';
+
+  @override
+  String get tradeProofUploaded => 'ማስረጃው ተያይዟል።';
+
+  @override
+  String get tradeAttachmentUnavailable => 'አባሪው አይገኝም';
+
+  @override
+  String get tradeRequestClosed => 'ይህ ጥያቄ ተዘግቷል። ውይይቱ ለንባብ ብቻ ነው።';
+
+  @override
+  String get tradeNoMessages =>
+      'እስካሁን መልእክት የለም። ሰላምታ ይላኩ ወይም የክፍያ ማስረጃዎን ያያይዙ።';
+
+  @override
+  String get tradeStaff => 'የሳኮ ሠራተኛ';
+
+  @override
+  String get tradeMember => 'አባል';
+
+  @override
+  String tradeUnread(int count) {
+    return '$count ያልተነበቡ';
+  }
+
+  @override
+  String get tradeReceipt => 'ደረሰኝ';
+
+  @override
+  String get tradeViewReceipt => 'ደረሰኝ ይመልከቱ';
+
+  @override
+  String get tradeDownloadReceipt => 'ደረሰኝ ያውርዱ';
+
+  @override
+  String get tradeReceiptSaved => 'ደረሰኙ ተቀምጧል።';
+
+  @override
+  String get tradeReceiptDownloadFailed => 'ደረሰኙን ማስቀመጥ አልተቻለም።';
+
+  @override
+  String get tradeReceiptNumber => 'የደረሰኝ ቁጥር';
+
+  @override
+  String get tradeReceiptTitle => 'የአክሲዮን ንግድ ደረሰኝ';
+
+  @override
+  String get tradeReceiptCompletedAt => 'የተጠናቀቀበት';
+
+  @override
+  String get tradeReceiptMember => 'አባል';
+
+  @override
+  String get tradeReceiptServedBy => 'ያስተናገደው';
+
+  @override
+  String get tradeReceiptShareLedger => 'የአክሲዮን መዝገብ ማስገቢያ';
+
+  @override
+  String get tradeReceiptCashLedger => 'የጥሬ ገንዘብ መዝገብ ማስገቢያ';
+
+  @override
+  String get tradeReceiptThankYou => 'ማይዳ ሳኮ ጋር ስለተነጋገሩ እናመሰግናለን።';
+
+  @override
+  String get staffTradeRequestsTab => 'የአክሲዮን ጥያቄዎች';
+
+  @override
+  String get staffTradeInboxTitle => 'የአክሲዮን ጥያቄዎች';
+
+  @override
+  String get staffTradeFilterOpen => 'ክፍት';
+
+  @override
+  String get staffTradeFilterInReview => 'በግምገማ ላይ';
+
+  @override
+  String get staffTradeFilterMine => 'የእኔ';
+
+  @override
+  String get staffTradeFilterCompleted => 'ተጠናቋል';
+
+  @override
+  String get staffTradeFilterRejected => 'ተቀባይነት አላገኘም';
+
+  @override
+  String get staffTradeFilterAll => 'ሁሉም';
+
+  @override
+  String get staffTradeInboxEmpty => 'በዚህ ማጣሪያ ውስጥ የአክሲዮን ጥያቄ የለም።';
+
+  @override
+  String get staffTradeTake => 'ውሰድ';
+
+  @override
+  String get staffTradeTaken => 'ጥያቄው ለእርስዎ ተመድቧል።';
+
+  @override
+  String get staffTradeAssign => 'መድብ';
+
+  @override
+  String get staffTradeAssignTitle => 'ለሠራተኛ መድብ';
+
+  @override
+  String get staffTradeAssignNone => 'ምንም ሠራተኛ አይገኝም።';
+
+  @override
+  String get staffTradeAssigned => 'ጥያቄ ተመድቧል።';
+
+  @override
+  String get staffTradeApprove => 'ፍቀድ';
+
+  @override
+  String get staffTradeApproveTitle => 'የአክሲዮን ጥያቄ ፍቀድ';
+
+  @override
+  String staffTradeApproveConfirm(String type, int shares) {
+    return '$type በ$shares አክሲዮኖች በአሁኑ ዋጋ ይፈቀድ?';
+  }
+
+  @override
+  String get staffTradeApproveBuyRefNote => 'ለዚህ ግዢ የተቀበሉትን የክፍያ ማጣቀሻ ያስገቡ።';
+
+  @override
+  String staffTradeApproved(String receipt) {
+    return 'ንግዱ ተፈቅዷል — ደረሰኝ $receipt።';
+  }
+
+  @override
+  String get staffTradeRejectTitle => 'የአክሲዮን ጥያቄ ተቀባይነት አትስጥ';
+
+  @override
+  String get staffTradeRejectReason => 'የአለመቀበል ምክንያት';
+
+  @override
+  String get staffTradeRejected => 'ጥያቄ ተቀባይነት አላገኘም።';
+
+  @override
+  String get staffTradeConfirmApproval => 'ሁለተኛ ማረጋገጫ';
+
+  @override
+  String get staffTradeConfirmed => 'ሁለተኛ ማረጋገጫ ተመዝግቧል።';
+
+  @override
+  String get staffTradeApprovalLimit => 'የፈቃድ ገደብ';
+
+  @override
+  String get staffTradeApprovalLimitHint => '0 ማለት ሁለተኛ ማረጋገጫ አያስፈልግም ማለት ነው።';
+
+  @override
+  String get adminSettingShareMarketOpen => 'የአክሲዮን ገበያ ክፍት';
+
+  @override
+  String get adminSettingShareApprovalLimit => 'የንግድ ፈቃድ ገደብ (ETB)';
+
+  @override
+  String get adminSettingShareMessageRateLimit => 'የመልእክት ገደብ (በ10 ደቂቃ)';
+
+  @override
+  String get adminSettingSharePublicName => 'የአክሲዮን ህዝባዊ ስም';
+
+  @override
+  String get adminSettingPriceUpdateHours => 'የዋጋ ማዘመኛ ሰዓቶች';
+
+  @override
+  String get adminSettingMarketOpenValue => 'ክፍት — አባላት መነጋገር ይችላሉ';
+
+  @override
+  String get adminSettingMarketOpenClosed => 'ዝግ — ንግድ ቆሟል';
+
+  @override
+  String get adminSettingUnlimited => 'ያልተገደበ';
+
+  @override
+  String adminSettingMessagesPer10Min(int count) {
+    return '$count በ10 ደቂቃ';
+  }
+
+  @override
+  String get adminTradeSettingsTitle => 'የአክሲዮን ንግድ';
+
+  @override
+  String get adminTradeSettingsSubtitle =>
+      'የገበያ መቀየሪያ፣ የፈቃድ ገደቦች እና የውይይት ቁጥጥሮች';
+
+  @override
+  String get tradeReviewersTitle => 'የንግድ ገምጋሚዎች';
+
+  @override
+  String get tradeReviewersSubtitle =>
+      'አስተዳዳሪ እና ገንዘብ ተቀባይ መገምገም ይችላሉ። ለሌሎች ሠራተኞች እዚህ ፈቃድ ይስጡ።';
+
+  @override
+  String get tradeReviewerGranted => 'የገምጋሚ ፈቃድ ተዘምኗል።';
+
+  @override
+  String get staffTradeOpenChat => 'ውይይት';
+
+  @override
+  String get tradeEstimatedNote => 'ግምት ብቻ — አክሲዮኖች × የአሁኑ ዋጋ';
+
+  @override
+  String get tradeAttachmentPreviewFailed => 'ምስሉን መጫን አልተቻለም።';
+
+  @override
+  String get tradeSellingLimitNote => 'የሚይዙትን ያህል አክሲዮን መሸጥ ይችላሉ።';
+
+  @override
+  String get tradeBuyingLimitNote => 'ያሉትን ያህል አክሲዮን መግዛት ይችላሉ።';
+
+  @override
+  String get tradeInsufficientShares => 'በቂ አክሲዮን የለዎትም።';
+
+  @override
+  String get tradeSelectReviewer => 'ሠራተኛ ይምረጡ';
+
+  @override
+  String get tradeNoReviewAccess => 'የአክሲዮን ጥያቄዎችን መገምገም አይችሉም።';
+
+  @override
+  String get tradeReviewerOnlyAdmin =>
+      'የንግድ ገምጋሚ ፈቃድን ማስተካከል የሚችሉት አስተዳዳሪዎች ብቻ ናቸው።';
+
+  @override
+  String get shareMarketPreview => 'የ7 ቀን ገበያ';
+
+  @override
+  String get shareMarketOpenCta => 'ገበያ ክፈት';
+
+  @override
+  String get homeUnreadNotifications => 'ያልተነበቡ ማሳወቂያዎች';
+
+  @override
+  String get tradeReviewers => 'ገምጋሚዎች';
+
+  @override
+  String get tradeOpenChat => 'ውይይት ክፈት';
+
+  @override
+  String get tradeActionFailed => 'ተግባሩ አልተሳካም።';
+
+  @override
+  String get tradeRequestNotFound => 'ጥያቄው አልተገኘም።';
+
+  @override
+  String get tradeMessageEmpty => 'መልእክት ይጻፉ ወይም ምስል ያያይዙ።';
+
+  @override
+  String get tradeProofImage => 'የክፍያ ማስረጃ';
+
+  @override
+  String get marketClosedError => 'የአክሲዮን ንግድ ለጊዜው ተዘግቷል።';
+
+  @override
+  String get secondConfirmationError => 'ይህ ፈቃድ ሁለተኛ የሠራተኛ ማረጋገጫ ያስፈልገዋል።';
+
+  @override
+  String get insufficientHeldSharesError => 'ለዚህ ሽያጭ በቂ አክሲዮን የለዎትም።';
+
+  @override
+  String get aboutAuthorizedExplain => 'ሳኮው ማውጣት የተፈቀደለት ከፍተኛ የአክሲዮን ብዛት።';
+
+  @override
+  String get aboutOfferedExplain => 'ለአባላት ለግዢ የቀረቡ አክሲዮኖች።';
+
+  @override
+  String get aboutSoldExplain => 'ለአባላት የተሸጡ ጠቅላላ አክሲዮኖች።';
+
+  @override
+  String get aboutCirculatingExplain => 'አሁን በአባላት የተያዙ አክሲዮኖች።';
+
+  @override
+  String get aboutAvailableExplain => 'አሁንም ለግዢ ያሉ የቀረቡ አክሲዮኖች።';
+
+  @override
+  String get aboutLivePriceExplain => 'አሁን የእያንዳንዱ አክሲዮን ዋጋ።';
+
+  @override
+  String get aboutLastUpdateExplain => 'የአክሲዮን ቁጥሮቹ እና ዋጋው መጨረሻ የተዘመኑበት ጊዜ።';
+
+  @override
+  String get aboutOfferPriceExplain =>
+      'አክሲዮኖች እስኪሸጡ እና NAV ዋጋውን እስኪወስን ድረስ የቀረበው ዋጋ።';
+
+  @override
+  String get tradeType => 'ዓይነት';
+
+  @override
+  String adminSettingIntRange(int min, int max) {
+    return 'ከ$min እስከ $max መካከል ሙሉ ቁጥር ያስገቡ።';
+  }
+
+  @override
+  String get adminSettingNameRequired => 'ከ1 እስከ 80 ቁምፊዎች መካከል ስም ያስገቡ።';
 }

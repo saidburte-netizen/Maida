@@ -74,8 +74,8 @@ select set_config(
 );
 select is(
     jsonb_array_length(public.get_admin_settings()),
-    3,
-    'admin sees the three allow-listed settings'
+    7,
+    'admin sees the seven allow-listed settings'
 );
 select is(
     (

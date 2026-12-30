@@ -22,6 +22,9 @@ String failureMessage(BuildContext context, AppFailure failure) {
     InsufficientSharesFailure() => l10n.insufficientSharesError,
     InsufficientCashFailure() => l10n.insufficientCashError,
     ApprovalRequiredFailure() => l10n.approvalRequiredError,
+    MarketClosedFailure() => l10n.marketClosedError,
+    SecondConfirmationFailure() => l10n.secondConfirmationError,
+    InsufficientHeldSharesFailure() => l10n.insufficientHeldSharesError,
     ServerFailure() => l10n.serverError,
     UnknownFailure() => l10n.unknownError,
   };

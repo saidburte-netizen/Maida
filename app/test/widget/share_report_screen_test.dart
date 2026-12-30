@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:maida_sacco/core/l10n/generated/app_localizations.dart';
+import 'package:maida_sacco/core/l10n/supported_locales.dart';
 import 'package:maida_sacco/core/theme/app_theme.dart';
+import 'package:maida_sacco/features/share_trade/domain/share_trade_models.dart';
+import 'package:maida_sacco/features/share_trade/presentation/share_trade_providers.dart';
 import 'package:maida_sacco/features/share_state/domain/share_report.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_report_screen.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
@@ -55,9 +60,29 @@ Future<void> _pump(
           calls.add(days);
           return report;
         }),
+        sharePriceEventsProvider.overrideWith(
+          (ref) => const Stream<int>.empty(),
+        ),
+        shareCandlesProvider.overrideWith(
+          (ref, query) async => const ShareCandles(
+            interval: '1D',
+            from: null,
+            to: null,
+            snapshotCount: 0,
+            candles: [],
+          ),
+        ),
       ],
       child: MaterialApp(
         theme: AppTheme.light(),
+        locale: const Locale('en'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: supportedAppLocales,
         home: const ShareReportScreen(),
       ),
     ),

@@ -17,6 +17,8 @@ import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
+import 'package:maida_sacco/features/share_trade/presentation/share_trade_providers.dart';
+import 'package:maida_sacco/features/share_trade/presentation/staff_trade_inbox_tab.dart';
 import 'package:maida_sacco/features/settings/domain/account_deletion_request.dart';
 import 'package:maida_sacco/features/settings/presentation/account_deletion_providers.dart';
 import 'package:maida_sacco/features/settings/presentation/account_deletion_status_text.dart';
@@ -579,8 +581,26 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
                   ?.activeCount ??
               0)
         : 0;
+    final reviewers =
+        (profile.hasRole(StaffRole.admin) || profile.hasRole(StaffRole.cashier))
+        ? null
+        : ref.watch(tradeReviewersProvider).valueOrNull;
+    final isTradeReviewer =
+        profile.hasRole(StaffRole.admin) ||
+        profile.hasRole(StaffRole.cashier) ||
+        (reviewers?.any(
+              (reviewer) => reviewer.userId == profile.id && reviewer.reviewer,
+            ) ??
+            false);
     final tabs = <({String label, Widget view})>[
       (label: context.l10n.dashboard, view: _dashboardTab()),
+      if (isTradeReviewer)
+        (
+          label:
+              '${context.l10n.staffTradeRequestsTab}'
+              '${_tradeUnreadBadge()}',
+          view: const StaffShareRequestsTab(),
+        ),
       if (profile.canRegistrationReview)
         (
           label:
@@ -666,6 +686,11 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
         ),
       ),
     );
+  }
+
+  String _tradeUnreadBadge() {
+    final count = ref.watch(staffTradeUnreadCountProvider).valueOrNull ?? 0;
+    return count > 0 ? ' ($count)' : '';
   }
 
   String _reviewerPendingBadge() {
@@ -1332,6 +1357,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       ref
         ..invalidate(myTasksProvider)
         ..invalidate(adminTasksProvider);
+      if (!mounted) return;
       _showMessage(context.l10n.tasksUpdated);
     } catch (error) {
       if (mounted) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/app_error_view.dart';
@@ -11,6 +12,8 @@ import 'package:maida_sacco/features/share_state/domain/share_report.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_providers.dart';
 import 'package:maida_sacco/features/share_state/presentation/widgets/price_history_chart.dart';
 import 'package:maida_sacco/features/share_state/presentation/widgets/share_report_cash_shares_chart.dart';
+import 'package:maida_sacco/features/share_trade/presentation/share_trade_providers.dart';
+import 'package:maida_sacco/features/share_trade/presentation/widgets/candlestick_chart.dart';
 
 class ShareReportScreen extends ConsumerStatefulWidget {
   const ShareReportScreen({super.key});
@@ -21,6 +24,18 @@ class ShareReportScreen extends ConsumerStatefulWidget {
 
 class _ShareReportScreenState extends ConsumerState<ShareReportScreen> {
   int _days = 30;
+  String _chartInterval = '1D';
+
+  static const _chartIntervals = ['1h', '4h', '1D', '1W'];
+
+  String _intervalLabel(BuildContext context, String value) {
+    return switch (value) {
+      '1h' => context.l10n.interval1h,
+      '4h' => context.l10n.interval4h,
+      '1W' => context.l10n.interval1w,
+      _ => context.l10n.interval1d,
+    };
+  }
 
   List<SharePricePoint> _pricePoints(ShareReport report) {
     return report.series.reversed
@@ -39,6 +54,9 @@ class _ShareReportScreenState extends ConsumerState<ShareReportScreen> {
   @override
   Widget build(BuildContext context) {
     final report = ref.watch(shareReportProvider(_days));
+    final candles = ref.watch(
+      shareCandlesProvider((interval: _chartInterval, from: null, to: null)),
+    );
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const DecoratedBox(
@@ -81,6 +99,68 @@ class _ShareReportScreenState extends ConsumerState<ShareReportScreen> {
                       children: [
                         _SummaryGrid(summary: data.summary),
                         const SizedBox(height: 16),
+                        _ChartCard(
+                          title: context.l10n.shareMarket,
+                          trailing: Wrap(
+                            spacing: 6,
+                            children: [
+                              for (final value in _chartIntervals)
+                                ChoiceChip(
+                                  key: Key('admin-candle-interval-$value'),
+                                  label: Text(_intervalLabel(context, value)),
+                                  selected: _chartInterval == value,
+                                  visualDensity: VisualDensity.compact,
+                                  onSelected: (_) =>
+                                      setState(() => _chartInterval = value),
+                                ),
+                            ],
+                          ),
+                          child: candles.when(
+                            data: (result) => result.candles.isEmpty
+                                ? SizedBox(
+                                    height: 220,
+                                    child: Center(
+                                      child: Text(
+                                        context.l10n.marketNoData,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.bodySmall,
+                                      ),
+                                    ),
+                                  )
+                                : CandlestickChart(
+                                    key: const Key('admin-candlestick-chart'),
+                                    candles: result.candles,
+                                    height: 300,
+                                    interval: _chartInterval,
+                                  ),
+                            loading: () => const ShimmerBox(height: 300),
+                            error: (error, _) => SizedBox(
+                              height: 220,
+                              child: Center(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      context.l10n.loadFailed,
+                                      style: Theme.of(
+                                        context,
+                                      ).textTheme.bodySmall,
+                                    ),
+                                    const SizedBox(height: 8),
+                                    OutlinedButton.icon(
+                                      onPressed: () =>
+                                          ref.invalidate(shareCandlesProvider),
+                                      icon: const Icon(Icons.refresh, size: 16),
+                                      label: Text(context.l10n.tryAgain),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
                         if (!data.hasChartData)
                           const _EmptyReportState()
                         else ...[
@@ -182,10 +262,11 @@ class _SummaryGrid extends StatelessWidget {
 }
 
 class _ChartCard extends StatelessWidget {
-  const _ChartCard({required this.title, required this.child});
+  const _ChartCard({required this.title, required this.child, this.trailing});
 
   final String title;
   final Widget child;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -195,11 +276,18 @@ class _ChartCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              title,
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    title,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                if (trailing != null) trailing!,
+              ],
             ),
             const SizedBox(height: 12),
             child,

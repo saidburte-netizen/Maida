@@ -11,6 +11,9 @@ import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/auth/presentation/login_screen.dart';
 import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
+import 'package:maida_sacco/features/notifications/presentation/notification_providers.dart';
+import 'package:maida_sacco/features/share_trade/data/fake_share_trade_repository.dart';
+import 'package:maida_sacco/features/share_trade/presentation/share_trade_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_screen.dart';
 import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart';
@@ -152,6 +155,13 @@ void main() {
           (ref) async => const MemberHolding(shares: 12),
         ),
         shareHistoryProvider.overrideWith((ref) async => const <ShareState>[]),
+        sharePriceEventsProvider.overrideWith(
+          (ref) => const Stream<int>.empty(),
+        ),
+        shareTradeRepositoryProvider.overrideWithValue(
+          FakeShareTradeRepository(),
+        ),
+        unreadNotificationCountProvider.overrideWith((ref) async => 0),
         ...priceOverrides(),
       ],
       golden: 'goldens/dashboard.png',
@@ -204,6 +214,12 @@ void main() {
         ),
         staffAccountDeletionRequestsProvider.overrideWith(
           (ref) async => const <AccountDeletionRequest>[],
+        ),
+        sharePriceEventsProvider.overrideWith(
+          (ref) => const Stream<int>.empty(),
+        ),
+        shareTradeRepositoryProvider.overrideWithValue(
+          FakeShareTradeRepository(),
         ),
       ],
       golden: 'goldens/staff_dashboard.png',

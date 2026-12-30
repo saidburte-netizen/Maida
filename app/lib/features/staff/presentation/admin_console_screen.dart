@@ -81,6 +81,12 @@ class AdminConsoleScreen extends ConsumerWidget {
         route: '/settings/manage-shares/staff-roles',
       ),
       _AdminModule(
+        icon: Icons.tune,
+        title: context.l10n.adminTradeSettingsTitle,
+        subtitle: context.l10n.adminTradeSettingsSubtitle,
+        route: '/settings/manage-shares/settings',
+      ),
+      _AdminModule(
         icon: Icons.pie_chart_outline,
         title: 'Profit distribution',
         subtitle: 'Record and approve profit distributions',
