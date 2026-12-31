@@ -401,6 +401,25 @@ class SupabaseStaffRepository implements StaffRepository {
   }
 
   @override
+  Future<ShareAmountValueResult> adminSetShareAmountAndValue({
+    required int totalShares,
+    required String totalValue,
+    required String reason,
+    required String idempotencyKey,
+  }) async {
+    final response = await _client.rpc<dynamic>(
+      'admin_set_share_amount_and_value',
+      params: {
+        'p_total_shares': totalShares,
+        'p_total_value': totalValue,
+        'p_reason': reason,
+        'p_idempotency_key': idempotencyKey,
+      },
+    );
+    return ShareAmountValueResult.fromJson(_one(response));
+  }
+
+  @override
   Future<List<StaffMember>> listStaff() async {
     final response = await _client.rpc<dynamic>('list_staff');
     return _list(response, StaffMember.fromJson);

@@ -2494,4 +2494,52 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get adminSettingNameRequired => 'ከ1 እስከ 80 ቁምፊዎች መካከል ስም ያስገቡ።';
+
+  @override
+  String get adminShareAmountValueTitle => 'የአክሲዮን መጠንና ዋጋ';
+
+  @override
+  String get adminShareAmountValueSubtitle =>
+      'ጠቅላላ አክሲዮኖችንና ጠቅላላ ዋጋቸውን ያስገቡ — ዋጋ፣ ገበታና ሪፖርቶችን ያዘምናል';
+
+  @override
+  String get shareAmountIntro =>
+      'እውነተኛውን የአክሲዮን መጠንና ጠቅላላ ዋጋውን ያስገቡ። የአክሲዮን ዋጋ ጠቅላላ ዋጋ ÷ ጠቅላላ አክሲዮኖች ሲሆን በዳሽቦርድ፣ በገበታና በሪፖርቶች ላይ የሚታየው የቀጥታ ዋጋ ይሆናል።';
+
+  @override
+  String get shareAmountTotalShares => 'ጠቅላላ አክሲዮኖች';
+
+  @override
+  String get shareAmountTotalValue => 'ጠቅላላ ዋጋ (ETB)';
+
+  @override
+  String get shareAmountPricePreview => 'የአክሲዮን ዋጋ';
+
+  @override
+  String get shareAmountEffectiveValue => 'ትክክለኛ ጠቅላላ ዋጋ';
+
+  @override
+  String get shareAmountHelp =>
+      'አክሲዮኖች ከተሸጡ፣ የቀጥታ ዋጋው ከመረጡት የአክሲዮን ዋጋ ጋር እንዲመጣ ሌሎች የተጣራ ሀብቶች ይስተካከላሉ። ጠቅላላ አክሲዮኖች ከተሸጡት አክሲዮኖች መቀነስ አይችሉም።';
+
+  @override
+  String get shareAmountValidationShares => 'አዎንታዊ ሙሉ የአክሲዮን ቁጥር ያስገቡ።';
+
+  @override
+  String get shareAmountValidationValue => 'አዎንታዊ ጠቅላላ ዋጋ ያስገቡ።';
+
+  @override
+  String get shareAmountReasonRequired => 'ምክንያት ያስፈልጋል።';
+
+  @override
+  String get shareAmountUpdated => 'የአክሲዮን መጠንና ዋጋ ተዘምኗል።';
+
+  @override
+  String get shareAmountConfirmTitle => 'የአክሲዮን መጠንና ዋጋ ያረጋግጡ';
+
+  @override
+  String get shareAmountSave => 'የአክሲዮን መጠንና ዋጋ አስቀምጥ';
+
+  @override
+  String get shareAmountBelowSold => 'ጠቅላላ አክሲዮኖች ከተሸጡት አክሲዮኖች መቀነስ አይችሉም።';
 }

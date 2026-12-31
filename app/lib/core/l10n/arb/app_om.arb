@@ -878,5 +878,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "adminShareAmountValueTitle": "Baay'ina fi gatii harshee",
+  "adminShareAmountValueSubtitle": "Waliigala harshee fi waliigala gatii isaanii galchi — gatii, chaartii fi gabaasa ni haaromsa",
+  "shareAmountIntro": "Baay'ina harshee dhugaa fi waliigala gatii isaa galchi. Gatii harshee tokkoo = waliigala gatii ÷ waliigala harshee; gatii ammaa dashboard, chaartii fi gabaasa irratti mul'atu ta'a.",
+  "shareAmountTotalShares": "Waliigala harshee",
+  "shareAmountTotalValue": "Waliigala gatii (ETB)",
+  "shareAmountPricePreview": "Gatii harshee tokkoo",
+  "shareAmountEffectiveValue": "Waliigala gatii raawwataa",
+  "shareAmountHelp": "Harsheewwan gurguramaniirran yoo jiraatan, gatii ammaa gatii harshee filataniin wal qixxee akka ta'uuf qabeenya net biraa ni sirreeffama. Waliigala harshee hamma gurguramee gadi ta'uu hin danda'u.",
+  "shareAmountValidationShares": "Lakkoofsa harshee guutuu poozatiivii galchi.",
+  "shareAmountValidationValue": "Waliigala gatii poozatiivii galchi.",
+  "shareAmountReasonRequired": "Sababni barbaachisa.",
+  "shareAmountUpdated": "Baay'inni fi gatiin harshee haaromfameera.",
+  "shareAmountConfirmTitle": "Baay'ina fi gatii harshee mirkaneessi",
+  "shareAmountSave": "Baay'ina fi gatii harshee kuusi",
+  "shareAmountBelowSold": "Waliigala harshee hamma gurguramee gadi ta'uu hin danda'u."
 }

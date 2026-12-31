@@ -36,6 +36,7 @@ void main() {
     expect(find.text('Cash & shares'), findsOneWidget);
     expect(find.text('Income / expense adjustment'), findsOneWidget);
     expect(find.text('Shares'), findsOneWidget);
+    expect(find.text('Share amount & value'), findsOneWidget);
     expect(find.text('Share price & update hours'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Staff & roles'), 300);
     await tester.pumpAndSettle();

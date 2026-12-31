@@ -4899,6 +4899,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a name between 1 and 80 characters.'**
   String get adminSettingNameRequired;
+
+  /// No description provided for @adminShareAmountValueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share amount & value'**
+  String get adminShareAmountValueTitle;
+
+  /// No description provided for @adminShareAmountValueSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set total shares and their total value — updates price, charts and reports'**
+  String get adminShareAmountValueSubtitle;
+
+  /// No description provided for @shareAmountIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the real share amount and its total value. The value per share is total value ÷ total shares and becomes the live share price shown on the dashboard, chart and reports.'**
+  String get shareAmountIntro;
+
+  /// No description provided for @shareAmountTotalShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Total shares'**
+  String get shareAmountTotalShares;
+
+  /// No description provided for @shareAmountTotalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total value (ETB)'**
+  String get shareAmountTotalValue;
+
+  /// No description provided for @shareAmountPricePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Value per share'**
+  String get shareAmountPricePreview;
+
+  /// No description provided for @shareAmountEffectiveValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective total value'**
+  String get shareAmountEffectiveValue;
+
+  /// No description provided for @shareAmountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If shares are already sold, net other assets are adjusted so the live price matches your value per share. Total shares cannot be less than sold shares.'**
+  String get shareAmountHelp;
+
+  /// No description provided for @shareAmountValidationShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive whole number of shares.'**
+  String get shareAmountValidationShares;
+
+  /// No description provided for @shareAmountValidationValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive total value.'**
+  String get shareAmountValidationValue;
+
+  /// No description provided for @shareAmountReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason is required.'**
+  String get shareAmountReasonRequired;
+
+  /// No description provided for @shareAmountUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Share amount and value updated.'**
+  String get shareAmountUpdated;
+
+  /// No description provided for @shareAmountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm share amount & value'**
+  String get shareAmountConfirmTitle;
+
+  /// No description provided for @shareAmountSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save share amount & value'**
+  String get shareAmountSave;
+
+  /// No description provided for @shareAmountBelowSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Total shares cannot be less than sold shares.'**
+  String get shareAmountBelowSold;
 }
 
 class _AppLocalizationsDelegate

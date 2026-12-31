@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:maida_sacco/core/errors/failure_l10n.dart';
 import 'package:maida_sacco/core/errors/failure_mapper.dart';
+import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/utils/money.dart';
 import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/features/share_state/presentation/share_state_controller.dart';
@@ -161,6 +163,15 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
                         _row('Sold', '${p.soldShares}'),
                         _row('Available', '${p.availableShares}'),
                         _row('Share price', Money.formatEtb(p.computedPrice)),
+                        _row(
+                          context.l10n.shareAmountTotalValue,
+                          Money.formatDecimalEtb(
+                            Money.multiply(
+                              Money.parse(p.computedPrice),
+                              p.authorizedShares,
+                            ),
+                          ),
+                        ),
                         if (change != null) ...[
                           const SizedBox(height: 6),
                           PriceChangeIndicator(change: change),
@@ -172,6 +183,17 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
                 loading: () => const LinearProgressIndicator(),
                 error: (e, _) =>
                     Text(failureMessage(context, FailureMapper.from(e))),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                key: const Key('open-share-amount-value'),
+                onPressed: _busy
+                    ? null
+                    : () => context.push(
+                        '/settings/manage-shares/share-amount-value',
+                      ),
+                icon: const Icon(Icons.edit_outlined),
+                label: Text(context.l10n.adminShareAmountValueTitle),
               ),
               const SizedBox(height: 12),
               const Card(

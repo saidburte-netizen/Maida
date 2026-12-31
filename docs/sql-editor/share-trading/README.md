@@ -1,6 +1,6 @@
 # Supabase SQL Editor deployment parts — share trading
 
-These ordered parts contain the six new migrations (`20261227100000`–`20261227100500`) split at complete statement boundaries (never inside a function body) to fit the SQL Editor. Run `partNN.sql` in numeric order. Parts after `part01` are self-contained transactions; the enum additions in `part01` are autocommitted as required by PostgreSQL. Parts containing a single function body larger than 4 KB cannot be split further.
+These ordered parts contain the share-trading migrations (`20261227100000`–`20261227100500` and `20261231100000`) split at complete statement boundaries (never inside a function body) to fit the SQL Editor. Run `partNN.sql` in numeric order. Parts after `part01` are self-contained transactions; the enum additions in `part01` are autocommitted as required by PostgreSQL. Parts containing a single function body larger than 4 KB cannot be split further.
 
 Apply them in order after the current hosted schema (through `20261223090600`) and before deploying the new app build. All statements are safe to re-run.
 
@@ -35,11 +35,12 @@ Apply them in order after the current hosted schema (through `20261223090600`) a
 | [part27.sql](part27.sql) | 4060 | `20261227100400_share_trade_rpcs.sql` |
 | [part28.sql](part28.sql) | 791 | `20261227100400_share_trade_rpcs.sql` |
 | [part29.sql](part29.sql) | 1689 | `20261227100500_share_holding_summary.sql` |
+| [part30.sql](part30.sql) | 6232 | `20261231100000_admin_share_amount_value.sql` |
 
 After running all parts, verify with:
 
 ```sql
-select proname from pg_proc where proname in ('get_share_candles','get_share_market_summary','get_share_about','create_share_request','approve_share_request','get_my_share_holding_summary');
+select proname from pg_proc where proname in ('get_share_candles','get_share_market_summary','get_share_about','create_share_request','approve_share_request','get_my_share_holding_summary','admin_set_share_amount_and_value');
 select tablename from pg_publication_tables where pubname = 'supabase_realtime' and tablename in ('share_requests','share_request_messages');
 ```
 

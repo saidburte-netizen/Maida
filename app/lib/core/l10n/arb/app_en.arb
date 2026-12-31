@@ -1038,5 +1038,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "adminShareAmountValueTitle": "Share amount & value",
+  "adminShareAmountValueSubtitle": "Set total shares and their total value — updates price, charts and reports",
+  "shareAmountIntro": "Enter the real share amount and its total value. The value per share is total value ÷ total shares and becomes the live share price shown on the dashboard, chart and reports.",
+  "shareAmountTotalShares": "Total shares",
+  "shareAmountTotalValue": "Total value (ETB)",
+  "shareAmountPricePreview": "Value per share",
+  "shareAmountEffectiveValue": "Effective total value",
+  "shareAmountHelp": "If shares are already sold, net other assets are adjusted so the live price matches your value per share. Total shares cannot be less than sold shares.",
+  "shareAmountValidationShares": "Enter a positive whole number of shares.",
+  "shareAmountValidationValue": "Enter a positive total value.",
+  "shareAmountReasonRequired": "Reason is required.",
+  "shareAmountUpdated": "Share amount and value updated.",
+  "shareAmountConfirmTitle": "Confirm share amount & value",
+  "shareAmountSave": "Save share amount & value",
+  "shareAmountBelowSold": "Total shares cannot be less than sold shares."
 }

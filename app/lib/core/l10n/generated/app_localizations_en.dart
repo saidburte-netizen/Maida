@@ -2547,4 +2547,54 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get adminSettingNameRequired =>
       'Enter a name between 1 and 80 characters.';
+
+  @override
+  String get adminShareAmountValueTitle => 'Share amount & value';
+
+  @override
+  String get adminShareAmountValueSubtitle =>
+      'Set total shares and their total value — updates price, charts and reports';
+
+  @override
+  String get shareAmountIntro =>
+      'Enter the real share amount and its total value. The value per share is total value ÷ total shares and becomes the live share price shown on the dashboard, chart and reports.';
+
+  @override
+  String get shareAmountTotalShares => 'Total shares';
+
+  @override
+  String get shareAmountTotalValue => 'Total value (ETB)';
+
+  @override
+  String get shareAmountPricePreview => 'Value per share';
+
+  @override
+  String get shareAmountEffectiveValue => 'Effective total value';
+
+  @override
+  String get shareAmountHelp =>
+      'If shares are already sold, net other assets are adjusted so the live price matches your value per share. Total shares cannot be less than sold shares.';
+
+  @override
+  String get shareAmountValidationShares =>
+      'Enter a positive whole number of shares.';
+
+  @override
+  String get shareAmountValidationValue => 'Enter a positive total value.';
+
+  @override
+  String get shareAmountReasonRequired => 'Reason is required.';
+
+  @override
+  String get shareAmountUpdated => 'Share amount and value updated.';
+
+  @override
+  String get shareAmountConfirmTitle => 'Confirm share amount & value';
+
+  @override
+  String get shareAmountSave => 'Save share amount & value';
+
+  @override
+  String get shareAmountBelowSold =>
+      'Total shares cannot be less than sold shares.';
 }

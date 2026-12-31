@@ -105,6 +105,15 @@ abstract class StaffRepository {
     required String idempotencyKey,
   });
 
+  /// Sets the real share amount (authorized shares) and its total value. The
+  /// value per share becomes the live price across the app.
+  Future<ShareAmountValueResult> adminSetShareAmountAndValue({
+    required int totalShares,
+    required String totalValue,
+    required String reason,
+    required String idempotencyKey,
+  });
+
   // Admin staff/member management.
   Future<List<StaffMember>> listStaff();
   Future<void> createStaff({

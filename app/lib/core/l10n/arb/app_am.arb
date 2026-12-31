@@ -878,5 +878,20 @@
         "type": "int"
       }
     }
-  }
+  },
+  "adminShareAmountValueTitle": "የአክሲዮን መጠንና ዋጋ",
+  "adminShareAmountValueSubtitle": "ጠቅላላ አክሲዮኖችንና ጠቅላላ ዋጋቸውን ያስገቡ — ዋጋ፣ ገበታና ሪፖርቶችን ያዘምናል",
+  "shareAmountIntro": "እውነተኛውን የአክሲዮን መጠንና ጠቅላላ ዋጋውን ያስገቡ። የአክሲዮን ዋጋ ጠቅላላ ዋጋ ÷ ጠቅላላ አክሲዮኖች ሲሆን በዳሽቦርድ፣ በገበታና በሪፖርቶች ላይ የሚታየው የቀጥታ ዋጋ ይሆናል።",
+  "shareAmountTotalShares": "ጠቅላላ አክሲዮኖች",
+  "shareAmountTotalValue": "ጠቅላላ ዋጋ (ETB)",
+  "shareAmountPricePreview": "የአክሲዮን ዋጋ",
+  "shareAmountEffectiveValue": "ትክክለኛ ጠቅላላ ዋጋ",
+  "shareAmountHelp": "አክሲዮኖች ከተሸጡ፣ የቀጥታ ዋጋው ከመረጡት የአክሲዮን ዋጋ ጋር እንዲመጣ ሌሎች የተጣራ ሀብቶች ይስተካከላሉ። ጠቅላላ አክሲዮኖች ከተሸጡት አክሲዮኖች መቀነስ አይችሉም።",
+  "shareAmountValidationShares": "አዎንታዊ ሙሉ የአክሲዮን ቁጥር ያስገቡ።",
+  "shareAmountValidationValue": "አዎንታዊ ጠቅላላ ዋጋ ያስገቡ።",
+  "shareAmountReasonRequired": "ምክንያት ያስፈልጋል።",
+  "shareAmountUpdated": "የአክሲዮን መጠንና ዋጋ ተዘምኗል።",
+  "shareAmountConfirmTitle": "የአክሲዮን መጠንና ዋጋ ያረጋግጡ",
+  "shareAmountSave": "የአክሲዮን መጠንና ዋጋ አስቀምጥ",
+  "shareAmountBelowSold": "ጠቅላላ አክሲዮኖች ከተሸጡት አክሲዮኖች መቀነስ አይችሉም።"
 }

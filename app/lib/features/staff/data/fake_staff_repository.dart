@@ -46,6 +46,23 @@ class FakeStaffRepository implements StaffRepository {
   );
   Object? priceEditError;
   final List<String> priceEditKeys = <String>[];
+  int shareAmountCalls = 0;
+  int? lastShareAmountShares;
+  String? lastShareAmountValue;
+  String? lastShareAmountReason;
+  ShareAmountValueResult shareAmountResult = const ShareAmountValueResult(
+    authorizedShares: 2000,
+    totalValue: '300000.00',
+    price: '150.00',
+    previousAuthorizedShares: 1000,
+    previousPrice: '100.00',
+    previousTotalValue: '100000.00',
+    method: 'offer_price',
+    netOtherAssets: '0.00',
+    soldShares: 0,
+  );
+  Object? shareAmountError;
+  final List<String> shareAmountKeys = <String>[];
   final List<String> idempotencyKeys = <String>[];
   final List<ExchangeCall> exchangeCalls = <ExchangeCall>[];
   List<StaffMember> staff = <StaffMember>[];
@@ -130,6 +147,22 @@ class FakeStaffRepository implements StaffRepository {
     priceEditKeys.add(idempotencyKey);
     if (priceEditError != null) throw priceEditError!;
     return priceEditResult;
+  }
+
+  @override
+  Future<ShareAmountValueResult> adminSetShareAmountAndValue({
+    required int totalShares,
+    required String totalValue,
+    required String reason,
+    required String idempotencyKey,
+  }) async {
+    shareAmountCalls++;
+    lastShareAmountShares = totalShares;
+    lastShareAmountValue = totalValue;
+    lastShareAmountReason = reason;
+    shareAmountKeys.add(idempotencyKey);
+    if (shareAmountError != null) throw shareAmountError!;
+    return shareAmountResult;
   }
 
   @override

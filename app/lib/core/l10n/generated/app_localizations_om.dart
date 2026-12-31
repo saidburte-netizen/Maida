@@ -2554,4 +2554,57 @@ class AppLocalizationsOm extends AppLocalizations {
   @override
   String get adminSettingNameRequired =>
       'Maqaa qubee 1 fi 80 gidduu jiru galchi.';
+
+  @override
+  String get adminShareAmountValueTitle => 'Baay\'ina fi gatii harshee';
+
+  @override
+  String get adminShareAmountValueSubtitle =>
+      'Waliigala harshee fi waliigala gatii isaanii galchi — gatii, chaartii fi gabaasa ni haaromsa';
+
+  @override
+  String get shareAmountIntro =>
+      'Baay\'ina harshee dhugaa fi waliigala gatii isaa galchi. Gatii harshee tokkoo = waliigala gatii ÷ waliigala harshee; gatii ammaa dashboard, chaartii fi gabaasa irratti mul\'atu ta\'a.';
+
+  @override
+  String get shareAmountTotalShares => 'Waliigala harshee';
+
+  @override
+  String get shareAmountTotalValue => 'Waliigala gatii (ETB)';
+
+  @override
+  String get shareAmountPricePreview => 'Gatii harshee tokkoo';
+
+  @override
+  String get shareAmountEffectiveValue => 'Waliigala gatii raawwataa';
+
+  @override
+  String get shareAmountHelp =>
+      'Harsheewwan gurguramaniirran yoo jiraatan, gatii ammaa gatii harshee filataniin wal qixxee akka ta\'uuf qabeenya net biraa ni sirreeffama. Waliigala harshee hamma gurguramee gadi ta\'uu hin danda\'u.';
+
+  @override
+  String get shareAmountValidationShares =>
+      'Lakkoofsa harshee guutuu poozatiivii galchi.';
+
+  @override
+  String get shareAmountValidationValue =>
+      'Waliigala gatii poozatiivii galchi.';
+
+  @override
+  String get shareAmountReasonRequired => 'Sababni barbaachisa.';
+
+  @override
+  String get shareAmountUpdated =>
+      'Baay\'inni fi gatiin harshee haaromfameera.';
+
+  @override
+  String get shareAmountConfirmTitle =>
+      'Baay\'ina fi gatii harshee mirkaneessi';
+
+  @override
+  String get shareAmountSave => 'Baay\'ina fi gatii harshee kuusi';
+
+  @override
+  String get shareAmountBelowSold =>
+      'Waliigala harshee hamma gurguramee gadi ta\'uu hin danda\'u.';
 }
