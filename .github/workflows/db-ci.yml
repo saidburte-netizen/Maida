@@ -25,10 +25,15 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
+        if: vars.CI_RUNNER != 'self-hosted'
         with:
           python-version: "3.12"
       - name: Install sqlfluff
+        if: vars.CI_RUNNER != 'self-hosted'
         run: pip install sqlfluff==4.5.0
+      - name: Verify sqlfluff (self-hosted)
+        if: vars.CI_RUNNER == 'self-hosted'
+        run: sqlfluff --version
       - name: Create report directory
         run: mkdir -p /tmp/maida-ci
       - name: Lint migrations
@@ -50,8 +55,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: denoland/setup-deno@v2
+        if: vars.CI_RUNNER != 'self-hosted'
         with:
           deno-version: v2.x
+      - name: Verify Deno (self-hosted)
+        if: vars.CI_RUNNER == 'self-hosted'
+        run: deno --version
       - name: Create report directory
         run: mkdir -p /tmp/maida-ci
       - name: Unit tests
@@ -93,10 +102,14 @@ jobs:
           version: 3.5.0
 
       - uses: actions/setup-node@v7
+        if: vars.CI_RUNNER != 'self-hosted'
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: scripts/regression/package-lock.json
+      - name: Verify Node.js (self-hosted)
+        if: vars.CI_RUNNER == 'self-hosted'
+        run: node --version
 
       - name: Create report directory
         run: mkdir -p /tmp/maida-ci
