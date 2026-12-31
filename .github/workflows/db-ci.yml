@@ -20,15 +20,20 @@ defaults:
 jobs:
   lint:
     name: SQL lint
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
+        if: vars.CI_RUNNER != 'self-hosted'
         with:
           python-version: "3.12"
       - name: Install sqlfluff
+        if: vars.CI_RUNNER != 'self-hosted'
         run: pip install sqlfluff==4.5.0
+      - name: Verify sqlfluff (self-hosted)
+        if: vars.CI_RUNNER == 'self-hosted'
+        run: sqlfluff --version
       - name: Create report directory
         run: mkdir -p /tmp/maida-ci
       - name: Lint migrations
@@ -45,13 +50,17 @@ jobs:
 
   functions:
     name: Edge Functions (Deno)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: denoland/setup-deno@v2
+        if: vars.CI_RUNNER != 'self-hosted'
         with:
           deno-version: v2.x
+      - name: Verify Deno (self-hosted)
+        if: vars.CI_RUNNER == 'self-hosted'
+        run: deno --version
       - name: Create report directory
         run: mkdir -p /tmp/maida-ci
       - name: Unit tests
@@ -79,7 +88,7 @@ jobs:
 
   database:
     name: Database tests
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -88,35 +97,93 @@ jobs:
           fetch-depth: 0
 
       - uses: supabase/setup-cli@v1
+        if: vars.CI_RUNNER != 'self-hosted'
         with:
           version: 3.5.0
 
       - uses: actions/setup-node@v7
+        if: vars.CI_RUNNER != 'self-hosted'
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: scripts/regression/package-lock.json
+      - name: Verify Node.js (self-hosted)
+        if: vars.CI_RUNNER == 'self-hosted'
+        run: node --version
 
       - name: Create report directory
         run: mkdir -p /tmp/maida-ci
 
+      - name: Start local PostgreSQL (self-hosted fallback)
+        if: vars.CI_RUNNER == 'self-hosted'
+        run: |
+          set -euo pipefail
+          PGBIN=/usr/lib/postgresql/16/bin
+          PGDATA=/tmp/maida-ci-pgdata
+          rm -rf "$PGDATA"
+          install -d -o postgres -g postgres "$PGDATA"
+          install -d -o postgres -g postgres /tmp/maida-ci-pglog
+          su postgres -s /bin/bash -c "$PGBIN/initdb -D '$PGDATA' -A trust -U postgres --no-locale -E UTF8" >/tmp/maida-ci/initdb.log
+          su postgres -s /bin/bash -c "$PGBIN/pg_ctl -D '$PGDATA' -l /tmp/maida-ci-pglog/server.log -o '-k /tmp -p 54322 -h 127.0.0.1' start"
+          for i in $(seq 1 30); do
+            $PGBIN/pg_isready -h 127.0.0.1 -p 54322 -U postgres && break
+            sleep 1
+          done
+          export PGHOST=127.0.0.1 PGPORT=54322 PGUSER=postgres PGDATABASE=postgres
+          psql -v ON_ERROR_STOP=1 -f scripts/sql/bootstrap-supabase-shim.sql
+          for f in supabase/migrations/*.sql; do
+            psql -q -v ON_ERROR_STOP=1 -f "$f"
+          done
+          if [ -f supabase/seed.sql ]; then
+            psql -q -v ON_ERROR_STOP=1 -f supabase/seed.sql
+          fi
+          psql -v ON_ERROR_STOP=1 -c "create extension if not exists pgtap;"
+          echo "self-hosted PostgreSQL ready on 127.0.0.1:54322"
+
       - name: Start local Supabase
+        if: vars.CI_RUNNER != 'self-hosted'
         run: supabase start
 
       - name: Reset database from migrations and seed
+        if: vars.CI_RUNNER != 'self-hosted'
         run: |
           set -o pipefail
           supabase db reset 2>&1 | tee /tmp/maida-ci/db-reset.log
 
       - name: Lint schema at warning level
+        if: vars.CI_RUNNER != 'self-hosted'
         run: |
           set -o pipefail
           supabase db lint --level warning 2>&1 | tee /tmp/maida-ci/db-lint.log
 
       - name: pgTAP contract, RLS and append-only suites
+        if: vars.CI_RUNNER != 'self-hosted'
         run: |
           set -o pipefail
           supabase test db 2>&1 | tee /tmp/maida-ci/pgtap.log
+
+      - name: pgTAP contract, RLS and append-only suites (self-hosted fallback)
+        if: vars.CI_RUNNER == 'self-hosted'
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: "54322"
+          PGUSER: postgres
+          PGDATABASE: postgres
+        run: |
+          set -euo pipefail
+          for f in supabase/tests/*.sql; do
+            if ! out=$(psql -At -v ON_ERROR_STOP=1 -f "$f" 2>&1); then
+              echo "TEST FAILED (SQL error): $f"
+              echo "$out" | tail -60
+              exit 1
+            fi
+            if echo "$out" | grep -qE '^not ok|^# Looks like you (failed|planned)'; then
+              echo "TEST FAILED: $f"
+              echo "$out" | grep -E '^not ok|Bail out|Looks like' | head -40
+              exit 1
+            fi
+            echo "PASS: $f"
+          done | tee /tmp/maida-ci/pgtap.log
 
       - name: Audited valuation smoke probe
         env:
@@ -161,6 +228,7 @@ jobs:
           node scripts/regression/index.mjs 2>&1 | tee /tmp/maida-ci/regression.log
 
       - name: Install pg_prove for the upgrade test
+        if: vars.CI_RUNNER != 'self-hosted'
         run: |
           sudo apt-get update
           sudo apt-get install -y libtap-parser-sourcehandler-pgtap-perl
@@ -176,7 +244,7 @@ jobs:
           ./scripts/upgrade-test.sh 2>&1 | tee /tmp/maida-ci/upgrade.log
 
       - name: Capture Supabase status
-        if: always()
+        if: always() && vars.CI_RUNNER != 'self-hosted'
         run: supabase status 2>&1 | tee /tmp/maida-ci/supabase-status.log
 
       - name: Upload database reports
@@ -188,5 +256,12 @@ jobs:
           if-no-files-found: warn
 
       - name: Stop local Supabase
-        if: always()
+        if: always() && vars.CI_RUNNER != 'self-hosted'
         run: supabase stop --no-backup
+
+      - name: Stop local PostgreSQL (self-hosted fallback)
+        if: always() && vars.CI_RUNNER == 'self-hosted'
+        run: |
+          if [ -d /tmp/maida-ci-pgdata ]; then
+            su postgres -s /bin/bash -c "/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/maida-ci-pgdata stop -m fast" || true
+          fi

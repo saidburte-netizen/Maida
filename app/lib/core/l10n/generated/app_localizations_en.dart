@@ -1895,4 +1895,706 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tasksUpdated => 'Task updated.';
+
+  @override
+  String get shareMarket => 'Share market';
+
+  @override
+  String get marketChartTab => 'Chart';
+
+  @override
+  String get marketAboutTab => 'About';
+
+  @override
+  String get marketTradeTab => 'Trade';
+
+  @override
+  String get sharePriceLabel => 'Share price';
+
+  @override
+  String get marketClosedTitle => 'Trading is closed';
+
+  @override
+  String get marketClosedBanner =>
+      'Share trading is temporarily closed. You can still view the market and manage open requests.';
+
+  @override
+  String get marketChange24h => '24h change';
+
+  @override
+  String get marketHigh24h => '24h high';
+
+  @override
+  String get marketLow24h => '24h low';
+
+  @override
+  String get marketVolume24h => '24h volume';
+
+  @override
+  String get marketAllTimeHigh => 'All-time high';
+
+  @override
+  String get marketAllTimeLow => 'All-time low';
+
+  @override
+  String get marketChange7d => '7d';
+
+  @override
+  String get marketChange30d => '30d';
+
+  @override
+  String get marketPriceBasisOffer => 'Offer price';
+
+  @override
+  String get marketPriceBasisComputed => 'Computed from NAV';
+
+  @override
+  String get marketLastUpdate => 'Last price update';
+
+  @override
+  String get marketNoData => 'No market data yet';
+
+  @override
+  String get marketNoDataBody =>
+      'Candles will appear after the first share price update.';
+
+  @override
+  String get marketAutoRefresh => 'Auto-refreshes every 30 seconds';
+
+  @override
+  String get marketOpen => 'Market open';
+
+  @override
+  String get interval15m => '15m';
+
+  @override
+  String get interval1h => '1h';
+
+  @override
+  String get interval4h => '4h';
+
+  @override
+  String get interval1d => '1D';
+
+  @override
+  String get interval1w => '1W';
+
+  @override
+  String get chartLegendMA5 => 'MA5';
+
+  @override
+  String get chartLegendMA10 => 'MA10';
+
+  @override
+  String get chartLegendMA20 => 'MA20';
+
+  @override
+  String get chartAverageBuy => 'Average buy';
+
+  @override
+  String get chartResetZoom => 'Reset zoom';
+
+  @override
+  String get chartZoomIn => 'Zoom in';
+
+  @override
+  String get chartZoomOut => 'Zoom out';
+
+  @override
+  String get holdingStripTitle => 'Your holding';
+
+  @override
+  String get holdingShares => 'Shares';
+
+  @override
+  String get holdingValue => 'Value';
+
+  @override
+  String get holdingAvgBuy => 'Avg buy price';
+
+  @override
+  String aboutTitle(String name) {
+    return 'About $name';
+  }
+
+  @override
+  String get aboutAuthorizedShares => 'Authorised shares';
+
+  @override
+  String get aboutOfferedShares => 'Offered shares';
+
+  @override
+  String get aboutSoldShares => 'Shares sold';
+
+  @override
+  String get aboutCirculatingShares => 'Circulating shares';
+
+  @override
+  String get aboutAvailableShares => 'Available shares';
+
+  @override
+  String get aboutPooledCash => 'Pooled cash';
+
+  @override
+  String get aboutNetOtherAssets => 'Net other assets';
+
+  @override
+  String get aboutTotalNav => 'Total NAV';
+
+  @override
+  String get aboutOfferPrice => 'Offer price';
+
+  @override
+  String get aboutLivePrice => 'Live price';
+
+  @override
+  String get aboutPriceBasis => 'Price basis';
+
+  @override
+  String get aboutLastUpdated => 'Last updated';
+
+  @override
+  String get aboutPooledCashExplain =>
+      'Pooled cash is the money the SACCO holds from share purchases and operations.';
+
+  @override
+  String get aboutOtherAssetsExplain =>
+      'Other net assets are what the SACCO owns minus what it owes, excluding pooled cash.';
+
+  @override
+  String get aboutNavFormula =>
+      'Each share is worth pooled cash plus net other assets, divided by shares sold.';
+
+  @override
+  String get aboutBasisOfferExplain =>
+      'No shares have been sold yet, so the price is the offer price.';
+
+  @override
+  String get aboutBasisComputedExplain =>
+      'The price is calculated from total NAV divided by shares sold.';
+
+  @override
+  String get aboutDataNote => 'Figures come live from the SACCO share ledger.';
+
+  @override
+  String get tradeBuyShares => 'Buy shares';
+
+  @override
+  String get tradeSellShares => 'Sell shares';
+
+  @override
+  String get tradeNewBuyRequest => 'New buy request';
+
+  @override
+  String get tradeNewSellRequest => 'New sell request';
+
+  @override
+  String get tradeFinalPriceNote =>
+      'The final price is set at approval using the live share price.';
+
+  @override
+  String get tradeEstimatedTotal => 'Estimated total';
+
+  @override
+  String get tradeLivePrice => 'Live price';
+
+  @override
+  String get tradeAvailableToBuy => 'Available to buy';
+
+  @override
+  String get tradeSharesYouHold => 'Shares you hold';
+
+  @override
+  String get tradeShares => 'Shares';
+
+  @override
+  String get tradeQuantity => 'Quantity';
+
+  @override
+  String get tradeSendRequest => 'Send request';
+
+  @override
+  String get tradeRequestSent => 'Request sent.';
+
+  @override
+  String get tradeRequestFailed => 'Could not send request.';
+
+  @override
+  String get tradeMyRequests => 'My requests';
+
+  @override
+  String get tradeNoRequests => 'You have no share requests yet.';
+
+  @override
+  String get tradeOpenRequests => 'Open';
+
+  @override
+  String get tradeInReviewRequests => 'In review';
+
+  @override
+  String get tradeCompletedRequests => 'Completed';
+
+  @override
+  String get tradeRejectedRequests => 'Rejected';
+
+  @override
+  String get tradeCancelledRequests => 'Cancelled';
+
+  @override
+  String get tradeStatusOpen => 'Open';
+
+  @override
+  String get tradeStatusInReview => 'In review';
+
+  @override
+  String get tradeStatusApproved => 'Approved';
+
+  @override
+  String get tradeStatusCompleted => 'Completed';
+
+  @override
+  String get tradeStatusRejected => 'Rejected';
+
+  @override
+  String get tradeStatusCancelled => 'Cancelled';
+
+  @override
+  String get tradeStatusUnknown => 'Unknown';
+
+  @override
+  String get tradeTypeBuy => 'Buy';
+
+  @override
+  String get tradeTypeSell => 'Sell';
+
+  @override
+  String get tradeStatusOpenBanner =>
+      'Waiting for SACCO staff to review this request.';
+
+  @override
+  String get tradeStatusInReviewBanner =>
+      'A staff member is reviewing this request.';
+
+  @override
+  String get tradeStatusCompletedBanner =>
+      'Completed at the final approval price.';
+
+  @override
+  String get tradeStatusRejectedBanner => 'This request was rejected.';
+
+  @override
+  String get tradeStatusCancelledBanner => 'This request was cancelled.';
+
+  @override
+  String get tradeCancelRequest => 'Cancel request';
+
+  @override
+  String get tradeCancelConfirm => 'Cancel this request?';
+
+  @override
+  String get tradeCancelConfirmBody =>
+      'The request will be closed and cannot be reopened.';
+
+  @override
+  String get tradeCancelled => 'Request cancelled.';
+
+  @override
+  String tradeRejectionReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get tradeQuotedPrice => 'Quoted price';
+
+  @override
+  String get tradeFinalPrice => 'Final price';
+
+  @override
+  String get tradeFinalAmount => 'Final amount';
+
+  @override
+  String get tradePaymentReference => 'Payment reference';
+
+  @override
+  String get tradePaymentReferenceHint => 'Bank or mobile money reference';
+
+  @override
+  String get tradePaymentReferenceRequired =>
+      'A payment reference is required for buy approvals.';
+
+  @override
+  String get tradeSetPaymentReference => 'Set payment reference';
+
+  @override
+  String get tradePaymentReferenceSaved => 'Payment reference saved.';
+
+  @override
+  String get tradeChatTitle => 'Request chat';
+
+  @override
+  String get tradeMessageHint => 'Write a message…';
+
+  @override
+  String get tradeSendMessage => 'Send';
+
+  @override
+  String get tradeAttachProof => 'Attach payment proof';
+
+  @override
+  String get tradeAttachImage => 'Attach image';
+
+  @override
+  String get tradeProofUploaded => 'Proof attached.';
+
+  @override
+  String get tradeAttachmentUnavailable => 'Attachment unavailable';
+
+  @override
+  String get tradeRequestClosed => 'This request is closed. Chat is read-only.';
+
+  @override
+  String get tradeNoMessages =>
+      'No messages yet. Say hello or attach your payment proof.';
+
+  @override
+  String get tradeStaff => 'SACCO staff';
+
+  @override
+  String get tradeMember => 'Member';
+
+  @override
+  String tradeUnread(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get tradeReceipt => 'Receipt';
+
+  @override
+  String get tradeViewReceipt => 'View receipt';
+
+  @override
+  String get tradeDownloadReceipt => 'Download receipt';
+
+  @override
+  String get tradeReceiptSaved => 'Receipt saved.';
+
+  @override
+  String get tradeReceiptDownloadFailed => 'Could not save the receipt.';
+
+  @override
+  String get tradeReceiptNumber => 'Receipt number';
+
+  @override
+  String get tradeReceiptTitle => 'Share trade receipt';
+
+  @override
+  String get tradeReceiptCompletedAt => 'Completed';
+
+  @override
+  String get tradeReceiptMember => 'Member';
+
+  @override
+  String get tradeReceiptServedBy => 'Processed by';
+
+  @override
+  String get tradeReceiptShareLedger => 'Share ledger entry';
+
+  @override
+  String get tradeReceiptCashLedger => 'Cash ledger entry';
+
+  @override
+  String get tradeReceiptThankYou => 'Thank you for trading with Maida SACCO.';
+
+  @override
+  String get staffTradeRequestsTab => 'Share requests';
+
+  @override
+  String get staffTradeInboxTitle => 'Share requests';
+
+  @override
+  String get staffTradeFilterOpen => 'Open';
+
+  @override
+  String get staffTradeFilterInReview => 'In review';
+
+  @override
+  String get staffTradeFilterMine => 'Mine';
+
+  @override
+  String get staffTradeFilterCompleted => 'Completed';
+
+  @override
+  String get staffTradeFilterRejected => 'Rejected';
+
+  @override
+  String get staffTradeFilterAll => 'All';
+
+  @override
+  String get staffTradeInboxEmpty => 'No share requests in this filter.';
+
+  @override
+  String get staffTradeTake => 'Take';
+
+  @override
+  String get staffTradeTaken => 'Request assigned to you.';
+
+  @override
+  String get staffTradeAssign => 'Assign';
+
+  @override
+  String get staffTradeAssignTitle => 'Assign to staff';
+
+  @override
+  String get staffTradeAssignNone => 'No staff available.';
+
+  @override
+  String get staffTradeAssigned => 'Request assigned.';
+
+  @override
+  String get staffTradeApprove => 'Approve';
+
+  @override
+  String get staffTradeApproveTitle => 'Approve share request';
+
+  @override
+  String staffTradeApproveConfirm(String type, int shares) {
+    return 'Approve $type for $shares shares at the live price?';
+  }
+
+  @override
+  String get staffTradeApproveBuyRefNote =>
+      'Enter the payment reference received for this purchase.';
+
+  @override
+  String staffTradeApproved(String receipt) {
+    return 'Trade approved — receipt $receipt.';
+  }
+
+  @override
+  String get staffTradeRejectTitle => 'Reject share request';
+
+  @override
+  String get staffTradeRejectReason => 'Rejection reason';
+
+  @override
+  String get staffTradeRejected => 'Request rejected.';
+
+  @override
+  String get staffTradeConfirmApproval => 'Second confirm';
+
+  @override
+  String get staffTradeConfirmed => 'Second confirmation recorded.';
+
+  @override
+  String get staffTradeApprovalLimit => 'Approval limit';
+
+  @override
+  String get staffTradeApprovalLimitHint =>
+      '0 means no second confirmation is needed.';
+
+  @override
+  String get adminSettingShareMarketOpen => 'Share market open';
+
+  @override
+  String get adminSettingShareApprovalLimit => 'Trade approval limit (ETB)';
+
+  @override
+  String get adminSettingShareMessageRateLimit =>
+      'Message rate limit (per 10 min)';
+
+  @override
+  String get adminSettingSharePublicName => 'Public share name';
+
+  @override
+  String get adminSettingPriceUpdateHours => 'Price update hours';
+
+  @override
+  String get adminSettingMarketOpenValue => 'Open — members can trade';
+
+  @override
+  String get adminSettingMarketOpenClosed => 'Closed — trading is paused';
+
+  @override
+  String get adminSettingUnlimited => 'Unlimited';
+
+  @override
+  String adminSettingMessagesPer10Min(int count) {
+    return '$count per 10 minutes';
+  }
+
+  @override
+  String get adminTradeSettingsTitle => 'Share trading';
+
+  @override
+  String get adminTradeSettingsSubtitle =>
+      'Market switch, approval limits and chat controls';
+
+  @override
+  String get tradeReviewersTitle => 'Trade reviewers';
+
+  @override
+  String get tradeReviewersSubtitle =>
+      'Admin and cashier can review. Grant other staff access here.';
+
+  @override
+  String get tradeReviewerGranted => 'Reviewer access updated.';
+
+  @override
+  String get staffTradeOpenChat => 'Chat';
+
+  @override
+  String get tradeEstimatedNote => 'Estimate only — shares × live price';
+
+  @override
+  String get tradeAttachmentPreviewFailed => 'Could not load image.';
+
+  @override
+  String get tradeSellingLimitNote => 'You can sell up to the shares you hold.';
+
+  @override
+  String get tradeBuyingLimitNote => 'You can buy up to the shares available.';
+
+  @override
+  String get tradeInsufficientShares => 'You do not have enough shares.';
+
+  @override
+  String get tradeSelectReviewer => 'Select a staff member';
+
+  @override
+  String get tradeNoReviewAccess => 'You cannot review share requests.';
+
+  @override
+  String get tradeReviewerOnlyAdmin =>
+      'Only admins can change trade reviewer access.';
+
+  @override
+  String get shareMarketPreview => '7-day market';
+
+  @override
+  String get shareMarketOpenCta => 'Open market';
+
+  @override
+  String get homeUnreadNotifications => 'Unread notifications';
+
+  @override
+  String get tradeReviewers => 'Reviewers';
+
+  @override
+  String get tradeOpenChat => 'Open chat';
+
+  @override
+  String get tradeActionFailed => 'Action failed.';
+
+  @override
+  String get tradeRequestNotFound => 'Request not found.';
+
+  @override
+  String get tradeMessageEmpty => 'Write a message or attach an image.';
+
+  @override
+  String get tradeProofImage => 'Payment proof';
+
+  @override
+  String get marketClosedError => 'Share trading is currently closed.';
+
+  @override
+  String get secondConfirmationError =>
+      'This approval needs a second staff confirmation.';
+
+  @override
+  String get insufficientHeldSharesError =>
+      'You do not have enough shares for this sale.';
+
+  @override
+  String get aboutAuthorizedExplain =>
+      'The maximum number of shares the SACCO is authorised to issue.';
+
+  @override
+  String get aboutOfferedExplain =>
+      'The shares currently offered to members for purchase.';
+
+  @override
+  String get aboutSoldExplain => 'The total number of shares sold to members.';
+
+  @override
+  String get aboutCirculatingExplain => 'Shares currently held by members.';
+
+  @override
+  String get aboutAvailableExplain =>
+      'Offered shares that are still available to buy.';
+
+  @override
+  String get aboutLivePriceExplain =>
+      'The price each share is worth right now.';
+
+  @override
+  String get aboutLastUpdateExplain =>
+      'When the share figures and price were last updated.';
+
+  @override
+  String get aboutOfferPriceExplain =>
+      'The price offered until shares are sold and NAV sets the price.';
+
+  @override
+  String get tradeType => 'Type';
+
+  @override
+  String adminSettingIntRange(int min, int max) {
+    return 'Enter a whole number between $min and $max.';
+  }
+
+  @override
+  String get adminSettingNameRequired =>
+      'Enter a name between 1 and 80 characters.';
+
+  @override
+  String get adminShareAmountValueTitle => 'Share amount & value';
+
+  @override
+  String get adminShareAmountValueSubtitle =>
+      'Set total shares and their total value — updates price, charts and reports';
+
+  @override
+  String get shareAmountIntro =>
+      'Enter the real share amount and its total value. The value per share is total value ÷ total shares and becomes the live share price shown on the dashboard, chart and reports.';
+
+  @override
+  String get shareAmountTotalShares => 'Total shares';
+
+  @override
+  String get shareAmountTotalValue => 'Total value (ETB)';
+
+  @override
+  String get shareAmountPricePreview => 'Value per share';
+
+  @override
+  String get shareAmountEffectiveValue => 'Effective total value';
+
+  @override
+  String get shareAmountHelp =>
+      'If shares are already sold, net other assets are adjusted so the live price matches your value per share. Total shares cannot be less than sold shares.';
+
+  @override
+  String get shareAmountValidationShares =>
+      'Enter a positive whole number of shares.';
+
+  @override
+  String get shareAmountValidationValue => 'Enter a positive total value.';
+
+  @override
+  String get shareAmountReasonRequired => 'Reason is required.';
+
+  @override
+  String get shareAmountUpdated => 'Share amount and value updated.';
+
+  @override
+  String get shareAmountConfirmTitle => 'Confirm share amount & value';
+
+  @override
+  String get shareAmountSave => 'Save share amount & value';
+
+  @override
+  String get shareAmountBelowSold =>
+      'Total shares cannot be less than sold shares.';
 }

@@ -45,6 +45,12 @@ class AdminConsoleScreen extends ConsumerWidget {
         route: '/settings/manage-shares/shares',
       ),
       _AdminModule(
+        icon: Icons.edit_note_outlined,
+        title: context.l10n.adminShareAmountValueTitle,
+        subtitle: context.l10n.adminShareAmountValueSubtitle,
+        route: '/settings/manage-shares/share-amount-value',
+      ),
+      _AdminModule(
         icon: Icons.price_change_outlined,
         title: 'Share price & update hours',
         subtitle: 'Published price, preview, and update schedule',
@@ -79,6 +85,12 @@ class AdminConsoleScreen extends ConsumerWidget {
         title: 'Staff & roles',
         subtitle: 'Staff roles and multi-role assignment',
         route: '/settings/manage-shares/staff-roles',
+      ),
+      _AdminModule(
+        icon: Icons.tune,
+        title: context.l10n.adminTradeSettingsTitle,
+        subtitle: context.l10n.adminTradeSettingsSubtitle,
+        route: '/settings/manage-shares/settings',
       ),
       _AdminModule(
         icon: Icons.pie_chart_outline,

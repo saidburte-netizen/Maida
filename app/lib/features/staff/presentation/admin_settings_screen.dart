@@ -222,15 +222,36 @@ class _SettingCard extends StatelessWidget {
       'approval_threshold_etb' => Icons.approval_outlined,
       'id_rejection_retention_days' => Icons.hourglass_bottom,
       'kyc_required_types' => Icons.badge_outlined,
+      'share_market_open' => Icons.lock_open_outlined,
+      'share_approval_limit_etb' => Icons.verified_outlined,
+      'share_message_rate_limit' => Icons.speed_outlined,
+      'share_public_name' => Icons.label_outline,
+      'price_update_hours' => Icons.schedule_outlined,
       _ => Icons.settings_outlined,
     };
   }
+
+  static bool _isBool(String key) => key == 'share_market_open';
+
+  static bool _isDecimal(String key) =>
+      key == 'approval_threshold_etb' || key == 'share_approval_limit_etb';
+
+  static bool _isText(String key) => key == 'share_public_name';
+
+  static bool _boolOf(AdminSetting setting) =>
+      setting.value == true || setting.textValue == 'true';
 
   static String _title(BuildContext context, String key) {
     return switch (key) {
       'approval_threshold_etb' => context.l10n.adminSettingApprovalThreshold,
       'id_rejection_retention_days' => context.l10n.adminSettingIdRetention,
       'kyc_required_types' => context.l10n.adminSettingKycTypes,
+      'share_market_open' => context.l10n.adminSettingShareMarketOpen,
+      'share_approval_limit_etb' => context.l10n.adminSettingShareApprovalLimit,
+      'share_message_rate_limit' =>
+        context.l10n.adminSettingShareMessageRateLimit,
+      'share_public_name' => context.l10n.adminSettingSharePublicName,
+      'price_update_hours' => context.l10n.adminSettingPriceUpdateHours,
       _ => key,
     };
   }
@@ -241,6 +262,19 @@ class _SettingCard extends StatelessWidget {
       'id_rejection_retention_days' => setting.textValue,
       'kyc_required_types' =>
         setting.stringList.map((type) => _kycLabel(context, type)).join(', '),
+      'share_market_open' =>
+        _boolOf(setting)
+            ? context.l10n.marketOpen
+            : context.l10n.marketClosedTitle,
+      'share_approval_limit_etb' =>
+        (double.tryParse(setting.textValue) ?? 0) <= 0
+            ? context.l10n.adminSettingUnlimited
+            : Money.formatEtb(setting.textValue),
+      'share_message_rate_limit' => context.l10n.adminSettingMessagesPer10Min(
+        int.tryParse(setting.textValue) ?? 0,
+      ),
+      'share_public_name' => setting.textValue,
+      'price_update_hours' => setting.textValue,
       _ => setting.textValue,
     };
   }
@@ -268,14 +302,22 @@ class _SettingDialogState extends State<_SettingDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _controller;
   late final Set<String> _types;
+  late bool _enabled;
 
-  bool get _isKycTypes => widget.setting.key == 'kyc_required_types';
+  String get _key => widget.setting.key;
+
+  bool get _isKycTypes => _key == 'kyc_required_types';
+
+  bool get _isBool => _SettingCard._isBool(_key);
+
+  bool get _isText => _SettingCard._isText(_key);
 
   @override
   void initState() {
     super.initState();
     _controller = TextEditingController(text: widget.setting.textValue);
     _types = widget.setting.stringList.toSet();
+    _enabled = _SettingCard._boolOf(widget.setting);
   }
 
   @override
@@ -300,6 +342,30 @@ class _SettingDialogState extends State<_SettingDialog> {
     return null;
   }
 
+  String? _intRange(String? value, int min, int max) {
+    final parsed = int.tryParse((value ?? '').trim());
+    if (parsed == null || parsed < min || parsed > max) {
+      return context.l10n.adminSettingIntRange(min, max);
+    }
+    return null;
+  }
+
+  String? _name(String? value) {
+    final text = (value ?? '').trim();
+    if (text.isEmpty || text.length > 80) {
+      return context.l10n.adminSettingNameRequired;
+    }
+    return null;
+  }
+
+  String? _validate(String? value) {
+    if (_SettingCard._isDecimal(_key)) return _amount(value);
+    if (_key == 'price_update_hours') return _intRange(value, 0, 168);
+    if (_key == 'share_message_rate_limit') return _intRange(value, 1, 200);
+    if (_isText) return _name(value);
+    return _days(value);
+  }
+
   void _save() {
     if (_isKycTypes) {
       if (_types.isEmpty) {
@@ -311,11 +377,18 @@ class _SettingDialogState extends State<_SettingDialog> {
       Navigator.of(context).pop(_types.toList()..sort());
       return;
     }
+    if (_isBool) {
+      Navigator.of(context).pop(_enabled);
+      return;
+    }
     if (!_formKey.currentState!.validate()) return;
-    if (widget.setting.key == 'approval_threshold_etb') {
-      Navigator.of(context).pop(double.parse(_controller.text.trim()));
+    final text = _controller.text.trim();
+    if (_isText) {
+      Navigator.of(context).pop(text);
+    } else if (_SettingCard._isDecimal(_key)) {
+      Navigator.of(context).pop(double.parse(text));
     } else {
-      Navigator.of(context).pop(int.parse(_controller.text.trim()));
+      Navigator.of(context).pop(int.parse(text));
     }
   }
 
@@ -350,20 +423,35 @@ class _SettingDialogState extends State<_SettingDialog> {
                     ),
                 ],
               )
+            : _isBool
+            ? SwitchListTile(
+                key: const Key('setting-market-open-switch'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  _enabled
+                      ? context.l10n.marketOpen
+                      : context.l10n.marketClosedTitle,
+                ),
+                subtitle: Text(context.l10n.adminTradeSettingsSubtitle),
+                value: _enabled,
+                onChanged: (value) => setState(() => _enabled = value),
+              )
             : Form(
                 key: _formKey,
                 child: TextFormField(
+                  key: const Key('setting-value-field'),
                   controller: _controller,
                   autofocus: true,
-                  keyboardType: TextInputType.numberWithOptions(
-                    decimal: widget.setting.key == 'approval_threshold_etb',
-                  ),
+                  maxLength: _isText ? 80 : null,
+                  keyboardType: _isText
+                      ? TextInputType.text
+                      : TextInputType.numberWithOptions(
+                          decimal: _SettingCard._isDecimal(_key),
+                        ),
                   decoration: const InputDecoration(
                     prefixIcon: Icon(Icons.edit_outlined),
                   ),
-                  validator: widget.setting.key == 'approval_threshold_etb'
-                      ? _amount
-                      : _days,
+                  validator: _validate,
                 ),
               ),
       ),

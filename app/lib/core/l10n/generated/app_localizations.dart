@@ -3681,6 +3681,1314 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Task updated.'**
   String get tasksUpdated;
+
+  /// No description provided for @shareMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Share market'**
+  String get shareMarket;
+
+  /// No description provided for @marketChartTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get marketChartTab;
+
+  /// No description provided for @marketAboutTab.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get marketAboutTab;
+
+  /// No description provided for @marketTradeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade'**
+  String get marketTradeTab;
+
+  /// No description provided for @sharePriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Share price'**
+  String get sharePriceLabel;
+
+  /// No description provided for @marketClosedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading is closed'**
+  String get marketClosedTitle;
+
+  /// No description provided for @marketClosedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Share trading is temporarily closed. You can still view the market and manage open requests.'**
+  String get marketClosedBanner;
+
+  /// No description provided for @marketChange24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24h change'**
+  String get marketChange24h;
+
+  /// No description provided for @marketHigh24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24h high'**
+  String get marketHigh24h;
+
+  /// No description provided for @marketLow24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24h low'**
+  String get marketLow24h;
+
+  /// No description provided for @marketVolume24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24h volume'**
+  String get marketVolume24h;
+
+  /// No description provided for @marketAllTimeHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time high'**
+  String get marketAllTimeHigh;
+
+  /// No description provided for @marketAllTimeLow.
+  ///
+  /// In en, this message translates to:
+  /// **'All-time low'**
+  String get marketAllTimeLow;
+
+  /// No description provided for @marketChange7d.
+  ///
+  /// In en, this message translates to:
+  /// **'7d'**
+  String get marketChange7d;
+
+  /// No description provided for @marketChange30d.
+  ///
+  /// In en, this message translates to:
+  /// **'30d'**
+  String get marketChange30d;
+
+  /// No description provided for @marketPriceBasisOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer price'**
+  String get marketPriceBasisOffer;
+
+  /// No description provided for @marketPriceBasisComputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Computed from NAV'**
+  String get marketPriceBasisComputed;
+
+  /// No description provided for @marketLastUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last price update'**
+  String get marketLastUpdate;
+
+  /// No description provided for @marketNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'No market data yet'**
+  String get marketNoData;
+
+  /// No description provided for @marketNoDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Candles will appear after the first share price update.'**
+  String get marketNoDataBody;
+
+  /// No description provided for @marketAutoRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-refreshes every 30 seconds'**
+  String get marketAutoRefresh;
+
+  /// No description provided for @marketOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Market open'**
+  String get marketOpen;
+
+  /// No description provided for @interval15m.
+  ///
+  /// In en, this message translates to:
+  /// **'15m'**
+  String get interval15m;
+
+  /// No description provided for @interval1h.
+  ///
+  /// In en, this message translates to:
+  /// **'1h'**
+  String get interval1h;
+
+  /// No description provided for @interval4h.
+  ///
+  /// In en, this message translates to:
+  /// **'4h'**
+  String get interval4h;
+
+  /// No description provided for @interval1d.
+  ///
+  /// In en, this message translates to:
+  /// **'1D'**
+  String get interval1d;
+
+  /// No description provided for @interval1w.
+  ///
+  /// In en, this message translates to:
+  /// **'1W'**
+  String get interval1w;
+
+  /// No description provided for @chartLegendMA5.
+  ///
+  /// In en, this message translates to:
+  /// **'MA5'**
+  String get chartLegendMA5;
+
+  /// No description provided for @chartLegendMA10.
+  ///
+  /// In en, this message translates to:
+  /// **'MA10'**
+  String get chartLegendMA10;
+
+  /// No description provided for @chartLegendMA20.
+  ///
+  /// In en, this message translates to:
+  /// **'MA20'**
+  String get chartLegendMA20;
+
+  /// No description provided for @chartAverageBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Average buy'**
+  String get chartAverageBuy;
+
+  /// No description provided for @chartResetZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset zoom'**
+  String get chartResetZoom;
+
+  /// No description provided for @chartZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get chartZoomIn;
+
+  /// No description provided for @chartZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get chartZoomOut;
+
+  /// No description provided for @holdingStripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your holding'**
+  String get holdingStripTitle;
+
+  /// No description provided for @holdingShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares'**
+  String get holdingShares;
+
+  /// No description provided for @holdingValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get holdingValue;
+
+  /// No description provided for @holdingAvgBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg buy price'**
+  String get holdingAvgBuy;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About {name}'**
+  String aboutTitle(String name);
+
+  /// No description provided for @aboutAuthorizedShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Authorised shares'**
+  String get aboutAuthorizedShares;
+
+  /// No description provided for @aboutOfferedShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered shares'**
+  String get aboutOfferedShares;
+
+  /// No description provided for @aboutSoldShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares sold'**
+  String get aboutSoldShares;
+
+  /// No description provided for @aboutCirculatingShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Circulating shares'**
+  String get aboutCirculatingShares;
+
+  /// No description provided for @aboutAvailableShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Available shares'**
+  String get aboutAvailableShares;
+
+  /// No description provided for @aboutPooledCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Pooled cash'**
+  String get aboutPooledCash;
+
+  /// No description provided for @aboutNetOtherAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Net other assets'**
+  String get aboutNetOtherAssets;
+
+  /// No description provided for @aboutTotalNav.
+  ///
+  /// In en, this message translates to:
+  /// **'Total NAV'**
+  String get aboutTotalNav;
+
+  /// No description provided for @aboutOfferPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer price'**
+  String get aboutOfferPrice;
+
+  /// No description provided for @aboutLivePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Live price'**
+  String get aboutLivePrice;
+
+  /// No description provided for @aboutPriceBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Price basis'**
+  String get aboutPriceBasis;
+
+  /// No description provided for @aboutLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated'**
+  String get aboutLastUpdated;
+
+  /// No description provided for @aboutPooledCashExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pooled cash is the money the SACCO holds from share purchases and operations.'**
+  String get aboutPooledCashExplain;
+
+  /// No description provided for @aboutOtherAssetsExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Other net assets are what the SACCO owns minus what it owes, excluding pooled cash.'**
+  String get aboutOtherAssetsExplain;
+
+  /// No description provided for @aboutNavFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'Each share is worth pooled cash plus net other assets, divided by shares sold.'**
+  String get aboutNavFormula;
+
+  /// No description provided for @aboutBasisOfferExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'No shares have been sold yet, so the price is the offer price.'**
+  String get aboutBasisOfferExplain;
+
+  /// No description provided for @aboutBasisComputedExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The price is calculated from total NAV divided by shares sold.'**
+  String get aboutBasisComputedExplain;
+
+  /// No description provided for @aboutDataNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Figures come live from the SACCO share ledger.'**
+  String get aboutDataNote;
+
+  /// No description provided for @tradeBuyShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy shares'**
+  String get tradeBuyShares;
+
+  /// No description provided for @tradeSellShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell shares'**
+  String get tradeSellShares;
+
+  /// No description provided for @tradeNewBuyRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New buy request'**
+  String get tradeNewBuyRequest;
+
+  /// No description provided for @tradeNewSellRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New sell request'**
+  String get tradeNewSellRequest;
+
+  /// No description provided for @tradeFinalPriceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The final price is set at approval using the live share price.'**
+  String get tradeFinalPriceNote;
+
+  /// No description provided for @tradeEstimatedTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total'**
+  String get tradeEstimatedTotal;
+
+  /// No description provided for @tradeLivePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Live price'**
+  String get tradeLivePrice;
+
+  /// No description provided for @tradeAvailableToBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Available to buy'**
+  String get tradeAvailableToBuy;
+
+  /// No description provided for @tradeSharesYouHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares you hold'**
+  String get tradeSharesYouHold;
+
+  /// No description provided for @tradeShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares'**
+  String get tradeShares;
+
+  /// No description provided for @tradeQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get tradeQuantity;
+
+  /// No description provided for @tradeSendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get tradeSendRequest;
+
+  /// No description provided for @tradeRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent.'**
+  String get tradeRequestSent;
+
+  /// No description provided for @tradeRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send request.'**
+  String get tradeRequestFailed;
+
+  /// No description provided for @tradeMyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get tradeMyRequests;
+
+  /// No description provided for @tradeNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no share requests yet.'**
+  String get tradeNoRequests;
+
+  /// No description provided for @tradeOpenRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tradeOpenRequests;
+
+  /// No description provided for @tradeInReviewRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get tradeInReviewRequests;
+
+  /// No description provided for @tradeCompletedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tradeCompletedRequests;
+
+  /// No description provided for @tradeRejectedRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get tradeRejectedRequests;
+
+  /// No description provided for @tradeCancelledRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get tradeCancelledRequests;
+
+  /// No description provided for @tradeStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tradeStatusOpen;
+
+  /// No description provided for @tradeStatusInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get tradeStatusInReview;
+
+  /// No description provided for @tradeStatusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get tradeStatusApproved;
+
+  /// No description provided for @tradeStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tradeStatusCompleted;
+
+  /// No description provided for @tradeStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get tradeStatusRejected;
+
+  /// No description provided for @tradeStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get tradeStatusCancelled;
+
+  /// No description provided for @tradeStatusUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get tradeStatusUnknown;
+
+  /// No description provided for @tradeTypeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get tradeTypeBuy;
+
+  /// No description provided for @tradeTypeSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get tradeTypeSell;
+
+  /// No description provided for @tradeStatusOpenBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for SACCO staff to review this request.'**
+  String get tradeStatusOpenBanner;
+
+  /// No description provided for @tradeStatusInReviewBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'A staff member is reviewing this request.'**
+  String get tradeStatusInReviewBanner;
+
+  /// No description provided for @tradeStatusCompletedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed at the final approval price.'**
+  String get tradeStatusCompletedBanner;
+
+  /// No description provided for @tradeStatusRejectedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was rejected.'**
+  String get tradeStatusRejectedBanner;
+
+  /// No description provided for @tradeStatusCancelledBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was cancelled.'**
+  String get tradeStatusCancelledBanner;
+
+  /// No description provided for @tradeCancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get tradeCancelRequest;
+
+  /// No description provided for @tradeCancelConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this request?'**
+  String get tradeCancelConfirm;
+
+  /// No description provided for @tradeCancelConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The request will be closed and cannot be reopened.'**
+  String get tradeCancelConfirmBody;
+
+  /// No description provided for @tradeCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Request cancelled.'**
+  String get tradeCancelled;
+
+  /// No description provided for @tradeRejectionReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String tradeRejectionReason(String reason);
+
+  /// No description provided for @tradeQuotedPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Quoted price'**
+  String get tradeQuotedPrice;
+
+  /// No description provided for @tradeFinalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Final price'**
+  String get tradeFinalPrice;
+
+  /// No description provided for @tradeFinalAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Final amount'**
+  String get tradeFinalAmount;
+
+  /// No description provided for @tradePaymentReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reference'**
+  String get tradePaymentReference;
+
+  /// No description provided for @tradePaymentReferenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank or mobile money reference'**
+  String get tradePaymentReferenceHint;
+
+  /// No description provided for @tradePaymentReferenceRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment reference is required for buy approvals.'**
+  String get tradePaymentReferenceRequired;
+
+  /// No description provided for @tradeSetPaymentReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Set payment reference'**
+  String get tradeSetPaymentReference;
+
+  /// No description provided for @tradePaymentReferenceSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reference saved.'**
+  String get tradePaymentReferenceSaved;
+
+  /// No description provided for @tradeChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request chat'**
+  String get tradeChatTitle;
+
+  /// No description provided for @tradeMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get tradeMessageHint;
+
+  /// No description provided for @tradeSendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get tradeSendMessage;
+
+  /// No description provided for @tradeAttachProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach payment proof'**
+  String get tradeAttachProof;
+
+  /// No description provided for @tradeAttachImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach image'**
+  String get tradeAttachImage;
+
+  /// No description provided for @tradeProofUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Proof attached.'**
+  String get tradeProofUploaded;
+
+  /// No description provided for @tradeAttachmentUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment unavailable'**
+  String get tradeAttachmentUnavailable;
+
+  /// No description provided for @tradeRequestClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is closed. Chat is read-only.'**
+  String get tradeRequestClosed;
+
+  /// No description provided for @tradeNoMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Say hello or attach your payment proof.'**
+  String get tradeNoMessages;
+
+  /// No description provided for @tradeStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'SACCO staff'**
+  String get tradeStaff;
+
+  /// No description provided for @tradeMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get tradeMember;
+
+  /// No description provided for @tradeUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String tradeUnread(int count);
+
+  /// No description provided for @tradeReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get tradeReceipt;
+
+  /// No description provided for @tradeViewReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'View receipt'**
+  String get tradeViewReceipt;
+
+  /// No description provided for @tradeDownloadReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Download receipt'**
+  String get tradeDownloadReceipt;
+
+  /// No description provided for @tradeReceiptSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt saved.'**
+  String get tradeReceiptSaved;
+
+  /// No description provided for @tradeReceiptDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the receipt.'**
+  String get tradeReceiptDownloadFailed;
+
+  /// No description provided for @tradeReceiptNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt number'**
+  String get tradeReceiptNumber;
+
+  /// No description provided for @tradeReceiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share trade receipt'**
+  String get tradeReceiptTitle;
+
+  /// No description provided for @tradeReceiptCompletedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tradeReceiptCompletedAt;
+
+  /// No description provided for @tradeReceiptMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get tradeReceiptMember;
+
+  /// No description provided for @tradeReceiptServedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Processed by'**
+  String get tradeReceiptServedBy;
+
+  /// No description provided for @tradeReceiptShareLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Share ledger entry'**
+  String get tradeReceiptShareLedger;
+
+  /// No description provided for @tradeReceiptCashLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash ledger entry'**
+  String get tradeReceiptCashLedger;
+
+  /// No description provided for @tradeReceiptThankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for trading with Maida SACCO.'**
+  String get tradeReceiptThankYou;
+
+  /// No description provided for @staffTradeRequestsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Share requests'**
+  String get staffTradeRequestsTab;
+
+  /// No description provided for @staffTradeInboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share requests'**
+  String get staffTradeInboxTitle;
+
+  /// No description provided for @staffTradeFilterOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get staffTradeFilterOpen;
+
+  /// No description provided for @staffTradeFilterInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In review'**
+  String get staffTradeFilterInReview;
+
+  /// No description provided for @staffTradeFilterMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get staffTradeFilterMine;
+
+  /// No description provided for @staffTradeFilterCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get staffTradeFilterCompleted;
+
+  /// No description provided for @staffTradeFilterRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get staffTradeFilterRejected;
+
+  /// No description provided for @staffTradeFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get staffTradeFilterAll;
+
+  /// No description provided for @staffTradeInboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No share requests in this filter.'**
+  String get staffTradeInboxEmpty;
+
+  /// No description provided for @staffTradeTake.
+  ///
+  /// In en, this message translates to:
+  /// **'Take'**
+  String get staffTradeTake;
+
+  /// No description provided for @staffTradeTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Request assigned to you.'**
+  String get staffTradeTaken;
+
+  /// No description provided for @staffTradeAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get staffTradeAssign;
+
+  /// No description provided for @staffTradeAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to staff'**
+  String get staffTradeAssignTitle;
+
+  /// No description provided for @staffTradeAssignNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff available.'**
+  String get staffTradeAssignNone;
+
+  /// No description provided for @staffTradeAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Request assigned.'**
+  String get staffTradeAssigned;
+
+  /// No description provided for @staffTradeApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get staffTradeApprove;
+
+  /// No description provided for @staffTradeApproveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve share request'**
+  String get staffTradeApproveTitle;
+
+  /// No description provided for @staffTradeApproveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {type} for {shares} shares at the live price?'**
+  String staffTradeApproveConfirm(String type, int shares);
+
+  /// No description provided for @staffTradeApproveBuyRefNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the payment reference received for this purchase.'**
+  String get staffTradeApproveBuyRefNote;
+
+  /// No description provided for @staffTradeApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade approved — receipt {receipt}.'**
+  String staffTradeApproved(String receipt);
+
+  /// No description provided for @staffTradeRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject share request'**
+  String get staffTradeRejectTitle;
+
+  /// No description provided for @staffTradeRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejection reason'**
+  String get staffTradeRejectReason;
+
+  /// No description provided for @staffTradeRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected.'**
+  String get staffTradeRejected;
+
+  /// No description provided for @staffTradeConfirmApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Second confirm'**
+  String get staffTradeConfirmApproval;
+
+  /// No description provided for @staffTradeConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Second confirmation recorded.'**
+  String get staffTradeConfirmed;
+
+  /// No description provided for @staffTradeApprovalLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval limit'**
+  String get staffTradeApprovalLimit;
+
+  /// No description provided for @staffTradeApprovalLimitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'0 means no second confirmation is needed.'**
+  String get staffTradeApprovalLimitHint;
+
+  /// No description provided for @adminSettingShareMarketOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Share market open'**
+  String get adminSettingShareMarketOpen;
+
+  /// No description provided for @adminSettingShareApprovalLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade approval limit (ETB)'**
+  String get adminSettingShareApprovalLimit;
+
+  /// No description provided for @adminSettingShareMessageRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Message rate limit (per 10 min)'**
+  String get adminSettingShareMessageRateLimit;
+
+  /// No description provided for @adminSettingSharePublicName.
+  ///
+  /// In en, this message translates to:
+  /// **'Public share name'**
+  String get adminSettingSharePublicName;
+
+  /// No description provided for @adminSettingPriceUpdateHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Price update hours'**
+  String get adminSettingPriceUpdateHours;
+
+  /// No description provided for @adminSettingMarketOpenValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Open — members can trade'**
+  String get adminSettingMarketOpenValue;
+
+  /// No description provided for @adminSettingMarketOpenClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed — trading is paused'**
+  String get adminSettingMarketOpenClosed;
+
+  /// No description provided for @adminSettingUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get adminSettingUnlimited;
+
+  /// No description provided for @adminSettingMessagesPer10Min.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} per 10 minutes'**
+  String adminSettingMessagesPer10Min(int count);
+
+  /// No description provided for @adminTradeSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share trading'**
+  String get adminTradeSettingsTitle;
+
+  /// No description provided for @adminTradeSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Market switch, approval limits and chat controls'**
+  String get adminTradeSettingsSubtitle;
+
+  /// No description provided for @tradeReviewersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade reviewers'**
+  String get tradeReviewersTitle;
+
+  /// No description provided for @tradeReviewersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin and cashier can review. Grant other staff access here.'**
+  String get tradeReviewersSubtitle;
+
+  /// No description provided for @tradeReviewerGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer access updated.'**
+  String get tradeReviewerGranted;
+
+  /// No description provided for @staffTradeOpenChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get staffTradeOpenChat;
+
+  /// No description provided for @tradeEstimatedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate only — shares × live price'**
+  String get tradeEstimatedNote;
+
+  /// No description provided for @tradeAttachmentPreviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load image.'**
+  String get tradeAttachmentPreviewFailed;
+
+  /// No description provided for @tradeSellingLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can sell up to the shares you hold.'**
+  String get tradeSellingLimitNote;
+
+  /// No description provided for @tradeBuyingLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can buy up to the shares available.'**
+  String get tradeBuyingLimitNote;
+
+  /// No description provided for @tradeInsufficientShares.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have enough shares.'**
+  String get tradeInsufficientShares;
+
+  /// No description provided for @tradeSelectReviewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a staff member'**
+  String get tradeSelectReviewer;
+
+  /// No description provided for @tradeNoReviewAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot review share requests.'**
+  String get tradeNoReviewAccess;
+
+  /// No description provided for @tradeReviewerOnlyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Only admins can change trade reviewer access.'**
+  String get tradeReviewerOnlyAdmin;
+
+  /// No description provided for @shareMarketPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day market'**
+  String get shareMarketPreview;
+
+  /// No description provided for @shareMarketOpenCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open market'**
+  String get shareMarketOpenCta;
+
+  /// No description provided for @homeUnreadNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread notifications'**
+  String get homeUnreadNotifications;
+
+  /// No description provided for @tradeReviewers.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewers'**
+  String get tradeReviewers;
+
+  /// No description provided for @tradeOpenChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Open chat'**
+  String get tradeOpenChat;
+
+  /// No description provided for @tradeActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Action failed.'**
+  String get tradeActionFailed;
+
+  /// No description provided for @tradeRequestNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Request not found.'**
+  String get tradeRequestNotFound;
+
+  /// No description provided for @tradeMessageEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message or attach an image.'**
+  String get tradeMessageEmpty;
+
+  /// No description provided for @tradeProofImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment proof'**
+  String get tradeProofImage;
+
+  /// No description provided for @marketClosedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Share trading is currently closed.'**
+  String get marketClosedError;
+
+  /// No description provided for @secondConfirmationError.
+  ///
+  /// In en, this message translates to:
+  /// **'This approval needs a second staff confirmation.'**
+  String get secondConfirmationError;
+
+  /// No description provided for @insufficientHeldSharesError.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have enough shares for this sale.'**
+  String get insufficientHeldSharesError;
+
+  /// No description provided for @aboutAuthorizedExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The maximum number of shares the SACCO is authorised to issue.'**
+  String get aboutAuthorizedExplain;
+
+  /// No description provided for @aboutOfferedExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The shares currently offered to members for purchase.'**
+  String get aboutOfferedExplain;
+
+  /// No description provided for @aboutSoldExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The total number of shares sold to members.'**
+  String get aboutSoldExplain;
+
+  /// No description provided for @aboutCirculatingExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares currently held by members.'**
+  String get aboutCirculatingExplain;
+
+  /// No description provided for @aboutAvailableExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Offered shares that are still available to buy.'**
+  String get aboutAvailableExplain;
+
+  /// No description provided for @aboutLivePriceExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The price each share is worth right now.'**
+  String get aboutLivePriceExplain;
+
+  /// No description provided for @aboutLastUpdateExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'When the share figures and price were last updated.'**
+  String get aboutLastUpdateExplain;
+
+  /// No description provided for @aboutOfferPriceExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The price offered until shares are sold and NAV sets the price.'**
+  String get aboutOfferPriceExplain;
+
+  /// No description provided for @tradeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get tradeType;
+
+  /// No description provided for @adminSettingIntRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number between {min} and {max}.'**
+  String adminSettingIntRange(int min, int max);
+
+  /// No description provided for @adminSettingNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name between 1 and 80 characters.'**
+  String get adminSettingNameRequired;
+
+  /// No description provided for @adminShareAmountValueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share amount & value'**
+  String get adminShareAmountValueTitle;
+
+  /// No description provided for @adminShareAmountValueSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set total shares and their total value — updates price, charts and reports'**
+  String get adminShareAmountValueSubtitle;
+
+  /// No description provided for @shareAmountIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the real share amount and its total value. The value per share is total value ÷ total shares and becomes the live share price shown on the dashboard, chart and reports.'**
+  String get shareAmountIntro;
+
+  /// No description provided for @shareAmountTotalShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Total shares'**
+  String get shareAmountTotalShares;
+
+  /// No description provided for @shareAmountTotalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total value (ETB)'**
+  String get shareAmountTotalValue;
+
+  /// No description provided for @shareAmountPricePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Value per share'**
+  String get shareAmountPricePreview;
+
+  /// No description provided for @shareAmountEffectiveValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective total value'**
+  String get shareAmountEffectiveValue;
+
+  /// No description provided for @shareAmountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If shares are already sold, net other assets are adjusted so the live price matches your value per share. Total shares cannot be less than sold shares.'**
+  String get shareAmountHelp;
+
+  /// No description provided for @shareAmountValidationShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive whole number of shares.'**
+  String get shareAmountValidationShares;
+
+  /// No description provided for @shareAmountValidationValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive total value.'**
+  String get shareAmountValidationValue;
+
+  /// No description provided for @shareAmountReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason is required.'**
+  String get shareAmountReasonRequired;
+
+  /// No description provided for @shareAmountUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Share amount and value updated.'**
+  String get shareAmountUpdated;
+
+  /// No description provided for @shareAmountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm share amount & value'**
+  String get shareAmountConfirmTitle;
+
+  /// No description provided for @shareAmountSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save share amount & value'**
+  String get shareAmountSave;
+
+  /// No description provided for @shareAmountBelowSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Total shares cannot be less than sold shares.'**
+  String get shareAmountBelowSold;
 }
 
 class _AppLocalizationsDelegate

@@ -1893,4 +1893,718 @@ class AppLocalizationsOm extends AppLocalizations {
 
   @override
   String get tasksUpdated => 'Task updated.';
+
+  @override
+  String get shareMarket => 'Gabaa harshee';
+
+  @override
+  String get marketChartTab => 'Kaartaa';
+
+  @override
+  String get marketAboutTab => 'Waa\'ee';
+
+  @override
+  String get marketTradeTab => 'Daldala';
+
+  @override
+  String get sharePriceLabel => 'Gatii harshee';
+
+  @override
+  String get marketClosedTitle => 'Daldalli cufameera';
+
+  @override
+  String get marketClosedBanner =>
+      'Daldalli harshee yeroof cufameera. Gabaa ilaaluu fi gaaffii banamaa bulchuun danda\'ama.';
+
+  @override
+  String get marketChange24h => 'Jijjiirama sa\'aatii 24';
+
+  @override
+  String get marketHigh24h => 'Ol\'aana sa\'aatii 24';
+
+  @override
+  String get marketLow24h => 'Gadi aanaa sa\'aatii 24';
+
+  @override
+  String get marketVolume24h => 'Baay\'ina sa\'aatii 24';
+
+  @override
+  String get marketAllTimeHigh => 'Ol\'aana yeroo hunda';
+
+  @override
+  String get marketAllTimeLow => 'Gadi aanaa yeroo hunda';
+
+  @override
+  String get marketChange7d => '7g';
+
+  @override
+  String get marketChange30d => '30g';
+
+  @override
+  String get marketPriceBasisOffer => 'Gatii dhiyaate';
+
+  @override
+  String get marketPriceBasisComputed => 'NAV irraa shallagame';
+
+  @override
+  String get marketLastUpdate => 'Gatii yeroo dhumaa';
+
+  @override
+  String get marketNoData => 'Daataan gabaa ammatti hin jiru';
+
+  @override
+  String get marketNoDataBody =>
+      'Sa\'aatii gatii harshee duraa booda kaandiliin ni mul\'ata.';
+
+  @override
+  String get marketAutoRefresh => 'Sekondii 30 keessatti ofumaan ni haaromsama';
+
+  @override
+  String get marketOpen => 'Gabaan banaa';
+
+  @override
+  String get interval15m => '15d';
+
+  @override
+  String get interval1h => '1s';
+
+  @override
+  String get interval4h => '4s';
+
+  @override
+  String get interval1d => '1g';
+
+  @override
+  String get interval1w => '1t';
+
+  @override
+  String get chartLegendMA5 => 'MA5';
+
+  @override
+  String get chartLegendMA10 => 'MA10';
+
+  @override
+  String get chartLegendMA20 => 'MA20';
+
+  @override
+  String get chartAverageBuy => 'Giddu-galeessa bitaa';
+
+  @override
+  String get chartResetZoom => 'Zoom deebisi';
+
+  @override
+  String get chartZoomIn => 'Guddifadhu';
+
+  @override
+  String get chartZoomOut => 'Xiqqeessi';
+
+  @override
+  String get holdingStripTitle => 'Qabeenya keessan';
+
+  @override
+  String get holdingShares => 'Harsheewwan';
+
+  @override
+  String get holdingValue => 'Gatii';
+
+  @override
+  String get holdingAvgBuy => 'Gatii bitaa giddu-galeessa';
+
+  @override
+  String aboutTitle(String name) {
+    return 'Waa\'ee $name';
+  }
+
+  @override
+  String get aboutAuthorizedShares => 'Harsheewwan eeyyamaman';
+
+  @override
+  String get aboutOfferedShares => 'Harsheewwan dhiyaatan';
+
+  @override
+  String get aboutSoldShares => 'Harsheewwan gurguraman';
+
+  @override
+  String get aboutCirculatingShares => 'Harsheewwan naanna\'an';
+
+  @override
+  String get aboutAvailableShares => 'Harsheewwan jiran';
+
+  @override
+  String get aboutPooledCash => 'Maallaqa walitti qabame';
+
+  @override
+  String get aboutNetOtherAssets => 'Qabeenya biroo waliigalaa';
+
+  @override
+  String get aboutTotalNav => 'NAV waliigalaa';
+
+  @override
+  String get aboutOfferPrice => 'Gatii dhiyaate';
+
+  @override
+  String get aboutLivePrice => 'Gatii ammaa';
+
+  @override
+  String get aboutPriceBasis => 'Bu\'uura gatii';
+
+  @override
+  String get aboutLastUpdated => 'Yeroo dhumaa haaromfame';
+
+  @override
+  String get aboutPooledCashExplain =>
+      'Maallaqni walitti qabame maallaqa SACCO yaalaa harshee bitachuu fi hojii irraa argateedha.';
+
+  @override
+  String get aboutOtherAssetsExplain =>
+      'Qabeenyi biroo waliigalaa kan SACCO qabu irraa kan isheen kaffaltu hir\'eeffamee, maallaqa walitti qabame malee.';
+
+  @override
+  String get aboutNavFormula =>
+      'Gatiin harshee tokkoo maallaqa walitti qabame fi qabeenya biroo waliigalaa walitti qabamee harsheewwan gurguramaniin qoodameedha.';
+
+  @override
+  String get aboutBasisOfferExplain =>
+      'Ammatti harsheen hin gurguramne, kanaaf gatiin gatii dhiyaateedha.';
+
+  @override
+  String get aboutBasisComputedExplain =>
+      'Gatiin NAV waliigalaa harsheewwan gurguramaniin qoodame irraa shallagama.';
+
+  @override
+  String get aboutDataNote =>
+      'Lakkoofsi kallattiin galmee harshee SACCO irraa dhufa.';
+
+  @override
+  String get tradeBuyShares => 'Harshee bitadhu';
+
+  @override
+  String get tradeSellShares => 'Harshee gurguri';
+
+  @override
+  String get tradeNewBuyRequest => 'Gaaffii bitaa haaraa';
+
+  @override
+  String get tradeNewSellRequest => 'Gaaffii gurgurtaa haaraa';
+
+  @override
+  String get tradeFinalPriceNote =>
+      'Gatiin dhumaa yeroo eeyyamamuu gatii harshee ammaa fayyadamee murtaa\'a.';
+
+  @override
+  String get tradeEstimatedTotal => 'Waliigala tilmaamame';
+
+  @override
+  String get tradeLivePrice => 'Gatii ammaa';
+
+  @override
+  String get tradeAvailableToBuy => 'Bituuf jiran';
+
+  @override
+  String get tradeSharesYouHold => 'Harshee qabdan';
+
+  @override
+  String get tradeShares => 'Harsheewwan';
+
+  @override
+  String get tradeQuantity => 'Baay\'ina';
+
+  @override
+  String get tradeSendRequest => 'Gaaffii ergi';
+
+  @override
+  String get tradeRequestSent => 'Gaaffiin ergameera.';
+
+  @override
+  String get tradeRequestFailed => 'Gaaffii erguun hin danda\'amne.';
+
+  @override
+  String get tradeMyRequests => 'Gaaffii koo';
+
+  @override
+  String get tradeNoRequests => 'Ammaattii gaaffii harshee hin qabdan.';
+
+  @override
+  String get tradeOpenRequests => 'Banaa';
+
+  @override
+  String get tradeInReviewRequests => 'Gamaggama keessa';
+
+  @override
+  String get tradeCompletedRequests => 'Xumurame';
+
+  @override
+  String get tradeRejectedRequests => 'Kufe';
+
+  @override
+  String get tradeCancelledRequests => 'Haqame';
+
+  @override
+  String get tradeStatusOpen => 'Banaa';
+
+  @override
+  String get tradeStatusInReview => 'Gamaggama keessa';
+
+  @override
+  String get tradeStatusApproved => 'Eeyyamame';
+
+  @override
+  String get tradeStatusCompleted => 'Xumurame';
+
+  @override
+  String get tradeStatusRejected => 'Kufe';
+
+  @override
+  String get tradeStatusCancelled => 'Haqame';
+
+  @override
+  String get tradeStatusUnknown => 'Hin beekamu';
+
+  @override
+  String get tradeTypeBuy => 'Bitaa';
+
+  @override
+  String get tradeTypeSell => 'Gurgurtaa';
+
+  @override
+  String get tradeStatusOpenBanner =>
+      'Gaaffiin kun hojjettoota SACCO gamaggamanii akka ilaalan eegaa jira.';
+
+  @override
+  String get tradeStatusInReviewBanner =>
+      'Hojjetaan SACCO tokko gaaffii kana gamaggamaa jira.';
+
+  @override
+  String get tradeStatusCompletedBanner =>
+      'Gatii eeyyamuu dhumaa irratti xumurameera.';
+
+  @override
+  String get tradeStatusRejectedBanner => 'Gaaffiin kun kufeera.';
+
+  @override
+  String get tradeStatusCancelledBanner => 'Gaaffiin kun haqameera.';
+
+  @override
+  String get tradeCancelRequest => 'Gaaffii haqi';
+
+  @override
+  String get tradeCancelConfirm => 'Gaaffii kana haqaa?';
+
+  @override
+  String get tradeCancelConfirmBody =>
+      'Gaaffiin ni cufama, deebi\'ee hin banamu.';
+
+  @override
+  String get tradeCancelled => 'Gaaffiin haqameera.';
+
+  @override
+  String tradeRejectionReason(String reason) {
+    return 'Sababa: $reason';
+  }
+
+  @override
+  String get tradeQuotedPrice => 'Gatii ibsame';
+
+  @override
+  String get tradeFinalPrice => 'Gatii dhumaa';
+
+  @override
+  String get tradeFinalAmount => 'Hamma dhumaa';
+
+  @override
+  String get tradePaymentReference => 'Wabeeffannaa kaffaltii';
+
+  @override
+  String get tradePaymentReferenceHint =>
+      'Wabeeffannaa baankii yookaan maallaqa mobaayilaa';
+
+  @override
+  String get tradePaymentReferenceRequired =>
+      'Eeyyamuu bitaaf wabeeffannaan kaffaltii barbaachisa.';
+
+  @override
+  String get tradeSetPaymentReference => 'Wabeeffannaa kaffaltii galchi';
+
+  @override
+  String get tradePaymentReferenceSaved =>
+      'Wabeeffannaan kaffaltii olkaa\'ameera.';
+
+  @override
+  String get tradeChatTitle => 'Chat gaaffii';
+
+  @override
+  String get tradeMessageHint => 'Ergaa barreessi…';
+
+  @override
+  String get tradeSendMessage => 'Ergi';
+
+  @override
+  String get tradeAttachProof => 'Ragaa kaffaltii dabalchi';
+
+  @override
+  String get tradeAttachImage => 'Suuraa dabalchi';
+
+  @override
+  String get tradeProofUploaded => 'Ragaan dabalamera.';
+
+  @override
+  String get tradeAttachmentUnavailable => 'Dabalataan hin argamu';
+
+  @override
+  String get tradeRequestClosed =>
+      'Gaaffiin kun cufameera. Chat dubbisuu qofa.';
+
+  @override
+  String get tradeNoMessages =>
+      'Ammaatti ergaan hin jiru. Nagaa jedhi yookaan ragaa kaffaltii kee dabalchi.';
+
+  @override
+  String get tradeStaff => 'Hojjetaa SACCO';
+
+  @override
+  String get tradeMember => 'Miseensa';
+
+  @override
+  String tradeUnread(int count) {
+    return '$count hin dubbifamne';
+  }
+
+  @override
+  String get tradeReceipt => 'Nagahee';
+
+  @override
+  String get tradeViewReceipt => 'Nagahee ilaali';
+
+  @override
+  String get tradeDownloadReceipt => 'Nagahee buufadhu';
+
+  @override
+  String get tradeReceiptSaved => 'Nagaheen olkaa\'ameera.';
+
+  @override
+  String get tradeReceiptDownloadFailed =>
+      'Nagahee olkaa\'uun hin danda\'amne.';
+
+  @override
+  String get tradeReceiptNumber => 'Lakkoofsa nagahee';
+
+  @override
+  String get tradeReceiptTitle => 'Nagahee daldala harshee';
+
+  @override
+  String get tradeReceiptCompletedAt => 'Xumurame';
+
+  @override
+  String get tradeReceiptMember => 'Miseensa';
+
+  @override
+  String get tradeReceiptServedBy => 'Kanaan raawwatame';
+
+  @override
+  String get tradeReceiptShareLedger => 'Galmee harshee';
+
+  @override
+  String get tradeReceiptCashLedger => 'Galmee maallaqaa';
+
+  @override
+  String get tradeReceiptThankYou => 'Maida SACCO waliin daldaluuf galatoomaa.';
+
+  @override
+  String get staffTradeRequestsTab => 'Gaaffiiwwan harshee';
+
+  @override
+  String get staffTradeInboxTitle => 'Gaaffiiwwan harshee';
+
+  @override
+  String get staffTradeFilterOpen => 'Banaa';
+
+  @override
+  String get staffTradeFilterInReview => 'Gamaggama keessa';
+
+  @override
+  String get staffTradeFilterMine => 'Koo';
+
+  @override
+  String get staffTradeFilterCompleted => 'Xumurame';
+
+  @override
+  String get staffTradeFilterRejected => 'Kufe';
+
+  @override
+  String get staffTradeFilterAll => 'Hunda';
+
+  @override
+  String get staffTradeInboxEmpty =>
+      'Filtaara kana keessa gaaffiin harshee hin jiru.';
+
+  @override
+  String get staffTradeTake => 'Fudhadhu';
+
+  @override
+  String get staffTradeTaken => 'Gaaffiin siif ramadameera.';
+
+  @override
+  String get staffTradeAssign => 'Ramadi';
+
+  @override
+  String get staffTradeAssignTitle => 'Hojjetaaf ramadi';
+
+  @override
+  String get staffTradeAssignNone => 'Hojjetaan hin jiru.';
+
+  @override
+  String get staffTradeAssigned => 'Gaaffiin ramadameera.';
+
+  @override
+  String get staffTradeApprove => 'Eeyyami';
+
+  @override
+  String get staffTradeApproveTitle => 'Gaaffii harshee eeyyami';
+
+  @override
+  String staffTradeApproveConfirm(String type, int shares) {
+    return '$type harshee $shares gatii ammaatiin eeyyamuu?';
+  }
+
+  @override
+  String get staffTradeApproveBuyRefNote =>
+      'Wabeeffannaa kaffaltii bittaa kanaaf argame galchi.';
+
+  @override
+  String staffTradeApproved(String receipt) {
+    return 'Daldalli eeyyamameera — nagahee $receipt.';
+  }
+
+  @override
+  String get staffTradeRejectTitle => 'Gaaffii harshee kuffisi';
+
+  @override
+  String get staffTradeRejectReason => 'Sababa kufaatii';
+
+  @override
+  String get staffTradeRejected => 'Gaaffiin kufeera.';
+
+  @override
+  String get staffTradeConfirmApproval => 'Mirkaneessa lammaffaa';
+
+  @override
+  String get staffTradeConfirmed => 'Mirkaneessaan lammaffaan galmeeffameera.';
+
+  @override
+  String get staffTradeApprovalLimit => 'Daangaa eeyyamuu';
+
+  @override
+  String get staffTradeApprovalLimitHint =>
+      '0 jechuun mirkaneessa lammaffaa hin barbaachisu jechuudha.';
+
+  @override
+  String get adminSettingShareMarketOpen => 'Gabaa harshee banaa';
+
+  @override
+  String get adminSettingShareApprovalLimit =>
+      'Daangaa eeyyamuu daldalaa (ETB)';
+
+  @override
+  String get adminSettingShareMessageRateLimit => 'Daangaa ergaa (daqiiqaa 10)';
+
+  @override
+  String get adminSettingSharePublicName => 'Maqaa harshee uummataa';
+
+  @override
+  String get adminSettingPriceUpdateHours => 'Sa\'aatii haaromsa gatii';
+
+  @override
+  String get adminSettingMarketOpenValue =>
+      'Banaa — miseensonni daldaluu danda\'u';
+
+  @override
+  String get adminSettingMarketOpenClosed => 'Cufaa — daldalli dhaabbateera';
+
+  @override
+  String get adminSettingUnlimited => 'Daangaa malee';
+
+  @override
+  String adminSettingMessagesPer10Min(int count) {
+    return '$count daqiiqaa 10 keessatti';
+  }
+
+  @override
+  String get adminTradeSettingsTitle => 'Daldala harshee';
+
+  @override
+  String get adminTradeSettingsSubtitle =>
+      'Jijjiiraa gabaa, daangaa eeyyamuu fi toannoo chat';
+
+  @override
+  String get tradeReviewersTitle => 'Gamaggamtoota daldalaa';
+
+  @override
+  String get tradeReviewersSubtitle =>
+      'Admin fi kashir gamaggamuu danda\'u. Hojjettoota biroof asitti eeyyama kenni.';
+
+  @override
+  String get tradeReviewerGranted => 'Eeyyamni gamaggamaa haaromfameera.';
+
+  @override
+  String get staffTradeOpenChat => 'Chat';
+
+  @override
+  String get tradeEstimatedNote => 'Tilmaama qofa — harshee × gatii ammaa';
+
+  @override
+  String get tradeAttachmentPreviewFailed => 'Suuraa fe\'uun hin danda\'amne.';
+
+  @override
+  String get tradeSellingLimitNote =>
+      'Hamma harshee qabdan gurguruu dandeessu.';
+
+  @override
+  String get tradeBuyingLimitNote => 'Hamma harshee jiru bituu dandeessu.';
+
+  @override
+  String get tradeInsufficientShares => 'Harsheen keessan gahaa miti.';
+
+  @override
+  String get tradeSelectReviewer => 'Hojjetaa filadhu';
+
+  @override
+  String get tradeNoReviewAccess =>
+      'Gaaffiiwwan harshee gamaggamuu hin dandeessu.';
+
+  @override
+  String get tradeReviewerOnlyAdmin =>
+      'Eeyyama gamaggamaa daldalaa admin qofa jijjiiruu danda\'a.';
+
+  @override
+  String get shareMarketPreview => 'Gabaa guyyaa 7';
+
+  @override
+  String get shareMarketOpenCta => 'Gabaa bani';
+
+  @override
+  String get homeUnreadNotifications => 'Beeksisawwan hin dubbifamne';
+
+  @override
+  String get tradeReviewers => 'Gamaggamtoota';
+
+  @override
+  String get tradeOpenChat => 'Chat bani';
+
+  @override
+  String get tradeActionFailed => 'Gochaan hin milkoofne.';
+
+  @override
+  String get tradeRequestNotFound => 'Gaaffiin hin argamne.';
+
+  @override
+  String get tradeMessageEmpty => 'Ergaa barreessi yookaan suuraa dabalchi.';
+
+  @override
+  String get tradeProofImage => 'Ragaa kaffaltii';
+
+  @override
+  String get marketClosedError => 'Daldalli harshee yeroof cufameera.';
+
+  @override
+  String get secondConfirmationError =>
+      'Eeyyamni kun mirkaneessa hojjetaa lammaffaa barbaachisa.';
+
+  @override
+  String get insufficientHeldSharesError =>
+      'Gurgurtaa kanaaf harsheen keessan gahaa miti.';
+
+  @override
+  String get aboutAuthorizedExplain =>
+      'Baay\'ina harshee SACCO baasuu eeyyamameef dhuma.';
+
+  @override
+  String get aboutOfferedExplain =>
+      'Harsheewwan miseensotaaf bitachuuf dhiyaatan.';
+
+  @override
+  String get aboutSoldExplain =>
+      'Harsheewwan miseensotaaf gurguraman waliigalaa.';
+
+  @override
+  String get aboutCirculatingExplain => 'Harsheewwan amma miseensonni qaban.';
+
+  @override
+  String get aboutAvailableExplain =>
+      'Harsheewwan dhiyaatan kanneen amma bituuf jiran.';
+
+  @override
+  String get aboutLivePriceExplain => 'Gatii harsheen tokkoon amma qabu.';
+
+  @override
+  String get aboutLastUpdateExplain =>
+      'Yeroo lakkoofsi harshee fi gatiin dhumaa haaromfaman.';
+
+  @override
+  String get aboutOfferPriceExplain =>
+      'Gatii harsheewwan gurguramaniin NAV gatiin murteessutti dhiyaate.';
+
+  @override
+  String get tradeType => 'Gosa';
+
+  @override
+  String adminSettingIntRange(int min, int max) {
+    return 'Lakkoofsa guutuu $min fi $max gidduu jiru galchi.';
+  }
+
+  @override
+  String get adminSettingNameRequired =>
+      'Maqaa qubee 1 fi 80 gidduu jiru galchi.';
+
+  @override
+  String get adminShareAmountValueTitle => 'Baay\'ina fi gatii harshee';
+
+  @override
+  String get adminShareAmountValueSubtitle =>
+      'Waliigala harshee fi waliigala gatii isaanii galchi — gatii, chaartii fi gabaasa ni haaromsa';
+
+  @override
+  String get shareAmountIntro =>
+      'Baay\'ina harshee dhugaa fi waliigala gatii isaa galchi. Gatii harshee tokkoo = waliigala gatii ÷ waliigala harshee; gatii ammaa dashboard, chaartii fi gabaasa irratti mul\'atu ta\'a.';
+
+  @override
+  String get shareAmountTotalShares => 'Waliigala harshee';
+
+  @override
+  String get shareAmountTotalValue => 'Waliigala gatii (ETB)';
+
+  @override
+  String get shareAmountPricePreview => 'Gatii harshee tokkoo';
+
+  @override
+  String get shareAmountEffectiveValue => 'Waliigala gatii raawwataa';
+
+  @override
+  String get shareAmountHelp =>
+      'Harsheewwan gurguramaniirran yoo jiraatan, gatii ammaa gatii harshee filataniin wal qixxee akka ta\'uuf qabeenya net biraa ni sirreeffama. Waliigala harshee hamma gurguramee gadi ta\'uu hin danda\'u.';
+
+  @override
+  String get shareAmountValidationShares =>
+      'Lakkoofsa harshee guutuu poozatiivii galchi.';
+
+  @override
+  String get shareAmountValidationValue =>
+      'Waliigala gatii poozatiivii galchi.';
+
+  @override
+  String get shareAmountReasonRequired => 'Sababni barbaachisa.';
+
+  @override
+  String get shareAmountUpdated =>
+      'Baay\'inni fi gatiin harshee haaromfameera.';
+
+  @override
+  String get shareAmountConfirmTitle =>
+      'Baay\'ina fi gatii harshee mirkaneessi';
+
+  @override
+  String get shareAmountSave => 'Baay\'ina fi gatii harshee kuusi';
+
+  @override
+  String get shareAmountBelowSold =>
+      'Waliigala harshee hamma gurguramee gadi ta\'uu hin danda\'u.';
 }

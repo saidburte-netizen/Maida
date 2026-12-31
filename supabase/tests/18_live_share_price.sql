@@ -144,7 +144,8 @@ select is(
 );
 
 -- Snapshot mode (hours > 0) keeps the published price and schedules the next
--- update; state changes no longer publish live snapshots.
+-- update. Price-changing state updates still append a market snapshot for the
+-- exchange chart; the scheduled published price is unchanged until its slot.
 reset role;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '66666666-6666-6666-6666-666666666666', true);
@@ -178,8 +179,8 @@ select ok(
 );
 select is(
     (select count(*)::bigint from public.share_price_snapshots),
-    2::bigint,
-    'state updates do not publish live snapshots outside live mode'
+    3::bigint,
+    'price-changing state updates append a snapshot outside live mode'
 );
 
 select * from finish();

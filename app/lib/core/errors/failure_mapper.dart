@@ -43,6 +43,20 @@ class FailureMapper {
             return ForbiddenFailure('forbidden', message);
           case 'unauthorized':
             return const UnauthorizedFailure();
+          case 'market_closed':
+            return MarketClosedFailure('market_closed', message);
+          case 'second_confirmation_required':
+            return SecondConfirmationFailure(
+              'second_confirmation_required',
+              message,
+            );
+          case 'rate_limited':
+            return RateLimitedFailure('rate_limited', message);
+          case 'insufficient_shares':
+            return InsufficientHeldSharesFailure(
+              'insufficient_shares',
+              message,
+            );
           case 'not_found':
             return ValidationFailure('not_found', message);
           case 'internal_error':
@@ -107,6 +121,10 @@ class FailureMapper {
       'validation_failed',
       'approval_required',
       'not_verified',
+      'market_closed',
+      'second_confirmation_required',
+      'rate_limited',
+      'insufficient_shares',
     ];
     for (final code in codes) {
       if (raw.contains(code)) return _forCode(code);
@@ -129,6 +147,10 @@ class FailureMapper {
       'validation_failed' => const ValidationFailure(),
       'approval_required' => const ApprovalRequiredFailure(),
       'not_verified' => const NotVerifiedFailure(),
+      'market_closed' => const MarketClosedFailure(),
+      'second_confirmation_required' => const SecondConfirmationFailure(),
+      'rate_limited' => const RateLimitedFailure(),
+      'insufficient_shares' => const InsufficientHeldSharesFailure(),
       _ => const UnknownFailure(),
     };
   }

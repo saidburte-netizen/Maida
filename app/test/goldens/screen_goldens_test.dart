@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +13,9 @@ import 'package:maida_sacco/features/auth/domain/member_profile.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
 import 'package:maida_sacco/features/auth/presentation/login_screen.dart';
 import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
+import 'package:maida_sacco/features/notifications/presentation/notification_providers.dart';
+import 'package:maida_sacco/features/share_trade/data/fake_share_trade_repository.dart';
+import 'package:maida_sacco/features/share_trade/presentation/share_trade_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_screen.dart';
 import 'package:maida_sacco/features/onboarding/presentation/splash_screen.dart';
@@ -88,6 +93,12 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
+    final previousComparator = goldenFileComparator;
+    goldenFileComparator = _TolerantGoldenFileComparator(
+      Uri.parse('test/goldens/screen_goldens_test.dart'),
+    );
+    addTearDown(() => goldenFileComparator = previousComparator);
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: overrides,
@@ -152,6 +163,13 @@ void main() {
           (ref) async => const MemberHolding(shares: 12),
         ),
         shareHistoryProvider.overrideWith((ref) async => const <ShareState>[]),
+        sharePriceEventsProvider.overrideWith(
+          (ref) => const Stream<int>.empty(),
+        ),
+        shareTradeRepositoryProvider.overrideWithValue(
+          FakeShareTradeRepository(),
+        ),
+        unreadNotificationCountProvider.overrideWith((ref) async => 0),
         ...priceOverrides(),
       ],
       golden: 'goldens/dashboard.png',
@@ -205,6 +223,12 @@ void main() {
         staffAccountDeletionRequestsProvider.overrideWith(
           (ref) async => const <AccountDeletionRequest>[],
         ),
+        sharePriceEventsProvider.overrideWith(
+          (ref) => const Stream<int>.empty(),
+        ),
+        shareTradeRepositoryProvider.overrideWithValue(
+          FakeShareTradeRepository(),
+        ),
       ],
       golden: 'goldens/staff_dashboard.png',
     );
@@ -218,4 +242,29 @@ class _FixedShareStateController extends ShareStateController {
 
   @override
   Future<ShareStateViewData> build() async => _value;
+}
+
+class _TolerantGoldenFileComparator extends LocalFileComparator {
+  _TolerantGoldenFileComparator(super.testFile);
+
+  /// Allows rounding differences of a few subpixels across rendering hosts.
+  static const double _tolerance = 0.0001;
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final ComparisonResult result = await GoldenFileComparator.compareLists(
+      imageBytes,
+      await getGoldenBytes(golden),
+    );
+
+    final bool passed = result.passed || result.diffPercent <= _tolerance;
+    if (passed) {
+      result.dispose();
+      return true;
+    }
+
+    final String error = await generateFailureOutput(result, golden, basedir);
+    result.dispose();
+    throw FlutterError(error);
+  }
 }

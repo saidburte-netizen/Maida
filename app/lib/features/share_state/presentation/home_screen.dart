@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/network/connectivity_provider.dart';
@@ -10,8 +11,12 @@ import 'package:maida_sacco/core/widgets/branded_page_background.dart';
 import 'package:maida_sacco/core/widgets/offline_banner.dart';
 import 'package:maida_sacco/core/widgets/shimmer_box.dart';
 import 'package:maida_sacco/features/auth/presentation/auth_providers.dart';
+import 'package:maida_sacco/features/notifications/presentation/notification_providers.dart';
 import 'package:maida_sacco/features/my_shares/domain/my_shares_models.dart';
 import 'package:maida_sacco/features/my_shares/presentation/my_shares_providers.dart';
+import 'package:maida_sacco/features/share_trade/presentation/share_trade_providers.dart';
+import 'package:maida_sacco/features/share_trade/presentation/widgets/dashboard_market_card.dart';
+import 'package:maida_sacco/features/share_trade/presentation/widgets/holding_strip.dart';
 import 'share_state_controller.dart';
 import 'share_state_providers.dart';
 import 'widgets/price_history_chart.dart';
@@ -30,6 +35,11 @@ class HomeScreen extends ConsumerWidget {
     final priceHistory = ref.watch(sharePriceHistoryProvider(30));
     final pricing = ref.watch(sharePricingProvider).valueOrNull;
     final change = ref.watch(priceChangeProvider).valueOrNull;
+    final holdingSummary = verified
+        ? ref.watch(shareHoldingSummaryProvider).valueOrNull
+        : null;
+    final unreadNotifications =
+        ref.watch(unreadNotificationCountProvider).valueOrNull ?? 0;
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const DecoratedBox(
@@ -37,6 +47,16 @@ class HomeScreen extends ConsumerWidget {
         ),
         title: Text(context.l10n.appTitle),
         actions: [
+          IconButton(
+            key: const Key('home-notifications-button'),
+            onPressed: () => context.push('/notifications'),
+            tooltip: context.l10n.notificationsTitle,
+            icon: Badge(
+              isLabelVisible: unreadNotifications > 0,
+              label: Text('$unreadNotifications'),
+              child: const Icon(Icons.notifications_outlined),
+            ),
+          ),
           IconButton(
             onPressed: () => ref.invalidate(profileProvider),
             tooltip: context.l10n.refresh,
@@ -61,7 +81,15 @@ class HomeScreen extends ConsumerWidget {
                         ..invalidate(sharePricingProvider)
                         ..invalidate(sharePriceHistoryProvider)
                         ..invalidate(priceChangeProvider)
-                        ..invalidate(shareReportProvider);
+                        ..invalidate(shareReportProvider)
+                        ..invalidate(shareMarketSummaryProvider)
+                        ..invalidate(shareAboutProvider)
+                        ..invalidate(shareHoldingSummaryProvider)
+                        ..invalidate(shareCandlesProvider)
+                        ..invalidate(sharePreviewCandlesProvider)
+                        ..invalidate(myTradeRequestsProvider)
+                        ..invalidate(notificationsProvider)
+                        ..invalidate(unreadNotificationCountProvider);
                     },
                     child: ListView(
                       padding: const EdgeInsets.all(16),
@@ -83,6 +111,10 @@ class HomeScreen extends ConsumerWidget {
                               ..invalidate(shareReportProvider);
                           },
                         ),
+                        if (verified) ...[
+                          const SizedBox(height: 16),
+                          const DashboardMarketCard(),
+                        ],
                         const SizedBox(height: 16),
                         Row(
                           children: [
@@ -111,10 +143,17 @@ class HomeScreen extends ConsumerWidget {
                         ),
                         if (verified) ...[
                           const SizedBox(height: 16),
-                          _MySharesCard(
-                            holdings: holdings,
-                            price: pricing?.computedPrice ?? '0.00',
-                          ),
+                          if (holdingSummary != null)
+                            HoldingStrip(
+                              key: const Key('dashboard-holding-strip'),
+                              holding: holdingSummary,
+                              onTap: () => context.push('/market'),
+                            )
+                          else
+                            _MySharesCard(
+                              holdings: holdings,
+                              price: pricing?.computedPrice ?? '0.00',
+                            ),
                         ],
                         const SizedBox(height: 16),
                         Text(
@@ -150,14 +189,14 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   loading: () => ListView(
                     padding: const EdgeInsets.all(16),
-                    children: [
-                      const ShimmerBox(height: 176),
-                      const SizedBox(height: 16),
+                    children: const [
+                      ShimmerBox(height: 176),
+                      SizedBox(height: 16),
                       Row(
                         children: [
-                          const Expanded(child: ShimmerBox(height: 92)),
-                          const SizedBox(width: 12),
-                          const Expanded(child: ShimmerBox(height: 92)),
+                          Expanded(child: ShimmerBox(height: 92)),
+                          SizedBox(width: 12),
+                          Expanded(child: ShimmerBox(height: 92)),
                         ],
                       ),
                       const SizedBox(height: 12),

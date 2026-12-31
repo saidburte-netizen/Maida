@@ -737,3 +737,41 @@ class SharePriceEditResult {
   final String method;
   final String netOtherAssets;
 }
+
+class ShareAmountValueResult {
+  const ShareAmountValueResult({
+    required this.authorizedShares,
+    required this.totalValue,
+    required this.price,
+    required this.previousAuthorizedShares,
+    required this.previousPrice,
+    required this.previousTotalValue,
+    required this.method,
+    required this.netOtherAssets,
+    required this.soldShares,
+  });
+
+  factory ShareAmountValueResult.fromJson(Map<String, dynamic> json) =>
+      ShareAmountValueResult(
+        authorizedShares: (json['authorized_shares'] as num?)?.toInt() ?? 0,
+        totalValue: (json['total_value'] ?? '0.00').toString(),
+        price: (json['price'] ?? '0.00').toString(),
+        previousAuthorizedShares:
+            (json['previous_authorized_shares'] as num?)?.toInt() ?? 0,
+        previousPrice: (json['previous_price'] ?? '0.00').toString(),
+        previousTotalValue: (json['previous_total_value'] ?? '0.00').toString(),
+        method: (json['method'] ?? '').toString(),
+        netOtherAssets: (json['net_other_assets'] ?? '0.00').toString(),
+        soldShares: (json['sold_shares'] as num?)?.toInt() ?? 0,
+      );
+
+  final int authorizedShares;
+  final String totalValue;
+  final String price;
+  final int previousAuthorizedShares;
+  final String previousPrice;
+  final String previousTotalValue;
+  final String method;
+  final String netOtherAssets;
+  final int soldShares;
+}
