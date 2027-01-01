@@ -31,11 +31,12 @@ final myTransactionsProvider = FutureProvider.autoDispose
     });
 
 final purchaseRequestControllerProvider =
-    AutoDisposeAsyncNotifierProvider<PurchaseRequestController, void>(
+    AsyncNotifierProvider<PurchaseRequestController, void>(
       PurchaseRequestController.new,
+      isAutoDispose: true,
     );
 
-class PurchaseRequestController extends AutoDisposeAsyncNotifier<void> {
+class PurchaseRequestController extends AsyncNotifier<void> {
   String _idempotencyKey = Idempotency.next();
 
   @override

@@ -397,10 +397,10 @@ class _StaffShareRequestsTabState extends ConsumerState<StaffShareRequestsTab> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     final inboxAsync = ref.watch(staffTradeInboxProvider(_filter));
     final isAdmin = profile?.hasRole(StaffRole.admin) ?? false;
-    final inbox = inboxAsync.valueOrNull;
+    final inbox = inboxAsync.value;
     final counts = inbox?.counts ?? const <String, int>{};
     return RefreshIndicator(
       onRefresh: _refresh,

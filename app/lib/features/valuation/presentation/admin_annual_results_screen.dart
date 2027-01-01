@@ -104,7 +104,7 @@ class _AdminAnnualResultsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     final offline = ref.watch(isOfflineProvider);
     if (profile == null || !_canRead(profile)) {
       return Scaffold(

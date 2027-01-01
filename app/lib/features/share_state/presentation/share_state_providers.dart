@@ -16,7 +16,7 @@ import 'package:maida_sacco/features/share_state/domain/share_state.dart';
 final cacheManagerProvider = Provider<CacheManager>((ref) => CacheManager());
 
 final cacheScopeProvider = FutureProvider<void>((ref) async {
-  final user = ref.watch(authStateProvider).valueOrNull;
+  final user = ref.watch(authStateProvider).value;
   final cache = ref.watch(cacheManagerProvider);
   if (user != null) await cache.openForUser(user.id);
 });

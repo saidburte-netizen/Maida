@@ -12,7 +12,7 @@ class AdminConsoleScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     if (profile == null || !profile.hasRole(StaffRole.admin)) {
       return Scaffold(
         appBar: AppBar(title: const Text('Manage shares')),

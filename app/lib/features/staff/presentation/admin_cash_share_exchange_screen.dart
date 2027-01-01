@@ -86,12 +86,8 @@ class _EditSharePriceActionState extends ConsumerState<_EditSharePriceAction> {
 
   Future<void> _edit() async {
     final currentPrice =
-        ref
-            .read(shareStateControllerProvider)
-            .valueOrNull
-            ?.state
-            .currentShareValue ??
-        ref.read(sharePricingProvider).valueOrNull?.computedPrice ??
+        ref.read(shareStateControllerProvider).value?.state.currentShareValue ??
+        ref.read(sharePricingProvider).value?.computedPrice ??
         '0.00';
     final values = await showDialog<({String target, String reason})>(
       context: context,
@@ -317,7 +313,7 @@ class _ClearTestCashActionState extends ConsumerState<_ClearTestCashAction> {
 
   @override
   Widget build(BuildContext context) {
-    final share = ref.watch(shareStateControllerProvider).valueOrNull;
+    final share = ref.watch(shareStateControllerProvider).value;
     final canClear =
         share != null &&
         share.state.soldShares == 0 &&
@@ -563,7 +559,7 @@ class _ExchangeTabState extends ConsumerState<_ExchangeTab> {
   Widget build(BuildContext context) {
     final members = ref.watch(verifiedMembersProvider);
     final filtered =
-        members.valueOrNull?.where((m) => m.matches(_search)).toList() ??
+        members.value?.where((m) => m.matches(_search)).toList() ??
         const <VerifiedMember>[];
     final items = <VerifiedMember>[
       if (_member != null && !_member!.matches(_search)) _member!,

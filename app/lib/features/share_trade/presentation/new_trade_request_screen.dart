@@ -102,12 +102,12 @@ class _NewTradeRequestScreenState extends ConsumerState<NewTradeRequestScreen> {
   Widget build(BuildContext context) {
     final isBuy = widget.type == TradeType.buy;
     final summaryAsync = ref.watch(shareMarketSummaryProvider);
-    final holding = ref.watch(shareHoldingSummaryProvider).valueOrNull;
-    final about = ref.watch(shareAboutProvider).valueOrNull;
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final holding = ref.watch(shareHoldingSummaryProvider).value;
+    final about = ref.watch(shareAboutProvider).value;
+    final profile = ref.watch(profileProvider).value;
     final verified = profile?.isVerified ?? false;
     final offline = ref.watch(isOfflineProvider);
-    final summary = summaryAsync.valueOrNull;
+    final summary = summaryAsync.value;
     final price = summary?.price ?? '0.00';
     final limit = isBuy
         ? (about?.availableShares ?? 0)

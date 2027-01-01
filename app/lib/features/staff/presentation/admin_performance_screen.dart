@@ -15,7 +15,7 @@ class AdminPerformanceScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     if (profile == null ||
         !(profile.canBoardChair || profile.canControlCommittee)) {
       return Scaffold(

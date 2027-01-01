@@ -62,7 +62,7 @@ class _UpdateRequiredScreenState extends ConsumerState<UpdateRequiredScreen> {
 
   Future<void> _openStore() async {
     final requirements =
-        ref.read(appRequirementsProvider).valueOrNull ??
+        ref.read(appRequirementsProvider).value ??
         const AppRequirements(minBuild: 0, storeUrl: '');
     final uri = Uri.parse(requirements.effectiveStoreUrl);
     final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -84,7 +84,7 @@ class _UpdateRequiredScreenState extends ConsumerState<UpdateRequiredScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final requirements = ref.watch(appRequirementsProvider).valueOrNull;
+    final requirements = ref.watch(appRequirementsProvider).value;
     final minBuild = requirements?.minBuild ?? 0;
     return Scaffold(
       backgroundColor: AppColors.navyDeep,

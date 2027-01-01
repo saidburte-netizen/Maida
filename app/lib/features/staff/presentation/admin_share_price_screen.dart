@@ -175,7 +175,7 @@ class _State extends ConsumerState<AdminSharePriceScreen> {
   @override
   Widget build(BuildContext context) {
     final pricing = ref.watch(sharePricingProvider);
-    final change = ref.watch(priceChangeProvider).valueOrNull;
+    final change = ref.watch(priceChangeProvider).value;
     final history = ref.watch(sharePriceHistoryProvider(30));
     return Scaffold(
       appBar: AppBar(title: const Text('Share Price')),

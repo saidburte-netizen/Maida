@@ -114,7 +114,7 @@ class _AdminStaffScreenState extends ConsumerState<AdminStaffScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     final canManage = profile?.canManageStaff ?? false;
     final canView = canManage || (profile?.canViewStaff ?? false);
     if (!canView) {
@@ -172,7 +172,7 @@ class _StaffTabState extends ConsumerState<_StaffTab> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     final staff = ref.watch(staffListProvider);
     // Non-admin viewing roles do not get mutation controls.
     final mayMutate = profile?.canManageStaff ?? false;

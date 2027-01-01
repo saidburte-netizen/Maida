@@ -27,7 +27,7 @@ class _AdminCoursesScreenState extends ConsumerState<AdminCoursesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     if (profile == null || !profile.canSecretary) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.courseManagement)),

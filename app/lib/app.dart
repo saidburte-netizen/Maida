@@ -23,9 +23,8 @@ class MaidaApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsControllerProvider);
-    final locale = settings.valueOrNull?.locale ?? const Locale('en');
-    final updateRequired =
-        ref.watch(appUpdateRequiredProvider).valueOrNull ?? false;
+    final locale = settings.value?.locale ?? const Locale('en');
+    final updateRequired = ref.watch(appUpdateRequiredProvider).value ?? false;
     if (updateRequired) {
       return MaterialApp(
         onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,

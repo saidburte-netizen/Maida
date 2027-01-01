@@ -56,7 +56,7 @@ class _AdminSettingsScreenState extends ConsumerState<AdminSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     if (profile == null || !profile.hasRole(StaffRole.admin)) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.adminSettings)),

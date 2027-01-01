@@ -35,7 +35,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   Future<void> _navigate() async {
     if (!mounted) return;
-    final settings = ref.read(settingsControllerProvider).valueOrNull;
+    final settings = ref.read(settingsControllerProvider).value;
     if (settings == null) {
       _timer = Timer(const Duration(milliseconds: 300), _navigate);
       return;
@@ -44,7 +44,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       context.go('/language');
       return;
     }
-    final user = ref.read(authStateProvider).valueOrNull;
+    final user = ref.read(authStateProvider).value;
     if (user == null) {
       context.go(settings.onboardingSeen ? '/login' : '/onboarding');
       return;

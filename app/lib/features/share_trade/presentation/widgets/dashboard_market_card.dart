@@ -16,7 +16,7 @@ class DashboardMarketCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final summaryAsync = ref.watch(shareMarketSummaryProvider);
-    final summary = summaryAsync.valueOrNull;
+    final summary = summaryAsync.value;
     if (summary == null) {
       // Keep the dashboard usable when the market provider is unavailable
       // (for example in older cached sessions); the full market screen shows

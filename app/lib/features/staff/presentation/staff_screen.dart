@@ -538,7 +538,7 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
   @override
   Widget build(BuildContext context) {
     final profileAsync = ref.watch(profileProvider);
-    final profile = profileAsync.valueOrNull;
+    final profile = profileAsync.value;
     if (profile == null) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.staffDashboard)),
@@ -575,16 +575,12 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
       if (onlyLoanOfficer) _taskQueue = 'loans';
     }
     final taskCount = profile.canSupportTasks
-        ? (ref
-                  .watch(myTasksProvider(_allTaskFilter))
-                  .valueOrNull
-                  ?.activeCount ??
-              0)
+        ? (ref.watch(myTasksProvider(_allTaskFilter)).value?.activeCount ?? 0)
         : 0;
     final reviewers =
         (profile.hasRole(StaffRole.admin) || profile.hasRole(StaffRole.cashier))
         ? null
-        : ref.watch(tradeReviewersProvider).valueOrNull;
+        : ref.watch(tradeReviewersProvider).value;
     final isTradeReviewer =
         profile.hasRole(StaffRole.admin) ||
         profile.hasRole(StaffRole.cashier) ||
@@ -689,17 +685,17 @@ class _StaffScreenState extends ConsumerState<StaffScreen> {
   }
 
   String _tradeUnreadBadge() {
-    final count = ref.watch(staffTradeUnreadCountProvider).valueOrNull ?? 0;
+    final count = ref.watch(staffTradeUnreadCountProvider).value ?? 0;
     return count > 0 ? ' ($count)' : '';
   }
 
   String _reviewerPendingBadge() {
-    final count = ref.watch(kycReviewQueueProvider).valueOrNull?.length ?? 0;
+    final count = ref.watch(kycReviewQueueProvider).value?.length ?? 0;
     return count > 0 ? ' ($count)' : '';
   }
 
   Widget _dashboardTab() {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     final canFinance = profile?.canFinanceRead ?? false;
     final balance = canFinance ? ref.watch(balanceCheckProvider) : null;
     final share = ref.watch(shareStateControllerProvider);

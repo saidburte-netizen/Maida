@@ -21,7 +21,7 @@ final authStateProvider = StreamProvider<AppUser?>((ref) {
 });
 
 final profileProvider = FutureProvider<MemberProfile?>((ref) async {
-  final user = ref.watch(authStateProvider).valueOrNull;
+  final user = ref.watch(authStateProvider).value;
   if (user == null) return null;
   final profile = await ref.watch(profileRepositoryProvider).getMyProfile();
   if (profile != null && profile.isStaff && !profile.staffActive) {

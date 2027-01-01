@@ -30,8 +30,8 @@ class _MySharesScreenState extends ConsumerState<MySharesScreen> {
     final holdings = ref.watch(holdingsProvider);
     final requests = ref.watch(myRequestsProvider);
     final transactions = ref.watch(myTransactionsProvider(_transactionLimit));
-    final pricing = ref.watch(sharePricingProvider).valueOrNull;
-    final change = ref.watch(priceChangeProvider).valueOrNull;
+    final pricing = ref.watch(sharePricingProvider).value;
+    final change = ref.watch(priceChangeProvider).value;
     void refreshPrice() {
       ref
         ..invalidate(sharePricingProvider)

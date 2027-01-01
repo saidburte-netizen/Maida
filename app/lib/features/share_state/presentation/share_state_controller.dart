@@ -83,7 +83,7 @@ class ShareStateController extends AsyncNotifier<ShareStateViewData> {
         ),
       );
     } catch (error, stack) {
-      final current = state.valueOrNull;
+      final current = state.value;
       if (!silent || current == null) {
         state = AsyncError(error, stack);
       } else {

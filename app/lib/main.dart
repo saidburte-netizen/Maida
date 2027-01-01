@@ -37,7 +37,9 @@ Future<void> main() async {
     anonKey: config.supabaseAnonKey,
   );
 
-  const app = ProviderScope(child: MaidaApp());
+  // Preserve Riverpod 2 behavior: surface provider failures immediately so the
+  // UI can show its retry/error state instead of waiting on background retries.
+  final app = ProviderScope(retry: (_, _) => null, child: const MaidaApp());
   Future<void> runAppInZone() async {
     runZonedGuarded(
       () => runApp(app),

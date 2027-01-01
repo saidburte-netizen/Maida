@@ -30,7 +30,7 @@ class _AdminAnnouncementsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     if (profile == null ||
         !(profile.canSecretary ||
             profile.canBoardChair ||

@@ -22,7 +22,7 @@ class AdminAuditScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     if (profile == null || !_canRead(profile)) {
       return Scaffold(
         appBar: AppBar(title: Text(context.l10n.auditLog)),
