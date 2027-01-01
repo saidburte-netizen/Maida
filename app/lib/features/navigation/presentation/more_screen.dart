@@ -14,8 +14,8 @@ class MoreScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(profileProvider).valueOrNull;
-    final unread = ref.watch(unreadNotificationCountProvider).valueOrNull ?? 0;
+    final profile = ref.watch(profileProvider).value;
+    final unread = ref.watch(unreadNotificationCountProvider).value ?? 0;
     final offline = ref.watch(isOfflineProvider);
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.more)),

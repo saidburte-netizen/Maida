@@ -164,7 +164,7 @@ class _State extends ConsumerState<AdminCashPoolingScreen> {
   @override
   Widget build(BuildContext context) {
     final pricing = ref.watch(sharePricingProvider);
-    final change = ref.watch(priceChangeProvider).valueOrNull;
+    final change = ref.watch(priceChangeProvider).value;
     final ledger = ref.watch(cashLedgerProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Income / expense adjustment')),

@@ -181,6 +181,12 @@ select is(
     '300.00',
     'two shares are issued at the edited price'
 );
+-- Every statement in a pgTAP transaction shares now(); move earlier snapshots
+-- back so the final edit is deterministically the latest chart snapshot.
+reset role;
+update public.share_price_snapshots
+set published_at = now() - interval '1 minute';
+
 reset role;
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '66666666-6666-6666-6666-666666666666', true);

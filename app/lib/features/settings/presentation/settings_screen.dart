@@ -23,8 +23,7 @@ import 'settings_controller.dart';
 
 Future<void> showLanguageDialog(BuildContext context, WidgetRef ref) async {
   final current =
-      ref.read(settingsControllerProvider).valueOrNull?.locale.languageCode ??
-      'en';
+      ref.read(settingsControllerProvider).value?.locale.languageCode ?? 'en';
   final selected = await showDialog<String>(
     context: context,
     builder: (context) => SimpleDialog(
@@ -67,8 +66,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(profileProvider).valueOrNull;
-    final settings = ref.watch(settingsControllerProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
+    final settings = ref.watch(settingsControllerProvider).value;
     final deletionRequests = ref.watch(myAccountDeletionRequestsProvider);
     final config = AppConfig.fromEnvironment();
     return Scaffold(

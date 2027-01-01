@@ -150,7 +150,7 @@ class _TradeRequestChatScreenState
     if (_uploading || _sending) return;
     final isTerminal = ref
         .read(tradeRequestDetailProvider(widget.requestId))
-        .valueOrNull
+        .value
         ?.isTerminal;
     if (isTerminal ?? false) return;
     try {
@@ -254,17 +254,17 @@ class _TradeRequestChatScreenState
   Widget build(BuildContext context) {
     final detailAsync = ref.watch(tradeRequestDetailProvider(widget.requestId));
     final messagesAsync = ref.watch(tradeMessagesProvider(widget.requestId));
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     final isStaff = profile?.isStaff ?? false;
     ref.listen(tradeMessagesProvider(widget.requestId), (previous, next) {
-      final count = next.valueOrNull?.items.length ?? 0;
+      final count = next.value?.items.length ?? 0;
       if (count != _lastMessageCount) {
         _lastMessageCount = count;
         _scrollToBottom();
       }
     });
-    final detail = detailAsync.valueOrNull;
-    final messages = messagesAsync.valueOrNull;
+    final detail = detailAsync.value;
+    final messages = messagesAsync.value;
 
     return Scaffold(
       appBar: AppBar(

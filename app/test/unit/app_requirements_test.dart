@@ -59,6 +59,7 @@ void main() {
 
   test('update gate fails open when requirements fail', () async {
     final container = ProviderContainer(
+      retry: (_, _) => null,
       overrides: [
         appRequirementsProvider.overrideWith(
           (ref) async => throw Exception('offline'),

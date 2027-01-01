@@ -51,7 +51,7 @@ class SettingsController extends AsyncNotifier<AppSettings> {
 
   Future<void> setLanguage(Locale locale) async {
     final current =
-        state.valueOrNull ??
+        state.value ??
         const AppSettings(
           locale: Locale('en'),
           languageChosen: false,
@@ -64,7 +64,7 @@ class SettingsController extends AsyncNotifier<AppSettings> {
   }
 
   Future<void> markOnboardingSeen() async {
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return;
     state = AsyncData(current.copyWith(onboardingSeen: true));
     await _prefs?.setBool(_onboardingKey, true);

@@ -63,8 +63,8 @@ class _RequestPurchaseScreenState extends ConsumerState<RequestPurchaseScreen> {
   @override
   Widget build(BuildContext context) {
     final share = ref.watch(shareStateControllerProvider);
-    final pricing = ref.watch(sharePricingProvider).valueOrNull;
-    final change = ref.watch(priceChangeProvider).valueOrNull;
+    final pricing = ref.watch(sharePricingProvider).value;
+    final change = ref.watch(priceChangeProvider).value;
     final request = ref.watch(purchaseRequestControllerProvider);
     final offline = ref.watch(isOfflineProvider);
     final busy = request.isLoading;

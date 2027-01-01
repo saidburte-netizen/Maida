@@ -73,7 +73,7 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final summary = ref.watch(shareMarketSummaryProvider).valueOrNull;
+    final summary = ref.watch(shareMarketSummaryProvider).value;
     return DefaultTabController(
       length: 3,
       child: Scaffold(
@@ -178,7 +178,7 @@ class _MarketChartTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final summaryAsync = ref.watch(shareMarketSummaryProvider);
-    final holding = ref.watch(shareHoldingSummaryProvider).valueOrNull;
+    final holding = ref.watch(shareHoldingSummaryProvider).value;
     final candlesAsync = ref.watch(
       shareCandlesProvider((interval: interval, from: null, to: null)),
     );
@@ -1018,11 +1018,11 @@ class _MarketTradeTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     final verified = profile?.isVerified ?? false;
-    final summary = ref.watch(shareMarketSummaryProvider).valueOrNull;
-    final about = ref.watch(shareAboutProvider).valueOrNull;
-    final holding = ref.watch(shareHoldingSummaryProvider).valueOrNull;
+    final summary = ref.watch(shareMarketSummaryProvider).value;
+    final about = ref.watch(shareAboutProvider).value;
+    final holding = ref.watch(shareHoldingSummaryProvider).value;
     final requestsAsync = ref.watch(myTradeRequestsProvider);
     final offline = ref.watch(isOfflineProvider);
     final marketOpen = summary?.marketOpen ?? true;

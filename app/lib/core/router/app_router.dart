@@ -42,11 +42,11 @@ import 'package:maida_sacco/core/l10n/l10n.dart';
 import 'package:maida_sacco/core/theme/app_colors.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
-  final settings = ref.watch(settingsControllerProvider).valueOrNull;
+  final settings = ref.watch(settingsControllerProvider).value;
   final auth = ref.watch(authStateProvider);
   final profile = ref.watch(profileProvider);
-  final signedIn = auth.valueOrNull != null;
-  final currentProfile = profile.valueOrNull;
+  final signedIn = auth.value != null;
+  final currentProfile = profile.value;
   final isStaff = currentProfile?.isStaff ?? false;
 
   return GoRouter(
@@ -158,7 +158,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings/manage-shares',
         redirect: (context, state) {
-          final p = ref.read(profileProvider).valueOrNull;
+          final p = ref.read(profileProvider).value;
           if (p == null || !p.roles.contains(StaffRole.admin)) return '/home';
           return null;
         },
@@ -168,7 +168,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'report',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -179,7 +179,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'cash',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -190,7 +190,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'cash-shares',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -201,7 +201,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'shares',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -212,7 +212,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'share-amount-value',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -223,7 +223,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'price',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -234,7 +234,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'certificates',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -245,7 +245,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'course-files',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -256,7 +256,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'approvals',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -267,7 +267,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'staff-roles',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -278,7 +278,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'settings',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;
@@ -289,7 +289,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'profit-distribution',
             redirect: (context, state) {
-              final p = ref.read(profileProvider).valueOrNull;
+              final p = ref.read(profileProvider).value;
               if (p == null || !p.roles.contains(StaffRole.admin))
                 return '/home';
               return null;

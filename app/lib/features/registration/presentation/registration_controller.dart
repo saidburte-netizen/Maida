@@ -61,11 +61,12 @@ class RegistrationState {
 }
 
 final registrationControllerProvider =
-    AutoDisposeNotifierProvider<RegistrationController, RegistrationState>(
+    NotifierProvider<RegistrationController, RegistrationState>(
       RegistrationController.new,
+      isAutoDispose: true,
     );
 
-class RegistrationController extends AutoDisposeNotifier<RegistrationState> {
+class RegistrationController extends Notifier<RegistrationState> {
   @override
   RegistrationState build() {
     final user = ref.read(authRepositoryProvider).currentUser;

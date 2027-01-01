@@ -23,8 +23,7 @@ class _LanguagePickerScreenState extends ConsumerState<LanguagePickerScreen> {
   void initState() {
     super.initState();
     _selected =
-        ref.read(settingsControllerProvider).valueOrNull?.locale.languageCode ??
-        'en';
+        ref.read(settingsControllerProvider).value?.locale.languageCode ?? 'en';
   }
 
   Future<void> _continue() async {
@@ -33,7 +32,7 @@ class _LanguagePickerScreenState extends ConsumerState<LanguagePickerScreen> {
         .read(settingsControllerProvider.notifier)
         .setLanguage(Locale(_selected));
     if (!mounted) return;
-    final settings = ref.read(settingsControllerProvider).valueOrNull;
+    final settings = ref.read(settingsControllerProvider).value;
     context.go(settings?.onboardingSeen == true ? '/login' : '/onboarding');
   }
 

@@ -29,7 +29,7 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     if (profile == null ||
         !(profile.canTreasurer ||
             profile.canBoardChair ||
@@ -83,7 +83,7 @@ class _AdminPoolsScreenState extends ConsumerState<AdminPoolsScreen> {
                       onDisburse: _disburse,
                     ),
                     _PoliciesTab(
-                      overview: overview.valueOrNull,
+                      overview: overview.value,
                       policies: policies,
                       busy: _busy,
                       canPropose: profile.canTreasurer || profile.canBoardChair,

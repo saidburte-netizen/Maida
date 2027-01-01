@@ -125,7 +125,7 @@ class _State extends ConsumerState<AdminSharesManageScreen> {
   @override
   Widget build(BuildContext context) {
     final pricing = ref.watch(sharePricingProvider);
-    final change = ref.watch(priceChangeProvider).valueOrNull;
+    final change = ref.watch(priceChangeProvider).value;
     return Scaffold(
       appBar: AppBar(title: const Text('Shares')),
       floatingActionButton: FloatingActionButton.extended(

@@ -130,7 +130,7 @@ void main() {
 
     final seen = <int>[];
     final subscription = container.listen(sharePriceEventsProvider, (_, value) {
-      final counter = value.valueOrNull;
+      final counter = value.value;
       if (counter != null) seen.add(counter);
     });
     addTearDown(subscription.close);

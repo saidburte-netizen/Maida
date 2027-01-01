@@ -200,7 +200,7 @@ class _State extends ConsumerState<AdminPendingRequestsTab> {
   @override
   Widget build(BuildContext context) {
     final pending = ref.watch(pendingRequestsProvider);
-    final pricing = ref.watch(sharePricingProvider).valueOrNull;
+    final pricing = ref.watch(sharePricingProvider).value;
     final livePrice = pricing?.computedPrice ?? '0.00';
 
     return ListView(

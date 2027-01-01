@@ -16,8 +16,8 @@ class AccountStatusScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(profileProvider).valueOrNull;
-    final kyc = ref.watch(myKycStatusProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
+    final kyc = ref.watch(myKycStatusProvider).value;
     final reason = kyc?.submission?.decisionReason;
     final message = switch (profile?.status) {
       MemberStatus.needsChanges =>

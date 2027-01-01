@@ -29,17 +29,17 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final share = ref.watch(shareStateControllerProvider);
     final offline = ref.watch(isOfflineProvider);
-    final profile = ref.watch(profileProvider).valueOrNull;
+    final profile = ref.watch(profileProvider).value;
     final verified = profile?.isVerified ?? false;
     final holdings = verified ? ref.watch(holdingsProvider) : null;
     final priceHistory = ref.watch(sharePriceHistoryProvider(30));
-    final pricing = ref.watch(sharePricingProvider).valueOrNull;
-    final change = ref.watch(priceChangeProvider).valueOrNull;
+    final pricing = ref.watch(sharePricingProvider).value;
+    final change = ref.watch(priceChangeProvider).value;
     final holdingSummary = verified
-        ? ref.watch(shareHoldingSummaryProvider).valueOrNull
+        ? ref.watch(shareHoldingSummaryProvider).value
         : null;
     final unreadNotifications =
-        ref.watch(unreadNotificationCountProvider).valueOrNull ?? 0;
+        ref.watch(unreadNotificationCountProvider).value ?? 0;
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: const DecoratedBox(
@@ -245,7 +245,7 @@ class _MySharesCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final shares = holdings?.valueOrNull?.shares ?? 0;
+    final shares = holdings?.value?.shares ?? 0;
     final value = Money.formatDecimalEtb(
       Money.multiply(Money.parse(price), shares),
     );

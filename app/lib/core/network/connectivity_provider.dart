@@ -6,7 +6,7 @@ final connectivityProvider = StreamProvider<List<ConnectivityResult>>((ref) {
 });
 
 final isOfflineProvider = Provider<bool>((ref) {
-  final results = ref.watch(connectivityProvider).valueOrNull;
+  final results = ref.watch(connectivityProvider).value;
   if (results == null || results.isEmpty) return false;
   return results.every((result) => result == ConnectivityResult.none);
 });
